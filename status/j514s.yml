@@ -1,0 +1,363 @@
+# Status for j514s. Edit with tools/hv set; history: git log -p status/j514s.yml
+features:
+  battery:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: macsmc-battery telemetry live (Discharging 58%, 11.71 V, -4.33 W, 39.9/72.3
+      Wh), charge thresholds (75/80) and charge_behaviour exposed; AC charging and
+      charge-limit enforcement not exercised (captured on battery).
+    state: partial
+  bluetooth:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: hci0 (hci_bcm4377, v12, mfr 15) initialized and configured via btmgmt (SSP,
+      BR/EDR, LE, secure-conn); scanning and pairing not tested.
+    state: partial
+  boot:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 'Debian forky/sid (linux-image-7.3.0-9-aurora, 27.2 stub, default cmdline
+      with user4k=on): boots cleanly to GNOME Wayland desktop, 11/11 CPUs online,
+      0 failed systemd units, 0 oops/panics/DART faults.'
+    state: working
+  camera:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: /dev/video0 (apple-isp, sensor 0x558, 6 configs, setfile apple/isp_1921_01XX.dat,
+      per-module LSC 15x15) probed cleanly and exposed in PipeWire via aurora-camera-denoise
+      (FaceTime HD Camera); live frame capture not run yet.
+    state: partial
+  cpu-info:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 'lscpu + cpufreq report 11/11 online CPUs (Apple M3 Pro T6030: 6 E-cores
+      744-2748 MHz + 5 P-cores 696-4056 MHz, L1d 1 MiB, L1i 1.7 MiB, L2 20 MiB).'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple-cpufreq (schedutil) active on both clusters (policy0 5 P-cores 696-4056
+      MHz, policy1 6 E-cores 744-2748 MHz); under-load max-clock verification not
+      run yet.
+    state: partial
+  cpuidle:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: state0 WFI (usage 37129) and state1 CPU PD (usage 98897, 896 s residency
+      on cpu0) active.
+    state: working
+  crypto-aes:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 'apple_aes (ctr/cbc/ecb-aes-apple-sio, priority 150) registered in /proc/crypto
+      with selftest: passed.'
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    issue: https://github.com/aurora-silicon/linux/pull/4167
+    kernel: f5f6446c0265
+    note: /sys/power/mem_sleep exposes [s2idle] only on 7.3.0-9-aurora (rtcwake -m
+      mem runs s2idle); t6030-j514s.dts sleep wiring is pending in linux#4167.
+    state: broken
+  display:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: Internal card1-eDP-1 connected and enabled at native 3024x1964 (120 Hz digital
+      out mode); apple-panel-bl backlight active (138/500) with live DCP brightness
+      transitions logged in dmesg.
+    state: working
+  ext-display:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    issue: https://github.com/aurora-silicon/aura/pull/636
+    kernel: f5f6446c0265
+    note: card1-eDP-1 is the only DRM connector exposed; external DCPs are not handed
+      over on T6030 27.2 stub (tracked in aura#636, no monitor attached).
+    state: broken
+  gpu:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: aurora-g16 292400000.gpu probes cleanly (Apple GFX 26B123 G15S build b000,
+      T6030 power acknowledged, card0/card1/renderD128, GNOME Wayland on Mesa 26.3.0~devel.202612042059.932669a560f-1);
+      vulkaninfo and GL/Vulkan benchmarks not run yet.
+    state: partial
+  headphones:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: cs42l84 1-004b rev 36 probed and MacBook Pro J514 Headphone Jack input device
+      present; no headset plugged or tested.
+    state: partial
+  input:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: Apple MTP keyboard, Apple MTP multi-touch, Apple MTP multi-touch Force Click,
+      and Apple SMC power/lid events bound and used for desktop/terminal; Force Click
+      pressure and gesture sweep not formally logged.
+    state: partial
+  jpeg:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: Dual apple-jpeg encode (/dev/video10,12) and apple-jpeg-dec decode (/dev/video11,13)
+      nodes probed; encode/decode jobs not run yet.
+    state: partial
+  kbd-backlight:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: white:kbd_backlight (85/255) present and aurora-kbd-light installed; sysfs
+      write round-trip and visual check not logged yet.
+    state: partial
+  mics:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261205-speaker-upgrade.log
+    kernel: f5f6446c0265
+    note: 'AppleJ514HPAI (hpai/lpai) probed, aurora-speaker-upgrade provisioned 3-mic
+      blob cd93c0126db3 (verify mic: pass: 3 microphones at 48000 Hz, blob version
+      2, plugin health 0), sgv2.mic.j514 active as default PipeWire source; live recording
+      not exercised yet.'
+    state: partial
+  notch:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple-dcp 28ec00000.dcp detects 74 px notch (shown); native 3024x1964 panel
+      with 3024x1890 usable area active.
+    state: working
+  nvme:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: APPLE SSD AP0512Z (nvme0n1 465.9G, 4K/2T TRIM; nvme0n2/nvme0n3) boots rootfs
+      (dm-crypt root has DISC-GRAN=0B, no allow_discards); throughput benchmark and
+      post-sleep flush checksum not run yet.
+    state: partial
+  nvram:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: /proc/mtd exposes mtd0 (nvram) plus aura_stage1.log/firmware/aura_stage2.log/adt;
+      variable read/write round-trip and startup-disk boot switch not run yet.
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple_t6030_pmu registered in /sys/bus/event_source/devices; perf sampling
+      across P/E clusters not run yet.
+    state: partial
+  power-profiles:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: powerprofilesctl exposes performance, balanced (active), and power-saver
+      via platform_profile; under-load power budget switching not measured yet.
+    state: partial
+  prores:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple-prores (/dev/video14) and apple-prores-decode (/dev/video16) nodes
+      probed; encode/decode jobs not run yet.
+    state: partial
+  reboot:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: /dev/watchdog and /dev/watchdog0 present and system rebooted cleanly across
+      Debian kernel upgrades (7.3.0-7 -> 7.3.0-8 -> 7.3.0-9); explicit reboot/poweroff/watchdog
+      receipt not logged.
+    state: partial
+  s2idle:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: Two 15 s rtcwake cycles (-m freeze and -m mem, both entering s2idle) passed
+      cleanly (12:27:15Z->12:27:33Z, 12:27:33Z->12:27:52Z), DCP restored 3024x1964@120
+      cleanly, 0 dmesg errors/faults (wld0=down immediately at wake before NetworkManager
+      re-associates).
+    state: working
+  scaler:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple-scaler (/dev/video18) probed and exposed in V4L2/PipeWire; M2M scaling
+      job not run yet.
+    state: partial
+  sdcard:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: mmc0 SDXC PCIe host (0000:02:00.0) probed cleanly; no SD card inserted/tested.
+    state: partial
+  sensors-aop:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 'All 6 AOP IIO sensors live with valid readings: aop-sensors-las (lid angle
+      108), aop-sensors-als (6008 K, 10.89 lux), aop-sensors-als-temp (22.75 C), aop-sensors-devmotion6,
+      aop-sensors-accel, aop-sensors-gyro.'
+    state: working
+  sep:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple_sep 29e400000.sep (T6030 profile) ready in 3113 ms (12 endpoints),
+      key store open, xART APFS-resolved writes ENABLED (11 live records, 0 malformed/duplicate),
+      trusted_key source applesep and /dev/hwrng registered.
+    state: working
+  smc:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: macsmc_hwmon, macsmc_soc_die, macsmc_battery, macsmc_ac, Apple SMC power/lid
+      events (aop-audio-lid), and /dev/rtc0 alarm wake (rtcwake) active and verified.
+    state: working
+  speakers:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261205-speaker-upgrade.log
+    kernel: f5f6446c0265
+    note: aurora-speaker-upgrade --check and full upgrade PASS (AID28, macOS 26B123
+      byte-identical to 25G83, 6 ch / 12 sense, voicing diff +0.010/-0.102 dB, 5 silent
+      pilot starts 0 xruns); speakerguardd-v2 1.0.0~alpha.2-5 supervising AppleJ514
+      PCM 1 (sgv2.voicing.j514 default sink); tester confirmed speakers audibly working.
+    state: working
+  stub-272:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: OS FW (stub) 27.2 and system FW 27.2 (26B123); Aura stage 1 and stage 2
+      both 1.0.0b19-gb226aae1.
+    state: working
+  touchid-internal:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: apple-mesa spi1.0 Touch ID sensor bound (8 MHz), armed by first password
+      since boot, fprintd D-Bus manager active; fingerprint enrollment (fprintd-enroll)
+      and unlock/sudo not tested yet.
+    state: partial
+  usb-pd:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 4x tps6598x Type-C/MagSafe ports (port0..3) and tps6598x-source-psy-* supplies
+      probed; live sink/source PD charging negotiation not exercised.
+    state: partial
+  video:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: /dev/video17 (avd) probed and exposed in V4L2/PipeWire; hardware H.264/HEVC/VP9
+      decode clips not run yet.
+    state: partial
+  video-enc:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: /dev/video15 (apple-ave) probed and exposed in V4L2/PipeWire; hardware H.264/HEVC
+      encode not run yet.
+    state: partial
+  wifi:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: wld0 (brcmfmac, BCM4388/4, fw 23.10.1042.0.41.51.242 FWID 01-7dd10c90, TxCap
+      + Cal blobs loaded) UP and associated on 5 GHz ch 48 (5240 MHz, 40 MHz width).
+    state: working
+  wifi-6ghz:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
+    kernel: f5f6446c0265
+    note: 'iw list advertises Band 4 (6 GHz: 5955-6415 MHz, 30 dBm, HE managed); 6
+      GHz AP association not tested.'
+    state: partial

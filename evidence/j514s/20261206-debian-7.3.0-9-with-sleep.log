@@ -1,0 +1,853 @@
+# J514s (MacBook Pro 14-inch M3 Pro, T6030, Mac15,6) Debian qualification report (--with-sleep)
+# Kernel: Debian linux-image-7.3.0-9-aurora (aurora-silicon/linux f5f6446c0265), Aura 1.0.0b19-gb226aae1,
+# OS/system firmware 27.2 (26B123), Mesa 26.3.0~devel.202612042059.932669a560f-1, Debian forky/sid.
+# Redacted: hostname, username, root UUID, systemd invocation ID, PipeWire cookie, MACs, SSID, sensor serial.
+
+Aurora Silicon Hardware Qualification Report
+Generated (UTC): 2026-12-06T12:27:12Z
+Script mode:     passive + sleep (--with-sleep)
+Running as UID:  0 (run with sudo for full dmesg/nvram/sep/rtcwake output)
+
+========================================================================
+== 1. boot & stub-272 (Board, Firmware, Kernel, Distro)
+========================================================================
+Model:                Apple MacBook Pro (14-inch, M3 Pro, Nov 2023)
+Compatible:           apple,j514s apple,t6030 apple,arm-platform
+OS FW version (stub): 27.2
+System FW version:    27.2
+iBoot/mBoot version:  (not present)
+m1n1 stage1 version:  1.0.0b19-gb226aae1
+m1n1 stage2 version:  1.0.0b19-gb226aae1
+Kernel:               Linux <host> 7.3.0-9-aurora #1 SMP PREEMPT_DYNAMIC Sat, 05 Dec 2026 12:58:59 +0000 aarch64 GNU/Linux
+Cmdline:              BOOT_IMAGE=/vmlinuz-7.3.0-9-aurora root=UUID=<uuid> ro rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+
+--- /etc/os-release ---
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+--- Key Aurora / Mesa / Kernel packages ---
+aura	1.0.0~b19-1
+aurora-archive-keyring	2026.11.4
+aurora-audio	4.1.aurora2-7
+aurora-bless	0.4.4.aurora7-1
+aurora-boot	20261018.6
+aurora-btsync	0.4.4.aurora7-1
+aurora-camera-denoise	0.1.0-4
+aurora-ctxr-execmem	
+aurora-fido	0.2.0-3
+aurora-firmware	20261018.1
+aurora-firstboot	0.1.13-5
+aurora-flatpak-gl	26.3.0~devel.202612042059.932669a560f-1
+aurora-gamemode	0.1.13-5
+aurora-kbd-light	0.1.0-3
+aurora-logos	2
+aurora-m5-platform-config	1
+aurora-neo-platform-config	0.1.0-2
+aurora-nvram	0.4.4.aurora7-1
+aurora-panel-nits	0.4.4.aurora7-1
+aurora-power-budget	0.1.13-5
+aurora-sep	1.28
+aurora-sep-sk	0.1.0-2
+aurora-speaker-upgrade	0.1-8
+aurora-stage2-ctxr-slot	
+aurora-stage2-trial	
+aurora-system-fixes	1.16
+aurora-touchid-rearm	1-3
+aurora-userpages	7.3.0-9
+aurora-wifi-firmware	0.3-5
+aurora-wifisync	0.4.4.aurora7-1
+aurora-xart	0.2.0-2
+libgl1-mesa-dri	26.3.0~devel.202612042059.932669a560f-1
+libvulkan1	1.4.363.0-1
+libvulkan-dev	
+linux-image-7.3.0-7-aurora	7.3.0-7
+linux-image-7.3.0-8-aurora	7.3.0-8
+linux-image-7.3.0-9-aurora	7.3.0-9
+linux-image-aurora	7.3.0-9
+m1n1	
+mesa-aurora-fex-guest	26.3.0~devel.202612042059.932669a560f-1
+mesa-libgallium	26.3.0~devel.202612042059.932669a560f-1
+mesa-utils	
+mesa-va-drivers	
+mesa-vdpau-drivers	
+mesa-vulkan-drivers	26.3.0~devel.202612042059.932669a560f-1
+speakerguardd	
+speakerguardd-v2	1.0.0~alpha.2-5
+
+--- systemd failed units ---
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+--- dmesg errors/warnings (err,crit,alert,emerg) ---
+[    1.583695] dockchannel-hid 37ab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+[   89.251989] apple_sep 29e400000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+
+--- dmesg fault/dart/oops/panic scan ---
+
+========================================================================
+== 2. display, refresh, vrr, hdr, notch, ext-display, hdmi-out, hdmi-cec
+========================================================================
+DT apple,notch-height: 
+
+--- DRM cards & connectors ---
+Connector card1-eDP-1: status=connected enabled=enabled
+  modes (first 12): 3024x1964 
+
+--- Backlight devices ---
+apple-panel-bl: brightness=138 max=500 actual=138
+
+--- HDMI-CEC devices ---
+ls: impossible d'accéder à '/dev/cec*': Aucun fichier ou dossier de ce nom
+
+--- dmesg DCP / display lines ---
+[    1.961129] apple-dcp 28ec00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3282: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+[    1.961491] apple-dcp 28ec00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 1
+[    1.962691] apple-dcp 28ec00000.dcp: RTKit: syslog message: ableCompensator.cpp:173: IOMFB setup_table: Could not find table 'display-backlight-compensation-v1' in registry. Using default table.
+[    1.962958] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15545: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    1.963308] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15935: bool IOMFB::UPPipeDCP_H13P::init_m3_timing_parameters(): Int entry for init_m3_timing tunable target is 1
+[    1.964211] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15774: 
+               DCP: [RIN] Not enabling kIOMFBSupportRelbufInfoCb for clients
+[    1.964657] apple-dcp 28ec00000.dcp: RTKit: syslog message: ck_Config_H13P.cpp:2052: program_frame_size: pixel_clock 804560000, vid0 402280000, 00019247 000000a3
+[    1.964783] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15545: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    1.965384] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 2 -> 4
+[    1.965409] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+[    1.965966] apple-dcp 28ec00000.dcp: RTKit: syslog message: M3Hal_v1.cpp:235: IOMFB: load APT M3 IMem : size 0xa55c
+[    1.966122] apple-dcp 28ec00000.dcp: RTKit: syslog message: M3Hal_v1.cpp:235: IOMFB: load APT M3 DMem : size 0x7510
+[    1.966233] apple-dcp 28ec00000.dcp: RTKit: syslog message: CAHandler.cpp:257: IOMFB load_ca_data: Unrecognized data version 0 (expected 1 or 2)
+[    1.967334] apple-dcp 28ec00000.dcp: RTKit: syslog message: common_afk.cpp:1178: IOMFB: DPTX Generic SDP base index missing
+[    1.967337] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+[    1.967359] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:19666: initialize_SDP: DynamicSDP Base SDP Index = 0 : Number of SDPs available = 11
+[    1.967403] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:19201: IOMFB Int RTBandwidth: program_M3_rt_config: Using Dashboard 3503d0988
+[    1.969234] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPTSQManager.cpp:131: IOMFB: clearing M3 reset
+[    1.969256] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPTSQ_Hal_v1.cpp:347: IOMFB: timebase_offset = 4
+[    1.973376] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    1.973938] apple-dcp 28ec00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:3293: IOMFB:create_default_fb_surface: Creating default FB surface failed - width = 3024, height = 1964
+[    1.976524] apple-dcp 28ec00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:12
+[    1.978239] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14462: IOMFB: panel charge parity violation [0x3ff942]
+[    1.978290] apple-dcp 28ec00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4267: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+[    1.978365] apple-dcp 28ec00000.dcp: DCP booted
+[    1.978858] apple-dcp 28ec00000.dcp: notify clients: form 0, 9 states
+[    1.979064] apple-dcp 28ec00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:4778: clamshell value is 1
+[    1.979126] apple-dcp 28ec00000.dcp: DCP is_main_display: 1
+[    1.979133] apple-dcp 28ec00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:12
+[    1.999756] apple-dcp 28ec00000.dcp: using firmware-derived EDID metadata for connection 0
+[    2.061820] apple-dcp 28ec00000.dcp: dcp_poweron() starting
+[    2.061945] apple-dcp 28ec00000.dcp: dcp_set_power_state_req returned, 10000 ms remaining
+[    2.061963] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1890": 120 804560 3024 3032 3064 3104 1890 1992 2074 2160 0x48 0x5
+[    2.061967] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    2.062060] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[    2.062194] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3024x1964 link: 1
+[    2.062207] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:8500
+[    2.065564] apple-dcp 28ec00000.dcp: boot scanout retired by displayed swap 5
+[    4.063699] apple-dcp 28ec00000.dcp: no loader brightness reported; backlight starts at 250 nits without a panel change
+[   88.104846] apple_sep 29e400000.sep: ready in 3113 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   92.718244] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 9175040
+[   95.420283] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 9502720
+[   95.436937] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 9895936
+[   95.453472] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 10289152
+[   95.470671] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 10616832
+[   95.486951] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 11010048
+[   95.503651] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 11403264
+[   95.520163] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 11730944
+[   95.536875] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:2413: brightness_changed: brightness value: 12124160
+
+========================================================================
+== 3. gpu & gpu-rt-mesh
+========================================================================
+DRM devices: by-path card0 card1 renderD128 
+
+--- dmesg asahi GPU lines ---
+[    0.020550] apple-t6030-display: PMP: this Mac's 67 values from /chosen/asahi,t6030-pmp
+[    2.055428] aurora-g16 292400000.gpu: GPU firmware build: Apple GFX 26B123 G15S (build b000, iBoot-filled ranges zeroed)
+[    2.056430] aurora-g16 292400000.gpu: M4: firmware identity accepted (26B123 G15S layout)
+[    2.056719] aurora-g16 292400000.gpu: G16: 26B123: starting without PMP AGX vote
+[    2.070410] aurora-g16 292400000.gpu: M4 initdata (26B123 G15S): 31 objects, 12 submit channel pairs, 49 register-map slots, S1 startup (S8 tables)
+[    7.648681] workqueue: work func _RNvXsd_NtCs5lxGbhOOw2k_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtNtCs1Hk8bfrjdzS_10asahi_core3g166SharedEINtB5_15WorkItemPointerKy5_E3runB13_ [aurora] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+vulkaninfo not installed (optional: sudo apt install vulkan-tools)
+
+========================================================================
+== 4. speakers, headphones, mics, display-audio (PASSIVE/SILENT ONLY)
+========================================================================
+
+--- speakerguardd service status ---
+Unit speakerguardd.service could not be found.
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-12-06 13:13:38 CET; 13min ago
+ Invocation: <invocation>
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+    Process: 3690 ExecCondition=/usr/libexec/speakerguardd-v2/speakerguardd-gate v2 (code=exited, status=0/SUCCESS)
+    Process: 3731 ExecStartPre=/usr/libexec/speakerguardd-v2/speakerguardd-gate interface (code=exited, status=0/SUCCESS)
+   Main PID: 3745 (speakerguardd)
+     Status: "supervising"
+      Tasks: 5 (limit: 10635)
+     Memory: 14.2M (peak: 18.1M)
+        CPU: 784ms
+     CGroup: /system.slice/speakerguardd-v2.service
+             └─3745 /usr/libexec/speakerguardd-v2/speakerguardd --card AppleJ514 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin
+
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: crossover declared to the kernel: true
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at <redacted> full scale
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
+déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
+déc. 06 13:14:18 <host> speakerguardd[3745]: protection ready: every check holds; the protect stage idles until a stream starts
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: not bound: the unit has no LSID companion
+déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding withdrawn
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
+déc. 06 13:14:19 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
+déc. 06 13:14:19 <host> speakerguardd[3745]: sense binding withdrawn
+
+--- speakerguardd recent log ---
+déc. 06 13:13:37 localhost.localdomain systemd[1]: Starting speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)...
+déc. 06 13:13:38 localhost.localdomain speakerguardd-gate[3690]: speakerguardd-gate: starting: j514s (spp3) is gated for v2, the kernel serves both interfaces on AppleJ514 and the upgrade switched this Mac to v2: speakerguardd v2 protects the speakers
+déc. 06 13:13:38 localhost.localdomain speakerguardd-gate[3731]: speakerguardd-gate: 'Speaker Protection Interface' = 'Speaker Protection' on AppleJ514: speakerguardd v2 takes the lease next
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: self-check: j514s wiring b8b8759a56381137 (derived), kernel 7.3.0-9-aurora, params 31025cb35a50
+déc. 06 13:13:38 localhost.localdomain systemd[1]: Started speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity).
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: V/I sense initialized: 12 switches enabled and read back
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: crossover declared to the kernel: true
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at <redacted> full scale
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
+déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
+déc. 06 13:14:18 <host> speakerguardd[3745]: protection ready: every check holds; the protect stage idles until a stream starts
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: not bound: the unit has no LSID companion
+déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding withdrawn
+déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
+déc. 06 13:14:19 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
+déc. 06 13:14:19 <host> speakerguardd[3745]: sense binding withdrawn
+
+--- /proc/asound/cards ---
+ 0 [AppleJ514HPAI  ]: aop_audio - MacBook Pro J514 HPAI
+                      MacBook Pro J514 High-Power Audio Interface
+ 1 [AppleJ514      ]: macaudio - MacBook Pro J514
+                      MacBook Pro J514
+
+--- aplay -l ---
+**** Liste des périphériques matériels PLAYBACK ****
+carte 1 : AppleJ514 [MacBook Pro J514], périphérique 0 : Primary (*) []
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+carte 1 : AppleJ514 [MacBook Pro J514], périphérique 1 : Secondary (*) []
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+
+--- arecord -l ---
+**** Liste des périphériques matériels CAPTURE ****
+carte 0 : AppleJ514HPAI [MacBook Pro J514 HPAI], périphérique 0 : hpai [High-Quality Microphone]
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+carte 0 : AppleJ514HPAI [MacBook Pro J514 HPAI], périphérique 1 : lpai [Low-Power Microphone]
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+carte 1 : AppleJ514 [MacBook Pro J514], périphérique 0 : Primary (*) []
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+carte 1 : AppleJ514 [MacBook Pro J514], périphérique 2 : Speaker Sense (*) []
+  Sous-périphériques : 1/1
+  Sous-périphérique #0 : subdevice #0
+
+--- ALSA jack / speaker / mic control names (summary) ---
+
+--- wpctl status (user <user>) ---
+PipeWire 'pipewire-0' [1.6.9, <user>@<host>, cookie:<cookie>]
+ └─ Clients:
+        42. pipewire                            [1.6.9, <user>@<host>, pid:5494]
+        43. aurora-camera-denoise               [1.6.9, <user>@<host>, pid:5496]
+        44. pipewire                            [1.6.9, <user>@<host>, pid:5494]
+        45. WirePlumber                         [1.6.9, <user>@<host>, pid:5495]
+        46. pipewire                            [1.6.9, <user>@<host>, pid:5494]
+        47. pipewire                            [1.6.9, <user>@<host>, pid:5494]
+        64. WirePlumber [client]                [1.6.9, <user>@<host>, pid:5495]
+        77. pw-dump                             [1.6.9, <user>@<host>, pid:5576]
+        78. pw-cli                              [1.6.9, <user>@<host>, pid:5577]
+       226. pipewire                            [1.6.9, <user>@<host>, pid:5889]
+       227. GNOME Volume Control Media Keys     [1.6.9, <user>@<host>, pid:5719]
+       228. gnome-shell                         [1.6.9, <user>@<host>, pid:5551]
+       229. GNOME Shell Volume Control          [1.6.9, <user>@<host>, pid:5551]
+       230. xdg-desktop-portal                  [1.6.9, <user>@<host>, pid:5930]
+       239. wpctl                               [1.6.9, <user>@<host>, pid:11821]
+
+Audio
+ ├─ Devices:
+ │      80. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │      39. MacBook Pro J514 speaker protection hold (no device) [vol: 1.00]
+ │  
+ ├─ Sources:
+ │      40. MacBook Pro Microphone array (raw channels) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │    - sgv2.speakers.j514                                          
+ │      37. sgv2.speaker.j514                                            [Audio/Sink/Internal]
+ │      38. sgv2.sense.j514                                              [Audio/Source/Internal]
+ │    - filter-chain-5494-31                                        
+ │      48. alsa_output.platform-sound.RawSpeakers                       [Audio/Sink/Internal]
+ │      49. sgv2.protect.j514.out                                        [Stream/Output/Audio]
+ │    - filter-chain-5494-32                                        
+ │  *   50. sgv2.voicing.j514                                            [Audio/Sink]
+ │      51. sgv2.voicing.j514.out                                        [Stream/Output/Audio]
+ │    - filter-chain-5494-33                                        
+ │      52. sgv2.mic.j514.in                                             [Stream/Input/Audio]
+ │  *   53. sgv2.mic.j514                                                [Audio/Source]
+ │    - filter-chain-5494-34                                        
+ │      54. sgv2.spatial.j514                                            [Audio/Sink]
+ │      55. sgv2.spatial.j514.out                                        [Stream/Output/Audio]
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │      84. Apple JPEG encoder                  [v4l2]
+ │      88. Apple JPEG decoder                  [v4l2]
+ │      89. Apple JPEG encoder                  [v4l2]
+ │      90. Apple JPEG decoder                  [v4l2]
+ │      91. FaceTime HD Camera                  [v4l2]
+ │      92. Apple AVE video encoder             [v4l2]
+ │      93. avd                                 [v4l2]
+ │      94. Apple ProRes encoder                [v4l2]
+ │      95. Apple ProRes decoder                [v4l2]
+ │      96. Apple scaler/CSC                    [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │     231. FaceTime HD Camera (V4L2)          
+ │  *  233. FaceTime HD Camera                 
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    audio_effect.j514-convolver
+
+--- dmesg audio / cs42l84 / tas2764 / macaudio / aop-audio ---
+[   12.767905] apple-pmgr-pwrstate 350700000.power-management:power-controller@248: sync_state() pending due to 28b400000.mca
+[   12.767920] apple-pmgr-pwrstate 350700000.power-management:power-controller@308: sync_state() pending due to 28b400000.mca
+[   12.767924] apple-pmgr-pwrstate 350700000.power-management:power-controller@388: sync_state() pending due to 28b400000.mca
+[   12.767928] apple-pmgr-pwrstate 350700000.power-management:power-controller@390: sync_state() pending due to 28b400000.mca
+[   12.767932] apple-pmgr-pwrstate 350700000.power-management:power-controller@398: sync_state() pending due to 28b400000.mca
+[   83.105609] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+[   93.784001] snd-soc-macaudio sound: Speaker protection interface: Speaker Protection (lease); Speaker Volume Unlock refused
+
+========================================================================
+== 5. camera & cam-privacy-led
+========================================================================
+DT camera-indicator-surface: 
+crw-rw----+ 1 root video 81, 9  6 déc.  13:14 /dev/video0
+crw-rw----+ 1 root video 81, 0  6 déc.  13:14 /dev/video10
+crw-rw----+ 1 root video 81, 1  6 déc.  13:14 /dev/video11
+crw-rw----+ 1 root video 81, 2  6 déc.  13:14 /dev/video12
+crw-rw----+ 1 root video 81, 3  6 déc.  13:14 /dev/video13
+crw-rw----+ 1 root video 81, 4  6 déc.  13:14 /dev/video14
+crw-rw----+ 1 root video 81, 5  6 déc.  13:14 /dev/video15
+crw-rw----+ 1 root video 81, 6  6 déc.  13:14 /dev/video16
+crw-rw----+ 1 root video 81, 7  6 déc.  13:14 /dev/video17
+crw-rw----+ 1 root video 81, 8  6 déc.  13:14 /dev/video18
+video0: apple-isp
+video10: apple-jpeg
+video11: apple-jpeg-dec
+video12: apple-jpeg
+video13: apple-jpeg-dec
+video14: apple-prores
+video15: apple-ave
+video16: apple-prores-decode
+video17: avd
+video18: apple-scaler
+
+--- dmesg apple-isp ---
+[    0.882575] apple-display-crossbar 70304c000.mux: dpin1: T602X route -2, clocks disabled
+[    0.884290] apple-display-crossbar b0304c000.mux: dpphy: T602X route -2, clocks disabled
+[    0.884293] apple-display-crossbar b0304c000.mux: dpin0: T602X route -2, clocks disabled
+[    0.884295] apple-display-crossbar b0304c000.mux: dpin1: T602X route -2, clocks disabled
+[    0.886623] apple-display-crossbar f0304c000.mux: dpphy: T602X route -2, clocks disabled
+[    0.886626] apple-display-crossbar f0304c000.mux: dpin0: T602X route -2, clocks disabled
+[    0.886627] apple-display-crossbar f0304c000.mux: dpin1: T602X route -2, clocks disabled
+[    0.888683] apple-display-crossbar 130304c000.mux: dpphy: T602X route -2, clocks disabled
+[    0.888686] apple-display-crossbar 130304c000.mux: dpin0: T602X route -2, clocks disabled
+[    0.888687] apple-display-crossbar 130304c000.mux: dpin1: T602X route -2, clocks disabled
+[    0.977797] apple-dcp 28ec00000.dcp: Detected display with notch of 74 pixel (shown)
+[    1.951752] apple-dcp 28ec00000.dcp: PMP acknowledged the display request
+[    1.953708] apple-drm display-subsystem: bound 28ec00000.dcp (ops dcp_comp_ops [appledrm])
+[    1.962691] apple-dcp 28ec00000.dcp: RTKit: syslog message: ableCompensator.cpp:173: IOMFB setup_table: Could not find table 'display-backlight-compensation-v1' in registry. Using default table.
+[    1.979126] apple-dcp 28ec00000.dcp: DCP is_main_display: 1
+[    1.999706] [drm] Initialized apple 1.0.0 for display-subsystem on minor 1
+[    2.001588] apple-drm display-subsystem: [drm] fb0: appledrmfb frame buffer device
+[    2.065564] apple-dcp 28ec00000.dcp: boot scanout retired by displayed swap 5
+[   12.767888] apple-pmgr-pwrstate 350700000.power-management:power-controller@180: sync_state() pending due to 2c8000000.isp
+[   12.767938] apple-pmgr-pwrstate 350700000.power-management:power-controller@3c8: sync_state() pending due to 2c8000000.isp
+[   12.767962] apple-pmgr-pwrstate 350700000.power-management:power-controller@4000: sync_state() pending due to 2c8000000.isp
+[   12.767965] apple-pmgr-pwrstate 350700000.power-management:power-controller@4008: sync_state() pending due to 2c8000000.isp
+[   12.767969] apple-pmgr-pwrstate 350700000.power-management:power-controller@4010: sync_state() pending due to 2c8000000.isp
+[   12.767972] apple-pmgr-pwrstate 350700000.power-management:power-controller@4018: sync_state() pending due to 2c8000000.isp
+[   12.767975] apple-pmgr-pwrstate 350700000.power-management:power-controller@4020: sync_state() pending due to 2c8000000.isp
+[   12.767978] apple-pmgr-pwrstate 350700000.power-management:power-controller@4028: sync_state() pending due to 2c8000000.isp
+[   82.875631] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   83.128105] apple-isp 2c8000000.isp: apple,firmware-compat 27.2.0 uses the 26.6.2 layout
+[   84.096851] apple-isp 2c8000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x10, setfile apple/isp_1921_01XX.dat
+[   84.097147] apple-isp 2c8000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+
+========================================================================
+== 6. wifi, wifi-6ghz & bluetooth
+========================================================================
+
+--- iw dev ---
+phy#0
+	Interface wld0
+		ifindex 2
+		wdev 0x1
+		addr XX:XX:XX:XX:XX:XX
+		ssid <REDACTED>
+		type managed
+		channel 48 (5240 MHz), width: 40 MHz, center1: 5230 MHz
+		txpower 31.00 dBm
+
+--- iw list 6 GHz / Band summary ---
+Wiphy phy0
+	Band 1:
+		HE Iftypes: managed
+	Band 2:
+		VHT Capabilities (0x3f914874):
+		HE Iftypes: managed
+	Band 4:
+		HE Iftypes: managed
+			* 5955.0 MHz [1] (30.0 dBm)
+			* 6015.0 MHz [13] (30.0 dBm)
+			* 6175.0 MHz [45] (30.0 dBm)
+			* 6415.0 MHz [93] (30.0 dBm)
+
+--- Network interfaces & drivers ---
+wld0: state=up driver=brcmfmac
+
+--- Bluetooth controllers ---
+
+--- btmgmt info ---
+Index list with 1 item
+hci0:	Primary controller
+	addr XX:XX:XX:XX:XX:XX version 12 manufacturer 15 class 0x000000
+	supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral iso-broadcaster sync-receiver ll-privacy past-sender 
+	current settings: ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver ll-privacy past-sender past-receiver 
+	name localhost.localdomain
+	short name 
+hci0:	Configuration options
+	supported options: public-address 
+	missing options: 
+
+--- dmesg brcm / wifi / bluetooth ---
+[    1.951752] apple-dcp 28ec00000.dcp: PMP acknowledged the display request
+[    2.056728] aurora-g16 292400000.gpu: T6030: power acknowledged, version=0x7031100 counts=0x110209 core-mask=0x7d5bd
+[   83.271024] Bluetooth: Core ver 2.22
+[   83.271062] NET: Registered PF_BLUETOOTH protocol family
+[   83.271063] Bluetooth: HCI device and connection manager initialized
+[   83.271070] Bluetooth: HCI socket layer initialized
+[   83.271074] Bluetooth: L2CAP socket layer initialized
+[   83.271080] Bluetooth: SCO socket layer initialized
+[   83.278615] usbcore: registered new interface driver brcmfmac
+[   83.279656] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[   83.295247] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4388c0-pcie for chip BCM4388/4
+[   83.503921] hci_bcm4377 0000:01:00.1: enabling device (0000 -> 0002)
+[   84.440712] Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[   84.511432] hci_bcm4377 0000:01:00.1: controller ACL MTU 2764 exceeds the ACL ring's 1024, using 1024
+[   84.690134] brcmfmac 0000:01:00.0: using bidirectional receive DMA
+[   84.853645] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[   84.858652] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[   84.876167] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/4 wl0: Aug 26 2026 05:28:02 version 23.10.1042.0.41.51.242 FWID 01-7dd10c90
+[   85.294955] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+[   93.379172] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   93.379185] Bluetooth: BNEP filters: protocol multicast
+[   93.379191] Bluetooth: BNEP socket layer initialized
+[   93.380577] Bluetooth: MGMT ver 1.23
+[   94.228278] Bluetooth: RFCOMM TTY layer initialized
+[   94.228292] Bluetooth: RFCOMM socket layer initialized
+[   94.228299] Bluetooth: RFCOMM ver 1.11
+
+========================================================================
+== 7. input, kbd-backlight, sensors-aop
+========================================================================
+
+--- /proc/bus/input/devices (names + handlers) ---
+N: Name="Apple MTP keyboard"
+H: Handlers=sysrq kbd leds event1 
+N: Name="Apple MTP multi-touch Force Click"
+H: Handlers=event0 
+N: Name="Apple MTP multi-touch"
+H: Handlers=mouse0 event2 
+N: Name="Apple SMC power/lid events"
+H: Handlers=kbd event3 aop-audio-lid 
+N: Name="MacBook Pro J514 Headphone Jack"
+H: Handlers=kbd event4 
+
+--- Keyboard / LED backlights ---
+input5::capslock: brightness=0 max=1
+input5::compose: brightness=0 max=1
+input5::kana: brightness=0 max=1
+input5::numlock: brightness=0 max=1
+input5::scrolllock: brightness=0 max=1
+white:kbd_backlight: brightness=85 max=255
+
+--- AOP IIO sensors (/sys/bus/iio/devices) ---
+iio:device0: name=aop-sensors-las label=- in_angl_raw=108
+iio:device1: name=aop-sensors-als label=- in_colortemp_input=6008.346679 in_illuminance_input=10.891482
+iio:device2: name=aop-sensors-als-temp label=- in_temp_input=22750
+iio:device3: name=aop-sensors-devmotion6 label=- in_rot_quaternion_raw=1070296320 85500832 8738801 -698100 
+iio:device4: name=aop-sensors-accel label=accel-base in_accel_x_raw=1100 in_accel_y_raw=-10119 in_accel_z_raw=-62909
+iio:device5: name=aop-sensors-gyro label=- in_anglvel_x_raw=32000 in_anglvel_y_raw=0 in_anglvel_z_raw=4000
+
+========================================================================
+== 8. sep, touchid-internal, touchid-lid-disable, nfc
+========================================================================
+hwrng: crw------- 1 root root 10, 183  6 déc.  13:13 /dev/hwrng
+
+--- fprintd devices (d-bus check) ---
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+net.reactivated.Fprint.Manager      interface -         -            -
+.GetDefaultDevice                   method    -         o            -
+.GetDevices                         method    -         ao           -
+org.freedesktop.DBus.Introspectable interface -         -            -
+.Introspect                         method    -         s            -
+org.freedesktop.DBus.Peer           interface -         -            -
+.GetMachineId                       method    -         s            -
+.Ping                               method    -         -            -
+org.freedesktop.DBus.Properties     interface -         -            -
+.Get                                method    ss        v            -
+.GetAll                             method    s         a{sv}        -
+.Set                                method    ssv       -            -
+.PropertiesChanged                  signal    sa{sv}as  -            -
+
+--- dmesg apple_sep / touchid / stockholm / nfc ---
+[    0.000000] OF: reserved mem: 0x0000010007578000..0x0000010007b23fff (5808 KiB) map non-reusable sep-firmware
+[    0.000000] mem auto-init: stack:off, heap alloc:on, heap free:off
+[   84.981134] apple_sep: apple_sep: SEP DART state: enabled=false, apple,dma-offset present=true, apple,dma-range present=true
+[   84.981980] apple_sep: apple_sep: SEP DART changeset applied (offset BIT(40), range 0..4 GiB, status okay)
+[   84.982174] platform 29e400000.sep: Adding to iommu group 22
+[   84.982444] apple_sep: apple_sep: SEP node enabled; platform device should now exist
+[   84.982959] apple_sep 29e400000.sep: SEP platform profile: T6030
+[   84.990549] apple_sep: xART guard level 1: 9 session records exist, 0 created by Linux; the other 9 are protected
+[   84.990564] apple_sep 29e400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 11 live records, max revision 743, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[   84.991227] apple_sep 29e400000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+[   84.991234] trusted_key: trusted_key: source 'applesep' registered
+[   85.815686] apple_sep 29e400000.sep: attach: 7 endpoints advertised in 18 messages
+[   85.815700] apple_sep 29e400000.sep: xART: using /chosen/apfs-preboot-uuid
+[   88.104846] apple_sep 29e400000.sep: ready in 3113 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   88.577676] apple_sep 29e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   89.185576] apple-mesa spi1.0: sep sensor: CS timing 20 ns programmed in hardware
+[   89.185605] apple-mesa spi1.0: sep sensor: power line from the device node, driven low
+[   89.185607] apple-mesa spi1.0: sep sensor: bound, 8000000 Hz, mode 1 (CPOL=0 CPHA=1)
+[   89.185922] apple_sep: apple_sep: sensor node present in the device tree; enabling it and its SPI bus
+[   89.185936] apple_sep 29e400000.sep: sensor: power via the sensor node's own gpios property
+[   89.224138] apple_sep 29e400000.sep: sbio: identity count 0 before the cold-match preparation
+[   89.224383] apple_sep 29e400000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+[   89.251711] apple_sep 29e400000.sep: scrd: cold-match credential established true (1 live)
+[   89.251717] apple_sep 29e400000.sep: sbio: pre-restore special unlock true, SCRD match context true
+[   89.251818] apple_sep 29e400000.sep: sbio: restore master catacomb state Some(1) outcome NoStoredFile
+[   89.251874] apple_sep 29e400000.sep: sbio: restore owner catacomb state None outcome Failed
+[   89.251925] apple_sep 29e400000.sep: sbio: restore user catacomb state None outcome Failed
+[   89.251930] apple_sep 29e400000.sep: sbio: restore lockout outcome NoStoredFile
+[   89.251933] apple_sep 29e400000.sep: sbio: at least one catacomb/lockout file is absent; match readiness depends on the user restore and device-view proof
+[   89.251936] apple_sep 29e400000.sep: sbio: cold-match preparation true, component restore false
+[   89.251983] apple_sep 29e400000.sep: sbio: identity count 0 after Catacomb restore with sensor registered
+[   89.251989] apple_sep 29e400000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+[   89.270954] apple_sep 29e400000.sep: sbio: registering sensor at bring-up stage 0
+[   89.271874] apple_sep 29e400000.sep: sbio: the enclave's biometric device list changed
+[   89.273114] apple_sep 29e400000.sep: sbio: identity count 0 after sensor serial <REDACTED>
+[   89.520611] apple_sep 29e400000.sep: sbio: identity count 0 after device-view synchronisation
+[   89.520613] apple_sep 29e400000.sep: sbio: device-view identity count Some(0), restore-ready before proof false
+[   89.520615] apple_sep 29e400000.sep: sbio: restore-ready after device-view proof false
+[   89.616172] apple_sep 29e400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+[  132.938583] apple_sep 29e400000.sep: Touch ID: armed by the first password since this boot (an account with no fingerprints yet; a lockout, if any, stays)
+ls: impossible d'accéder à '/dev/nfc*': Aucun fichier ou dossier de ce nom
+
+========================================================================
+== 9. smc, battery, magsafe, usb-pd, power-profiles
+========================================================================
+
+--- hwmon devices ---
+hwmon0: nvme
+hwmon1: macsmc_hwmon
+hwmon10: tas2764
+hwmon11: tas2764
+hwmon12: tas2764
+hwmon13: tas2764
+hwmon14: tas2764
+hwmon2: macsmc_soc_die
+hwmon3: macsmc_battery
+hwmon4: macsmc_ac
+hwmon5: tps6598x_source_psy_2_08
+hwmon6: tps6598x_source_psy_1_0a
+hwmon7: tps6598x_source_psy_1_06
+hwmon8: tps6598x_source_psy_1_0c
+hwmon9: tas2764
+
+--- /sys/class/power_supply ---
+[macsmc-ac]
+  type=Mains
+  online=0
+  power_now=72
+[macsmc-battery]
+  type=Battery
+  status=Discharging
+  capacity=58
+  voltage_now=11706000
+  current_now=-370000
+  power_now=-4331000
+  energy_now=39900000
+  energy_full=72276000
+  charge_control_start_threshold=75
+  charge_control_end_threshold=80
+  charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+[tps6598x-source-psy-1-06]
+  type=USB
+  online=0
+[tps6598x-source-psy-1-0a]
+  type=USB
+  online=0
+[tps6598x-source-psy-1-0c]
+  type=USB
+  online=0
+[tps6598x-source-psy-2-08]
+  type=USB
+  online=0
+
+--- /sys/class/typec (USB-C / MagSafe TPS6598x ports) ---
+port0: power_role=source [sink] data_role=host [device] power_opmode=default
+port1: power_role=source [sink] data_role=host [device] power_opmode=default
+port2: power_role=[sink] data_role=[device] power_opmode=default
+port3: power_role=source [sink] data_role=host [device] power_opmode=default
+
+--- Platform power profiles ---
+/sys/firmware/acpi/platform_profile not present
+
+--- powerprofilesctl list ---
+  performance:
+    PlatformDriver:	platform_profile
+    Degraded:   no
+
+* balanced:
+    PlatformDriver:	platform_profile
+
+  power-saver:
+    PlatformDriver:	platform_profile
+
+========================================================================
+== 10. cpu-info, cpufreq, cpuidle, perf-pmu
+========================================================================
+
+--- lscpu ---
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  11
+On-line CPU(s) list:                     0-10
+Vendor ID:                               Apple
+BIOS Vendor ID:                          Apple Inc.
+Model name:                              Apple M3 Pro
+BIOS Model name:                         Apple M3 Pro T6030 CPU @ 4.0GHz
+BIOS CPU family:                         257
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      6
+Socket(s):                               1
+Stepping:                                0x1
+CPU(s) scaling MHz:                      73%
+CPU max MHz:                             2748,0000
+CPU min MHz:                             744,0000
+BogoMIPS:                                2000,00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres apple_amx apple_apflg
+Model name:                              Apple M3 Pro
+BIOS Model name:                         Apple M3 Pro T6030 CPU @ 4.0GHz
+BIOS CPU family:                         257
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      5
+Socket(s):                               1
+Stepping:                                0x1
+CPU(s) scaling MHz:                      17%
+CPU max MHz:                             4056,0000
+CPU min MHz:                             696,0000
+BogoMIPS:                                2000,00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres apple_amx apple_apflg
+L1d cache:                               1 MiB (11 instances)
+L1i cache:                               1,7 MiB (11 instances)
+L2 cache:                                20 MiB (2 instances)
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, but not BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+--- cpufreq policies ---
+policy0: cpus=0 7 8 9 10 gov=schedutil min=696000 max=4056000 cur=696000 drv=apple-cpufreq
+policy1: cpus=1 2 3 4 5 6 gov=schedutil min=744000 max=2748000 cur=1476000 drv=apple-cpufreq
+
+--- cpuidle states (cpu0) ---
+state0: name=WFI desc=CPU clock-gated usage=37129 time_us=965426
+state1: name=CPU PD desc=CPU/cluster powered down usage=98897 time_us=896294614
+
+--- PMU event sources ---
+apple_t6030_pmu
+breakpoint
+kprobe
+software
+tracepoint
+uprobe
+
+========================================================================
+== 11. nvme, sdcard, usb, usb4-pcie, tb-display-tunnel
+========================================================================
+
+--- lsblk (storage + TRIM) ---
+NAME        MODEL               SIZE ROTA TRAN DISC-GRAN DISC-MAX
+nvme0n1     APPLE SSD AP0512Z 465,9G    0 nvme        4K       2T
+├─nvme0n1p1                     500M    0 nvme        4K       2T
+├─nvme0n1p2                   140,1G    0 nvme        4K       2T
+├─nvme0n1p3                     5,6G    0 nvme        4K       2T
+├─nvme0n1p4                     512M    0 nvme        4K       2T
+├─nvme0n1p5                       1G    0 nvme        4K       2T
+├─nvme0n1p6                   313,3G    0 nvme        4K       2T
+│ └─root                      313,3G    0             0B       0B
+└─nvme0n1p7                       5G    0 nvme        4K       2T
+nvme0n2     APPLE SSD AP0512Z     3M    0 nvme        4K       2T
+nvme0n3     APPLE SSD AP0512Z   128M    0 nvme        4K       2T
+
+--- MMC / SDXC hosts ---
+total 0
+lrwxrwxrwx 1 root root 0  6 déc.  13:13 mmc0 -> ../../devices/platform/soc/580000000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0/mmc_host/mmc0
+
+--- Thunderbolt / USB4 domains & devices ---
+
+========================================================================
+== 12. video, av1, video-enc, jpeg, prores, scaler, ane, crypto-aes
+========================================================================
+
+--- V4L2 devices (AVD/AVE/JPEG/ProRes/Scaler/ISP) ---
+/dev/video0: name="apple-isp" driver=apple-isp
+/dev/video10: name="apple-jpeg" driver=apple-jpeg
+/dev/video11: name="apple-jpeg-dec" driver=apple-jpeg
+/dev/video12: name="apple-jpeg" driver=apple-jpeg
+/dev/video13: name="apple-jpeg-dec" driver=apple-jpeg
+/dev/video14: name="apple-prores" driver=apple-prores
+/dev/video15: name="apple-ave" driver=apple-ave
+/dev/video16: name="apple-prores-decode" driver=apple-prores
+/dev/video17: name="avd" driver=avd
+/dev/video18: name="apple-scaler" driver=apple-scaler
+
+--- /dev/accel* (ANE) ---
+ls: impossible d'accéder à '/dev/accel*': Aucun fichier ou dossier de ce nom
+
+--- /proc/crypto (apple-sio AES) ---
+driver       : ctr-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+async        : yes
+blocksize    : 1
+min keysize  : 16
+--
+driver       : cbc-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+async        : yes
+blocksize    : 16
+min keysize  : 16
+--
+driver       : ecb-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+async        : yes
+blocksize    : 16
+min keysize  : 16
+
+========================================================================
+== 13. nvram, reboot, watchdog
+========================================================================
+
+--- /proc/mtd ---
+dev:    size   erasesize  name
+mtd0: 00100000 00001000 "nvram"
+mtd1: 00004000 00004000 "aura_stage1.log"
+mtd2: 00700000 00001000 "firmware"
+mtd3: 00004000 00004000 "aura_stage2.log"
+mtd4: 00084000 00004000 "adt"
+
+--- asahi-nvram variable names (values omitted for privacy) ---
+error: unrecognized subcommand 'list'
+
+Usage: asahi-nvram [OPTIONS] [COMMAND]
+
+For more information, try '--help'.
+
+--- Watchdog devices ---
+crw------- 1 root root  10, 130  6 déc.  13:13 /dev/watchdog
+crw------- 1 root root 248,   0  6 déc.  13:13 /dev/watchdog0
+
+========================================================================
+== 14. s2idle & deep-sleep
+========================================================================
+/sys/power/state:     freeze mem
+/sys/power/mem_sleep: [s2idle]
+
+--- dmesg apple-sleep ---
+
+--- Testing sleep mode: freeze (15s rtcwake) ---
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using /dev/rtc0 at Sun Dec  6 12:27:30 2026
+rtcwake -m freeze: OK (started 2026-12-06T12:27:15Z, resumed 2026-12-06T12:27:33Z)
+Post-freeze net states:
+  wld0=down
+Post-freeze new dmesg errors/sleep lines:
+[  910.748143] PM: suspend entry (s2idle)
+[  910.758746] printk: Suspending console(s) (use no_console_suspend to debug)
+[  911.610992] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1964": 120 804560 3024 3032 3064 3104 1964 2066 2074 2160 0x48 0x5
+[  911.611003] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  911.611148] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  911.611336] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3024x1964 link: 1
+[  911.611380] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:8500
+[  911.659209] PM: suspend exit
+
+--- Testing sleep mode: mem (15s rtcwake) ---
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec  6 12:27:49 2026
+rtcwake -m mem: OK (started 2026-12-06T12:27:33Z, resumed 2026-12-06T12:27:52Z)
+Post-mem net states:
+  wld0=down
+Post-mem new dmesg errors/sleep lines:
+[  914.714892] PM: suspend entry (s2idle)
+[  914.723816] printk: Suspending console(s) (use no_console_suspend to debug)
+[  915.442937] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1964": 120 804560 3024 3032 3064 3104 1964 2066 2074 2160 0x48 0x5
+[  915.442948] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  915.443090] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  915.443256] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3024x1964 link: 1
+[  915.443284] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:8500
+[  915.496666] PM: suspend exit

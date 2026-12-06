@@ -1,0 +1,66 @@
+# J514s (MacBook Pro 14-inch M3 Pro, T6030, Mac15,6) aurora-speaker-upgrade run on Debian 7.3.0-9-aurora
+# Kernel: Debian linux-image-7.3.0-9-aurora (aurora-silicon/linux f5f6446c0265), Aura 1.0.0b19-gb226aae1,
+# OS/system firmware 27.2 (26B123), speakerguardd-v2 1.0.0~alpha.2-5, aurora-speaker-upgrade 0.1-8.
+# Tester also confirmed speakers are audibly working after provisioning.
+# Redacted: hostname, username.
+
+<user>@<host>:~$ sudo aurora-speaker-upgrade status
+{
+  "lsm2_fill": "not required",
+  "lsm2_fill_next": null,
+  "lsm2_fill_source": null,
+  "kernel_interface": "dual",
+  "switched": false,
+  "setting": null,
+  "source": null,
+  "aid": null,
+  "macos_build": null,
+  "speaker_id": null,
+  "bundle_digest": null,
+  "boot_migration": "by hand only (no playback rows on record)"
+}
+<user>@<host>:~$ sudo aurora-speaker-upgrade --check
+aurora-speaker-upgrade: check: identity: pass: j514s, AID28
+aurora-speaker-upgrade: macOS 26B123 restore image (UniversalMac_27.2_26B123_Restore.ipsw), by ranges
+aurora-speaker-upgrade: 26 MiB fetched from Apple
+aurora-speaker-upgrade: tuning AID28 from macOS 26B123 (UniversalMac_27.2_26B123_Restore.ipsw)
+aurora-speaker-upgrade: check: acquire: pass: UniversalMac_27.2_26B123_Restore.ipsw
+aurora-speaker-upgrade: check: compile: pass: blob 31025cb35a50
+speakerguardd-provision: stopping <user>'s audio session: pipewire-pulse.socket, pipewire.socket, pipewire-pulse.service, wireplumber.service, pipewire.service
+speakerguardd-provision: <user>'s audio session stopped in 0.3 s
+speakerguardd-provision: <user>'s audio session started again (pipewire.socket, pipewire-pulse.socket, pipewire.service, wireplumber.service, pipewire-pulse.service) in 0.2 s
+aurora-speaker-upgrade: check: hardware switch test: pass: silent switch test passed on this kernel (private record)
+aurora-speaker-upgrade: check: selfcheck verify: pass: b8b8759a56381137 (derived)
+speakerguardd-selfcheck: verify voicing: pass: tuning 935c1dd00769 (AID28): 935c1dd00769 (AID28): worst louder +0.010 dB, quieter -0.102 dB vs macOS 26.6.2 25G83 Audio Units; at volume sliders 0.7, 0.46, 0.25: worst louder +0.139 dB, quieter -0.084 dB (tuning from macOS 26B123: its speaker files are byte-identical to 25G83's, so v2 renders it with 25G83's laws and the 25G83 block applies)
+speakerguardd-selfcheck: verify graph: pass: 512-frame quantum locked (config); the v2 graph is not running: no live pilot
+speakerguardd-selfcheck: verify: pass (j514s, 7.3.0-9-aurora)
+speakerguardd-selfcheck: verify mic (apart from the result above): absent: no microphone blob is provisioned (/run/aurora-speaker-upgrade.scratch/check-qewo9e1e/root/var/lib/speakerguardd/mic.bin)
+aurora-speaker-upgrade: check: PASS
+<user>@<host>:~$ sudo aurora-speaker-upgrade
+aurora-speaker-upgrade: macOS 26B123 restore image (UniversalMac_27.2_26B123_Restore.ipsw), by ranges
+aurora-speaker-upgrade: 26 MiB fetched from Apple
+aurora-speaker-upgrade: tuning AID28 from macOS 26B123 (UniversalMac_27.2_26B123_Restore.ipsw)
+aurora-speaker-upgrade: stored in /var/lib/aurora-speaker-upgrade/bundle (root only)
+speakerguardd-provision: compiling AID28 (macOS 26B123) for j514s on 7.3.0-9-aurora (no blob)
+speakerguardd-provision: wrote /var/lib/speakerguardd/params.bin (130960 bytes): Spp3, 6 channels, 12 sense, 48000 Hz, board j514s, full scale <redacted>, unit calibration in use
+speakerguardd-provision: warning[macos-build-unvalidated] manifest: macOS 26B123 is not a validated build (25G83); re-run the differential rig
+speakerguardd-provision: provisioned j514s: blob 31025cb35a50 (compiled), seat user <user> (seat0), /etc/speakerguardd/speakerguardd.conf
+speakerguardd-provision: microphone: compiling for j514s from macOS 26B123 (no blob)
+speakerguardd-provision: microphone: wrote /var/lib/speakerguardd/mic.bin.new (35344 bytes): 3 microphones, 48000 Hz, latency 1439 frames
+speakerguardd-provision: microphone: provisioned j514s: blob cd93c0126db3 (compiled), card AppleJ514HPAI, seat user <user>; the built-in microphone source is speakerguardd's at the next session start
+speakerguardd-provision: spatial: provisioned j514s: blob b558ddaa82b6, sink sgv2.spatial.j514
+speakerguardd-provision: stopping <user>'s audio session: pipewire-pulse.socket, pipewire.socket, pipewire-pulse.service, wireplumber.service, pipewire.service
+speakerguardd-provision: <user>'s audio session stopped in 0.3 s
+speakerguardd-selfcheck: sense capture accepted S16_LE, 12 channels at 48000 Hz, period 480 frames
+speakerguardd-selfcheck: holding "Speaker Protection" for the silent switch test (zero samples only)
+speakerguardd-selfcheck: released "Speaker Protection" after the switch test
+speakerguardd-selfcheck: passed on j514s (7.3.0-9-aurora, derived): wiring b8b8759a56381137, params 31025cb35a50
+speakerguardd-provision: graph for j514 in /run/speakerguardd-graph (new)
+speakerguardd-provision: <user>'s audio session started again (pipewire.socket, pipewire-pulse.socket, pipewire.service, wireplumber.service, pipewire-pulse.service) in 0.2 s
+speakerguardd-selfcheck: verify kernel: pass: AppleJ514: both interfaces (Speaker Protection Interface)
+speakerguardd-selfcheck: verify hardware: pass: j514s 7.3.0-9-aurora wiring b8b8759a56381137 (derived)
+speakerguardd-selfcheck: verify voicing: pass: tuning 935c1dd00769 (AID28): 935c1dd00769 (AID28): worst louder +0.010 dB, quieter -0.102 dB vs macOS 26.6.2 25G83 Audio Units; at volume sliders 0.7, 0.46, 0.25: worst louder +0.139 dB, quieter -0.084 dB (tuning from macOS 26B123: its speaker files are byte-identical to 25G83's, so v2 renders it with 25G83's laws and the 25G83 block applies)
+speakerguardd-selfcheck: verify graph: pass: 512-frame quantum locked; 5 silent pilot starts, no xrun on sgv2.sense.j514, sgv2.speaker.j514
+speakerguardd-selfcheck: verify: pass (j514s, 7.3.0-9-aurora)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+aurora-speaker-upgrade: done: speakerguardd v2 owns the speakers (AID28, macOS 26B123, UniversalMac_27.2_26B123_Restore.ipsw)
