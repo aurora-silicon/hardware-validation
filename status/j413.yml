@@ -214,7 +214,7 @@ features:
     state: working
   kbd-backlight:
     aura: 1.0.0b19
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/kbd-light/pull/3#issuecomment-7468532148
     kernel: f5f6446c0265
     note: kbd-light#3 (99016c59) live aop-sensors-als + idle/wake + synthetic SW_LID
@@ -231,7 +231,7 @@ features:
     state: working
   mic-lid-disconnect:
     by: FLEET-NOHANDS
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-mic-lid-353-fakelid.log
     issue: https://github.com/aurora-silicon/speakerguardd/pull/353
     kernel: f5f6446c0265
@@ -307,7 +307,7 @@ features:
   prores:
     aura: 1.0.0b19
     by: VENC-ALL
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log
     kernel: f5f6446c0265
     note: 'apple-prores + apple-prores-decode on saved EDGE f5f6446c: ffmpeg prores_v4l2m2m
@@ -340,7 +340,7 @@ features:
     state: working
   secure-boot:
     aura: 21e72729
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/aura/pull/710
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: f5f6446c
@@ -398,7 +398,7 @@ features:
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt
     kernel: fleet94
     note: 'DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR
@@ -447,7 +447,7 @@ features:
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
-    date: '2026-12-08'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt
     kernel: fleet94
     note: 'PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved
