@@ -122,12 +122,14 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: dev-13ecd872706b
+    aura: 1.0.0b20
+    by: satchlj
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc1 (apple-pmu-rtc) -m mem -s 15
-      PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
+    evidence: https://github.com/aurora-silicon/linux/pull/5052#issuecomment-7499625075
+    kernel: '912023414133'
+    note: 'linux#5052 head 91202341 (merged as 3c88254b): 30/30 deep RTC sleeps (rtcwake
+      -m mem -s 15) with Wi-Fi associated and WoWLAN magic-packet armed, 0 resets,
+      Wi-Fi back within 1 s, 0 failed units; macOS 27.2.1 stub'
     state: working
   display:
     date: '2026-12-08'
@@ -212,7 +214,7 @@ features:
     state: working
   kbd-backlight:
     aura: 1.0.0b19
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/kbd-light/pull/3#issuecomment-7468532148
     kernel: f5f6446c0265
     note: kbd-light#3 (99016c59) live aop-sensors-als + idle/wake + synthetic SW_LID
@@ -229,7 +231,7 @@ features:
     state: working
   mic-lid-disconnect:
     by: FLEET-NOHANDS
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-mic-lid-353-fakelid.log
     issue: https://github.com/aurora-silicon/speakerguardd/pull/353
     kernel: f5f6446c0265
@@ -305,7 +307,7 @@ features:
   prores:
     aura: 1.0.0b19
     by: VENC-ALL
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log
     kernel: f5f6446c0265
     note: 'apple-prores + apple-prores-decode on saved EDGE f5f6446c: ffmpeg prores_v4l2m2m
@@ -338,7 +340,7 @@ features:
     state: working
   secure-boot:
     aura: 21e72729
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/aura/pull/710
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: f5f6446c
@@ -396,7 +398,7 @@ features:
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt
     kernel: fleet94
     note: 'DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR
@@ -445,7 +447,7 @@ features:
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt
     kernel: fleet94
     note: 'PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved
@@ -470,17 +472,17 @@ features:
       encode (790040 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
+    aura: 1.0.0b20
+    by: satchlj
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-wowlan-deep-edge84734.log
-    issue: https://github.com/aurora-silicon/linux/pull/4977
-    kernel: 84734bd09c79
-    note: 'Released EDGE aurora-edge-20261207-1400 (84734bd0, has linux#4977): Linux
-      wakes from DEEP sleep on a Wi-Fi magic packet (packet 01:31:46.87, resume 01:31:47,
-      wake source SMC.OutboxNotEmpty, SMC wake record wifibt, brcmfmac firmware kept/hot
-      resume); s2idle WoWLAN worked before. RTC-only controls in the #4977 rows. Saved
-      default f5f6446c predates #4977: it arrives with the next promotion.'
-    state: working
+    evidence: https://github.com/aurora-silicon/linux/pull/5052#issuecomment-7499625075
+    issue: https://github.com/aurora-silicon/linux/pull/5052
+    kernel: '912023414133'
+    note: 'WoWLAN from deep sleep not supported on J413 by design since linux#5052:
+      no apple,wowl-deep-hot-resume in the J413 DT, so cfg80211 disconnects before
+      deep sleep (the relayed firmware sleep reset the machine). WoWLAN from s2idle
+      unchanged; macOS 27.2.1 stub'
+    state: partial
   wifi:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-edge-c12080936-669c36d9.log
