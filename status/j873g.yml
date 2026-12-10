@@ -199,7 +199,13 @@ features:
       compute robustness CTS rose from 312 to 324 passes out of 396 against
       base f63d79480ae1. All 12 remaining failures cleared, with 72 unsupported
       cases and zero GPU faults or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2368'
+      https://github.com/aurora-silicon/mesa/pull/2368
+      Mesa #2369 exact 0bb368ee3f4753b73957be28eed7a75c7620cea7 cleared one
+      failure in each transform-feedback list against e27bd88a6a7e. The simple
+      list passed 5005/7899 with 2894 unsupported. The fuzz list passed
+      2012/2168 with 156 unsupported. The report records zero GPU faults or timeouts.
+      Gallium OpenGL colour-free spilling remains outside this test.
+      https://github.com/aurora-silicon/mesa/pull/2369'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
