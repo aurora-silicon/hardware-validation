@@ -48,16 +48,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd09c79 (#4738): Bluetooth powered, 27 devices discovered
-      in 6 s scan, 0 HCI errors. On GX-ROWS kernel 74fcc650e171 with Linux #2808
-      e99ee8f9a643, the BCM4387 control found LE devices after all three s2idle
-      and two deep wakes. The saved kernel was restored and checked clean.
-      https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
+      in 6 s scan, 0 HCI errors. On GX-ROWS kernel 74fcc650e171 with Linux #2808 e99ee8f9a643,
+      the BCM4387 control found LE devices after all three s2idle and two deep wakes.
+      The saved kernel was restored and checked clean. https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
-    kernel: 75cd762b9107
-    note: EDGE cut c12110349-75cd762b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
+    kernel: 876e1144deec
+    note: EDGE cut c12110701-876e1144
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -136,9 +135,9 @@ features:
     state: working
   display:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
-    kernel: 75cd762b9107
-    note: EDGE cut c12110349-75cd762b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
+    kernel: 876e1144deec
+    note: EDGE cut c12110701-876e1144
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -168,9 +167,9 @@ features:
     state: partial
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
-    kernel: 75cd762b9107
-    note: EDGE cut c12110349-75cd762b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
+    kernel: 876e1144deec
+    note: EDGE cut c12110701-876e1144
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -331,9 +330,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
-    kernel: 75cd762b9107
-    note: EDGE cut c12110349-75cd762b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
+    kernel: 876e1144deec
+    note: EDGE cut c12110701-876e1144
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -489,7 +488,7 @@ features:
     state: working
   wifi:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
-    kernel: 75cd762b9107
-    note: EDGE cut c12110349-75cd762b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
+    kernel: 876e1144deec
+    note: EDGE cut c12110701-876e1144
     state: working
