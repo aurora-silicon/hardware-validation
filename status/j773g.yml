@@ -297,13 +297,13 @@ features:
     aura: 1.0.0b18-g0745e
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
-    kernel: 48f3b87af8a5
-    note: 's2idle 2/2 + deep 1/1 on linux@main 48f3b87af8a5 (7.3.0-j773g-main3: #5480
-      G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
-      and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
-      0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
-      still needs linux#3273.'
+    evidence: https://github.com/aurora-silicon/linux/pull/5551#issuecomment-7600118354
+    kernel: b18c5478
+    note: 's2idle 1/1 on 7.3.0-j773g-m4r5551 (b18c5478, linux#5551 merged 13d6cd42)
+      with apple-mcc''s system level cache allocation on 2 planes and DCS dynamic
+      power gating on 4 channels: eGPU back at 16 GT/s x4 with the RTX 5070, aer=0
+      edac=0 warn=0, dock display dark. With the dock display lit: s2idle 3/3 at linux#3273
+      168263e9 (https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851).'
     state: working
   scaler:
     aura: 1.0.0b19
