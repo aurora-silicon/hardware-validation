@@ -231,16 +231,17 @@ features:
       a DPMS toggle.
     state: working
   hdr:
-    aura: 1.0.0b19-40-g2cf23900
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
-    issue: https://github.com/aurora-silicon/linux/issues/4171
-    kernel: e715eccf8cdd
-    note: 'T6030 fw 27 panel PQ quirk suppressed (#4334): HDR_OUTPUT_METADATA/Colorspace
-      not advertised, panel stays at 5.6 W instead of 27 W PQ spike; full PQ HDR tracked
-      in #4171'
-    state: partial
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-hdr-pq-internal-panel.md
+    kernel: 9305301a4961
+    note: 'Internal panel PQ HDR works on stock main 9305301a (linux#5305 brought
+      it back): eDP-1 advertises Colorspace + HDR_OUTPUT_METADATA, SMC power tracks
+      the PQ code (PQ 100 7.0 W ~ SDR white 6.8 W, PQ 203 7.8 W, PQ 600 12.9 W, PQ
+      1600 27.3 W), SDR white unchanged after PQ (6.7 W), 0 DCP crashes, mode sets
+      or cable events. Supersedes the 12-04 #4334 quirk note (linux#4171 bar met).'
+    state: working
   headphones:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
