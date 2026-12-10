@@ -97,17 +97,18 @@ features:
     aura: 1.0.0b18-g0745e
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
-    kernel: 48f3b87af8a5
-    note: 's2idle 2/2 + deep 1/1 on linux@main 48f3b87af8a5 (7.3.0-j773g-main3: #5480
-      G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
-      and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
-      0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
-      still needs linux#3273. In a separate 27.2 firmware test with linux#3273 at
-      168263e9 on a combined kernel, the dock display was lit and 6/8 cycles woke.
-      Two missed RTC wake and needed VDM resets. The comparison stack without #3273
-      woke 2/2 with the dock display dark. Wake cause open. https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7590511283'
-    state: working
+    evidence: https://github.com/aurora-silicon/linux/pull/5551#issuecomment-7600118354
+    issue: https://github.com/aurora-silicon/linux/pull/5563
+    kernel: b18c5478
+    note: 'deep 1/1 on 7.3.0-j773g-m4r5551 (b18c5478, linux#5551 merged) with the
+      system level cache on 2 planes and DCS power gating on 4 channels, dock display
+      dark, eGPU attached: boot object 0->1, eGPU back at 16 GT/s x4, wake source
+      SMC.OutboxNotEmpty, aer=0 edac=0 warn=0. Works with known issues: dcpext1 (48ae00000.dcp)
+      crashes on a deep wake in about 1 of 2 boots on main (fix candidate linux#5563);
+      with the dock display lit, the eGPU fbdev''s damage blit can hit the still-down
+      USB4 tunnel early in the resume (fix linux#5558); an early-resume hang that
+      no watchdog resets is being root-caused (https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851).'
+    state: partial
   display-audio:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
