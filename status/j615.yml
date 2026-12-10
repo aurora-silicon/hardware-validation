@@ -501,13 +501,11 @@ features:
       B, rc=0) + H.265 encode (790663 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: dev-ca18bcea1b85
+    aura: dev-9616d5cd02a5
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
-    kernel: 3ab95c81a636
-    note: 'Default 3ab95c81: magic packet woke deep sleep (wake record wifibt); 1
-      cycle counted, the other was woken by a USB-C plug event'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-876e1144-reverify.log
+    kernel: 7.3.0-876e1144deec
     state: working
   wifi:
     date: '2026-12-11'
