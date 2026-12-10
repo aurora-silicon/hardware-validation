@@ -60,9 +60,8 @@ features:
     state: working
   boot:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -145,9 +144,8 @@ features:
     state: working
   display:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -184,9 +182,8 @@ features:
     state: partial
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   gpu-rt-mesh:
     aura: dev-12e72d8212bb
@@ -358,9 +355,8 @@ features:
     state: working
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -516,9 +512,8 @@ features:
     state: working
   wifi:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

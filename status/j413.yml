@@ -54,9 +54,8 @@ features:
     state: working
   boot:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -135,9 +134,8 @@ features:
     state: working
   display:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -167,9 +165,8 @@ features:
     state: partial
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -330,9 +327,8 @@ features:
     state: working
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -488,7 +484,6 @@ features:
     state: working
   wifi:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110701-876e1144.log
-    kernel: 876e1144deec
-    note: EDGE cut c12110701-876e1144
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-p2000-876e1144.log
+    note: EDGE cut p2000-876e1144
     state: working
