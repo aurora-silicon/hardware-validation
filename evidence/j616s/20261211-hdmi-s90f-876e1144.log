@@ -1,0 +1,309 @@
+J616s native HDMI, Samsung S90F, firmware 27.2, EDGE 876e1144. Audio + CEC:
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+27.2
+connected
+enabled
+== AUDIO
+Audio
+ ├─ Devices:
+ │      73. Built-in Audio                      [alsa]
+ │      74. HDMI                                [alsa]
+ │      75. DisplayPort                         [alsa]
+ │      77. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │      36. MacBook Pro J616 speaker protection hold (no device) [vol: 0.00 MUTED]
+ │      96. HDMI HDMI Output [SAMSUNG] (Stereo) [vol: 0.50]
+ │      99. DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo) [vol: 0.00 MUTED]
+ │  
+ ├─ Sources:
+ │      37. MacBook Pro Microphone raw array (internal) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │    - sgv2.speakers.j616                                          
+ │      34. sgv2.speaker.j616                                            [Audio/Sink/Internal]
+ │      35. sgv2.sense.j616                                              [Audio/Source/Internal]
+ │    - filter-chain-1905-30                                        
+ │      44. alsa_output.platform-sound.RawSpeakers                       [Audio/Sink/Internal]
+ │      45. sgv2.protect.j616.out                                        [Stream/Output/Audio]
+ │    - filter-chain-1905-31                                        
+ │  *   46. sgv2.voicing.j616                                            [Audio/Sink]
+ │      47. sgv2.voicing.j616.out                                        [Stream/Output/Audio]
+ │    - filter-chain-2022-8                                         
+ │      71. sgv2.mic.j616.in                                             [Stream/Input/Audio]
+ │  *   72. sgv2.mic.j616                                                [Audio/Source]
+ │  
+ └─ Streams:
+
+Video
+         0. Audio/Sink    sgv2.voicing.j616
+         1. Audio/Source  alsa_input.platform-sound-jack.HiFi__Headset__source
+Playing raw data 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+aplay stereo rc 0
+HW Params of device "hw:CARD=HDMI,DEV=0":
+--------------------
+== CEC
+/dev/cec0
+cec-ctl 1.32.0
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 3a2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 2, connector 88
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	OSD Name                   : ''
+	Logical Addresses          : 0 
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 3a2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 2, connector 88
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0100
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'Playback'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : 8 (Playback Device 2)
+	    Primary Device Type    : Playback
+	    Logical Address Type   : Playback
+	    All Device Types       : Playback
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+	System Information for device 0 (TV) from device 8 (Playback Device 2):
+		CEC Version                : Tx, OK, Rx, Timeout
+		Physical Address           : 0.0.0.0
+		Primary Device Type        : TV
+		Vendor ID                  : 0x0000f0 (Samsung)
+		OSD Name                   : Tx, OK, Rx, Timeout
+		Menu Language              : eng
+		Power Status               : Standby
+	System Information for device 4 (Playback Device 1) from device 8 (Playback Device 2):
+		CEC Version                : 2.0
+		Physical Address           : 1.0.0.0
+		Primary Device Type        : Playback
+		Vendor ID                  : 0x0010fa, 4346
+		OSD Name                   : 'Apple TV'
+		Power Status               : Standby
+		Features                   :
+		    CEC Version            : 2.0
+		    All Device Types       : Playback
+		    RC Source Profile      :
+			Source Has Device Root Menu
+			Source Has Media Top Menu
+		    Device Features        :
+			Supports Deck Control
+	System Information for device 5 (Audio System) from device 8 (Playback Device 2):
+		CEC Version                : 1.4
+		Physical Address           : 3.0.0.0
+		Primary Device Type        : Audio System
+		Vendor ID                  : 0xeabea7, 15384231
+		OSD Name                   : 'Sonos Beam'
+		Power Status               : Standby
+
+	Topology:
+
+	    0.0.0.0: TV
+	        1.0.0.0: Playback Device 1
+	        2.0.0.0: Playback Device 2
+	        3.0.0.0: Audio System
+cec rc 0
+		Logical Addresses
+	Available Logical Addresses: 4
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0100
+	Logical Addresses          : 1 (Allow RC Passthrough)
+	  Logical Address          : 8 (Playback Device 2)
+	    Logical Address Type   : Playback
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 3a2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 2, connector 88
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	OSD Name                   : ''
+	Logical Addresses          : 0 (Allow RC Passthrough)
+clear rc 0
+== END
+[   70.419928] MARK AUDIO
+[   78.889282] MARK CEC
+[   89.708311] MARK END
+CEC wake:
+	Capabilities               : 0x0000035e
+	Logical Address Mask       : 0x0100
+	Vendor ID                  : 0x000c03 (HDMI)
+IMAGE_VIEW_ON (0x04)
+	Capabilities               : 0x0000035e
+	Logical Address Mask       : 0x0100
+	Vendor ID                  : 0x000c03 (HDMI)
+GIVE_DEVICE_POWER_STATUS (0x8f)
+    REPORT_POWER_STATUS (0x90):
+	pwr-state: to-on (0x02)
+	Capabilities               : 0x0000035e
+	Logical Address Mask       : 0x0100
+	Vendor ID                  : 0x000c03 (HDMI)
+GIVE_DEVICE_POWER_STATUS (0x8f)
+    REPORT_POWER_STATUS (0x90):
+	pwr-state: on (0x00)
+      3 1024x768
+      1 1152x864
+      2 1280x1024
+      3 1280x720
+      1 1280x800
+      1 1440x900
+      1 1600x900
+      1 1680x1050
+     12 1920x1080
+      5 2560x1080
+      1 2560x1440
+      3 3840x1080
+      3 3840x1600
+     12 3840x2160
+     11 4096x2160
+      3 640x480
+      2 720x480
+      1 720x576
+      3 800x600
+  #0 3840x2160 60.00 3840 4016 4104 4400 2160 2168 2178 2250 594000 flags: ; type: preferred, driver
+  #12 3840x2160 144.00 3840 4032 4048 4052 2160 2163 2168 2314 1350191 flags: ; type: driver
+  #13 3840x2160 120.00 3840 4016 4104 4400 2160 2168 2178 2250 1188000 flags: ; type: driver
+  #14 3840x2160 119.88 3840 4016 4104 4400 2160 2168 2178 2250 1186813 flags: ; type: driver
+  #15 3840x2160 100.00 3840 4896 4984 5280 2160 2168 2178 2250 1188000 flags: ; type: driver
+  #16 3840x2160 59.94 3840 4016 4104 4400 2160 2168 2178 2250 593407 flags: ; type: driver
+  #17 3840x2160 50.00 3840 4896 4984 5280 2160 2168 2178 2250 594000 flags: ; type: driver
+  #18 3840x2160 30.00 3840 4016 4104 4400 2160 2168 2178 2250 297000 flags: ; type: driver
+  #19 3840x2160 29.97 3840 4016 4104 4400 2160 2168 2178 2250 296703 flags: ; type: driver
+  #20 3840x2160 25.00 3840 4896 4984 5280 2160 2168 2178 2250 297000 flags: ; type: driver
+  #21 3840x2160 24.00 3840 5116 5204 5500 2160 2168 2178 2250 297000 flags: ; type: driver
+  #22 3840x2160 23.98 3840 5116 5204 5500 2160 2168 2178 2250 296703 flags: ; type: driver
+  #29 2560x1440 120.00 2560 2608 2640 2720 1440 1443 1448 1525 497750 flags: ; type: driver
+Modes, HDR, VRR:
+== 3840x2160@120.000 default
+rc 0
+   │           └──is-current ⇒  yes
+       ├──color-mode ⇒  default
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@120.000 bt2100
+rc 0
+   │           └──is-current ⇒  yes
+       ├──color-mode ⇒  bt2100
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@120.000+vrr bt2100
+rc 0
+   │           ├──is-current ⇒  yes
+       ├──color-mode ⇒  bt2100
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@144.000 default
+rc 0
+   │           └──is-current ⇒  yes
+       ├──color-mode ⇒  default
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@144.000+vrr bt2100
+rc 0
+   │           ├──is-current ⇒  yes
+       ├──color-mode ⇒  bt2100
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@60.000 bt2100
+rc 0
+   │           └──is-current ⇒  yes
+       ├──color-mode ⇒  bt2100
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+== 3840x2160@60.000 default
+rc 0
+   │           └──is-current ⇒  yes
+       ├──color-mode ⇒  default
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+[  451.111519] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:205 timing:159) "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+[  451.111523] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:10 eotf:0 range:0 vrr:1
+[  451.403482] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8208
+[  458.530078] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:213 timing:159) "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+[  458.530081] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
+[  458.812254] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8218
+[  473.336815] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:205 timing:3191) "3840x2160": 144 1350191 3840 4032 4048 4052 2160 2163 2168 2314 0x40 0x0
+[  473.336821] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:10 eotf:0 range:0 vrr:1
+[  473.622842] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8214
+[  480.779467] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:213 timing:3191) "3840x2160": 144 1350191 3840 4032 4048 4052 2160 2163 2168 2314 0x40 0x0
+[  480.779470] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
+[  481.064207] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8215
+[  488.212120] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:213 timing:150) "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+[  488.212126] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
+[  488.520964] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8191
+[  495.579933] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:205 timing:150) "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+[  495.579940] apple-dcp 3a2e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:10 eotf:0 range:0 vrr:1
+[  495.920425] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8160
+HDCP:
+Warning: The unit file, source configuration file or drop-ins of gdm.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+   0.005 s HDMI-A-1: Desired
+HDMI-A-1     id 88   connected    CP Desired type0
+   3.213 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Desired type0
+   1.860 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type1
+   0.807 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Desired type0
+Warning: The unit file, source configuration file or drop-ins of gdm.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+active
+[  519.772490] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  520.700486] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  521.628473] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  522.556472] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  523.476453] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  524.404459] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  525.332437] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  526.252439] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  527.180440] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  528.108430] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  529.028418] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  531.452657] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  532.372394] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  533.292395] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  534.212377] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  535.140366] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  536.068362] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  536.988350] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  537.328600] apple-dcp 3a2e00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  540.196327] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 1 (repeater)
+[  546.036264] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  546.956262] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  547.876255] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  548.804242] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  549.724357] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  550.062043] apple-dcp 3a2e00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  552.548405] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13823: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 297000000! Giving up on frequencies.
+[  552.569588] apple-dcp 3a2e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+[  552.587678] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 45
+[  552.588684] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 47

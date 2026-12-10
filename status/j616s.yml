@@ -157,12 +157,14 @@ features:
     note: EDGE cut c12110701-876e1144
     state: working
   display-audio:
+    aura: dev-9616d5cd02a5
+    by: MAC-J616S
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/j616s/20261211-pipewire-monitor-audio.log
+    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
     issue: https://github.com/aurora-silicon/linux/issues/4702
-    kernel: 3ab95c81a636
-    note: 'MSI DP named from EDID, selected in GNOME, and ran 618 continuous seconds
-      with ERR 0 to 0 and no sampled XRUNs. Native HDMI retest is tracked at #4702.'
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2: HDMI PCM opens and plays (silent), was -62. DP audio ran 618 s clean.
+      Needs an ear check on the TV.'
     state: partial
   egpu:
     aura: 1.0.0b19
@@ -205,42 +207,40 @@ features:
     aura: dev-9616d5cd02a5
     by: MAC-J616S
     date: '2026-12-11'
-    evidence: evidence/j616s/20261211-272-default-876e1144.log
+    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
+    issue: https://github.com/aurora-silicon/linux/issues/5517
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: '27.2 default, EDGE 876e1144 (linux#5526): 13/13 mixed type 0/1 requests
-      reached Enabled on the DP monitor, also after s2idle, deep and aborted sleeps.
-      Native HDMI not tried.'
-    state: working
-  hdmi-cec:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/issues/657#issuecomment-7454719657
-    issue: https://github.com/aurora-silicon/linux/issues/4733
-    kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
-    note: 'Native S90F HDMI physical address valid. Five CEC claims timed out. Patched
-      cec-ctl completed and verified cleanup to zero addresses; Fedora #657 tracks
-      the independent package fix.'
+    note: '27.2: DP monitor 13/13, also after sleep. HDMI (S90F): type 1 holds, type
+      0 re-authenticates every 0.9 s; fix in test.'
     state: partial
-  hdmi-hfr:
-    aura: 1.0.0b19
+  hdmi-cec:
+    aura: dev-9616d5cd02a5
     by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4703#issuecomment-7453006264
+    date: '2026-12-11'
+    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2: S90F address claim works, the TV and soundbar answer, One Touch Play
+      wakes the TV.'
+    state: working
+  hdmi-hfr:
+    aura: dev-9616d5cd02a5
+    by: MAC-J616S
+    date: '2026-12-11'
+    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
     issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: f5f6446c0265
-    note: Samsung S90F scanned out 3840x2160 at 120 Hz SDR. GNOME offered VRR; the
-      TV OSD reported VRR off during the same staffed trial. 8K60 and 4K240 were not
-      measured.
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2: 4K120 and 4K144, SDR and HDR with VRR, all accepted on the S90F.
+      The TV''s own HDR/VRR readout still needs an eye check. 8K60 and 4K240 not measured.'
     state: partial
   hdmi-out:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    aura: dev-9616d5cd02a5
+    by: MAC-J616S
+    date: '2026-12-11'
+    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
     issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: f5f6446c0265
-    note: 'Samsung S90F: 4K picture works; HDR over HDMI rejected (-EINVAL, #4703)'
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2: 4K picture works and HDR (bt2100) is accepted, no longer -EINVAL.
+      Needs an eye check that the TV shows HDR.'
     state: partial
   hdr:
     aura: dev-13ecd872706b
