@@ -185,14 +185,16 @@ features:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'Live Dell S2725QC HDMI-A-1 re-checked on main ebee6bbe29a2 (#5513 + #5526)
-      + aura 1.0.0b20-g10f2289c: SEP HDCP ch 7/9, DP device ep 0x27, and HDCP ep 0x2b
-      (AppleDCPDPTXHDCP1/2Controller) start cleanly, and #5526 fixes ep:2b service-slot
-      reuse past ch 31 (reached ch 39 across repeats + 2 deep sleeps with 0 slot-exhaustion
-      errors); however Content Protection=1 (Desired) still fails with HDCP: authentication
-      failed at wait for DCP event: -125 (-ECANCELED) without reaching Enabled (2).'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7601510334
+    kernel: 9fb0ad4456d5
+    note: 'Hardware-blocked: HDMI-A-1 runs through the Mac''s own PS190 DP-to-HDMI
+      converter, an HDCP 2.2 repeater. Every upstream step (SEP ch 7, DCP eps 0x27/0x2b,
+      AKE/H''/LC/SKE) passes in ~153 ms; the PS190 then raises REAUTH_REQ at +1.4
+      s because its downstream HDMI auth to the Dell S2725QC fails, DCP closes the
+      session and the wait ends -125. Same stop on J473''s PS190 under macOS (linux#4990).
+      main''s repeater path (ReceiverID_List, V''/Ack, Stream_Manage) passes on direct
+      DP sinks (J773g, J616s, J473). Needs a direct USB-C DP HDCP 2.2 sink, or an
+      HDMI sink whose handshake with the PS190 completes.'
     state: partial
   hdmi-cec:
     aura: 35e5c4200a
