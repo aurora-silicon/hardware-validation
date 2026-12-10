@@ -1,0 +1,7 @@
+# Linux #5543 idle deep sleep on J714s
+
+J714s (T6050) ran the same `7.3.0-m5-pr5534` kernel, modules and initrd that refused deep sleep in the earlier 3/3 attempts. The one-shot trial changed the DTB alone. Both affected DT source blobs matched Linux #5543 at `d12c53be6a1b11c88ae7327a2af538da8f0d4f42`. The external DCP bound at 2.76 s with three Type-C PHYs and no probe timeout. The baseline retried 34 times and timed out at 13.54 s. [J714s hardware report](https://github.com/aurora-silicon/linux/pull/5543#issuecomment-7596281963)
+
+All three 45 s PMU RTC trials entered deep sleep and returned to the same boot. Two USB-C plug events caused dark wakes, with outputs remaining off and successful re-suspend before the full RTC wake. Wi-Fi passed three gateway pings after each wake. The first cycle logged a single USB2 PHY mode error (`-67`), then the port returned as USB host with two devices. No later port or device changes were reported.
+
+Headless Vulkan on Mesa `c5519c9e06` passed 8/8 API smoke cases and 80 basic compute cases, with one unsupported `shaderFloat64` case and zero failures or GPU faults, timeouts or resets. The tester restored the saved kernel and removed the trial set. This result covers idle deep sleep. The broader post-I/O wake and HDMI bring-up have separate follow-ups. [Post-I/O tracking](https://github.com/aurora-silicon/linux/issues/3338) · [HDMI tracking](https://github.com/aurora-silicon/linux/issues/5545)
