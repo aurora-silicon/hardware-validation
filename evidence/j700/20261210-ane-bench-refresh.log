@@ -1,0 +1,279 @@
+# J700 (MacBook Neo / T8140 / G17P) live hardware-validation refresh: ane, bench-cpu, bench-gpu
+Date: 2026-12-10 UTC
+Host: neo (MacBook Neo J700, T8140 / A18 Pro / G17P B1)
+Aura: 1.0.0b20-gfaaeed17 (stage1 1.0.0b8, os/system fw 26.6.2)
+
+## [ane] on default j700-aurora (7.3.0+)
+=== j700 ane 2026-12-10T16:22:02Z ===
+Linux aurora 7.3.0+ #4 SMP PREEMPT_DYNAMIC Sun Dec  6 23:22:43 EST 2026 aarch64 GNU/Linux
+--- IRQs before ---
+--- Run ane-run.py (40 runs, H17 k96 matmul 12x96x4096 fp16, max-ulp 0 vs modeled-0.bin) ---
+device /dev/accel/accel0, H17
+loaded in 21.9 ms: 3 surfaces, sizes [2304, 786432, 98304], directions [1, 1, 2]
+case 0 run 0: 49152/49152 exact, max 0 ulp
+case 0 run 39: 49152/49152 exact, max 0 ulp
+host latency over 40 runs: p50 174.2 us, p90 185.7 us, p99 391.8 us, mean 180.7 us
+PASS
+ANE_RC=0
+--- IRQs after ---
+--- dmesg ane tail ---
+[    0.000000] OF: reserved mem: 0x0000010000768000..0x0000010000827fff (768 KiB) nomap non-reusable ane-firmware-text@10000768000
+[    0.000000] OF: reserved mem: 0x00000100019a0000..0x0000010001c4bfff (2736 KiB) nomap non-reusable ane-firmware-data@100019a0000
+[    0.100905] apple-dart 401800000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+[    0.101062] apple-dart 401820000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+[    0.101224] apple-dart 401840000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+[    0.101326] platform 400000000.ane: Adding to iommu group 15
+[    0.112754] watchdog: Hard watchdog permanently disabled
+[    0.175349] simple-framebuffer 101eb4b8000.framebuffer: [drm] Registered 1 planes with drm panic
+[    1.467658] apple-mcc 220000000.memory-controller: system level cache allocation enabled on 4 planes
+[    2.135562] platform 400000000.ane: H17 ANE: loader hand-off verified; starting the engine
+[    2.137378] ane_t6021 400000000.ane: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    2.140436] ane_t6021 400000000.ane: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    2.142493] [drm] Initialized ane 3.2.0 for 400000000.ane on minor 0
+[    2.143276] ane_t6021 400000000.ane: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    2.143295] ane_t6021 400000000.ane: H17 ANE: accel node ready; firmware starts on the first request
+[    2.143327] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x1 0x1 0x1, PMGR 0x21ff
+[    2.393264] apple-dcp 412e00000.dcp: panel ADT: parsed, panel node absent, dimensions 279x175 mm
+[    2.455212] apple-drm display-subsystem: [drm] Registered 2 planes with drm panic
+[ 1420.563751] ane_t6021 400000000.ane: ANE map: firmware heap tail at 0x1000036c000 bytes 0x14000
+[ 1420.564892] ane_t6021 400000000.ane: ANE map: reserved preload, SID0 on three DARTs, DAPF verified
+[ 1420.576768] ane_t6021 400000000.ane: H17 ANE: SET_SNE_PMU_BASE2 (0x29) 0x300700000 on ring IO: 0
+[ 1420.576827] ane_t6021 400000000.ane: H17 ANE: first bring-up for a request: 0
+[ 1420.577480] ane_t6021 400000000.ane: H17 LOAD program 0 0
+[ 1420.577686] ane_t6021 400000000.ane: H17 CREATE process 0 0
+[ 1420.642531] ane_t6021 400000000.ane: H17 TERMINATE and UNLOAD 0 0
+
+## [bench-cpu] on default j700-aurora (7.3.0+)
+=== j700 bench-cpu 2026-12-10T16:13:33Z ===
+Linux aurora 7.3.0+ #4 SMP PREEMPT_DYNAMIC Sun Dec  6 23:22:43 EST 2026 aarch64 GNU/Linux
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0+ root=UUID=257d4aa1-8946-4596-b067-ba065f1fb68f ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles rootflags=subvol=root kunit.enable=0 module_blacklist=aurora,asahi
+bat=100% status=Charging
+tuned=Current active profile: balanced
+mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-45.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-45.fc44.aurora.aarch64
+package aura-firmware is not installed
+kernel-aurora-7.3.0-39.fc44.aurora.aarch64
+kernel-aurora-7.3.0-40.fc44.aurora.aarch64
+kernel-aurora-7.3.0-41.fc44.aurora.aarch64
+kernel-aurora-7.3.0-58.fc44.aurora.aarch64
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 44
+  Kernel                        Linux 7.3.0+ aarch64
+  Model                         Apple Inc. MacBook Neo
+  Motherboard                   Apple Inc. J700
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 6 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 97 revision 1
+  Base Frequency                4.04 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+
+Memory Information
+  Size                          7.29 GB
+
+
+Single-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+Multi-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Renderer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running Object Detection
+  Running Background Blur
+  Running Horizon Detection
+  Running Object Remover
+  Running HDR
+  Running Photo Filter
+  Running Ray Tracer
+  Running Structure from Motion
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/cpu/19581932
+
+Visit the following link and add this result to your profile:
+
+
+GB_RC=0
+
+## [bench-gpu] on stock kernel-aurora 7.3.0-58.fc44.aurora.aarch64 + Mesa 26.3.0-45 (07d1abe6e6)
+=== j700 bench-gpu 2026-12-10T16:24:01Z ===
+Linux aurora 7.3.0-58.fc44.aurora.aarch64 #1 SMP PREEMPT_DYNAMIC Wed Dec  9 15:08:51 UTC 2026 aarch64 GNU/Linux
+kernel-aurora-7.3.0-58.fc44.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-45.fc44.aurora.aarch64
+bat=100% status=Full
+--- SEP diag on 7.3.0-58 ---
+  diag/profile = T8140/J700
+  diag/boot = warm
+  diag/attach = attached
+  diag/sensor = unbound
+  diag/sensor_attach = unknown
+  diag/sensor_bringup_failures = 0
+  diag/pnon = absent
+  diag/touchid = absent
+[    9.593328] apple_sep 282600000.sep: attach: 7 endpoints advertised in 18 messages
+[   10.426828] apple_sep 282600000.sep: bringup: the device tree describes no fingerprint sensor; /dev/sep-bio is not published
+--- Geekbench 6.7.1 --compute-list ---
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+OpenCL
++-------------+-----------+-------------------------+
+| Platform ID | Device ID | Description             |
++-------------+-----------+-------------------------+
+| 0           | 0         | Apple A18 Pro (G17P B1) |
++-------------+-----------+-------------------------+
+
+Vulkan
++-------------+-----------+-------------------------+
+| Platform ID | Device ID | Description             |
++-------------+-----------+-------------------------+
+| 0           | 0         | Apple A18 Pro (G17P B1) |
++-------------+-----------+-------------------------+
+
+--- Geekbench 6.7.1 Vulkan ---
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 44
+  Kernel                        Linux 7.3.0-58.fc44.aurora.aarch64 aarch64
+  Model                         Apple Inc. MacBook Neo
+  Motherboard                   Apple Inc. J700
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 6 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 97 revision 1
+  Base Frequency                4.04 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+
+Memory Information
+  Size                          7.30 GB
+
+Vulkan Information
+  Device Name                   Apple A18 Pro (G17P B1)
+
+
+Vulkan
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7011990
+
+Visit the following link and add this result to your profile:
+
+
+GB_VK_RC=0
+--- Geekbench 6.7.1 OpenCL ---
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 44
+  Kernel                        Linux 7.3.0-58.fc44.aurora.aarch64 aarch64
+  Model                         Apple Inc. MacBook Neo
+  Motherboard                   Apple Inc. J700
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 6 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 97 revision 1
+  Base Frequency                4.04 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+
+Memory Information
+  Size                          7.30 GB
+
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple A18 Pro (G17P B1)
+  Device Driver Version         26.3 .0-devel (git-07d1abe6e6)
+  Maximum Frequency             1470 MHz
+  Compute Units                 5
+  Device Memory                 7.30 GB
+
+
+OpenCL
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7011992
+
+Visit the following link and add this result to your profile:
+
+
+GB_OCL_RC=0
+--- GPU faults check ---
+[    0.033164] iommu: Default domain type: Translated
+[    1.100276] raid6: using neon recovery algorithm
+[    6.539802] audit: type=1130 audit(1796919813.970:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=aurora-power-defaults comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'

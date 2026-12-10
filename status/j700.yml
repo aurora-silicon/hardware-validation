@@ -1,14 +1,14 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-pass19-main-fb973d77-mesa-9a6982bc-e2e.log
-    kernel: fb973d7754c19
-    note: 'H17 ANE (/dev/accel/accel0) with F2H channel interrupts (linux#4945, linux@main
-      fb973d7754c19): 40/40 add128 128/128 exact (max 0 ulp), p50 102.0 us pre-sleep
-      (+64 IRQs) and 40/40 exact p50 119.7 us post-s2idle (+71 IRQs), 0 errors'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (/dev/accel/accel0, ane 3.2.0 ABI 3): H17 k96 matmul 40/40
+      runs 49152/49152 fp16 BIT-EXACT (max 0 ulp), p50 174.2 us / mean 180.7 us, 0
+      errors'
     state: working
   av1:
     aura: 1.0.0b20-gfaaeed17
@@ -27,28 +27,24 @@ features:
       (read 80)->100
     state: working
   bench-cpu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://browser.geekbench.com/v6/cpu/19569688
-    kernel: f5f6446c0265
-    note: 'Geekbench 6.7.1 CPU PASS on saved EDGE f5f6446c0265 on AC (82%, rc 0); full log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-night-r2.log.
-      Separate Linux #4063 contributor scheduler A/B at source f6064765 on J700 (base d5f79185, trial
-      9b687c4d carrying #5240): rotation attempts fell 73–82%, int10 throughput fell 0.15%, and short
-      and long 10-thread finish-time spread rose 4.45% and 15.73%. Both arms recorded zero scheduler
-      warnings. https://github.com/aurora-silicon/linux/pull/4063#issuecomment-7576136717'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://browser.geekbench.com/v6/cpu/19581932
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (AC 100%, balanced): Geekbench 6.7.1 CPU PASS (rc 0); full
+      log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log'
     state: working
   bench-gpu:
-    aura: 1.0.0b19
-    by: NEO-GREEN
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7005476
-    kernel: f5f6446c0265
-    note: 'Default Fedora 45 Testing userland now ships OpenCL (aurora-platform-core
-      44-63 Requires mesa-aurora-libOpenCL, fedora#637). GB 6.7.1 OpenCL (Rusticl,
-      Apple A18 Pro G17P B1) 8/8 workloads: https://browser.geekbench.com/v6/compute/7005476
-      ; Vulkan (Borealis, Mesa 26.3.0-40) 8/8: https://browser.geekbench.com/v6/compute/7005479
-      ; 0 GPU faults. Log: evidence/j700/20261206-bench-gpu.log'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://browser.geekbench.com/v6/compute/7011990
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'kernel-aurora 7.3.0-58 + Mesa 26.3.0-45 (07d1abe6e6): Geekbench 6.7.1 Vulkan
+      (Borealis, Apple A18 Pro G17P B1) 8/8 https://browser.geekbench.com/v6/compute/7011990
+      and OpenCL (Rusticl) 8/8 https://browser.geekbench.com/v6/compute/7011992 ;
+      0 GPU faults. Log: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log'
     state: working
   bluetooth:
     date: '2026-12-10'
@@ -156,13 +152,12 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
     kernel: 7.3.0-58.fc44.aurora.aarch64
     note: 'aurora bound G17P B1 (/dev/dri/renderD128) + Mesa 26.3.0-45 (07d1abe6):
-      deqp-vk api.smoke 8/8 PASS, 0 GPU faults.
-      Mesa #2351 exact 76c5b5a89d5b against bc0019eb on kernel 7.3.0-58:
-      the five targeted forced-spill cases went from 0/15 to 15/15 pass.
-      Plain CTS outcomes matched for 53,764 cases, including one shared failure.
-      In 7,268 spill-stress cases, six failures became passes and two remained
-      unchanged. No new failures, crashes, GPU faults, recoveries or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7592051904'
+      deqp-vk api.smoke 8/8 PASS, 0 GPU faults. Mesa #2351 exact 76c5b5a89d5b against
+      bc0019eb on kernel 7.3.0-58: the five targeted forced-spill cases went from
+      0/15 to 15/15 pass. Plain CTS outcomes matched for 53,764 cases, including one
+      shared failure. In 7,268 spill-stress cases, six failures became passes and
+      two remained unchanged. No new failures, crashes, GPU faults, recoveries or
+      timeouts. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7592051904'
     state: working
   gpu-rt-mesh:
     date: '2026-12-10'
