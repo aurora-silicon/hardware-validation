@@ -180,6 +180,11 @@ features:
       cases. The contributor recorded zero GPU faults or timeouts. Mesa #2365
       tracks the 12 failures.
       https://github.com/aurora-silicon/mesa/pull/2366
+      Mesa #2366 update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the
+      contributor repeated the sampled-image compute run with the corrected
+      regression test revision and again recorded 312/396 passes, 12 failures,
+      72 unsupported cases and zero GPU faults or timeouts.
+      https://github.com/aurora-silicon/mesa/pull/2366
       Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
       compute robustness CTS rose from 1272 to 1296 passes out of 1584 against
       base 340d2736036a. All 24 baseline failures cleared, with 288 unsupported.

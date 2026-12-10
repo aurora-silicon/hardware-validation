@@ -149,6 +149,11 @@ features:
       packing test, so the hosted packing result is unresolved.
       https://github.com/aurora-silicon/mesa/pull/2366
       https://github.com/aurora-silicon/mesa/actions/runs/48619561366/job/149413784556
+      Mesa #2366 update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the
+      contributor repeated sampled-image compute CTS with 324/396 passes, zero
+      failures and 72 unsupported cases. The corrected targeted packing test
+      passed 1/1 in the contributor run.
+      https://github.com/aurora-silicon/mesa/pull/2366
       Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
       compute robustness CTS passed 1296/1584, with zero failures and 288 unsupported.
       The contributor reported 8/8 targeted RAUniformPhi tests, and 287 passes
