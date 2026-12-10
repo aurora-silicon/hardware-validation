@@ -1,0 +1,5 @@
+# ALARM #630 lid policy upgrade on J613
+
+The contributor tested an in-place package upgrade on a J613 M3 MacBook Air with kernel `7.3.0-1-58.202612101630-ARCH` and deep sleep selected. The previous 1-2 package had generated `90-aurora-m5-lid.conf`. Upgrading to 1-3 at `20b03f4d716c0cafe1521153e52f66f77e08d848` left only `01-aurora-m5-lid.conf`. The new unit was active and the operation required no reboot. The system manager reloaded the unit before restarting it, and logind honored the later local lid setting. Six local Linux package tests passed. [Exact-revision upgrade report](https://github.com/aurora-silicon/alarm-aurora/pull/630#issuecomment-7597934241)
+
+A separate closed-lid reboot used the earlier `1203226db34f` revision. All ten SSH checks succeeded over 323 seconds, the graphical session stayed up and there were zero failed units. The old package had suspended the same system at about 30 seconds. The test report leaves the M5 Pro fallback, where no later lid override exists, outside the hardware coverage. [Earlier reboot and coverage](https://github.com/aurora-silicon/alarm-aurora/pull/630)
