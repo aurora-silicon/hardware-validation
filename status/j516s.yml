@@ -119,20 +119,18 @@ features:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/5478#issuecomment-7587456991
-    issue: https://github.com/aurora-silicon/linux/issues/5492
-    kernel: 9fb0ad4456d5
-    note: 'Default fleet boot since 2026-12-10: aura main Stage 2 1.0.0b20-g10f2289c
-      (stock U-Boot tail) + linux main 9fb0ad4456d5, deep is the default. Wakes with
-      the internal eDP and the external HDMI display back, f803=0x0 (2/2 deep + 3/3
-      s2idle on main b53d00bd in the linked row). External-HDMI wake gap linux#5308
-      is closed by linux#5371 (about 60% to about 4% misses). Gap: linux#5492, about
-      1 in 25 idle deep cycles (external display handed over, CPUs idle, Plasma stopped)
-      never wakes, next boot reads PMU f803=0x50. PMP memory floor variants do not
-      change the rate (issuecomment-7586484943); a capture kernel is being soaked.
-      Stale uboot-aurora 2026.07.aurora11 (u-boot 250385f8) still crashes MTP when
-      composed into a Stage 2.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/linux/issues/5492#issuecomment-7597737089
+    kernel: 9305301a4961
+    note: 'Default fleet boot since 2026-12-10 19:23Z: aura main Stage 2 1.0.0b20-g10f2289c
+      (stock U-Boot tail) + linux main 9305301a4961 (GRUB M3-MAIN-9305), deep is the
+      default. Wakes with the internal eDP and the external HDMI display back at native
+      modes, f803=0x0 (3/3 s2idle + 3/3 deep with Plasma on in the linked proof).
+      The about 1-in-25 idle deep wake miss linux#5492 (next boot f803=0x50) is fixed
+      by linux#5534: a USB-C_plug dark wake lost the RTC wake (forced dark wakes 4/4
+      fresh boots + 9/9 woke, 100/100 idle cycles); linux#5539 fixed the dcpext0 crash
+      on the dark re-suspend. Stale uboot-aurora 2026.07.aurora11 (u-boot 250385f8)
+      still crashes MTP when composed into a Stage 2.'
+    state: working
   display:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
