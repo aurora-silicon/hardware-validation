@@ -103,11 +103,10 @@ features:
       G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
       and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
       0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
-      still needs linux#3273. In a separate 27.2 firmware test with linux#3273
-      at 168263e9 on a combined kernel, the dock display was lit and 6/8 cycles
-      woke. Two missed RTC wake and needed VDM resets. The comparison stack
-      without #3273 woke 2/2 with the dock display dark. Wake cause open.
-      https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7590511283'
+      still needs linux#3273. In a separate 27.2 firmware test with linux#3273 at
+      168263e9 on a combined kernel, the dock display was lit and 6/8 cycles woke.
+      Two missed RTC wake and needed VDM resets. The comparison stack without #3273
+      woke 2/2 with the dock display dark. Wake cause open. https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7590511283'
     state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1
@@ -156,24 +155,25 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log
     kernel: 5afe919c8cc7
-    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928): 20,000+ Vulkan
-      CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160, sparse_resources.buffer 70/70
-      incl. aliased 6/6, ray_query 84/84, ssbo 303/303, sync/sync2 127/127, statistics_query 18775/18775,
-      0 faults). Separate Mesa #2341 ce21ad97 forced-spill CTS on J773g, kernel 7.3.0-j773g-main3:
-      five #2338 cases failed 5/15 on head versus 7/15 on f805dfd3. Two sampled compute cases went
+    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928):
+      20,000+ Vulkan CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160,
+      sparse_resources.buffer 70/70 incl. aliased 6/6, ray_query 84/84, ssbo 303/303,
+      sync/sync2 127/127, statistics_query 18775/18775, 0 faults). Separate Mesa #2341
+      ce21ad97 forced-spill CTS on J773g, kernel 7.3.0-j773g-main3: five #2338 cases
+      failed 5/15 on head versus 7/15 on f805dfd3. Two sampled compute cases went
       from pass to fail. Both arms had 0 GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2341#issuecomment-7587837109
-      Follow-up diagnostic libraries on the same J773g boot: full async serialization plus a control-flow
-      drain passed 100/100 case runs. A control-flow drain alone still failed 18/20 and 19/20 in the
-      per-class run, while retiring outstanding operations before a local store gave 0/20 failures
-      in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341 https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687
-      Mesa #2351 at exact 592b9814 on the J773g: 15/15 targeted forced-spill passes (8/15 base), 40/40
-      passes in each of the two loaded cases, unchanged sampled plain mode, and zero GPU faults or
-      recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607
-      At exact replacement 76c5b5a89d5b1bcc9bf7fe7ca3b3a57999cf6626 on kernel
-      7.3.0-j773g-main3, each loaded forced-spill case passed 20/20 and the five-case
-      set passed 15/15. Plain-mode samples of compute (4,223 cases) and subgroups
-      (3,039 cases) matched base per case. Zero GPU faults or recoveries.
-      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589930450'
+      Follow-up diagnostic libraries on the same J773g boot: full async serialization
+      plus a control-flow drain passed 100/100 case runs. A control-flow drain alone
+      still failed 18/20 and 19/20 in the per-class run, while retiring outstanding
+      operations before a local store gave 0/20 failures in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341
+      https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687 Mesa
+      #2351 at exact 592b9814 on the J773g: 15/15 targeted forced-spill passes (8/15
+      base), 40/40 passes in each of the two loaded cases, unchanged sampled plain
+      mode, and zero GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607
+      At exact replacement 76c5b5a89d5b1bcc9bf7fe7ca3b3a57999cf6626 on kernel 7.3.0-j773g-main3,
+      each loaded forced-spill case passed 20/20 and the five-case set passed 15/15.
+      Plain-mode samples of compute (4,223 cases) and subgroups (3,039 cases) matched
+      base per case. Zero GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589930450'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
@@ -365,15 +365,17 @@ features:
     note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b19-g06c581d1
     state: working
   tb-display-tunnel:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
-    kernel: feebf517706c
-    note: 'unmodified linux@main feebf517706c: eGPU passthrough display live at 3840x2160
-      (card2-HDMI-A-2) through TREBLEET TBT5 dock concurrently with card1-DP-3 3840x2160
-      on 27.2 stub; native DCP DP-IN tunnel through a plain TB dock still owed'
-    state: partial
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851
+    kernel: 168263e9f741
+    note: 'linux#3273 (merged b60eced5): the 4K display behind the TREBLEET TBT5 dock
+      on Back Right comes up on DCP as card1-DP-3, and modetest sets 3840x2160@60
+      alongside KWin, with 0 DCP swap timeouts and 0 WARN/Oops; s2idle 3/3 with it
+      lit. Row kernel 7.3.0-j773g-as2 = main 7a5c46f5 + #3273 head 168263e9 + PRs
+      then in review, firmware 27.2. Deep sleep with the dock lit: see deep-sleep.'
+    state: working
   usb:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
