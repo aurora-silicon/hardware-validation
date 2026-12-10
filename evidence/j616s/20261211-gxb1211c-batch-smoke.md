@@ -6,4 +6,8 @@ This is an integrated multi-change row. It covers a non-T600x Linux #5393 plain-
 
 The operator verified saved reboot `7e1950a1` on `876e1144deec` with Stage 2 `729b55db`. The before and after saved-boot receipts matched byte for byte, and the operator released both aliases.
 
+After the trial lease was released, CAMERA-CAL repeated the saved-camera check on Linux `876e1144deec` at boot `7e1950a1`. ISP firmware and compatibility reported 27.2.0. The null-sink stream delivered 12/12 NV12 buffers, with one 19×17 8-bit per-unit grid, one NVM colour-shading preparation and one acknowledged tuning upload. The saved boot was unchanged with zero failed units when both aliases were released. This camera receipt is from the restored saved kernel. The optical A/B remains open.
+
+The saved camera receipt is `traces/camera/20261127-cal/20261211-j616s-post-96ebeedb-saved-camera.txt`.
+
 Lab evidence is retained in `traces/kernel/20261211-gx-b1211c/j616s-gx-96ebeedb/`. [Integration artifact](https://github.com/aurora-silicon/cloud-build/actions/runs/48621933294/artifacts/16455382760) · [Linux #5393](https://github.com/aurora-silicon/linux/pull/5393)
