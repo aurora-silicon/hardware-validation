@@ -143,9 +143,12 @@ features:
       The targeted packing test passed.
       https://github.com/aurora-silicon/mesa/pull/2364
       Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86: sampled-image
-      compute robustness CTS passed 324/396 again, with zero failures and
-      72 unsupported cases. The targeted packing and texture-core tests passed 2/2.
-      https://github.com/aurora-silicon/mesa/pull/2366'
+      compute robustness CTS passed 324/396 again according to the contributor,
+      with zero failures and 72 unsupported cases. The contributor also reported
+      2/2 targeted tests. Hosted CI on this commit failed to compile the new
+      packing test, so the hosted packing result is unresolved.
+      https://github.com/aurora-silicon/mesa/pull/2366
+      https://github.com/aurora-silicon/mesa/actions/runs/48619561366/job/149413784556'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
