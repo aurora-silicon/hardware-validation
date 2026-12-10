@@ -162,7 +162,17 @@ features:
       Mesa #2361 exact 2eb1338dc8c9: 1,727/2,404 Vulkan CTS passed, with 677
       unsupported cases and zero failures or GPU faults. The focused 2D vertex
       robustness group gained 36 passes by eliminating all baseline packer
-      refusals. https://github.com/aurora-silicon/mesa/pull/2361'
+      refusals. https://github.com/aurora-silicon/mesa/pull/2361
+      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment
+      image-robustness CTS rose from 684 to 720 passes out of 880. All 36 baseline
+      failures cleared, 160 cases were unsupported, and no GPU faults or timeouts occurred.
+      https://github.com/aurora-silicon/mesa/pull/2363
+      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image
+      compute robustness CTS rose from 180 to 284 passes out of 396. Failures
+      fell from 144 to 40, with 72 unsupported cases and zero GPU faults or timeouts.
+      The remaining image-write staging failures are tracked in Mesa #2365.
+      https://github.com/aurora-silicon/mesa/pull/2364
+      https://github.com/aurora-silicon/mesa/issues/2365'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572

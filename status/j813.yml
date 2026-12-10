@@ -133,7 +133,15 @@ features:
       Mesa #2361 exact 2eb1338dc8c9: 1,239/1,308 Vulkan CTS passed, with 69
       unsupported cases and zero failures or GPU faults. The run included
       vertex and fragment gradient sampling, robustness and Vulkan smoke.
-      https://github.com/aurora-silicon/mesa/pull/2361'
+      https://github.com/aurora-silicon/mesa/pull/2361
+      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment
+      image-robustness CTS passed 720/880, with zero failures and 160 unsupported cases.
+      The two targeted packing and texture-core tests passed.
+      https://github.com/aurora-silicon/mesa/pull/2363
+      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image
+      compute robustness CTS passed 324/396, with zero failures and 72 unsupported cases.
+      The targeted packing test passed.
+      https://github.com/aurora-silicon/mesa/pull/2364'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
