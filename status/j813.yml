@@ -161,6 +161,11 @@ features:
       Hosted CI aborted in the new texture-sample register allocation fixture.
       https://github.com/aurora-silicon/mesa/pull/2367
       https://github.com/aurora-silicon/mesa/actions/runs/48620647633/job/149417651863
+      Mesa #2367 update e27bd88a6a7e7232e3c1ad84db94f24087760b26: the
+      contributor reported 1296/1584 storage-image robustness passes, zero
+      failures and 288 unsupported cases. The revised RAUniformPhi tests
+      passed 8/8 and the Asahi suite reported 287 passes and one skip.
+      https://github.com/aurora-silicon/mesa/pull/2367
       Mesa #2368 exact 619e185fd07c48ee6d603fa80ba32d45b3216a41: sampled-image
       compute robustness CTS passed 324/396 again, with zero failures and
       72 unsupported cases. The contributor reported both targeted image-write
