@@ -10,4 +10,6 @@ After the trial lease was released, CAMERA-CAL repeated the saved-camera check o
 
 The saved camera receipt is `traces/camera/20261127-cal/20261211-j616s-post-96ebeedb-saved-camera.txt`.
 
+The GX-ROWS Linux #3324 report links the 40-client Vulkan teardown, 15 terminated compute jobs, and passing compute checks before termination, after termination and after sleep. Submission dependency counts were unverified. [GPU owner result](https://github.com/aurora-silicon/linux/pull/3324#issuecomment-7601356980)
+
 Lab evidence is retained in `traces/kernel/20261211-gx-b1211c/j616s-gx-96ebeedb/`. [Integration artifact](https://github.com/aurora-silicon/cloud-build/actions/runs/48621933294/artifacts/16455382760) · [Linux #5393](https://github.com/aurora-silicon/linux/pull/5393)
