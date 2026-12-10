@@ -1,5 +1,31 @@
 # Status for j616c. Edit with tools/hv set; history: git log -p status/j616c.yml
 features:
+  ane:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'ane_t6021 /dev/accel/accel0: H16 27.2 26B123 J616C 32-core accepted, perf
+      floor attached (requires unmerged linux PRs #5144, #5231, #5512)'
+    state: partial
+  av1:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: V4L2 AVD stateless AV1 decode (v4l2slav1dec) 15f 320x180 PASS
+    state: working
+  battery:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: macsmc-battery 95%, 268 cycles; charge_control_end_threshold round-trip
+      95->80->95 PASS
+    state: working
   bench-gpu:
     aura: 1.0.0b19-g70d844e3
     by: Axxzy
@@ -16,50 +42,180 @@ features:
     kernel: e7109a0e77bd
     state: working
   boot:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
-    note: 'Separate contributor SPMI boot check with Linux #5511 source ff9968c3 on
-      7.3.0-j616c-272-next1+: both disabled buses produced 0 deferred-probe timeouts
-      and devices_deferred was empty. The running kernel commit was not reported.
-      https://github.com/aurora-silicon/linux/pull/5511'
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 7.3.0-j616c-272-next3+ (ccdbe862f560) on 27.2 stub; clean boot to desktop,
+      0 GPU/DART faults
+    state: working
+  camera:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple-isp /dev/video0 v4l2-ctl --stream-mmap --stream-count=10 PASS (0 new
+      ISP/DART faults)
+    state: working
+  cpu-info:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'lscpu: 14 Apple cores online across 3 clusters (4E @ 2592 MHz, 5P0 @ 4512
+      MHz, 5P1 @ 4512 MHz)'
+    state: working
+  cpufreq:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'schedutil scales all 3 clusters to max under load: E 1020->2592 MHz, P0
+      1260->4512 MHz, P1 1260->4512 MHz (requires unmerged linux PR #5231)'
+    state: partial
+  cpuidle:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'apple_idle (teo governor): deep idle state residency active across all
+      3 clusters (cpu0, cpu1, cpu9)'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple_aes (cbc/ctr/ecb-aes-apple-sio selftest passed) + AF_ALG cbc(aes)
+      NIST SP 800-38A AES-256 vector bit-exact PASS
     state: working
   deep-sleep:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
-    note: 'Linux #5536 f1f9ba953058 contributor A/B on firmware 27.2: main
-      1374ebfb1f13 reset on the first deep-sleep attempt. The same base with the six
-      PMGR flags passed 2/2 deep cycles with zero GPU or DART faults.
-      https://github.com/aurora-silicon/linux/pull/5536'
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 2/2 rtcwake -d /dev/rtc1 -m mem -s 15 (mem_sleep=deep) PASS (success=2,
+      fail=0, post-wake gpubench-vk OK, 0 faults)
     state: working
   display:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: card2-eDP-1 3456x2234 connected/enabled; apple-panel-bl backlight 400/1000
     state: working
   gpu:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
-    note: 'Separate Mesa #1709 cedb6527 Borealis ABBA on 7.3.0-j616c-272-perf5+
-      reported 21.7–36.5% lower median four-thread recording time at 12–24 variants,
-      with zero GPU faults. https://github.com/aurora-silicon/mesa/pull/1709'
-    state: working
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: Mesa 27.0.0-devel (git-cc0e688867) Vulkan 1.4.370; gpubench-vk compute.light
+      17.95 us/sub, render.light 26.85 us/sub, render.deferred 11.76 Gpix/s (CRC exact),
+      compress.bw 1418 GB/s (CRC exact), 0 faults (requires unmerged linux PRs #5146,
+      #5240)
+    state: partial
   input:
     aura: 1.0.0b19-g70d844e3
     by: Axxzy
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
     kernel: e7109a0e77bd
+    state: working
+  jpeg:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple-jpeg GStreamer v4l2jpegenc + v4l2jpegdec 10f 640x360 NV12 round-trip
+      PASS
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple::kbd_backlight (max=255) brightness round-trip 64->59->64 PASS
+    state: working
+  mics:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: AppleJ616HPAI plughw:0,0 (hpai) 1 s 48 kHz 3-ch S32_LE capture PASS (48,000
+      frames, peak=415264, rms=-86.6 dBFS, WAV deleted)
+    state: working
+  notch:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple-dcp detects 74 px notch on 3456x2234 internal XDR panel
+    state: working
+  nvme:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'APPLE SSD ANS: 64 MiB dsync write + drop_caches + read sha256 MATCH; survives
+      2/2 deep sleep'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'perf stat -e cycles,instructions verified across all 3 clusters: E (cpu1),
+      P0 (cpu0), P1 (cpu9)'
+    state: working
+  power-profiles:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: powerprofilesctl balanced <-> power-saver switches P0 ceiling 4512 <-> 2868
+      MHz via cpufreq + platform_profile
+    state: working
+  prores:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'apple-prores /dev/video10 (id 0x40008): PRORES_RESULT: device=/dev/video10
+      profile=HQ(3) size=1920x1080 frames=8 bytes=3088581 ffmpeg_decode_rc=0'
+    state: working
+  reboot:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: Clean one-shot and default reboots verified; apple_wdt active
+    state: working
+  refresh:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: modetest eDP-1 exposes 18 ProMotion modes incl. 3456x2234 @ 120/60/59.94/50/48/47.95
+      Hz
     state: working
   s2idle:
     aura: 1.0.0b19-g70d844e3
@@ -68,19 +224,108 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
     kernel: e7109a0e77bd
     state: working
+  scaler:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple-scaler GStreamer v4l2convert 15f 640x360 -> 320x180 NV12 PASS
+    state: working
+  sensors-aop:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'All 4 AOP IIO sensors live: aop-sensors-als (lux + colortemp), aop-sensors-las
+      (lid angle), aop-sensors-accel, aop-sensors-gyro'
+    state: working
+  sep:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple_sep 406600000.sep ready in 2877 ms, 12 endpoints, key store open,
+      hwrng registered
+    state: working
+  smc:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: macsmc_hwmon + macsmc_battery + macsmc_ac live (62 temp sensors, 2 fans,
+      AC online, rtc1 RTC wake verified)
+    state: working
+  speakers:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: speakerguardd-v2.service active (running), Speaker protection granted, Speaker
+      Playback Mux=Secondary, 0 errors
+    state: working
   stub-272:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
-    note: Live /chosen OS stub and system firmware both 27.2 (26B123, mBoot-20457.41.3),
-      verified on a default-command-line Linux boot.
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: Live system-fw-version 27.2 (26B123) on default boot
+    state: working
+  touchid-internal:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: apple-mesa spi0.0 bound (8 MHz); apple_sep Touch ID restored enrolled identity
+      surviving reboot and passed unlock preflight gate
+    state: working
+  usb:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: All 3 USB4/TB routers (381ac0000/389ac0000/391ac0000.cio) bound to thunderbolt-apple-acio;
+      0 deferred devices
+    state: working
+  video:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: V4L2 AVD stateless decode PASS across H.264 (v4l2slh264dec), HEVC (v4l2slh265dec),
+      and VP9 (v4l2slvp9dec)
+    state: working
+  video-enc:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: 'V4L2 AVE hardware encode PASS: h264_v4l2m2m (29,162 B) and hevc_v4l2m2m
+      (30,237 B) 640x360 NV12'
+    state: working
+  vrr:
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: eDP-1 vrr_capable=1 + CRTC VRR_ENABLED present; apple-dcp 3456x2234@120
+      Hz DSC=NO VRR=YES (adaptive_sync minRR 24 Hz)
     state: working
   wifi:
-    aura: 1.0.0b19-g70d844e3
-    by: Axxzy
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
-    kernel: e7109a0e77bd
+    aura: 1.0.0b20
+    by: AxxzyWasTaken
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
+    kernel: ccdbe862f560
+    note: BCM4388 wlan0 UP/connected on 5 GHz (5785 MHz)
     state: working
