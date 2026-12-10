@@ -135,12 +135,11 @@ features:
       to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
     state: working
   deep-sleep:
-    aura: dev-ca18bcea1b85
+    aura: dev-9616d5cd02a5
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
-    kernel: 3ab95c81a636
-    note: 'Default 3ab95c81: 3/3 deep cycles, Wi-Fi/BT back, 0 failed units, no oops'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-876e1144-reverify.log
+    kernel: 7.3.0-876e1144deec
     state: working
   display:
     date: '2026-12-11'
