@@ -45,3 +45,5 @@ glmark2 (3 short off-screen runs):
 gpu=
 rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
 SLEEP PASS
+
+Disposition: promotion subsequently withdrawn. See 20261211-edge-876e1144-rollback.md for the verified saved fallback and the USB observations.
