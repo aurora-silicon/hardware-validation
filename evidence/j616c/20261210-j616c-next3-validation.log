@@ -1,0 +1,87 @@
+=== J616c (MacBook Pro 16-inch, M4 Max, T6041, 32c GPU) LIVE VALIDATION ===
+Date: 2026-12-10 15:21 UTC
+Kernel: 7.3.0-j616c-272-next3+ (branch j616c/272-next3, base aurora-silicon/linux + backported #5389/#5395/#5469/#5438/#5423/#5448/#5436/#5457/#4071/#4251/#5146/#5240/#5144/#5231/#5512)
+Aura/Firmware: 27.2 (26B123, system-fw-version 27.2)
+Mesa: 27.0.0-devel (git-cc0e688867, Borealis, Vulkan 1.4.370)
+
+=== 1. DISPLAY, NOTCH, BACKLIGHT ===
+Connector: card2-eDP-1 status=connected enabled=enabled
+Modes: 3456x2234 (native) + scaled/ProMotion modes (4608x2980, 3976x2572, 3456x2234, 2764x1788)
+Backlight: 400/1000 (apple-panel-bl)
+dmesg:
+  apple-dcp 402e00000.dcp: Detected display with notch of 74 pixel (shown)
+  apple-dcp 402e00000.dcp: panel peak luminance 1600 nits (ADT)
+
+=== 2. GPU, VULKAN, GPUBENCH ===
+vulkaninfo --summary:
+  apiVersion = 1.4.370
+  deviceName = Apple M4 Max (G16C B1)
+  driverInfo = Mesa 27.0.0-devel (git-cc0e688867), Borealis, derived from Honeykrisp
+Extensions verified present:
+  VK_EXT_descriptor_buffer, VK_EXT_mesh_shader, VK_KHR_acceleration_structure,
+  VK_KHR_fragment_shader_barycentric, VK_KHR_ray_query, VK_KHR_unified_image_layouts
+gpubench-vk (depth=8, runs=2, run-ms=1000):
+  compute.light:   17.95 us/submit (111,427 submits, status=ok)
+  render.light:    26.85 us/submit (74,479 submits, status=ok)
+  render.deferred: 176.26 us/submit, 11.76 Gpix/s, 5673.5 fps, CRC 2cfe9a54 valid=true
+  compress.bw:     114.38 us/submit, 1418.05 GB/s, CRC 88e28728 valid=true
+GPU/DART faults in dmesg: 0
+
+=== 3. CPU-INFO, CPUFREQ, CPUIDLE, PERF-PMU ===
+lscpu: aarch64, 14 CPUs online (0-13), Vendor: Apple (4 E-cores + 10 P-cores across 3 policies)
+cpufreq (schedutil, 1-core load per cluster):
+  policy0 cpus=[0 5 6 7 8]   min=1260000 max=4512000 idle=1260000 load=4512000 kHz
+  policy1 cpus=[1 2 3 4]     min=1020000 max=2592000 idle=1788000 load=2592000 kHz
+  policy9 cpus=[9 10 11 12 13] min=1260000 max=4512000 idle=1512000 load=4512000 kHz
+cpuidle: driver=apple_idle gov=teo
+  cpu0: state0 u=148 t=157, state1 u=411217 t=5143793885
+  cpu1: state0 u=1438 t=765, state1 u=841810 t=5118560340
+  cpu9: state0 u=86 t=67, state1 u=295933 t=5141938695
+perf stat -e cycles,instructions per cluster:
+  cpu1 (E):  52,662,427 cycles, 154,703,130 instructions
+  cpu0 (P0): 40,035,623 cycles, 155,676,892 instructions
+  cpu9 (P1): 39,178,593 cycles, 154,517,648 instructions
+
+=== 4. SMC, BATTERY, POWER-PROFILES, SENSORS-AOP, KBD-BACKLIGHT ===
+hwmon: macsmc_hwmon, macsmc_battery, macsmc_ac, 6x tas2764, 4x tps6598x (62 temp inputs, 2 fan inputs)
+macsmc-battery: cap=95%, cycles=268, charge_control_end_threshold round-trip 95 -> 80 -> 95
+macsmc-ac: online=1; RTC: /dev/rtc0, /dev/rtc1 (apple-pmu-rtc)
+powerprofilesctl: performance / balanced / power-saver via cpufreq + platform_profile
+  switch test: balanced -> power-saver (policy0 max=2868000 kHz) -> balanced (4512000 kHz)
+IIO AOP sensors:
+  iio:device0 aop-sensors-als: colortemp=4096.64, illuminance=0.4685
+  iio:device1 aop-sensors-las: angl_raw=100
+  iio:device2 aop-sensors-accel: live x/y/z readings
+  iio:device3 aop-sensors-gyro: live x/y/z readings
+LED apple::kbd_backlight: max=255, round-trip brightness 64 -> 59 -> 64
+
+=== 5. SPEAKERS, SEP / TOUCH ID, WIFI, BT, INPUT, USB4 ===
+speakerguardd-v2.service: active (running), Speaker protection granted, Speaker Playback Mux=Secondary
+apple_sep 406600000.sep: ready in 2877 ms, 12 endpoints, key store open, hwrng registered
+apple-mesa spi0.0: bound (8 MHz, mode 2); Touch ID restored 1 enrolled identity surviving reboot; unlock preflight gate passed
+Wi-Fi: wlan0 (BCM4388) UP/LOWER_UP, connected on 5 GHz (5785 MHz, -63 dBm)
+USB4 routers: 381ac0000.cio, 389ac0000.cio, 391ac0000.cio all bound to thunderbolt-apple-acio
+
+=== 6. NVME (ANS), DEEP SLEEP (S2R), REBOOT ===
+NVMe 64 MiB dd oflag=dsync write + drop_caches + read sha256sum: MATCH (e48ef8593480ab15...)
+Deep sleep (mem_sleep=deep): 2/2 rtcwake -d /dev/rtc1 -m mem -s 15 PASS (suspend_stats: success=2, fail=0, 0 GPU/DART faults)
+Reboot: clean one-shot and default reboots verified; apple_wdt active
+
+=== 7. HARDWARE AES (apple-aes) ===
+apple_aes loaded: cbc-aes-apple-sio, ctr-aes-apple-sio, ecb-aes-apple-sio (priority 150, selftest: passed)
+AF_ALG cbc(aes) NIST SP 800-38A AES-256 vector: match=True (ct=f58c4c04d6e5f1ba779eabfb5f7bfbd6)
+
+=== 8. MEDIA ENGINES (V4L2: AVD, AV1, AVE, JPEG, SCALER) & ANE ===
+V4L2 devices: avd (/dev/video12), 2x apple-ave (/dev/video13, /dev/video18), apple-prores (/dev/video10, /dev/video11, id 0x40008), 2x apple-jpeg (/dev/video14-17), 2x apple-scaler (/dev/video19-20), apple-isp (/dev/video0)
+AVE encode (640x360 NV12, 30f): h264_v4l2m2m PASS (29,162 B), hevc_v4l2m2m PASS (30,237 B)
+AVD stateless decode (GStreamer): v4l2slh264dec PASS, v4l2slh265dec PASS, v4l2slvp9dec PASS, v4l2slav1dec (15f 320x180 AV1) PASS
+JPEG (GStreamer): v4l2jpegenc + v4l2jpegdec 10f 640x360 NV12 round-trip PASS
+Scaler (GStreamer): v4l2convert 15f 640x360 -> 320x180 NV12 PASS
+ANE: /dev/accel/accel0 (ane_t6021), H16 27.2 26B123 J616C 32-core accepted, perf floor attached
+
+=== 9. CAMERA, MICROPHONES, PRORES, PROMOTION REFRESH & VRR ===
+Camera (apple-isp /dev/video0): v4l2-ctl --stream-mmap --stream-count=10 --stream-to=/dev/null PASS (10/10 frames, 0 new ISP/DART faults; no images retained)
+Microphones (AppleJ616HPAI plughw:0,0 hpai): 1 s 48 kHz 3-ch S32_LE capture PASS (48,000 frames, peak=415264, rms=-86.6 dBFS; WAV deleted immediately)
+ProRes (apple-prores /dev/video10, id 0x40008): PRORES_RESULT: device=/dev/video10 profile=HQ(3) size=1920x1080 frames=8 bytes=3088581 ffmpeg_decode_rc=0
+ProMotion refresh (modetest -M apple -c eDP-1): 18 modes exposed incl. 3456x2234 @ 120.00 / 60.00 / 59.94 / 50.00 / 48.00 / 47.95 Hz
+VRR (modetest -M apple -c eDP-1): vrr_capable=1, CRTC VRR_ENABLED property present; apple-dcp modeset 3456x2234@120 Hz DSC=NO VRR=YES (adaptive_sync minRR=24 Hz)
