@@ -48,7 +48,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd09c79 (#4738): Bluetooth powered, 27 devices discovered
-      in 6 s scan, 0 HCI errors'
+      in 6 s scan, 0 HCI errors. On GX-ROWS kernel 74fcc650e171 with Linux #2808
+      e99ee8f9a643, the BCM4387 control found LE devices after all three s2idle
+      and two deep wakes. The saved kernel was restored and checked clean.
+      https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
     date: '2026-12-11'
