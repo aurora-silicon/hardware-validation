@@ -172,7 +172,14 @@ features:
       fell from 144 to 40, with 72 unsupported cases and zero GPU faults or timeouts.
       The remaining image-write staging failures are tracked in Mesa #2365.
       https://github.com/aurora-silicon/mesa/pull/2364
-      https://github.com/aurora-silicon/mesa/issues/2365'
+      https://github.com/aurora-silicon/mesa/issues/2365
+      Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86: sampled-image
+      compute robustness CTS rose from 284 to 312 passes out of 396 against
+      base 340d2736036a. Failures fell from 40 to 12, with 72 unsupported cases.
+      Texture-function CTS passed 267/604 with zero failures and 337 unsupported
+      cases. The contributor recorded zero GPU faults or timeouts. Mesa #2365
+      tracks the 12 failures.
+      https://github.com/aurora-silicon/mesa/pull/2366'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
