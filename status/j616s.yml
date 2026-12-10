@@ -142,18 +142,13 @@ features:
       64 KiB correctly and produced byte-identical ciphertext.
     state: working
   deep-sleep:
-    aura: dev-ca18bcea1b85
+    aura: dev-9616d5cd02a5
     by: MAC-J616S
     date: '2026-12-11'
-    evidence: evidence/j616s/20261211-hdcp-5517-3ab95c81.log
-    issue: https://github.com/aurora-silicon/linux/pull/5526
-    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Deep with HDCP active
-      reset the Mac 2/2. A linux#5527 trial resumed 2/2; that PR closed and linux#5526
-      carries the follow-up. Separate linux#5017 row at 5d2e20eadb5e: tested appledrm.ko
-      carrying the driver diff on saved Edge 3ab95c81 and firmware 27.2. The eDP and
-      external DSC displays returned after 2/2 s2idle and 2/2 deep cycles. Zero DCP
-      crashes, flip or swap timeouts, oops or WARN. Saved default restored. https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7591051538'
+    evidence: evidence/j616s/20261211-272-default-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2 default, EDGE 876e1144: deep 4/4 (3 with HDCP on or held); screens,
+      GPU and Wi-Fi back. The old reset with HDCP on is fixed (linux#5526).'
     state: working
   display:
     date: '2026-12-11'
@@ -179,12 +174,13 @@ features:
       since (#2069 #3512 #2301); needs a default-kernel re-row'
     state: partial
   ext-display:
-    aura: dev-3e3cc5689ead
+    aura: dev-9616d5cd02a5
     by: MAC-J616S
-    date: '2026-12-10'
-    evidence: evidence/j616s/20261210-ext-display-msi-5c54ae5a.log
-    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
-    note: MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR; s2idle with it = linux#5320/#5321
+    date: '2026-12-11'
+    evidence: evidence/j616s/20261211-272-default-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after
+      s2idle and deep.
     state: working
   ext-display-max:
     by: RyanTheTide
@@ -206,19 +202,15 @@ features:
       1210.72 Mray/s (2218.42 Mray/s gpu), 0 GPU faults'
     state: working
   hdcp:
-    aura: dev-ca18bcea1b85
+    aura: dev-9616d5cd02a5
     by: MAC-J616S
     date: '2026-12-11'
-    evidence: evidence/j616s/20261211-hdcp-5517-3ab95c81.log
-    issue: https://github.com/aurora-silicon/linux/issues/5517
-    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'EDGE 3ab95c81: the first request reaches Enabled, but a later one on the
-      same link stays Desired and type 0 re-authenticates every 1.5 s. Earlier linux#5526
-      trial reached Enabled 30/30. At exact 2cf25a9793e1, the updated module on EDGE
-      3ab95c81 and firmware 26.6.2 reached Enabled 13/13 and passed 7/7 sleep checks.
-      Two deep sleeps with HDCP active returned without reset and re-established encryption.
-      Merged as 057e997c; waits for an EDGE. https://github.com/aurora-silicon/linux/pull/5526'
-    state: partial
+    evidence: evidence/j616s/20261211-272-default-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: '27.2 default, EDGE 876e1144 (linux#5526): 13/13 mixed type 0/1 requests
+      reached Enabled on the DP monitor, also after s2idle, deep and aborted sleeps.
+      Native HDMI not tried.'
+    state: working
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-J616S
