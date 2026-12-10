@@ -179,7 +179,13 @@ features:
       Texture-function CTS passed 267/604 with zero failures and 337 unsupported
       cases. The contributor recorded zero GPU faults or timeouts. Mesa #2365
       tracks the 12 failures.
-      https://github.com/aurora-silicon/mesa/pull/2366'
+      https://github.com/aurora-silicon/mesa/pull/2366
+      Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
+      compute robustness CTS rose from 1272 to 1296 passes out of 1584 against
+      base 340d2736036a. All 24 baseline failures cleared, with 288 unsupported.
+      Texture-function CTS passed 267/604 with zero failures and 337 unsupported.
+      The contributor recorded zero GPU faults or timeouts.
+      https://github.com/aurora-silicon/mesa/pull/2367'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572

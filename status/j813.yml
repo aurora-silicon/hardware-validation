@@ -148,7 +148,12 @@ features:
       2/2 targeted tests. Hosted CI on this commit failed to compile the new
       packing test, so the hosted packing result is unresolved.
       https://github.com/aurora-silicon/mesa/pull/2366
-      https://github.com/aurora-silicon/mesa/actions/runs/48619561366/job/149413784556'
+      https://github.com/aurora-silicon/mesa/actions/runs/48619561366/job/149413784556
+      Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
+      compute robustness CTS passed 1296/1584, with zero failures and 288 unsupported.
+      The contributor reported 8/8 targeted RAUniformPhi tests, and 287 passes
+      with one skip in the Asahi suite.
+      https://github.com/aurora-silicon/mesa/pull/2367'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
