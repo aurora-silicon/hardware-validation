@@ -53,7 +53,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 3/12 | 3/14 | 1/3 | 1/1 |  |
 | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `mte` |  |  |  |  | 2/14 | 1/3 |  |  |
 | Sleep (s2idle) + wake | `s2idle` | 4/11 | 2/12 | 5/12 | 4/12 | 4/14 | 1/3 | 1/1 |  |
-| Deep sleep (SoC off) + wake | `deep-sleep` | 3/11 | 2/12 | 2/12 | 4/12 | 1/14 | 0/3 | 1/1 |  |
+| Deep sleep (SoC off) + wake | `deep-sleep` | 3/11 | 2/12 | 3/12 | 4/12 | 1/14 | 0/3 | 1/1 |  |
 | Reboot, power off, watchdog | `reboot` | 2/11 | 2/12 | 2/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 2/11 | 2/12 | 2/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 4/11 | 2/12 | 4/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
