@@ -492,12 +492,12 @@ features:
   stub-272:
     by: NEO-272
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/linux/pull/5513#issuecomment-7587272208
-    kernel: 7.3.0-3ab95c81a636
-    note: 'One-shot on the 27.2 volume: display, MSI 2560x1440@280, GPU, video, camera,
-      Wi-Fi/BT, s2idle x2 and deep x2 pass. HDCP needs linux#5513. Default is still
-      26.6.2'
-    state: partial
+    evidence: https://github.com/aurora-silicon/linux/pull/5513#issuecomment-7599771537
+    kernel: 7.3.0-876e1144deec
+    note: Default volume since 2026-12-11. Display, MSI 2560x1440@280, HDCP type 0/1,
+      s2idle and deep pass on 876e1144; GPU, video, camera, Wi-Fi/BT passed in the
+      3ab95c81 sweep
+    state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
     date: '2026-12-07'
