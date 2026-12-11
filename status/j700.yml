@@ -335,9 +335,10 @@ features:
     date: '2026-12-11'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261211-native-macos-2721-update.md
     issue: https://github.com/aurora-silicon/apfs/pull/90
-    note: Macintosh HD and recoveryOS booted macOS 27.2.1 (26B131) after Software
-      Update. Startup Disk still reports 26.6.2 for the Aurora volumes. Linux-side
-      system firmware readback and a 27.2-series Aurora stub boot are pending.
+    kernel: 7.3.0-864126f1e305
+    note: The native macOS 27.2.1 (26B131) update succeeded. A plain Aurora Linux
+      boot reported system firmware 27.2, stub firmware 26.6.2 and zero failed units.
+      The Aurora stub still awaits its own upgrade.
     state: partial
   touchid-internal:
     aura: 1.0.0b19
