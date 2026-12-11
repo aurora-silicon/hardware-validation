@@ -1,0 +1,10 @@
+# Status for j493. Edit with tools/hv set; history: git log -p status/j493.yml
+features:
+  touchid-internal:
+    by: joske
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5643#issuecomment-7623162181
+    kernel: 4cdf08b1fa673af8bdd4d140629c40bd67d9e932
+    note: Author reported 2/2 GNOME fingerprint unlocks after s2idle lid wake, with
+      fprintd retaining the reader. Enrolment and sudo were outside the reported test.
+    state: partial
