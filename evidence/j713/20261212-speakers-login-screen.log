@@ -1,0 +1,17 @@
+# J713 (MacBook Air 13 M4) speakers at the login screen, 2026-12-11 (speakerguardd#382, #385; fedora-aurora#720)
+## silent: signed Fedora 45 Testing packages, kernel 7.3.0-3ab95c81a636 (no reboot)
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc45.noarch
+aurora-audio-4.1-26.fc45.noarch
+pipewire-1.6.11-1.fc45.aurora5.aarch64
+--- greeter 07:00:08.625
+Id=c1 Name=gdm-greeter Class=greeter
+SGV2_USER=gdm-greeter SGV2_UID=60578 SGV2_ARGS="--card AppleJ713 --pcm 1 --uid 60578 --params /var/lib/speakerguardd/params.bin"
+result=pass user=gdm-greeter digest=d9ba039603792b3828fd7d4455a9fa6c5f5744b65b52222f61d168a98991bca3 voicing_pre=true
+sgv2.voicing.j713 links=1 carrier=1 wiring=291295bd06c656d0
+--- autologin 07:00:39.080
+Id=152 Name=user Class=user
+SGV2_USER=user SGV2_UID=1000 SGV2_ARGS="--card AppleJ713 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin"
+result=pass user=user digest=d9ba039603792b3828fd7d4455a9fa6c5f5744b65b52222f61d168a98991bca3 voicing_pre=true
+sgv2.voicing.j713 links=1 carrier=1 wiring=291295bd06c656d0
+failed_units=0 selinux=Enforcing avc_count=0 trips_count=0

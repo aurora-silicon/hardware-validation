@@ -532,23 +532,18 @@ features:
       length 64 bytes (sme/sme2/sme2p1)'
     state: working
   speakers:
-    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-sgv2-admission.log
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-login-screen.log
     issue: https://github.com/aurora-silicon/speakerguardd/issues/188
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. AppleK114 audio card is present. SpeakerGuard v2 is enabled
-      but inactive because the AID49 admission condition refuses unqualified playback.
-      Speakers remain muted at the kernel floor. Exact #343 passed on a virtual null
-      sink with physical speakers silent. Contributor row asahi-audio#64, rule text
-      matching 9a29a71689138bbb5c83912d9e0fe789438800ed, tested as a WirePlumber drop-in
-      on kernel 0bb278a539f2 with a Plugable dock. At the login screen with no saved
-      default, selection changed from dock S/PDIF (1108) to internal speakers (1000).
-      The test was silent and covered default sink selection. https://github.com/aurora-silicon/asahi-audio/pull/64
-      Contributor silent greeter test for speakerguardd#382 at exact aa5ccbd58bd95ce13b98ca857bf5f7196c18befa,
-      Fedora 44 kernel 0bb278a539f2: greeter graph present, protection ready and zero
-      trips. Audible chime test pending. https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
+    kernel: e38bb2bd8211
+    note: 'Live signed Fedora 44 Testing speakerguardd-v2 0.75 + aurora-speaker-upgrade
+      0.41 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5 (AID49 v2 switched=true):
+      silent greeter -> user -> greeter handover PASS; sgv2.voicing.k114 present and
+      digital-zeros protection granted on all 3 legs, Plugable dock S/PDIF no longer
+      outranks speakers (asahi-audio#64), 0 trips, 0 AVC. Audible greeter chime played
+      under protection at #382 head aa5ccbd5 (mics refused capture); open tracking
+      in speakerguardd#188.'
     state: partial
   stub-272:
     aura: 1.0.0b19

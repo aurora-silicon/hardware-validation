@@ -126,14 +126,13 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
     kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: >-
-      eDP-1 connected, single mode 2408x1506@60 Hz (crtc-0 active), 0 notch dmesg lines.
-      Linux #5017 exact 5d2e20eadb5efb369ac6899fe370e54221c3c99a on firmware 26.6.2:
-      the exact kernel and its own DT booted for a one-shot trial. The internal panel worked
-      and both display processors bound. ANE, AVE and ISP bound, and Vulkan used the A18 Pro GPU.
-      Zero GPU faults, oops, WARN or firmware refusals. The saved default was restored.
-      The run covered boot and display on 26.6.2. Sleep and J700 firmware 27.2 remain to be tested.
-      https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167
+    note: 'eDP-1 connected, single mode 2408x1506@60 Hz (crtc-0 active), 0 notch dmesg
+      lines. Linux #5017 exact 5d2e20eadb5efb369ac6899fe370e54221c3c99a on firmware
+      26.6.2: the exact kernel and its own DT booted for a one-shot trial. The internal
+      panel worked and both display processors bound. ANE, AVE and ISP bound, and
+      Vulkan used the A18 Pro GPU. Zero GPU faults, oops, WARN or firmware refusals.
+      The saved default was restored. The run covered boot and display on 26.6.2.
+      Sleep and J700 firmware 27.2 remain to be tested. https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -324,11 +323,14 @@ features:
       length 64 bytes
     state: working
   speakers:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: speakerguardd-v2.service active (running) after aurora-speaker-upgrade,
-      0 errors
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
+    kernel: 864126f1e305
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
+      + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
+      PASS (sgv2.voicing.j700 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC).
+      Earlier row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log'
     state: working
   stub-272:
     by: NEO-FWUPD-TRACE

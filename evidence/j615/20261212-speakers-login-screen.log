@@ -1,0 +1,17 @@
+# J615 (MacBook Air 15 M3) speakers at the login screen, 2026-12-11 (speakerguardd#382, #385; fedora-aurora#720)
+## silent: signed Fedora 45 Testing packages, kernel 7.3.0-5ad369613e0a (no reboot)
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc45.noarch
+aurora-audio-4.1-26.fc45.noarch
+pipewire-1.6.11-1.fc45.aurora5.aarch64
+--- greeter 07:30:03.660
+Id=c1 Name=gdm-greeter Class=greeter
+SGV2_USER=gdm-greeter SGV2_UID=60578 SGV2_ARGS="--card AppleJ615 --pcm 1 --uid 60578 --params /var/lib/speakerguardd/params.bin"
+result=pass user=gdm-greeter digest=6600f689af74f2baba534070fd1af31915571bb5b8c222e40d1465806bcac84f voicing_pre=true
+sgv2.voicing.j615 Volume: 0.40, links=1 carrier=1 wiring=a46e56034fa096f0
+--- autologin 07:30:34.217
+Id=23 Name=user Class=user
+SGV2_USER=user SGV2_UID=1000 SGV2_ARGS="--card AppleJ615 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin"
+result=pass user=user digest=6600f689af74f2baba534070fd1af31915571bb5b8c222e40d1465806bcac84f voicing_pre=true
+sgv2.voicing.j615 links=1 carrier=1 wiring=a46e56034fa096f0
+failed_units=0 selinux=Enforcing avc_count=0 trips_count=0

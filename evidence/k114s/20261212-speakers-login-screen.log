@@ -1,0 +1,26 @@
+# K114s (MacBook Pro 14 M5 Pro) speakers at the login screen, 2026-12-12 (speakerguardd#382, #385; asahi-audio#64; fedora-aurora#720)
+## silent: live signed Fedora 44 Testing packages (testing-20261211.1), kernel 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge (no reboot)
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc44.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc44.noarch
+aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc44.noarch
+aurora-audio-4.1-26.fc44.noarch
+pipewire-1.6.11-1.fc44.aurora5.aarch64
+aid=AID49 setting=v2 switched=true
+--- greeter-installed 07:47:33.145
+Id=c1 Name=gdm-greeter Class=greeter
+SGV2_USER=gdm-greeter SGV2_UID=60578 SGV2_ARGS="--card AppleK114 --pcm 1 --uid 60578 --params /var/lib/speakerguardd/params.bin"
+result=pass user=gdm-greeter digest=383becd17fbeae5f1f068c0570a48cedde5c59e4a6b236be1db4e498d1cce17c voicing_pre=true
+sgv2.voicing.k114 present, links=1 carrier=1 wiring=cbba18ec53f0a442
+silent digital-zeros pw-cat -> snd-soc-macaudio sound: Speaker protection granted; speakerguardd: protection granted
+--- user-logged-in 07:48:03
+Id=111 Name=user Class=user
+SGV2_USER=user SGV2_UID=1000 SGV2_ARGS="--card AppleK114 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin"
+default sink: sgv2.voicing.k114 ("MacBook Pro Speakers"), links=1 carrier=1 wiring=cbba18ec53f0a442
+silent digital-zeros pw-cat -> snd-soc-macaudio sound: Speaker protection granted; speakerguardd: protection granted
+--- greeter-after-logout 07:48:35.336
+Id=c2 Name=gdm-greeter Class=greeter
+SGV2_USER=gdm-greeter SGV2_UID=60578 SGV2_ARGS="--card AppleK114 --pcm 1 --uid 60578 --params /var/lib/speakerguardd/params.bin"
+result=pass user=gdm-greeter digest=383becd17fbeae5f1f068c0570a48cedde5c59e4a6b236be1db4e498d1cce17c voicing_pre=true
+sgv2.voicing.k114 present (Plugable dock IEC958 S/PDIF not default), links=1 carrier=1 wiring=cbba18ec53f0a442
+silent digital-zeros pw-cat -> snd-soc-macaudio sound: Speaker protection granted; speakerguardd: protection granted
+custom_conf=IDENTICAL failed_units=0 selinux=Enforcing avc_count=0 trips_count=0

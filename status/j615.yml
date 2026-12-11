@@ -407,16 +407,14 @@ features:
       macsmc_battery hwmon active'
     state: working
   speakers:
-    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
-    kernel: 1675a62307d2
-    note: '12-05 on 1675a623: audible row through speakerguardd v2 0.70 only (pink
-      noise + 200 Hz-4 kHz sweep, sgv2.voicing.j615 at 50 %): granted 35 ms after
-      the stream started, 6 amps, sense resistance moving, 0 frames over capacity,
-      engine health 0x0, no gain reduction, no trips. Earlier own-mic proof (12-03):
-      +50..60 dB tones, https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-speakers-login-screen.log
+    kernel: 5ad369613e0a
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
+      + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
+      PASS (sgv2.voicing.j615 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC).
+      Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log'
     state: working
   stub-272:
     aura: 1.0.0b19

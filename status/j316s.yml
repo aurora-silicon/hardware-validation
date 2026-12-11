@@ -404,11 +404,13 @@ features:
     state: working
   speakers:
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log
-    kernel: f5f6446c0265
-    note: 'speakerguardd-v2 0.70: volume steps clean, no crackle under 10-core load;
-      mute hard cut (fix speakerguardd#375)'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-speakers-login-screen.log
+    kernel: 8b06c2bae9f9
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
+      + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5: silent user -> gdm-greeter
+      -> autologin handover PASS; sgv2.voicing.j316 at 40 % on greeter, digital-zeros
+      protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log'
     state: working
   stub-272:
     aura: 1.0.0b19
