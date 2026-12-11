@@ -13,3 +13,11 @@ On J616s with a Samsung S90F attached over HDMI, the TV answered CEC after both 
 The owner observed the replacement CEC service open after the warning sequence. Linux #5616 changes the logging level for the old service's `-ENODEV` response. These baseline results preceded the change.
 
 [Owner functionality comparison](https://github.com/aurora-silicon/linux/pull/5616)
+
+## Linux #5616 candidate
+
+The owner checked the build ID of the display module compiled from Edge `84c0668c037f` plus `3f50289abfd08c411b91d9a91471f5e64ccce9a4`. On the same J616s and Samsung HDMI sink, both arms logged four service-open events over two deep sleeps. The baseline emitted warnings and the candidate emitted debug messages.
+
+Both arms retained `/dev/cec0` addresses and received TV replies in all three wake checks. A CEC check one second after deep wake received no reply on either build. The TV replied in the later sample at about 13 seconds, and s2idle replies were immediate. The owner reported no suspend failures and verified the saved boot afterward.
+
+[Candidate hardware comparison](https://github.com/aurora-silicon/linux/pull/5616#issuecomment-7612288186)
