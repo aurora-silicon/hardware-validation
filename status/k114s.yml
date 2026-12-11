@@ -141,12 +141,12 @@ features:
       (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
     state: working
   deep-sleep:
-    aura: dev-10f2289c6eb7
+    aura: aa7e95b8-dev-10f2289c6eb7
     by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-e38bb2bd-promote.log
-    kernel: 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge
-    note: deep 3/3 on e38b one-shot, no AOP crash
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-565bb660-promote.log
+    kernel: 7.3.0-565bb6607ea1-48853939143.1-aurora-edge
+    note: deep 3/3 on 565b one-shot, displays back, DCP restart-on-wake fix active
     state: working
   display:
     aura: aa7e95b8-dev-10f2289c6eb7
