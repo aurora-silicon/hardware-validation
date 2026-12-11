@@ -25,3 +25,19 @@ its stated case set. The source finding remains open on this revision.
 
 [Author report](https://github.com/aurora-silicon/mesa/pull/2428) ·
 [Source review](https://github.com/aurora-silicon/mesa/pull/2428#pullrequestreview-6296510200)
+
+## Replacement-head J873g CTS repeat
+
+On exact replacement `fb317ab005b56e3f6852c0044100df9e63e66daf`, all five
+native unit suites passed. The author reported 911 passes, 550 failures
+and 1,921 unsupported across 3,382 multisample CTS cases, matching the
+original head on that case set, with zero regressions and zero GPU
+faults. This set includes monolithic, fast-linked-library,
+graphics-library and unlinked SPIR-V shader-object paths.
+
+The replacement restricts reordered loads to the combined-acquire path.
+The published repeat gives CTS totals. The requested unused-target
+sparse pixel comparison has yet to be identified in the receipt.
+
+[Exact replacement hardware report](https://github.com/aurora-silicon/mesa/pull/2428#issuecomment-7616744991) ·
+[Exact replacement review](https://github.com/aurora-silicon/mesa/pull/2428#pullrequestreview-6296551627)
