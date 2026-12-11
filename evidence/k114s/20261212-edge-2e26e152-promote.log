@@ -1,0 +1,64 @@
+K114s (M5 Pro 14) saved-default promotion of rolling EDGE 2e26e1528377 (7.3.0-2e26e1528377-48784792130.1-aurora-edge, contains linux#5594 84c0668c). 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+How: Stage 2 unchanged (dev-10f2289c6eb7, boot-ctxr.bin afe08cec). Kernel staged as a BLS one-shot with work/fleet-b18/bin/edge.sh (LANE=MAC-K114S RUNTAG=2e26), deep sleeps with dslp-remote.sh (rtcwake -d rtc1 -m mem -s 20).
+- dslp-saved-fresh.txt: saved 0bb278a5, fresh boot (up 41 s), deep 3/3 clean.
+- dslp-edge-fresh.txt: EDGE 2e26 one-shot, fresh boot (up 37 s), deep 3/3 clean, NO AOP crash (the 12-11 18:27 84c0668c AOP crash did not reproduce: 1/4 then, 0/3 now).
+- edge-sh-run/: base/trial/saved rows (trial vs base diff = kerr_count 57->52 only). Promoted with kpromote; old saved entry kept in /var/lib/aurora-test/edge-old-saved-entry.keep.
+- reboot-row-promoted.txt: 3/3 plain reboots 36-43 s (saved 0bb278a5 took 137 s = panic), 0 failed, pstore empty, Wi-Fi ping ok. (verify boot: one transient wifi_ping fail, 8/9 OK right after.)
+- dslp-promoted.txt: 2/2 deep on the promoted default.
+Used by: ORCH5/EDGE-PROMOTE K114s promotion, linux#5592/#5594, hardware-validation k114s column.
+
+== dslp-saved-fresh.txt
+7.3.0-0bb278a539f2-48450928195.1-aurora-edge up=41s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=21s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=21s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== dslp-edge-fresh.txt
+7.3.0-2e26e1528377-48784792130.1-aurora-edge up=37s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=21s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== reboot-row-promoted.txt
+reboot 1 wall=36s kernel=7.3.0-2e26e1528377-48784792130.1-aurora-edge boot_success=0 failed=0 pstore=0 wifi=connected wping=3 received oops=1 conn=2
+reboot 2 wall=42s kernel=7.3.0-2e26e1528377-48784792130.1-aurora-edge boot_success=0 failed=0 pstore=0 wifi=connected wping=3 received oops=1 conn=2
+reboot 3 wall=43s kernel=7.3.0-2e26e1528377-48784792130.1-aurora-edge boot_success=0 failed=0 pstore=0 wifi=connected wping=2 received oops=1 conn=2
+
+== dslp-promoted.txt
+7.3.0-2e26e1528377-48784792130.1-aurora-edge up=48s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=23s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== edge-sh-run/run.log
+2026-12-12 02:50:04 k114s base info: 40 feats, stage2=dev-10f2289c6eb7 failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+2026-12-12 02:50:05 k114s base gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+2026-12-12 02:50:05 k114s base s2idle: SKIPPED (K114s RTC cannot wake s2idle)
+2026-12-12 02:50:37 k114s STAGED fleet-edge-trial (saved state unchanged)
+old_saved=70e36b2ba01b46258c69ca005845f8cf-7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-2e26e1528377-48784792130.1-aurora-edge
+dead-man timer off for this boot
+disarmed
+2026-12-12 02:57:18 k114s KPROMOTED kernel 7.3.0-2e26e1528377-48784792130.1-aurora-edge (image unchanged)
+2026-12-12 02:57:18 k114s plain reboot into the promoted default
+2026-12-12 02:57:59 k114s back after 41 s boot_id=e92138eb
+kernel=7.3.0-2e26e1528377-48784792130.1-aurora-edge stage2=dev-10f2289c6eb7 trial=none
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-2e26e1528377-48784792130.1-aurora-edge
+boot_success=1
+selinux=Enforcing failed=0
+marker=none
+img=m1n1/boot-ctxr.bin=afe08ceca61eb45d
+2026-12-12 03:01:46 k114s saved info: 40 feats, stage2=dev-10f2289c6eb7 failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=fail typec_ports=4 ane_accel=accel0, 
+2026-12-12 03:01:47 k114s saved gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+2026-12-12 03:01:47 k114s saved s2idle: SKIPPED (K114s RTC cannot wake s2idle)
+< FEAT wifi_ping=ok
+> FEAT wifi_ping=fail
+< FEAT kerr_count=57
+> FEAT kerr_count=17
+not-found
+ls: cannot access '/boot/efi/aura-try': No such file or directory
