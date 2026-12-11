@@ -1,0 +1,3 @@
+# J413 restart regression check with Linux #5692
+
+The author reports booting Linux `e227a10d3a050c5e79d500c7aa22196239016f6f` with kernel release `7.3.0-aurora-rh5639` as a one-shot on J413 (T8112). After three deep sleeps, the internal DCP firmware stayed up and the panel remained connected and on. The following reboot took 18.0 seconds from the last journal line to the next kernel, with zero AFK timeouts and zero failed units reported. The lab restored the saved kernel and removed the trial kernel. [Lab result](https://github.com/aurora-silicon/linux/pull/5692) · [Regression summary](https://github.com/aurora-silicon/linux/issues/5639#issuecomment-7628701138)
