@@ -1,0 +1,3 @@
+# Linux #5713 application page-table recovery on J713
+
+The PR author tested exact Linux `54277f51fd04cbd8d7ee1d5073ad6d64ac9ac382` on J713 (M4 Air, T8132) with stub 27.2, a matching DTB and the default command line. The focused GPU fault-handling checks passed. In the 40-case stress run, the parallel control completed 59113 iterations with a reported worst latency of 13.9 ms. Zero of 40 cases lost the GPU and fresh submissions completed in all 40. RTC wake and the post-wake case passed. The author reported zero GPU-loss, fail-stop or oops events, restored saved Linux `3ab95c81a636` and verified a clean return. [Author validation](https://github.com/aurora-silicon/linux/pull/5713)
