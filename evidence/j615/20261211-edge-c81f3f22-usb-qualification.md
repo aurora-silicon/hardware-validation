@@ -13,3 +13,10 @@ The candidate passed the panel and Wi-Fi checks, 3/3 GPU smokes, 2/2 Mesa overla
 Lab receipt: `traces/boot/20261211-edge-promote/j615-p2025-c81f3f22`.
 
 [Exact candidate release build](https://github.com/aurora-silicon/linux/actions/runs/48731150663) · [Exact saved release](https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261211-0800) · [Earlier J615 host and gadget control](20261210-usb-host-m1pro-gadget-5c54ae5a.log)
+
+## Later saved-boot inventory
+
+On that same restored `923daa93ee74` boot, the owner again found zero USB
+roots at 345 and 586 seconds. At 586 seconds, all three Type-C ports were
+in device role. Boot success remained set, the next entry was empty,
+SELinux was enforcing and SpeakerGuard was active.

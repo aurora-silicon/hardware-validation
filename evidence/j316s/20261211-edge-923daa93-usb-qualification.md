@@ -15,3 +15,12 @@ also showed zero roots through 128 seconds. An attached USB fixture and
 settled saved-return inventory remain open.
 
 [Exact candidate release workflow](https://github.com/aurora-silicon/linux/actions/runs/48721539396)
+
+## Later saved-boot recovery
+
+On the same restored `8b06c2bae9f9` boot, the journal first registered
+both xHCI buses at 2173.97 seconds. They deregistered and registered
+again before the final sample. Both roots were present at 2897 seconds,
+with Type-C port 1 in host role, SELinux enforcing, SpeakerGuard active,
+boot success set and an empty next boot entry. The downstream-device
+check remains open.
