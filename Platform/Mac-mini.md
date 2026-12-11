@@ -8,7 +8,6 @@
 |---|---|---|---|---|---|---|---|
 | Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111102-8a8ef56f.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/aurora-installer/pull/333) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
-| In-place stub upgrade (26.6.2 to 27.2 from Linux with 1TR Stage 1 re-enrolment and old stub removal) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log) | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519760412) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI port: native output (mode set, hot-plug) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704) |
@@ -65,7 +64,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19569390) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 
-131 of 360 applicable cells working (3 not applicable).
+131 of 353 applicable cells working (3 not applicable).
 
 ## Not working / partial
 

@@ -8,7 +8,6 @@
 |---|---|
 | Boot to desktop (default cmdline) | ❓ |
 | On the 27.2 stub (stub + system firmware upgraded) | ❓ |
-| In-place stub upgrade (26.6.2 to 27.2 from Linux with 1TR Stage 1 re-enrolment and old stub removal) | ❓ |
 | External display (USB-C/TB/HDMI) | ❓ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ❓ |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ❓ |

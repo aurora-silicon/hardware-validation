@@ -8,7 +8,6 @@
 |---|---|
 | Boot to desktop (default cmdline) | ⬜ |
 | On the 27.2 stub (stub + system firmware upgraded) | ⬜ |
-| In-place stub upgrade (26.6.2 to 27.2 from Linux with 1TR Stage 1 re-enrolment and old stub removal) | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ |
 | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ |
 | HDMI port: native output (mode set, hot-plug) | ⬜ |
@@ -59,5 +58,5 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 52 applicable cells working (0 not applicable).
+0 of 51 applicable cells working (0 not applicable).
 
