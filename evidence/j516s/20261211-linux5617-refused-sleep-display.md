@@ -1,0 +1,7 @@
+# J516s display controller recovery after refused sleep on Linux #5617
+
+The operator tested earlier draft head `3003df463e83a77807c96566eaac92f5d4e27383` on J516s (M3 Pro, T6030) with its DTB, 27.2 display firmware and kernel `7.3.0-m3r5617`. One RTC-backed deep-sleep request reached the late-refusal marker and returned after three seconds on the same boot. The failed-suspend count increased by one. The successful-suspend count stayed at zero. [J516s hardware report](https://github.com/aurora-silicon/linux/pull/5617#issuecomment-7614670135)
+
+The internal DCP and both external DCPs logged warm restarts. eDP at 3456 × 2234 / 120 Hz and HDMI at 3840 × 2160 / 60 Hz still showed active framebuffers. The trace counted 62 displayed swaps on eDP and 64 on HDMI before the refusal, and zero on both afterward. The trace captured completions only. The kernel reported that GPU firmware stayed stopped until a real sleep. HDMI logged an audio-service open error. [Operator trace sequence](https://github.com/aurora-silicon/linux/pull/5617#issuecomment-7614768972)
+
+Controller recovery was observed. Fresh displayed frames remain inconclusive. The operator restored `7.3.0-m9305301a4961` with both outputs enabled and the one-shot cleared. The separate J604 refused-entry trace was still pending when the author updated the draft. [Author follow-up](https://github.com/aurora-silicon/linux/pull/5617#issuecomment-7617381222)
