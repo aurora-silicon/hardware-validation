@@ -50,13 +50,13 @@ features:
       Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log'
     state: working
   bluetooth:
-    aura: dev-12e72d8212bb
+    aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-09'
-    evidence: evidence/j615/20261209-default-669c36d9-modules-restored.log
-    kernel: 7.3.0-669c36d9743b
-    note: 're-verified after the 12-09 /lib/modules wipe was repaired (cause: lab
-      script, not hardware)'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93: hci_bcm4377 hardware reset recovery + BD_ADDR
+      restore PASS across 3/3 deep sleeps'
     state: working
   boot:
     date: '2026-12-12'
@@ -136,11 +136,13 @@ features:
       to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
     state: working
   deep-sleep:
-    aura: dev-9616d5cd02a5
+    aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-876e1144-reverify.log
-    kernel: 7.3.0-876e1144deec
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93: 3/3 committed deep sleep (boot object resumes
+      3->6, 6 coprocessors stopped, 0 failed units, Enforcing)'
     state: working
   display:
     date: '2026-12-12'
@@ -284,12 +286,13 @@ features:
       is the default source; silent capture -52.6 dBFS'
     state: working
   nfc:
-    aura: dev-3e3cc5689ead
+    aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: EDGE-A 5c54ae5a re-verify (zero reboot)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93 re-verify (zero reboot): apple-stockholm 4-09
+      bound'
     state: working
   notch:
     aura: dev-12e72d8212bb
@@ -302,15 +305,13 @@ features:
       presented before 20/20 camera buffers in each mode. Saved Aurora restored.'
     state: working
   nvme:
-    aura: dev-3e3cc5689ead
+    aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Separate Linux #2493 Btrfs read
-      comparison on c1cdc02a with the readahead change carried by 7588faf8: interleaved
-      boots, QD1 O_DIRECT 1 MiB throughput up 6%, cold buffered reads near baseline
-      and zero Btrfs errors. QD32 was too variable to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93 re-verify (zero reboot): btrfs device stats 0
+      errors across 3/3 deep sleeps'
     state: working
   nvram:
     aura: dev-3e3cc5689ead
@@ -330,12 +331,12 @@ features:
       on all 8 cores'
     state: working
   power-profiles:
-    aura: dev-3e3cc5689ead
+    aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: EDGE-A 5c54ae5a re-verify (zero reboot)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93 re-verify (zero reboot): powerprofilesctl balanced'
     state: working
   prores:
     date: '2026-12-07'
@@ -468,13 +469,14 @@ features:
       timed out (#5327).
     state: partial
   usb-pd:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: PD contracts active on port0 Left-back (host/source), port1 Left-front (device/sink,
-      online=1) and port2 MagSafe (sink, online=1)
+    aura: dev-d25b81542a13
+    by: MAC-J615
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93: USB-PD contracts active on 1-0c (source), 1-08
+      (MagSafe sink, AC=1 100%), 1-0a (source, auto-reasserted by udev rule) across
+      3/3 deep sleeps'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -506,10 +508,11 @@ features:
   wake-on-lan:
     aura: dev-d25b81542a13
     by: MAC-J615
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-5ad36961-reverify.log
-    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
-    note: Magic packet woke it from deep sleep 2 of 2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Promoted default 923daa93: magic packet woke from committed deep sleep
+      2/2 (SMC.OutboxNotEmpty wifibt, brcmfmac hot resume, SSH back 1 s)'
     state: working
   wifi:
     date: '2026-12-12'
