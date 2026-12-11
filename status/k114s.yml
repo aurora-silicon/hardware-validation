@@ -532,18 +532,19 @@ features:
       length 64 bytes (sme/sme2/sme2p1)'
     state: working
   speakers:
+    aura: 1.0.0b20-102-g2f575c73
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-login-screen.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-sgv2-075-audible.log
     issue: https://github.com/aurora-silicon/speakerguardd/issues/188
-    kernel: e38bb2bd8211
-    note: 'Live signed Fedora 44 Testing speakerguardd-v2 0.75 + aurora-speaker-upgrade
-      0.41 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5 (AID49 v2 switched=true):
-      silent greeter -> user -> greeter handover PASS; sgv2.voicing.k114 present and
-      digital-zeros protection granted on all 3 legs, Plugable dock S/PDIF no longer
-      outranks speakers (asahi-audio#64), 0 trips, 0 AVC. Audible greeter chime played
-      under protection at #382 head aa5ccbd5 (mics refused capture); open tracking
-      in speakerguardd#188.'
+    kernel: 565bb6607ea1
+    note: 'Released signed F44 speakerguardd-v2 0.75 + aurora-audio 4.1-26 (AID49
+      v2), day rules: audible Noise.wav at 30 % to sgv2.voicing.k114 from the greeter
+      seat: protection granted on demand, amps=1 play=1 and speaker PCM RUNNING on
+      12/12 samples, 0 frames over capacity, 0 trips, 0 AVC; amp I/V sense carries
+      signal during playback (coil driven). Not yet: by-ear/acoustic confirmation
+      (greeter raw mic stays at floor) and the logged-in user audible leg. Earlier
+      silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log).'
     state: partial
   stub-272:
     aura: 1.0.0b19
