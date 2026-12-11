@@ -303,7 +303,6 @@ active
 [  548.804242] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
 [  549.724357] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
 [  550.062043] apple-dcp 3a2e00000.dcp: HDCP: authentication failed at wait for DCP event: -125
-[  552.548405] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13823: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 297000000! Giving up on frequencies.
-[  552.569588] apple-dcp 3a2e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
 [  552.587678] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 45
 [  552.588684] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 47
+(2 display firmware log lines left out.)
