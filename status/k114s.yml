@@ -456,9 +456,9 @@ features:
     aura: dev-10f2289c6eb7
     by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-c0f2c875-promote.log
-    kernel: 7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge
-    note: named s2idle rtc1 3/3 on c0f2 (9/9 on 2e26)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-e38bb2bd-promote.log
+    kernel: 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge
+    note: named s2idle rtc1 3/3 on e38b
     state: working
   scaler:
     aura: 1.0.0b19
