@@ -149,10 +149,13 @@ features:
     note: deep 3/3 on e38b one-shot, no AOP crash
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12101417-0bb278a5.log
-    kernel: 0bb278a539f2
-    note: EDGE cut c12101417-0bb278a5
+    aura: aa7e95b8-dev-10f2289c6eb7
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-stage2-aa7e95b8-min-brightness.log
+    kernel: 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge
+    note: 'Saved Stage 2 aa7e95b8 (fresh K114s DTB): eDP on, backlight 10..1000 (apple,min-brightness=10
+      clamps 0/1 -> 10), deep 1/1'
     state: working
   display-audio:
     date: '2026-12-11'
