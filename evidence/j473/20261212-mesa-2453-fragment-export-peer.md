@@ -1,0 +1,3 @@
+# Mesa #2453 fragment export sinking peer on J473
+
+J473 (M2, G14G B0) ran kernel `7.3.0-a83e69cc592b-48509991698.1-aurora-edge`. The operator compared exact Mesa `d3760dbd337d398f5b29237b9140911c31807029` with control `4c4d605e5b206d0837dfe10a8d7679399ecc8335` using Fedora 45 Borealis per-process overlays. `vulkaninfo --summary` confirmed the loaded build in both arms. Both passed 2,746 of 5,000 graphics and 1,380 of 2,569 compute SPIR-V float-controls cases. The remaining 2,254 graphics and 1,189 compute cases reported unsupported on both arms. Both runs had zero failures, warnings, new kernel log lines or GPU faults. [Native receipt](https://github.com/aurora-silicon/mesa/pull/2453#issuecomment-7634670968)
