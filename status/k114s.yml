@@ -448,8 +448,9 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/5592
     kernel: 7.3.0-0bb278a539f2
     note: 'Every saved-default reboot panics at shutdown (SError) and takes ~160 s
-      until the watchdog resets it. Draft Linux #5594 at 445142ae3f6a passed four
-      trial-to-trial reboots in 37–42 s wall time. The saved kernel was restored.'
+      until the watchdog resets it. Linux #5594 at 445142ae3f6a passed five
+      trial reboots with 19–23 s journal gaps versus 141–142 s on its exact base.
+      The saved kernel was restored.'
     state: partial
   refresh:
     aura: 20261210-main-10f2289c
