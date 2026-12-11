@@ -95,15 +95,16 @@ features:
   center-stage:
     aura: 20261210-main-10f2289c
     by: MAC-K114S
-    date: '2026-12-10'
+    date: '2026-12-11'
     evidence: https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7578281181
     issue: https://github.com/aurora-silicon/linux/issues/4398
     kernel: 0bb278a539f2
     note: 'Signed aurora-camera-denoise-framing 0.1.0-14.fc44 on promoted 0bb278a539f2:
       matches [sensor:imx958-uw], publishes 5 formats + camera.framing.supported=true
       and accepts camera.framing=true once /sys/class/video4linux/video0/device/sensor
-      is populated after first open. Still partial: fresh-boot -ENODATA before first
-      capture rejects framing, plus moving-face row and Desk View open (linux#4398).'
+      is populated after first open. Before first capture, camera-denoise #30 at
+      f438df35d783 selected the K114s fallback during a configuration check. Live
+      fresh-boot framing, moving-face coverage and Desk View remain open.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
