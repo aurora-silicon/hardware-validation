@@ -29,3 +29,15 @@ skips and zero failures.
 
 [Replacement hardware report](https://github.com/aurora-silicon/mesa/pull/2425#issuecomment-7615269397) ·
 [Replacement hosted Asahi](https://github.com/aurora-silicon/mesa/actions/runs/48748563974)
+
+## Focused RGB565 and BGR565 blend comparison
+
+The author separately compared base `a62e6fd395a5` and exact replacement
+`b75a56d7f4e1c5898efcc2bee6e74966c6bb17c5` on J873g. All 4,096 output
+pixels matched bit for bit in each of the four format and sample-count
+combinations (RGB565 and BGR565 at 2x and 4x). The compiled epilogs showed
+the widened destination loads and aligned stores. The contributor reported
+zero new GPU errors and identical outcomes across 28 additional focused
+CTS cases.
+
+[Focused blend and CTS report](https://github.com/aurora-silicon/mesa/pull/2425#issuecomment-7615680056)
