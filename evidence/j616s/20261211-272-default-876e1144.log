@@ -71,26 +71,6 @@ BOARD=j616s model=Apple MacBook Pro (16-inch, M4 Pro) kernel=7.3.0-876e1144deec-
 SELINUX=Enforcing FAILED_PRE=0 NEXT=empty
 === SUBSYSTEM:DISPLAY ===
 dcp_bad_warnings=0
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4267: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4267: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
-apple-dcp 602e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13823: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 576300800! Giving up on frequencies.
-apple-dcp 602e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4969: Quiescing callback
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:6737: [set_lts_buffer] buffer 0x10001d38000 Add_lo = 0x1d38000, Add_hi = 0x100, size 0x2900 stride 0x100
-apple-dcp 602e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13823: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 576300800! Giving up on frequencies.
-apple-dcp 602e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
-apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load BLM M3 IMem : size 0x8550
-apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load BLM M3 DMem : size 0x9088
-apple-dcp 402e00000.dcp: RTKit: syslog message: MMailboxHandler.cpp:220: pcc firmware: MailBox Printf is enabled in BLM Pipe Line Init
-apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21204: handle_stage1_enable blm_en 1 ltm_en 0
-apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21204: handle_stage1_enable blm_en 1 ltm_en 1
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4969: Quiescing callback
-apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:6737: [set_lts_buffer] buffer 0x10001d38000 Add_lo = 0x1d38000, Add_hi = 0x100, size 0x2900 stride 0x100
-apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load BLM M3 IMem : size 0x8550
-apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load BLM M3 DMem : size 0x9088
-apple-dcp 402e00000.dcp: RTKit: syslog message: MMailboxHandler.cpp:220: pcc firmware: MailBox Printf is enabled in BLM Pipe Line Init
-apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21204: handle_stage1_enable blm_en 1 ltm_en 0
-apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21204: handle_stage1_enable blm_en 1 ltm_en 1
 conn=card2-DP-1 status=disconnected enabled=disabled top_modes=
 conn=card2-DP-2 status=connected enabled=enabled top_modes=2560x1440 2560x1440 2560x1440 2560x1440 
 conn=card2-DP-3 status=disconnected enabled=disabled top_modes=
@@ -311,13 +291,11 @@ hdcp_row_rc=0
 pmu_rtc=rtc1 mem_sleep=s2idle [deep]
 rtcwake: wakeup from "freeze" using rtc1 at Thu Dec 10 20:44:52 2026
 s2idle rc=0 dt=12s success=13->14 fail=0->0
-apple-dcp 602e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:343: Trigger mode set for display wake
 PM: suspend entry (s2idle)
 rtcwake: wakeup from "mem" using rtc1 at Thu Dec 10 20:45:11 2026
 deep cycle=1/1 rc=0 dt=16s success=14->15 fail=0->0
 PM: suspend entry (s2idle)
 PM: suspend devices took 0.262 seconds
-apple-dcp 602e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:343: Trigger mode set for display wake
 PM: suspend exit
 PM: suspend entry (deep)
 PM: suspend devices took 0.281 seconds
@@ -329,3 +307,4 @@ macsmc 50c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
 selinux=Enforcing failed=0 next=empty
 new_dmesg_err_lines:
 R4_EDGE5C54_DONE
+(22 display firmware log lines left out.)
