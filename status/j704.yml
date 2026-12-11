@@ -54,19 +54,20 @@ features:
   camera:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/frame-stats.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/full-res-capture.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 1280x720 MJPEG frame captured, YAVG 40.8 / YMAX 255 (not a black frame)
+    note: apple-isp captures and previews 1280x720 NV12; 1440x1080 and 1920x1080
+      frames also captured (1440 uses a 1472-byte stride; dim room, size/stride
+      check only)
     state: working
   center-stage:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/formats.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/full-res-capture.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: ISP exposes 1280x720 and 1440x1080 capture; full-resolution and Center Stage
-      framing not tested
+    note: 1440x1080 and 1920x1080 capture tested; Center Stage framing was not tested
     state: partial
   cpu-info:
     aura: 1.0.0b19
@@ -195,11 +196,11 @@ features:
   jpeg:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode-extra.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: apple-jpeg nodes expose NV12/NV16/NV24/GREY; mjpeg_vaapi returns ENOSYS,
-      so no encode path was proven
+    note: raw V4L2 NV12 1280x720 -> JPEG works and ffmpeg decodes it; mjpeg_vaapi
+      still returns ENOSYS
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -238,12 +239,11 @@ features:
   nvme:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/fio-summary.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/nvme-read-direct.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: seq write 15.6 GiB/s, seq read 10.4 GiB/s, rand write 3.4 GiB/s; fstrim
-      fails because dm-crypt was created without allow_discards (discard_max_bytes
-      0)
+    note: NVMe root over btrfs+dm-crypt; direct 256 MiB read 4491 MiB/s (4.39 GiB/s);
+      writes, TRIM and sustained load untested; fstrim unsupported without allow_discards
     state: partial
   perf-pmu:
     aura: 1.0.0b19
@@ -263,12 +263,12 @@ features:
   prores:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
     issue: https://github.com/aurora-silicon/linux/issues/4094
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: apple-prores and apple-prores-decode nodes exist, but prores_v4l2m2m fails
-      with EINVAL for both nv12 and yuv422p10le
+    note: raw V4L2 NV16 1280x720 -> PRES works and the decoder round-trips it;
+      prores_v4l2m2m still returns EINVAL for nv12/yuv422p10le
     state: partial
   reboot:
     by: EliasJernberg
@@ -300,11 +300,11 @@ features:
   scaler:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt
+    date: '2026-12-11'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: v4l2request picks /dev/video16 (Apple scaler/CSC) as the format converter
-      during AV1 decode
+    note: raw V4L2 1280x720 -> 640x360 NV12 exact frame; also used as the AV1
+      decode format converter
     state: working
   sdcard:
     by: EliasJernberg
