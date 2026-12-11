@@ -380,18 +380,15 @@ features:
     state: working
   speakers:
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/speakerguardd/pull/368#issuecomment-7520693628
-    kernel: 669c36d9743b
-    note: 'Exact Speakerguardd #368 at 0b04c691bbda passed the native offline comparison
-      at four volume points. Two channels inverted with all magnitudes preserved and
-      two matched byte-for-byte across 74,188,800 bytes per revision. Saved Aurora,
-      active v2, Enforcing and zero new kernel errors, denials or failed units. Prior
-      protected playback receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log
-      Contributor silent greeter test for speakerguardd#382 at exact aa5ccbd58bd95ce13b98ca857bf5f7196c18befa,
-      Fedora 45 kernel a83e69cc592b: four login/logout moves took under 1 s each,
-      with graph and protection ready, thermal state carried, zero trips and zero
-      AVCs. Audible chime test pending. https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log
+    kernel: 5ad369613e0a
+    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385): speakers work at
+      the login screen, after login and after logout; quiet chime heard by the Mac''s
+      own microphones each time after a reboot (kernel 876e1144deec, CI build of the
+      same packages), signed packages checked silently on 5ad369613e0a; 0 protection
+      trips. 0.75 is released but the Fedora 45 feed still serves 0.72. Earlier playback
+      row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log'
     state: working
   stub-272:
     aura: 1.0.0b19
