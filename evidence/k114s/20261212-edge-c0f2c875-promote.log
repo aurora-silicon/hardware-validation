@@ -1,0 +1,37 @@
+K114s (M5 Pro 14) saved-default promotion of rolling EDGE c0f2c875bcdd (7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge; has linux#5643 Touch ID EBUSY fix, ORCH5 03:58 GO). 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+Stage 2 unchanged (dev-10f2289c6eb7, boot.bin afe08cec); same K114s DTB as 2e26 (99eadbbc). Kit SHA256SUMS verified.
+- dslp-trial.txt / s2idle-trial.txt: one-shot trial, fresh boot: deep 3/3 (no AOP crash), named s2idle rtc1 3/3; only benign 'panic' string matches (cmdline, drm panic planes).
+- edge-sh-run/: base/trial/saved rows; diffs = display DPMS state (base taken under night psm3) and kerr_count only.
+- reboot-row.txt: promoted default 4/4 plain reboots (verify 41 s + 39/43/46 s), pstore empty, 0 failed, Wi-Fi ping ok, SGV2 active.
+- dslp-promoted.txt: deep 2/2. final-state.txt: saved=c0f2, boot_success=1, next empty, Enforcing.
+Fallback: previous saved 2e26e152 entry kept. Touch ID rows on this kernel: TOUCHID-REGRESS 03:58 (PASS).
+
+== dslp-trial.txt
+7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge up=34s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=23s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=23s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== s2idle-trial.txt
+s2idle 1 rc=0 wall=17s
+s2idle 2 rc=0 wall=17s
+s2idle 3 rc=0 wall=17s
+3
+
+== reboot-row.txt
+reboot 1 wall=39s kernel=7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 sg=active
+reboot 2 wall=43s kernel=7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 sg=active
+reboot 3 wall=46s kernel=7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 sg=active
+
+== dslp-promoted.txt
+7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge up=53s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=23s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== final-state.txt
+7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge boot_success=1 Enforcing failed=0
+afe08ceca61e
