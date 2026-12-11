@@ -5,3 +5,9 @@ The lab reported two device losses in five mixed render and compute runs on the 
 In a later paired comparison, the candidate scheduling rule completed 14 of 14 mixed runs. The baseline lost the device in three of six runs. The issue report gives these counts as preliminary evidence and leaves exact-head repetition open.
 
 [J713 issue report](https://github.com/aurora-silicon/linux/issues/5583#issuecomment-7604372172)
+
+## Owner resolution
+
+Linux #5589 resolved the original mixed scheduling failure. The owner traced a separate older-Mesa failure to query ordering and confirmed that the installed Mesa contains the #2234 fix. On J713, the installed build passed the affected case five of five times. The owner closed #5583 after the follow-up. GPU recovery after a non-completing job remains tracked under #4180.
+
+[Closed issue and owner disposition](https://github.com/aurora-silicon/linux/issues/5583) · [Mesa query-ordering fix](https://github.com/aurora-silicon/mesa/pull/2234)
