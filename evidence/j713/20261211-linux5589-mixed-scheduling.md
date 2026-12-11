@@ -6,4 +6,6 @@ With render work running alongside 400 ms compute dispatches, the candidate comp
 
 For three 20-second runs alongside 25 ms compute dispatches, the default build completed 22,863, 23,730 and 19,526 renders. The candidate completed 9,342, 19,656 and 24,091. The contributor left the cause of the slower first candidate run open. The M3 comparison on the new timing is still due.
 
-[J713 contributor report](https://github.com/aurora-silicon/linux/pull/5589)
+In a later J713 control, the GPU was lost once on that same candidate with older Mesa and once on the saved kernel. The owner reported no loss with current Mesa. This result belongs to `1ee6bb7e0b78` and leaves the separate #5583 failure open. The replacement PR head is `2558ca35e20c`.
+
+[J713 contributor report](https://github.com/aurora-silicon/linux/pull/5589) · [Older-Mesa follow-up](https://github.com/aurora-silicon/linux/pull/5589#issuecomment-7608985457)
