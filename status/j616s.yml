@@ -204,15 +204,9 @@ features:
       1210.72 Mray/s (2218.42 Mray/s gpu), 0 GPU faults'
     state: working
   hdcp:
-    aura: dev-9616d5cd02a5
-    by: MAC-J616S
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-linux5585-hdmi-hdcp.md
-    issue: https://github.com/aurora-silicon/linux/issues/5517
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: '27.2: DP monitor 13/13, also after sleep. Linux #5585 at d4b3ceeff9b0 held
-      all five mixed Type 0 and Type 1 HDMI requests on the S90F. Type 0 recovered
-      after s2idle and deep sleep. The fix landed at 25210db21386.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-hdcp-edge-5ad36961.log
+    kernel: 5ad369613e0a
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
