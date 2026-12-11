@@ -1,0 +1,37 @@
+K114s (M5 Pro 14) DTB-only Stage 2 promotion aa7e95b890a7 (EDGE-PROMOTE candidate: aura dev-10f2289c6eb7 + U-Boot 5c0d5fe1 unchanged, board DTB 34f751db -> 99eadbbc = adds panel apple,min-brightness=<10>). ORCH5 05:24 GO. 2026-12-12, lane MAC-K114S. Own logs; NOT tainted. Stage 1 untouched.
+How: work/fleet-b18/bin/edge.sh NOKERN=1 RUNTAG=aa7e: precheck (live afe08cec == compose input), base rows, guarded aura-try one-shot (trial-guard + dead-man), trial rows (no diff vs base besides the trial marker), promote, plain-reboot verify.
+- backlight.txt (trial boot): live DT apple,min-brightness=10; apple-panel-bl max 1000: set 0 -> 10, set 1 -> 10, set max -> 1000, restored 391.
+- deep-trial.txt: deep 1/1 clean in the trial boot.
+- final-state.txt: saved kernel e38bb2bd, boot.bin = boot-ctxr.bin = aa7e95b8, rollback boot-ctxr.bin.pre-edge-20261204 = afe08cec (also boot*.pre-edge-p876e1144), boot_success=1, Enforcing, 0 failed, pstore empty, no aura-try marker, min_brightness=10.
+Used by: EDGE-PROMOTE K114s saved checklist, ORCH5.
+
+== backlight.txt
+dt_prop= val=
+/sys/class/backlight/apple-panel-bl max=1000 cur=391 actual=391
+  set0 -> brightness=10 actual=10
+  set1 -> brightness=10 actual=10
+  setmax -> brightness=1000 actual=1000
+  restored=391
+Dec 12 05:26:31 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+Dec 12 05:26:31 k114s kernel: apple-dcp 302e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+Dec 12 05:26:31 k114s kernel: apple-dcp 306e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+Dec 12 05:26:33 k114s kernel: apple-dcp 48ae00000.dcp: no loader brightness reported; backlight starts at 500 nits without a panel change
+dt_prop=/sys/firmware/devicetree/base/soc/dcp@48ae00000/panel/apple,min-brightness val=10
+
+== deep-trial.txt
+7.3.0-e38bb2bd8211-48823684589.1-aurora-edge up=259s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== final-state.txt
+kernel=7.3.0-e38bb2bd8211-48823684589.1-aurora-edge stage2=dev-10f2289c6eb7 trial=none saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-e38bb2bd8211-48823684589.1-aurora-edge boot_success=1 Enforcing failed=0 pstore=0
+aa7e95b890a7ab338  boot.bin
+aa7e95b890a7ab338  boot-ctxr.bin
+aedc5a8ba61d9f58c  boot.bin.pre-edge-20261204
+48dcedbc095e740f3  boot.bin.pre-edge-c12101417-0bb278a5
+14e04d71faa4a6481  boot.bin.pre-edge-p1300
+afe08ceca61eb45d8  boot.bin.pre-edge-p876e1144
+afe08ceca61eb45d8  boot-ctxr.bin.pre-edge-20261204
+afe08ceca61eb45d8  boot-ctxr.bin.pre-edge-p876e1144
+min_brightness=10 marker=ls: cannot access '/boot/efi/aura-try': No such file or directory
