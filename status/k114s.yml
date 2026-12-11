@@ -142,17 +142,13 @@ features:
       (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
     state: working
   deep-sleep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f6dc1e7394e6186d5bb71e42e01306f9b039eaa3/evidence/k114s/20261208-deep-sleep-edge-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Published EDGE aurora-edge-20261207-1400 (84734bd0, carries #4708 + #4970
-      + #4904): 5/5 PMU-RTC (rtc1) deep cycles PASS in one boot with 4K TV physically
-      attached on HDMI-A-1 (1x20 s + 3x20 s + 1x120 s; boot object resumes 0 -> 1
-      -> 2 -> 3 -> 4 -> 5, wake latency 2.31-2.32 s, boot_id same). HDMI-A-1 tears
-      down cleanly for sleep and reconnects after every wake (3840x2160@60, 52 modes,
-      VRR/HDR intact, ~7.7-8.2 s); Wi-Fi back (ping 3.5-74 ms), 0 oops/panic, SELinux
-      Enforcing.'
+    aura: dev-10f2289c6eb7
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-2e26e152-promote.log
+    kernel: 7.3.0-2e26e1528377-48784792130.1-aurora-edge
+    note: deep 5/5 on 2e26 (3 fresh-boot one-shot + 2 promoted), no AOP crash; saved
+      3/3
     state: working
   display:
     date: '2026-12-10'
