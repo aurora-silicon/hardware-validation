@@ -220,7 +220,8 @@ features:
       with this sink''s EDID (HF-VSDB VRR 48-120 Hz, max TMDS character rate 600 MHz,
       no FRL). The 48 Gbps modes (8K@60, 4K@240) cannot run on it. needs: an HDMI
       2.1 FRL 48 Gbps sink (4K 240 Hz or 8K 60 Hz) and an Ultra High Speed HDMI cable.
-      HDMI VRR itself can be checked on the Dell with no new hardware.'
+      A stack with Linux #5591 d02e2b482e86 enabled VRR on the Dell in KWin, with
+      30/30 lit samples and zero commit failures. The stack logged no VRR-off modesets.'
     state: partial
   hdmi-out:
     aura: 1.0.0b20-g10f2289c

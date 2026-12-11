@@ -4,7 +4,6 @@
 features:
   - {id: boot, name: "Boot to desktop (default cmdline)"}
   - {id: stub-272, name: "On the 27.2 stub (stub + system firmware upgraded)"}
-  - {id: stub-upgrade-in-place, name: "In-place stub upgrade (26.6.2 to 27.2 from Linux with 1TR Stage 1 re-enrolment and old stub removal)"}
   - {id: display, name: "Internal display + brightness", boards: [j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700]}
   - {id: refresh, name: "Panel refresh rates (ProMotion 120/60/... switching, no DCP crash)", boards: [j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804]}
   - {id: vrr, name: "Variable refresh rate on the internal ProMotion panel (adaptive sync)", boards: [j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804]}

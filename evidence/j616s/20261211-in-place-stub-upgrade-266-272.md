@@ -6,4 +6,4 @@ After verifying backups, the owner removed the former Aurora Linux stub. Two pla
 
 The cleanup was performed manually. Automated old-stub cleanup in the installer is tracked separately.
 
-[Upgrade boot report](https://github.com/aurora-silicon/aurora-installer/pull/387#issuecomment-7603384952) · [Stage 1 boot report](https://github.com/aurora-silicon/aura/pull/783#issuecomment-7603384528) · [Old-stub cleanup record](https://github.com/aurora-silicon/aurora-installer/issues/394)
+[Upgrade boot report](https://github.com/aurora-silicon/aurora-installer/pull/387#issuecomment-7603384952) · [Stage 1 boot report](https://github.com/aurora-silicon/aura/pull/783#issuecomment-7603384528) · [Old-stub cleanup record](https://github.com/aurora-silicon/aurora-installer/issues/394) · [27.2 hardware validation](https://github.com/aurora-silicon/linux/pull/5513#issuecomment-7599771537)

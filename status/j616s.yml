@@ -230,8 +230,9 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/4703
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
     note: '27.2: 4K120 and 4K144, SDR and HDR with VRR, all accepted on the S90F.
-      Linux #5591 at 6c5317d03bbb passed fullscreen VRR and returned to fixed refresh
-      on the desktop. The TV''s own HDR/VRR readout is pending. 8K60 and 4K240 remain unmeasured.'
+      Linux #5591 at d02e2b482e86 passed fullscreen VRR, fixed desktop refresh, 30
+      switches and both sleep states. The combined TV-side HDR and VRR hold is pending.
+      8K60 and 4K240 remain unmeasured.'
     state: partial
   hdmi-out:
     aura: dev-9616d5cd02a5
@@ -485,23 +486,13 @@ features:
   stub-272:
     by: NEO-272
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/linux/pull/5513#issuecomment-7599771537
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
     kernel: 7.3.0-876e1144deec
-    note: Aurora is the default and only Aurora stub since 2026-12-11. The former
-      Aurora Linux stub was removed after verifying the upgrade. Display, MSI
-      2560x1440@280, HDCP type 0/1, s2idle and deep passed on 876e1144. GPU, video,
-      camera and Wi-Fi/BT passed in the 3ab95c81 sweep.
-    state: working
-  stub-upgrade-in-place:
-    aura: dev-9616d5cd02a5
-    by: UPGRADE-FLOW
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/19a67a409477106ac3175b002067701cbcecc762/evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
-    issue: https://github.com/aurora-silicon/aurora-installer/issues/394
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: Upgraded from 26.6.2 to 27.2 from Linux and re-enrolled Stage 1
-      1.0.0b20-104-ge0deac30 in 1TR. The owner manually removed the old stub
-      and verified two successful plain reboots.
+    note: Upgraded in place from 26.6.2 to 27.2 on 2026-12-11 with Stage 1
+      1.0.0b20-104-ge0deac30. The owner removed the old Aurora Linux stub
+      and verified two plain reboots. Aurora is the default and sole Aurora stub.
+      Display, MSI 2560x1440@280, HDCP type 0/1, s2idle and deep passed on 876e1144.
+      GPU, video, camera and Wi-Fi/BT passed in the 3ab95c81 sweep.
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
