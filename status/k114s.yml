@@ -102,9 +102,9 @@ features:
     note: 'Signed aurora-camera-denoise-framing 0.1.0-14.fc44 on promoted 0bb278a539f2:
       matches [sensor:imx958-uw], publishes 5 formats + camera.framing.supported=true
       and accepts camera.framing=true once /sys/class/video4linux/video0/device/sensor
-      is populated after first open. Before first capture, camera-denoise #30 at
-      f438df35d783 selected the K114s fallback during a configuration check. Live
-      fresh-boot framing, moving-face coverage and Desk View remain open.'
+      is populated after first open. Before first capture, camera-denoise #30 at f438df35d783
+      selected the K114s fallback during a configuration check. Live fresh-boot framing,
+      moving-face coverage and Desk View remain open.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
@@ -442,17 +442,14 @@ features:
       V4L2 decode/encode baseline.'
     state: working
   reboot:
-    aura: 10f2289c
+    aura: dev-10f2289c6eb7
     by: MAC-K114S
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261211-linux5594-reboot-comparison.md
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-2e26e152-promote.log
     issue: https://github.com/aurora-silicon/linux/issues/5592
-    kernel: 7.3.0-0bb278a539f2
-    note: 'Every saved-default reboot panics at shutdown (SError) and takes ~160 s
-      until the watchdog resets it. Linux #5594 at 445142ae3f6a passed five
-      trial reboots with 19–23 s journal gaps versus 141–142 s on its exact base.
-      The saved kernel was restored.'
-    state: partial
+    kernel: 7.3.0-2e26e1528377-48784792130.1-aurora-edge
+    note: 'saved default: 3/3 plain reboots 36-43 s, no panic (0bb278a5 took 137 s)'
+    state: working
   refresh:
     aura: 20261210-main-10f2289c
     by: MAC-K114S
