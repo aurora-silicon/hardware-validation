@@ -12,3 +12,5 @@ The 07:00 one-shot slot tested Linux `eb9e415e3b1f88b404404620753ef3b8322cf94a`,
 | J616s | Skipped before staging for hands-on work | Not sampled in this slot |
 
 The J473 trial already had four root hubs before sleep, with its first port in USB device data role. Three attached USB devices remained enumerated in the observed samples. Both displays stayed connected. J473 returned to its saved kernel after the trial. A matched-role, per-port peripheral test remains pending. The table records smoke verdicts and observed USB topology. Promotion and USB acceptance are tracked by the hardware owners.
+
+Two read-only observations on J473's saved kernel `a83e69cc` with matching command lines showed different USB topology at comparable boot uptime. The earlier boot reached six USB roots with both ports in host role by 880 seconds. The restored boot still had four roots and port 0 in USB device data role at 907 seconds, with no peer retries, discoveries, root registrations or removals over the last 300 seconds of that sample. Both topologies therefore occurred on the saved kernel. The matched-role peripheral test remains open.
