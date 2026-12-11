@@ -1,0 +1,5 @@
+# Linux #3784 USB3 recovery from refused deep sleep
+
+On J714s, the contributor tested Linux #3784's earlier `1f05188f836a` in batched kernel `7.3.0-j714s-b11+` (local `e7ab6d7b65c2`). Deep sleep was refused by display firmware after both xHCI controllers had been removed. The Ethernet adapter and SSD each returned at 5 Gbit/s without replugging. There were no PHY-start wait messages, and Ethernet throughput went from 923.8 to 937.4 Mbit/s immediately after the refusal. An earlier J714s baseline had required replug on both native USB3 ports. [Contributor rows](https://github.com/aurora-silicon/linux/pull/3784)
+
+The same earlier PR head was in one-shot regression kernel `7.3.0-gxb6` (`46ccecaa1287`). J413, J616s and J700 all passed boot, Type-C and USB checks and s2idle, with zero oops or DART faults. These three boards cover regression checks on other SoCs. J714s is the T6050 USB3 recovery observation. Candidate `5bea3a21c786755261aaf292cd9dbd19e4d43af6` still awaits its exact native row. [Batched controls](https://github.com/aurora-silicon/linux/pull/3784#issuecomment-7502955753)
