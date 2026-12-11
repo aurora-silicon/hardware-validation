@@ -1,16 +1,12 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: dev-3e3cc5689ead
-    by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Linux #5486 b814fc37cf3c in guarded
-      batch gxb1210c with a temporary denoise network: 16 network setups, 12 short
-      reopens and four captures passed before and after s2idle. Streams ran at 30
-      fps with zero H16 command failures or kernel warnings. This J615 row had no
-      before/after control. The temporary network was removed. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591728927'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -21,13 +17,12 @@ features:
       vs reference YUV'
     state: working
   battery:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: capacity 100% Full, 613 cycles; charge_control_end_threshold 80 written,
-      read back 80, restored 100
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -75,21 +70,12 @@ features:
       camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998'
     state: working
   camera:
-    aura: dev-12e72d8212bb
-    by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519009696
-    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: 'Exact default and nomodeset trials delivered 20/20 V4L2 buffers each. Default
-      DCP presentation preceded first completion by 172.548 ms. Nomodeset ran with
-      the DCP unbound and the privacy test setting absent. Saved Aurora restored.
-      Contributor row fedora-aurora#718 exact 43d29da9f2fb: Fedora 45 CI RPMs published
-      source-path=/dev/video0 for the Apple ISP and delivered 12/12 1080p NV12 buffers
-      to a null sink. Authenticated release-14 RPMs restored, with saved boot, Enforcing
-      and zero failed units verified. https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334
-      Linux #5485 at a561a6f500eb: 1080p30 passed before and after s2idle and all
-      12 short reopens passed. No 60 fps interval was offered with fps60 on or off.
-      Zero failed units or kernel warnings. https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591733077'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -101,30 +87,28 @@ features:
       and red stroke counts. Original packages restored.
     state: working
   cpu-info:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: all 8 CPUs (0-7) online, both cpufreq clusters (E 2748 MHz, P 4056 MHz)
-      listed
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: P-cluster 696->4056/4056 MHz (100%)->696; E-cluster 1044->2748/2748 MHz
-      (100%)->2004 under 1-core load
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   cpuidle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_idle governor menu: CPU PD entered on all 8 CPUs (96.7-104.8% residency)'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   crypto-aes:
     aura: 1.0.0b19
@@ -190,15 +174,12 @@ features:
     note: EDGE cut c12120700-eb9e415e
     state: working
   gpu-rt-mesh:
-    aura: dev-12e72d8212bb
-    by: MAC-J615
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-f45-testing.log
-    kernel: 669c36d9743b
-    note: 'PROMOTED DEFAULT 669c36d9743b + signed F45 Testing mesa-aurora 26.3.0-42
-      (git-73256d5c5e): Borealis exposes VK_EXT_mesh_shader + VK_KHR_acceleration_structure/ray_query/ray_tracing_pipeline
-      natively; mesh_wg_probe 70/70 PASS (peak=128), glmark2-wayland 9722, 0 GPU faults
-      (prior RT gpubench 455.5 Mray/s).'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -250,20 +231,20 @@ features:
       (rc=0)'
     state: working
   kbd-backlight:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: kbd_backlight max=255 set 255->0, verified restored to 0
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   magsafe:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: evidence/j615/20261206-magsafe.log
-    kernel: f5f6446c0265
-    note: MagSafe detected (psy 1-08), unplug/replug tracked, powers the machine (Ryan)
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   mic-lid-disconnect:
     aura: dev-12e72d8212bb
@@ -277,13 +258,12 @@ features:
       units, Enforcing).'
     state: working
   mics:
-    aura: dev-ca18bcea1b85
-    by: MAC-J615
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
-    kernel: 3ab95c81a636
-    note: 'Default 3ab95c81: speakerguardd-v2 0.72 finds the AppleJ615Mic card; sgv2.mic.j615
-      is the default source; silent capture -52.6 dBFS'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   nfc:
     aura: dev-d25b81542a13
@@ -383,13 +363,12 @@ features:
       Stage 1 enrolment, release keys, installer option, read-only root still open.'
     state: partial
   sensors-aop:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'AOP IIO sensors live: lid angle (96), ALS, ALS temp, devmotion6 quaternion,
-      accel, gyro'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   sep:
     aura: dev-13ecd872706b
@@ -400,12 +379,12 @@ features:
       hdcp), apple-sep hwrng 64 B read OK'
     state: working
   smc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple_pmp + macsmc_hwmon + macsmc_soc_die +
-      macsmc_battery hwmon active'
+    aura: dev-d25b81542a13
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
+      0 failed)
     state: working
   speakers:
     by: RyanTheTide

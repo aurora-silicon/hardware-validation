@@ -1,0 +1,54 @@
+=== META ===
+DATE=2026-12-11T21:38:03Z KERNEL=7.3.0-923daa93ee74-48721539396.1-aurora-edge BOOT=16be4de9-28fb-46c0-add0-fd828c6d18c2 SELINUX=Enforcing FAILED=0
+STAGE2=dev-d25b81542a13 SHA=828a03db2769c450
+OSFW= SYSFW=27.2
+PORT2=[source] sink
+=== GPU + RT ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M3 (G15G C0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp
+VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+=== MICS (silent capture) ===
+53	sgv2.voicing.j615.monitor	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+64	sgv2.mic.j615	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+MIC_CAPTURE: samples=98304 rms_dbfs=-48.9
+=== CAMERA (v4l2 NV12 capture) ===
+	Driver name      : apple-isp
+	Card type        : FaceTime HD Camera
+	Driver name      : apple-isp
+<<<<<<<<<<
+CAM_CAPTURE: bytes=13824000 distinct_bytes=54
+=== MEDIA / CODEC NODES ===
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video14=avd video15=apple-ave video16=apple-ave-mctf video17=apple-prores video18=apple-prores-decode video19=apple-scaler 
+Dec 11 21:05:17 m3-mba kernel: apple-jpeg 299000000.jpeg: JPEG encoder, HWREV 0xf0008
+Dec 11 21:05:17 m3-mba kernel: apple-jpeg 299008000.jpeg: JPEG encoder, HWREV 0xf0008
+Dec 11 21:05:17 m3-mba kernel: apple-isp 2a4000000.isp: apple,firmware-compat 27.2.0 uses the 26.6.2 layout
+Dec 11 21:05:17 m3-mba kernel: apple-ave 315100000.video-encoder: MCTF filter at video16
+Dec 11 21:05:17 m3-mba kernel: apple-prores 321000000.video-codec: ProRes codec, id 0x30014
+Dec 11 21:05:17 m3-mba kernel: apple-scaler 31d000000.scaler: MSR hardware-version 16, id 0x10d0041, stale status 0x0
+Dec 11 21:05:18 m3-mba kernel: apple-isp 2a4000000.isp: no apple/ispane-j615.afpp (-2): no ANE endpoint, no MLVNR
+Dec 11 21:05:18 m3-mba kernel: apple-isp 2a4000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x12, setfile apple/isp_1921_01XX.dat
+Dec 11 21:05:18 m3-mba kernel: apple-isp 2a4000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+Dec 11 21:09:21 m3-mba kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+Dec 11 21:09:21 m3-mba kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+=== ANE ===
+crw-rw----+ 1 root accel 261, 0 Dec 11 21:05 /dev/accel/accel0
+Dec 11 21:05:17 m3-mba kernel: [drm] Initialized ane 3.2.0 for 310000000.ane on minor 0
+Dec 11 21:05:18 m3-mba kernel: apple-isp 2a4000000.isp: no apple/ispane-j615.afpp (-2): no ANE endpoint, no MLVNR
+=== SENSORS / KBD / SMC / BATTERY / MAGSAFE / CPU / PMU / CRYPTO / NVRAM / SEP ===
+iio:device0(aop-sensors-als) iio:device1(aop-sensors-las) iio:device2(aop-sensors-devmotion6) iio:device3(aop-sensors-als-temp) iio:device4(aop-sensors-accel) iio:device5(aop-sensors-gyro) 
+ALS=
+KBD_BL=0/255
+SMC_HWMON===> /sys/class/hwmon/hwmon0/name <== nvme  ==> /sys/class/hwmon/hwmon10/name <== tas2764  ==> /sys/class/hwmon/hwmon11/name <== tas2764  ==> /sys/class/hwmon/hwmon12/name <== tas2764  ==> /sys/class/hwmon/hwmon13/name <== tas2764  ==> /sys/class/hwmon/hwmon14/name <== tas2764  ==> /sys/class/hwmon/hwmon1/name <== macsmc_battery  ==> /sys/class/hwmon/hwmon2/name <== macsmc_ac  ==> /sys/class/hwmon/hwmon3/name <== apple_pmp  ==> /sys/class/hwmon/hwmon4/name <== macsmc_hwmon  ==> /sys/class/hwmon/hwmon5/name <== tps6598x_source_psy_1_0c  ==> /sys/class/hwmon/hwmon6/name <== tps6598x_source_psy_1_08  ==> /sys/class/hwmon/hwmon7/name <== tps6598x_source_psy_1_0a  ==> /sys/class/hwmon/hwmon8/name <== macsmc_soc_die  ==> /sys/class/hwmon/hwmon9/name <== tas2764 
+BATTERY=Full 100% 13026000uV
+AC=1 MAGSAFE_PORT1=[sink] 1
+CPUFREQ=apple-cpufreq p0=1356000 p4=
+CPUIDLE=apple_idle states=2
+CPUINFO=CPU(s):                                  8 Model name:                              Apple M3 BIOS Model name:                         Apple M3 T8122 CPU @ 4.0GHz Model name:                              Apple M3 BIOS Model name:                         Apple M3 T8122 CPU @ 4.0GHz NUMA node0 CPU(s):                       0-7 
+PERF_PMU=
+CRYPTO_AES=name         : aes;driver       : aes-lib;
+NVRAM=
+SEP= Dec 11 21:05:12 m3-mba kernel: macsmc 2ec400000.smc: RTKit: Initializing (protocol version 12);Dec 11 21:05:12 m3-mba kernel: macsmc-rtc macsmc-rtc: registered as rtc0;Dec 11 21:05:12 m3-mba kernel: macsmc-rtc macsmc-rtc: setting system clock to 2026-12-11T21:05:12 UTC (1797023112);Dec 11 21:05:14 m3-mba kernel: macsmc-reboot macsmc-reboot: Handling reboot and poweroff requests via SMC;Dec 11 21:05:14 m3-mba kernel: macsmc-gpio macsmc-gpio: First GPIO key: gP00 (0x67503030);Dec 11 21:05:14 m3-mba kernel: macsmc-hwmon macsmc-hwmon: SoC die temperature zone macsmc_soc_die: hottest of Tg0D Tg0P Tg0X Tg0b Tg0j Tg0v Te05 Te0P Tp05 Tp0L Tp0b Tp0r (12 of 12 listed keys present), passive 100000 mC, hot 110000 mC;
+=== POST HEALTH ===
+SELINUX=Enforcing FAILED=0 PORT2=[source] sink
