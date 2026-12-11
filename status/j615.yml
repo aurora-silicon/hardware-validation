@@ -457,16 +457,17 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: dev-3e3cc5689ead
-    by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-usb-host-m1pro-gadget-5c54ae5a.log
+    aura: dev-d25b81542a13
+    by: EDGE-PROMOTE
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c81f3f22-usb-qualification.md
     issue: https://github.com/aurora-silicon/linux/issues/5327
-    kernel: 7.3.0-5c54ae5ad223
-    note: 'EDGE-A 5c54ae5a: dwc3 device mode works (12-09); host mode enumerates the
-      M1 Pro NCM gadget at 480M but SET_CONFIGURATION times out (-110), gadget ep0
-      stuck (linux#5327). Needs a non-dwc3 device (USB stick) to separate host vs
-      gadget fault.'
+    kernel: c81f3f227cbe8e176ab10d1605202776e2d61ebe
+    note: Edge c81f3f227cbe had zero USB roots before and after wake through 351 s.
+      Saved 923daa93 had two before and after wake, then zero at 183 s after restore.
+      Trial rejected, causality open, downstream fixture pending. Earlier 5c54ae5a
+      device mode worked, and its host enumerated the M1 Pro gadget but SET_CONFIGURATION
+      timed out (#5327).
     state: partial
   usb-pd:
     aura: 1.0.0b19
