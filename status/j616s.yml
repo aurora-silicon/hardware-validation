@@ -56,9 +56,9 @@ features:
     state: working
   boot:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111102-8a8ef56f.log
-    kernel: 8a8ef56f2065
-    note: EDGE cut c12111102-8a8ef56f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111500-8b06c2ba.log
+    kernel: 8b06c2bae9f9
+    note: EDGE cut c12111500-8b06c2ba
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -152,9 +152,9 @@ features:
     state: working
   display:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111102-8a8ef56f.log
-    kernel: 8a8ef56f2065
-    note: EDGE cut c12111102-8a8ef56f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111500-8b06c2ba.log
+    kernel: 8b06c2bae9f9
+    note: EDGE cut c12111500-8b06c2ba
     state: working
   display-audio:
     aura: dev-9616d5cd02a5
@@ -191,9 +191,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111102-8a8ef56f.log
-    kernel: 8a8ef56f2065
-    note: EDGE cut c12111102-8a8ef56f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111500-8b06c2ba.log
+    kernel: 8b06c2bae9f9
+    note: EDGE cut c12111500-8b06c2ba
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -210,9 +210,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-linux5585-hdmi-hdcp.md
     issue: https://github.com/aurora-silicon/linux/issues/5517
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: '27.2: DP monitor 13/13, also after sleep. Linux #5585 at d4b3ceeff9b0
-      held all five mixed Type 0 and Type 1 HDMI requests on the S90F. Type 0
-      recovered after s2idle and deep sleep. The fix landed at 25210db21386.'
+    note: '27.2: DP monitor 13/13, also after sleep. Linux #5585 at d4b3ceeff9b0 held
+      all five mixed Type 0 and Type 1 HDMI requests on the S90F. Type 0 recovered
+      after s2idle and deep sleep. The fix landed at 25210db21386.'
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
@@ -233,8 +233,7 @@ features:
     note: '27.2: 4K120 and 4K144, SDR and HDR with VRR, all accepted on the S90F.
       Linux #5591 at d02e2b482e86 passed fullscreen VRR, fixed desktop refresh, 30
       switches and both sleep states. The fix landed at 9ed9f6a975e1. The combined
-      trial Game Bar confirmed 4K144 with HDR and VRR on. 8K60 and 4K240 remain
-      unmeasured.'
+      trial Game Bar confirmed 4K144 with HDR and VRR on. 8K60 and 4K240 remain unmeasured.'
     state: working
   hdmi-out:
     aura: dev-9616d5cd02a5
@@ -244,8 +243,8 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/4703
     kernel: 7.3.0-aurora-hdrcombo
     note: '27.2: 4K picture works and HDR (bt2100) is accepted. The S90F Game Bar
-      confirmed 4K144 with HDR and VRR on during the combined trial. Linux
-      reported an active HDR InfoFrame. Linux #5584 landed at c76b8a1b0934.'
+      confirmed 4K144 with HDR and VRR on during the combined trial. Linux reported
+      an active HDR InfoFrame. Linux #5584 landed at c76b8a1b0934.'
     state: working
   hdr:
     aura: dev-13ecd872706b
@@ -404,9 +403,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111102-8a8ef56f.log
-    kernel: 8a8ef56f2065
-    note: EDGE cut c12111102-8a8ef56f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111500-8b06c2ba.log
+    kernel: 8b06c2bae9f9
+    note: EDGE cut c12111500-8b06c2ba
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -491,11 +490,11 @@ features:
     date: '2026-12-11'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
     kernel: 7.3.0-876e1144deec
-    note: Upgraded in place from 26.6.2 to 27.2 on 2026-12-11 with Stage 1
-      1.0.0b20-104-ge0deac30. The owner removed the old Aurora Linux stub
-      and verified two plain reboots. Aurora is the default and sole Aurora stub.
-      Display, MSI 2560x1440@280, HDCP type 0/1, s2idle and deep passed on 876e1144.
-      GPU, video, camera and Wi-Fi/BT passed in the 3ab95c81 sweep.
+    note: Upgraded in place from 26.6.2 to 27.2 on 2026-12-11 with Stage 1 1.0.0b20-104-ge0deac30.
+      The owner removed the old Aurora Linux stub and verified two plain reboots.
+      Aurora is the default and sole Aurora stub. Display, MSI 2560x1440@280, HDCP
+      type 0/1, s2idle and deep passed on 876e1144. GPU, video, camera and Wi-Fi/BT
+      passed in the 3ab95c81 sweep.
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
@@ -609,9 +608,9 @@ features:
     state: working
   wifi:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111102-8a8ef56f.log
-    kernel: 8a8ef56f2065
-    note: EDGE cut c12111102-8a8ef56f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12111500-8b06c2ba.log
+    kernel: 8b06c2bae9f9
+    note: EDGE cut c12111500-8b06c2ba
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
