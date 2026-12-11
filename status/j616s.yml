@@ -204,9 +204,14 @@ features:
       1210.72 Mray/s (2218.42 Mray/s gpu), 0 GPU faults'
     state: working
   hdcp:
+    aura: dev-9616d5cd02a5
     date: '2026-12-11'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-hdcp-edge-5ad36961.log
-    kernel: 5ad369613e0a
+    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+    note: 'EDGE 5ad36961, 27.2: S90F on HDMI holds Type 0 and Type 1 (5/5), and after
+      display off/on, s2idle and deep sleep. USB-C DP monitor passed 13/13 earlier
+      on 12-11 with the same fix as a test module. Not yet in the Mac''s saved default
+      (876e1144).'
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
