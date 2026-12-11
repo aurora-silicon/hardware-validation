@@ -458,13 +458,13 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): s2idle rtcwake
-      PASS (wall=21s, success_delta=1, fail_delta=0, 3 connectors + dcp 5/5 + wifi
-      back, oops=0)'
+    aura: dev-10f2289c6eb7
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-s2idle-rtc1-2e26.log
+    issue: https://github.com/aurora-silicon/linux/issues/4447
+    kernel: 7.3.0-2e26e1528377-48784792130.1-aurora-edge
+    note: named s2idle via rtc1 9/9, awake rtc1 alarm 3/3, no reboot
     state: working
   scaler:
     aura: 1.0.0b19
