@@ -5,3 +5,5 @@ A guarded one-shot on J413 tested Linux `eb9e415e3b1f88b404404620753ef3b8322cf94
 Both boots passed RTC wake, all three GPU smoke runs and both Mesa smoke cases. Each inventory reported a connected display and ten video nodes.
 
 The operator restored the saved kernel and Stage 2 `966f61ce`, verified a successful normal boot with no queued one-shot and zero failed units, and released the machine. The saved return also showed zero USB host roots with device role on port 2. A matched-role USB comparison remains open.
+
+A later operator inventory on the same saved boot showed two roots with port 2 back in host role. The recovery occurred without another boot.
