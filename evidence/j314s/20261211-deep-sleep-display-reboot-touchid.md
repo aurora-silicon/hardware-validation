@@ -1,0 +1,7 @@
+# J314s deep sleep, restart and Touch ID observations
+
+The contributor ran a J314s M1 Pro with firmware 13.5, Aura 1.0.0b20, NixOS packages from `74b137b`, and Linux `c81f3f227cbe8e176ab10d1605202776e2d61ebe`. Deep sleep was selected.
+
+- **External display.** After five undocked deep sleeps, attaching a USB-C hub and display enumerated the hub's Ethernet, but the external display stayed dark through five DisplayPort validation timeouts. The same hub and display worked after a fresh boot. In one attached-display sleep attempt, the contributor had to force a restart. The logs leave the failure phase open. [Linux #5638](https://github.com/aurora-silicon/linux/issues/5638)
+- **Restart.** Both restart attempts after deep sleep left the machine powered off and required the power button. A fresh-boot restart on the same kernel worked. A restart on older `844781f1b56b588d20a67a4f3616ca034ab7e411` with s2idle also worked. The final restart-handler log was unavailable. [Linux #5639](https://github.com/aurora-silicon/linux/issues/5639)
+- **Touch ID.** The contributor observed four device-open busy errors across four deep wakes. After the first wake the sensor stayed unavailable until fprintd was restarted. Restarting the service restored lock-screen authentication on the subsequent wakes. The older `844781f1b56b588d20a67a4f3616ca034ab7e411` control had seven s2idle wakes without the busy error. The newer kernel's s2idle behavior was unmeasured in this report. [Linux #5640](https://github.com/aurora-silicon/linux/issues/5640)

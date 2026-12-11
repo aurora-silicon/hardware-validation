@@ -1,5 +1,15 @@
 # Status for j314s. Edit with tools/hv set; history: git log -p status/j314s.yml
 features:
+  deep-sleep:
+    aura: 1.0.0b20
+    by: Procee
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/linux/issues/5638
+    issue: https://github.com/aurora-silicon/linux/issues/5638
+    kernel: c81f3f227cbe8e176ab10d1605202776e2d61ebe
+    note: Undocked firmware wakes worked. External display hotplug failed after five
+      wakes. One sleep with the external display attached required a forced restart.
+    state: partial
   ext-display:
     by: Ante042
     date: '2026-12-07'
@@ -8,6 +18,16 @@ features:
     note: Author test of USB-C DisplayPort disconnect. Three disconnects had zero
       kernel warnings and a stable typec_displayport reference count. Concurrent bind
       and alternate-mode activation and post-s2idle display are outside this row.
+    state: partial
+  reboot:
+    aura: 1.0.0b20
+    by: Procee
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/linux/issues/5639
+    issue: https://github.com/aurora-silicon/linux/issues/5639
+    kernel: c81f3f227cbe8e176ab10d1605202776e2d61ebe
+    note: Both attempts after deep wake powered off and needed the power button. A
+      fresh-boot restart on the same kernel worked.
     state: partial
   s2idle:
     by: Ante042
@@ -22,3 +42,13 @@ features:
       caller. Receipts: https://github.com/aurora-silicon/linux/pull/4528#issuecomment-7460258820
       and https://github.com/aurora-silicon/linux/pull/4529#issuecomment-7460259541'
     state: working
+  touchid-internal:
+    aura: 1.0.0b20
+    by: Procee
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/linux/issues/5640
+    issue: https://github.com/aurora-silicon/linux/issues/5640
+    kernel: c81f3f227cbe8e176ab10d1605202776e2d61ebe
+    note: The reporter observed four busy device opens in four deep wakes. Restarting
+      fprintd restored lock-screen authentication.
+    state: partial
