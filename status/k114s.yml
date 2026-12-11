@@ -56,10 +56,12 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12101417-0bb278a5.log
-    kernel: 0bb278a539f2
-    note: EDGE cut c12101417-0bb278a5
+    aura: dev-10f2289c6eb7
+    by: MAC-K114S
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-2e26e152-promote.log
+    kernel: 7.3.0-2e26e1528377-48784792130.1-aurora-edge
+    note: EDGE 2e26e152 saved default, 0 failed, Enforcing, both displays, Wi-Fi
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
