@@ -21,3 +21,11 @@ The owner checked the build ID of the display module compiled from Edge `84c0668
 Both arms retained `/dev/cec0` addresses and received TV replies in all three wake checks. A CEC check one second after deep wake received no reply on either build. The TV replied in the later sample at about 13 seconds, and s2idle replies were immediate. The owner reported no suspend failures and verified the saved boot afterward.
 
 [Candidate hardware comparison](https://github.com/aurora-silicon/linux/pull/5616#issuecomment-7612288186)
+
+## Peer fixture checks
+
+J473 booted the change and returned to its saved kernel. The owner recorded the absence of `cec-ctl`, so the trial supplies boot coverage. On stock J516s, the Apple DCP adapter exposed physical address `1.0.0.0`. Its Dell S2725QC returned zero replies in three polls to the TV address. The owner cleared the temporary logical address afterward.
+
+The requested exact K114s HDMI deep-sleep check remains open. It needs a sink that replies to a CEC query on the baseline.
+
+[J473 boot receipt](https://github.com/aurora-silicon/linux/pull/5616#issuecomment-7613148939) · [J516s stock sink check](https://github.com/aurora-silicon/linux/pull/5616#issuecomment-7613154951)
