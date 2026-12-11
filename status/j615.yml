@@ -59,10 +59,10 @@ features:
       script, not hardware)'
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -143,10 +143,10 @@ features:
     kernel: 7.3.0-876e1144deec
     state: working
   display:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -182,10 +182,10 @@ features:
       attached'
     state: partial
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   gpu-rt-mesh:
     aura: dev-12e72d8212bb
@@ -356,10 +356,10 @@ features:
     note: 'Default 3ab95c81: clean reboots, 17.8 s to fully booted, 0 failed units'
     state: working
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -514,10 +514,10 @@ features:
     note: Magic packet woke it from deep sleep 2 of 2
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

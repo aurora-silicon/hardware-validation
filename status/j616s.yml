@@ -55,10 +55,10 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -151,10 +151,10 @@ features:
       GPU and Wi-Fi back. The old reset with HDCP on is fixed (linux#5526).'
     state: working
   display:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   display-audio:
     aura: dev-9616d5cd02a5
@@ -190,10 +190,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -401,10 +401,10 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -606,10 +606,10 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -52,10 +52,10 @@ features:
     kernel: 078b889fe0b2
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -157,10 +157,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -349,10 +349,10 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   scaler:
     aura: 1.0.0b19
@@ -512,8 +512,8 @@ features:
       1->3, fail=0'
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working

@@ -53,10 +53,10 @@ features:
       The saved kernel was restored and checked clean. https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -134,10 +134,10 @@ features:
       no reset (after 400/400 on 5c54ae5a, linux#5215 closed)'
     state: working
   display:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -166,10 +166,10 @@ features:
       an eyes-on HDR row.'
     state: partial
   gpu:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -329,10 +329,10 @@ features:
       Apple SoC Watchdog present
     state: working
   s2idle:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -484,8 +484,8 @@ features:
       RTC control clean; no reset'
     state: working
   wifi:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12112302-38bfb6b2.log
-    kernel: 38bfb6b2bd37
-    note: EDGE cut c12112302-38bfb6b2
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12120301-2e26e152.log
+    kernel: 2e26e1528377
+    note: EDGE cut c12120301-2e26e152
     state: working
