@@ -331,14 +331,13 @@ features:
       0 errors
     state: working
   stub-272:
-    by: DjDeveloperr
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-stub-fw-kbd-notch-refresh.md
+    by: NEO-FWUPD-TRACE
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261211-native-macos-2721-update.md
     issue: https://github.com/aurora-silicon/apfs/pull/90
-    note: 'Stub + system fw 26.6.2 (live FDT 12-10). Owner decision 12-09: Neo stays
-      on the 26.6.2 stub; system fw goes to 27.2 later by a native macOS Software
-      Update (Macintosh HD boot object back to stock first), then the 27.2 stub. No
-      DFU revive.'
+    note: Macintosh HD and recoveryOS booted macOS 27.2.1 (26B131) after Software
+      Update. Startup Disk still reports 26.6.2 for the Aurora volumes. Linux-side
+      system firmware readback and a 27.2-series Aurora stub boot are pending.
     state: partial
   touchid-internal:
     aura: 1.0.0b19
