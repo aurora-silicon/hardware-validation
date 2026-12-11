@@ -18,4 +18,6 @@ Fedora 45 Mutter at `e3de7b515d6b535698b3a0793efacef595d87b2d` held 144 Hz on id
 
 The Fedora 44 packages built successfully. Native Fedora 44 acceptance and the S90F viewer check remain open.
 
+Fedora #722 landed as signed squash `02651daa20faefa35dcdbc8d30d7602d3a633afa`. Its full file tree matches the tested revision. [Fedora landing](https://github.com/aurora-silicon/fedora-aurora/commit/02651daa20faefa35dcdbc8d30d7602d3a633afa)
+
 [Exact Fedora 45 result](https://github.com/aurora-silicon/fedora-aurora/pull/722) · [Tested Fedora 45 RPM archive](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48712753678/artifacts/16488085209)
