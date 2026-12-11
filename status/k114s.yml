@@ -439,12 +439,12 @@ features:
       V4L2 decode/encode baseline.'
     state: working
   reboot:
-    aura: dev-10f2289c6eb7
+    aura: aa7e95b8-dev-10f2289c6eb7
     by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-e38bb2bd-promote.log
-    kernel: 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge
-    note: 4/4 plain reboots 37-43 s, pstore empty
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-565bb660-promote.log
+    kernel: 7.3.0-565bb6607ea1-48853939143.1-aurora-edge
+    note: 4/4 plain reboots 36-42 s, pstore empty
     state: working
   refresh:
     aura: 20261210-main-10f2289c
