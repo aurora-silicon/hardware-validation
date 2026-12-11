@@ -53,10 +53,9 @@ features:
     state: working
   boot:
     date: '2026-12-11'
-    aura: dev-ca18bcea1b85
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-876e1144-rollback.md
-    kernel: a83e69cc592b
-    note: Verified saved fallback after the 876e1144 promotion was withdrawn.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12111102-8a8ef56f.log
+    kernel: 8a8ef56f2065
+    note: EDGE cut c12111102-8a8ef56f
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -159,9 +158,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-p2000-876e1144.log
-    kernel: 876e1144deec
-    note: Historical 876e1144 candidate measurement taken before the saved fallback was restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12111102-8a8ef56f.log
+    kernel: 8a8ef56f2065
+    note: EDGE cut c12111102-8a8ef56f
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -351,9 +350,9 @@ features:
     state: untested
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-p2000-876e1144.log
-    kernel: 876e1144deec
-    note: Historical 876e1144 candidate measurement taken before the saved fallback was restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12111102-8a8ef56f.log
+    kernel: 8a8ef56f2065
+    note: EDGE cut c12111102-8a8ef56f
     state: working
   scaler:
     aura: 1.0.0b19
@@ -454,8 +453,8 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-078b889f.log
     kernel: 078b889fe0b2
-    note: The December 11 candidate and restored fallback saw zero USB roots. A known-good fixture check remains open.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-876e1144-rollback.md
+    note: The December 11 candidate and restored fallback saw zero USB roots. A known-good
+      fixture check remains open. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-876e1144-rollback.md
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -514,7 +513,7 @@ features:
     state: working
   wifi:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-p2000-876e1144.log
-    kernel: 876e1144deec
-    note: Historical 876e1144 candidate measurement taken before the saved fallback was restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12111102-8a8ef56f.log
+    kernel: 8a8ef56f2065
+    note: EDGE cut c12111102-8a8ef56f
     state: working
