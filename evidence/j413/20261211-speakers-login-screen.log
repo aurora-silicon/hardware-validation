@@ -1,0 +1,81 @@
+# J413 speakers at the login screen, 2026-12-11 (speakerguardd#382, #385; fedora-aurora#720)
+## audible: CI RPMs of fedora-aurora#720, kernel 876e1144deec, after a reboot, quiet chime, own microphones
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc45.noarch
+aurora-audio-4.1-26.fc45.noarch
+pipewire-1.6.11-1.fc45.aurora5.aarch64
+up 0 minute
+=== greeter-after-boot 11:54:26 seat0=gdm-greeter greeter  host=60578
+before: Volume: 0.40; default: node.name = "sgv2.voicing.j413"
+now: Volume: 0.30
+t1: state: RUNNING  links=1 carrier=1 mono_ns=17858279635 pid=2138 start=1025 wiring=291295bd06c656d0 amps=1 play=1 
+t2: state: RUNNING  links=1 carrier=1 mono_ns=18308399188 pid=2138 start=1025 wiring=291295bd06c656d0 amps=1 play=1 
+t3: state: RUNNING  links=1 carrier=1 mono_ns=18808387576 pid=2138 start=1025 wiring=291295bd06c656d0 amps=1 play=1 
+pw-play rc=0
+mic 880 Hz dBFS: quiet -103 peak -67
+mic 1318 Hz dBFS: quiet -109 peak -57
+after: Volume: 0.40 supervisor=active trips=0
+Dec 11 11:54:28.905551 speakerguardd[2070]: protection granted
+Dec 11 11:54:28 kernel: snd-soc-macaudio sound: Speaker protection granted
+=== login 11:54:58 seat0=user user  host=1000
+before: Volume: 0.30; default: node.name = "sgv2.voicing.j413"
+now: Volume: 0.30
+t1: state: RUNNING  links=1 carrier=1 mono_ns=49716665253 pid=4659 start=2938 wiring=291295bd06c656d0 amps=1 play=1 
+t2: state: RUNNING  links=1 carrier=1 mono_ns=50166851143 pid=4659 start=2938 wiring=291295bd06c656d0 amps=1 play=1 
+t3: state: RUNNING  links=1 carrier=1 mono_ns=50666803927 pid=4659 start=2938 wiring=291295bd06c656d0 amps=1 play=1 
+pw-play rc=0
+mic 880 Hz dBFS: quiet -104 peak -66
+mic 1318 Hz dBFS: quiet -110 peak -55
+after: Volume: 0.30 supervisor=active trips=0
+Dec 11 11:55:00.777020 speakerguardd[4270]: protection granted
+Dec 11 11:55:00 kernel: snd-soc-macaudio sound: Speaker protection granted
+=== greeter-after-logout 11:55:23 seat0=gdm-greeter greeter  host=60579
+before: Volume: 0.40; default: node.name = "sgv2.voicing.j413"
+now: Volume: 0.30
+t1: state: RUNNING  links=1 carrier=1 mono_ns=74526429283 pid=6292 start=5487 wiring=291295bd06c656d0 amps=1 play=1 
+t2: state: RUNNING  links=1 carrier=1 mono_ns=74976609923 pid=6292 start=5487 wiring=291295bd06c656d0 amps=1 play=1 
+t3: state: RUNNING  links=1 carrier=1 mono_ns=75476620873 pid=6292 start=5487 wiring=291295bd06c656d0 amps=1 play=1 
+pw-play rc=0
+mic 880 Hz dBFS: quiet -106 peak -69
+mic 1318 Hz dBFS: quiet -110 peak -55
+after: Volume: 0.40 supervisor=active trips=0
+Dec 11 11:55:25.630809 speakerguardd[6214]: protection granted
+Dec 11 11:55:25 kernel: snd-soc-macaudio sound: Speaker protection granted (1 speaker starts refused befor
+avc 1
+Enforcing
+
+## silent: the signed packages, kernel 5ad369613e0a
+7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+/var/tmp/sgv2g/rpm/aurora-audio-4.1-26.fc45.noarch.rpm: digests signatures OK
+/var/tmp/sgv2g/rpm/aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc45.noarch.rpm: digests signatures OK
+/var/tmp/sgv2g/rpm/speakerguardd-v2-1.0.0.alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64.rpm: digests signatures OK
+/var/tmp/sgv2g/rpm/speakerguardd-v2-selinux-1.0.0.alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.noarch.rpm: digests signatures OK
+v2=1: j413 (spp3) is gated for v2, the kernel serves both interfaces on AppleJ413 and the upgrade switched this Mac to v2: speakerguardd v2 protects the speakers
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.noarch
+aurora-speaker-upgrade-0.1-0.41.20261211gitb9a33b4ca07f.fc45.noarch
+aurora-audio-4.1-26.fc45.noarch
+--- greeter 17:51:31.847
+Id=c1 Name=gdm-greeter Class=greeter 
+SGV2_USER=gdm-greeter SGV2_UID=60578 SGV2_ARGS="--card AppleJ413 --pcm 1 --uid 60578 --params /var/lib/speakerguardd/params.bin" 
+result=pass user=gdm-greeter digest=d552dce4387a47601f696509b906824f97670fa67695d1fc432a348ba01af66b changed_us=262460476 voicing_pre=true 
+ │  *   46. sgv2.voicing.j413                                            [Audio/Sink]
+Volume: 0.40
+links=1 carrier=1 mono_ns=265660713528 pid=7227 start=26304 wiring=291295bd06c656d0 amps=0 play=0
+--- login 17:51:57.036
+Id=43 Name=user Class=user 
+SGV2_USER=user SGV2_UID=1000 SGV2_ARGS="--card AppleJ413 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin" 
+result=pass user=user digest=d552dce4387a47601f696509b906824f97670fa67695d1fc432a348ba01af66b changed_us=291466985 voicing_pre=true 
+ │  *   49. sgv2.voicing.j413                                            [Audio/Sink]
+Volume: 0.30
+links=1 carrier=1 mono_ns=294712459946 pid=8881 start=29224 wiring=291295bd06c656d0 amps=0 play=0
+--- logout 17:52:15.149
+Id=c2 Name=gdm-greeter Class=greeter 
+SGV2_USER=gdm-greeter SGV2_UID=60579 SGV2_ARGS="--card AppleJ413 --pcm 1 --uid 60579 --params /var/lib/speakerguardd/params.bin" 
+result=pass user=gdm-greeter digest=d552dce4387a47601f696509b906824f97670fa67695d1fc432a348ba01af66b changed_us=310548755 voicing_pre=true 
+ │  *   46. sgv2.voicing.j413                                            [Audio/Sink]
+Volume: 0.40
+links=1 carrier=1 mono_ns=313431214327 pid=10747 start=31107 wiring=291295bd06c656d0 amps=0 play=0
+trips 0
+Enforcing
