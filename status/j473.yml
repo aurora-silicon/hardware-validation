@@ -145,17 +145,15 @@ features:
     note: EDGE cut c12111500-8b06c2ba
     state: working
   hdcp:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
+    by: MAC-J616S
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-linux5585-usbc-hdcp.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitters ch5/ch7,
-      eps 0x27/0x2b started, Content Protection property exposed on HDMI-A-1 + DP-1..2;
-      HDMI-A-1 transitions to Desired on Type 0/DPMS/Type 1 (non-HDCP-2.2 Acer sink
-      returns -125; needs HDCP 2.2 sink for Enabled). Separate linux#5526 module trial
-      at 2cf25a9793e1: HDMI picture, GNOME and two s2idle cycles passed with no warnings.
-      HDCP stayed Desired in both the trial and control on that HDMI sink. https://github.com/aurora-silicon/linux/pull/5526'
+    kernel: 3ab95c81
+    note: 'Combined #5585/#5526 display module on Edge: MSI USB-C DP-2 reached Enabled
+      on 5/5 requests versus 1/5 on saved a83e69cc, and after both s2idle cycles on
+      each arm. Acer HDMI stayed Desired (-125) on both. The USB-C receiver is a
+      direct sink. Saved kernel and both displays were verified after the trial.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
