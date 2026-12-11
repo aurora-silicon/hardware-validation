@@ -496,7 +496,7 @@ features:
     aura: dev-9616d5cd02a5
     by: UPGRADE-FLOW
     date: '2026-12-11'
-    evidence: evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/19a67a409477106ac3175b002067701cbcecc762/evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
     issue: https://github.com/aurora-silicon/aurora-installer/issues/394
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
     note: Upgraded from 26.6.2 to 27.2 from Linux and re-enrolled Stage 1
