@@ -41,3 +41,28 @@ sparse pixel comparison has yet to be identified in the receipt.
 
 [Exact replacement hardware report](https://github.com/aurora-silicon/mesa/pull/2428#issuecomment-7616744991) ·
 [Exact replacement review](https://github.com/aurora-silicon/mesa/pull/2428#pullrequestreview-6296551627)
+
+## Focused dense and sparse J873g comparison
+
+On exact `fb317ab005b56e3f6852c0044100df9e63e66daf`, the contributor
+identified passing CTS cases that exercised dense reordered loads
+in three-target 4x MSAA and fast-linked dynamic rendering at 2x and
+4x. The reported epilog loads per sample were 0x10, 0x0 and 0x8, with
+stores in descending offset order.
+
+A live four-attachment RGBA16F probe with an unwritten target produced
+the expected readback at both 2x and 4x MSAA. Its epilog retained
+ascending loads and descending stores.
+
+| Target | Observed pixel |
+| --- | --- |
+| RT0 | (0.600, 0.100, 0.100, 0.500) |
+| RT1 | (0.200, 0.700, 0.200, 0.500) |
+| RT2, unwritten | (0.600, 0.600, 0.600, 1.000) |
+| RT3 | (0.400, 0.400, 0.900, 0.500) |
+
+The contributor reported zero GPU faults. A separate mixed-format
+sparse case with reordered loads was refused cleanly with
+`VK_ERROR_FEATURE_NOT_PRESENT`.
+
+[Focused replacement-head report](https://github.com/aurora-silicon/mesa/pull/2428#issuecomment-7616992752)
