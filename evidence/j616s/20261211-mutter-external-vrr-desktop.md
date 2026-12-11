@@ -11,3 +11,11 @@ The busy desktop fell to 115–130 Hz in this trial. One PQ idle sample also rec
 At 15:21 AEDT HDMI-HDR-TRACE reported 143.8 Hz under desktop load, on the selected refresh grid. The idle repeat settled at about 108 Hz when the frame clock skipped a cycle. At 15:22 AEDT the owner removed the overlay and released J616s without rebooting. Desktop pacing remains partial. The next Fedora 44 and 45 packages at `e3de7b515d6b` need a native repeat of the idle, busy and fullscreen measurements.
 
 [Second trial and follow-up](https://github.com/aurora-silicon/linux/issues/5310#issuecomment-7604889369) · [Next package build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48712753678)
+
+## Fedora #722 on J616s
+
+Fedora 45 Mutter at `e3de7b515d6b535698b3a0793efacef595d87b2d` held 144 Hz on idle and busy desktops in the 144 Hz mode and 120 Hz in the 120 Hz mode. Fullscreen 50 fps video displayed at 50 Hz. VRR stayed enabled with zero mode sets across ten fullscreen opens and closes in SDR and HDR. Explicit user setting changes each used one mode set. Blanking and s2idle recovered, and the idle repetition cost about 3.5% of one core. The owner verified the saved kernel after removing the trial at 16:05 AEDT.
+
+The Fedora 44 packages built successfully. Native Fedora 44 acceptance and the S90F viewer check remain open.
+
+[Exact Fedora 45 result](https://github.com/aurora-silicon/fedora-aurora/pull/722) · [Tested Fedora 45 RPM archive](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48712753678/artifacts/16488085209)
