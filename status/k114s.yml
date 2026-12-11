@@ -443,10 +443,9 @@ features:
     aura: dev-10f2289c6eb7
     by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-2e26e152-promote.log
-    issue: https://github.com/aurora-silicon/linux/issues/5592
-    kernel: 7.3.0-2e26e1528377-48784792130.1-aurora-edge
-    note: 'saved default: 3/3 plain reboots 36-43 s, no panic (0bb278a5 took 137 s)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-c0f2c875-promote.log
+    kernel: 7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge
+    note: 4/4 plain reboots 39-46 s, pstore empty
     state: working
   refresh:
     aura: 20261210-main-10f2289c
