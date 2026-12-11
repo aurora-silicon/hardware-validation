@@ -7,3 +7,9 @@ The operator invalidated this broad comparison after finding test-harness failur
 All 20 named cases passed when the operator reran them individually three times on each arm. The operator is preparing a full comparison with stderr captured. The narrower J700 comparison is a separate run.
 
 [J516s operator report and correction](https://github.com/aurora-silicon/mesa/pull/2379#issuecomment-7602706136)
+
+## Second comparison
+
+On the same source pair and kernel, deqp-vk aborted 10 synchronization chunks on the baseline and 11 on the candidate. The harness discarded the rest of each aborted chunk, leaving 46,628 missing case records on the baseline and 40,598 on the candidate. The operator invalidated the comparison because the two arms ran different cases. Both arms reported zero new GPU fault or recovery lines. The follow-up will record each crashing case and continue the remaining cases in its chunk.
+
+[J516s second comparison and correction](https://github.com/aurora-silicon/mesa/pull/2379#issuecomment-7604808224)
