@@ -1,0 +1,45 @@
+K114s (M5 Pro 14) saved-default promotion of rolling EDGE e38bb2bd8211 (7.3.0-e38bb2bd8211-48823684589.1-aurora-edge; c0f2c875 + T6050 ANE 27.3 pin 6d8c3e52 + G18 depth fix). 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+Stage 2 unchanged (dev-10f2289c6eb7, afe08cec); same K114s DTB (99eadbbc); kit SHA256SUMS verified. OS firmware 27.2, so the new 27.3 ANE entry is inert here.
+- ane-e38b.txt vs ../20261212-k114s-edge-c0f2/ane-c0f2.txt: identical ANE probe, /dev/accel/accel0 present (no job submitted).
+- dslp-trial.txt / s2idle-trial.txt: one-shot: deep 3/3 (no AOP crash), named s2idle rtc1 3/3, 0 real oops.
+- edge-sh-run/: base/trial/saved rows (no diffs apart from display DPMS state + kerr count).
+- reboot-row.txt: promoted 4/4 reboots (verify 41 s + 37/43/43 s), pstore empty, 0 failed, Wi-Fi ok, accel0, SGV2 active. final-state.txt: saved e38b, boot_success=1, Enforcing.
+Fallback: previous saved c0f2c875 entry kept.
+
+== ane-e38b.txt
+Dec 12 05:06:26 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+Dec 12 05:06:26 k114s kernel: ane_t6021 508000000.neural-processor: ANE probe: raw-boot evidence and cold child power verified; no writes
+Dec 12 05:06:26 k114s kernel: [drm] Initialized ane 3.2.0 for 508000000.neural-processor on minor 0
+Dec 12 05:06:26 k114s kernel: ane_t6021 508000000.neural-processor: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+Dec 12 05:06:26 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: accel node ready; firmware starts on the first request
+Dec 12 05:06:26 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0xffff 0xffff 0xffff, PMGR 0x3ff
+accel0
+
+== dslp-trial.txt
+7.3.0-e38bb2bd8211-48823684589.1-aurora-edge up=33s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== s2idle-trial.txt
+s2idle 1 rc=0 wall=16s
+s2idle 2 rc=0 wall=16s
+s2idle 3 rc=0 wall=16s
+real_oops=0
+
+== reboot-row.txt
+reboot 1 wall=37s kernel=7.3.0-e38bb2bd8211-48823684589.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+reboot 2 wall=43s kernel=7.3.0-e38bb2bd8211-48823684589.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+reboot 3 wall=43s kernel=7.3.0-e38bb2bd8211-48823684589.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+
+== final-state.txt
+7.3.0-e38bb2bd8211-48823684589.1-aurora-edge saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-e38bb2bd8211-48823684589.1-aurora-edge boot_success=1 Enforcing failed=0
+afe08ceca61e
+3ca9bd2d2059400eafa5b6fc16d4ea4f-7.3.0-41.fc44.aurora.aarch64.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-2e26e1528377-48784792130.1-aurora-edge.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-e38bb2bd8211-48823684589.1-aurora-edge.conf
+zz-k114sstack8.conf
+zz-k114sstack9.conf
