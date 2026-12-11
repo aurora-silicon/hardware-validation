@@ -1,0 +1,38 @@
+K114s (M5 Pro 14) saved-default promotion of rolling EDGE 565bb6607ea1 (7.3.0-565bb6607ea1-48853939143.1-aurora-edge; e38bb2bd + DCP deep-sleep fixes e227a10d 'don't wait on DCP firmware a deep sleep stopped' + 7476c15f 'read the DCP run bit only from a powered CPU block' + soc/apple sleep list changes). 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+Kit kits/kernel/20261212-edge-565bb660 assembled from the aurora-edge release (SHA256SUMS ok); K114s DTB unchanged (99eadbbc); Stage 2 aa7e95b8 unchanged.
+- dslp-trial.txt / s2idle-trial.txt: one-shot: deep 3/3 (no AOP crash), named s2idle rtc1 3/3, both displays enabled after every wake, 0 oops. New DCP log per deep wake per DCP: "V27 wake: DCP stopped and restarted (CPU status 0x68 at RUN)" (informational, from the fix).
+- edge-sh-run/: rows; verify boot showed usb_hosts 2 -> 4 (more enumerated), nothing lost.
+- reboot-row.txt: promoted 4/4 reboots (verify 41 s + 36/42/42 s), pstore empty, 0 failed, Wi-Fi ok, accel0, SGV2 active. final-state.txt.
+Fallback: previous saved e38bb2bd + c0f2c875 entries kept.
+
+== dslp-trial.txt
+7.3.0-565bb6607ea1-48853939143.1-aurora-edge up=30s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=21s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+failed units: 0
+SLPDONE
+
+== s2idle-trial.txt
+s2idle 1 rc=0 wall=16s conn=card1-DP-2=enabled card1-eDP-1=enabled 
+s2idle 2 rc=0 wall=16s conn=card1-DP-2=enabled card1-eDP-1=enabled 
+s2idle 3 rc=0 wall=16s conn=card1-DP-2=enabled card1-eDP-1=enabled 
+real_oops=0
+dcp_err_boot=18
+      3 apple-dcp 48ae00000.dcp: V27 wake: DCP stopped and restarted (CPU status 0x68 at RUN)
+      3 apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open
+      3 apple-dcp 392e00000.dcp: V27 wake: DCP stopped and restarted (CPU status 0x68 at RUN)
+      3 apple-dcp 392e00000.dcp: ext 1: stopped and restarted between the wake's stages: 0
+      3 apple-dcp 306e00000.dcp: V27 wake: DCP stopped and restarted (CPU status 0x68 at RUN)
+      3 apple-dcp 306e00000.dcp: ext 3: stopped and restarted between the wake's stages: 0
+      3 apple-dcp 302e00000.dcp: V27 wake: DCP stopped and restarted (CPU status 0x68 at RUN)
+      3 apple-dcp 302e00000.dcp: ext 2: stopped and restarted between the wake's stages: 0
+
+== reboot-row.txt
+reboot 1 wall=36s kernel=7.3.0-565bb6607ea1-48853939143.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+reboot 2 wall=42s kernel=7.3.0-565bb6607ea1-48853939143.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+reboot 3 wall=42s kernel=7.3.0-565bb6607ea1-48853939143.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active
+
+== final-state.txt
+7.3.0-565bb6607ea1-48853939143.1-aurora-edge saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-565bb6607ea1-48853939143.1-aurora-edge boot_success=1 Enforcing failed=0 usb_hosts=2
+aa7e95b890a7
