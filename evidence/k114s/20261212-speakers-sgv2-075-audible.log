@@ -1,0 +1,76 @@
+6a44905e-5977-4e0c-9848-7961502e0f6a
+7.3.0-565bb6607ea1-48853939143.1-aurora-edge
+Enforcing
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc44.aarch64
+aurora-audio-4.1-26.fc44.noarch
+pipewire-1.6.11-1.fc44.aurora5.aarch64
+seat0=gdm-greeter 2111 host=60578
+default sink: "alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink"
+before: Volume: 0.40
+speaker sink id=45
+speaker vol now: Volume: 0.30
+mic target: 
+mic baseline: frames=142336 rms_dbfs=-74.8
+=== play 1 10:13:49
+t1: links=1 carrier=1 mono_ns=344676870616 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t2: links=1 carrier=1 mono_ns=345226811057 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+pw-play rc=0
+t3: links=1 carrier=1 mono_ns=345745591983 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t4: links=1 carrier=1 mono_ns=346245658206 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t5: links=1 carrier=1 mono_ns=346795573046 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+pw-play rc=0
+t6: links=1 carrier=1 mono_ns=347308534005 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+mic play1: frames=143360 rms_dbfs=-73.8
+=== play 2 10:13:53
+t1: links=1 carrier=1 mono_ns=348922062039 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t2: links=1 carrier=1 mono_ns=349471900903 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+pw-play rc=0
+t3: links=1 carrier=1 mono_ns=349982212507 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t4: links=1 carrier=1 mono_ns=350532544757 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+t5: links=1 carrier=1 mono_ns=351032554488 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+pw-play rc=0
+t6: links=1 carrier=1 mono_ns=351564382760 pid=2390 start=1600 wiring=cbba18ec53f0a442 amps=1 play=1
+state: RUNNING
+mic play2: frames=143360 rms_dbfs=-73.2
+restored speaker vol: Volume: 0.40
+supervisor=inactive
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+Dec 12 10:13:49 k114s speakerguardd[2282]: engine sense binding: none
+Dec 12 10:13:49 k114s speakerguardd-session[2390]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+Dec 12 10:13:49 k114s speakerguardd[2282]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 12 10:13:49 k114s speakerguardd[2282]: protection granted
+Dec 12 10:13:49 k114s kernel: snd-soc-macaudio sound: Speaker protection granted
+Dec 12 10:13:49 k114s speakerguardd-session[2390]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+Dec 12 10:13:49 k114s speakerguardd[2282]: engine sense binding: refused by the unit's LSID companion
+Dec 12 10:13:49 k114s speakerguardd[2282]: wake: the first 1512 frames (31.5 ms) held until the amps played; 0 frames over capacity since start
+trips=0
+failed_units=0 avc=0
+--- run 4: amp I/V sense RMS (sgv2.sense.k114)
+rms target: sgv2.sense.k114 (amp I/V sense, not a microphone)
+mic baseline: frames=0 rms_dbfs=-270.3
+pw-play rc=0
+pw-play rc=0
+mic play1: frames=3584 rms_dbfs=-56.0
+pw-play rc=0
+pw-play rc=0
+mic play2: frames=1024 rms_dbfs=-51.0
+Dec 12 10:14:14 k114s speakerguardd-session[2390]: speakerguardd-session: granted=1 links=0 carrier=1 play=1 report=ok
+Dec 12 10:14:14 k114s speakerguardd-session[2390]: speakerguardd-session: granted=0 links=0 carrier=1 play=1 report=ok
+Dec 12 10:14:14 k114s speakerguardd-session[2390]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+Dec 12 10:14:14 k114s speakerguardd[2282]: protection granted
+Dec 12 10:14:14 k114s kernel: snd-soc-macaudio sound: Speaker protection granted
+Dec 12 10:14:14 k114s speakerguardd-session[2390]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+trips=0
+failed_units=0 avc=0
