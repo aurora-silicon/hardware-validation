@@ -16,3 +16,16 @@ GPU faults or kernel errors. Nine focused tests passed, including the
 new mixed-format and eight-target background and fragment epilog cases.
 
 [Author hardware and unit-test report](https://github.com/aurora-silicon/mesa/pull/2425)
+
+## RGB565 guard follow-up
+
+The author repeated the same J873g tests on replacement head
+`b75a56d7f4e1c5898efcc2bee6e74966c6bb17c5` against the same base. All
+nine focused unit suites passed. The candidate again recorded 540 passes,
+48 failures and 194 unsupported cases, with 532 fail-to-pass changes,
+zero regressions and zero GPU faults. Hosted Asahi passed 485 tests,
+including the compiler suite containing the RGB565 guard cases, with two
+skips and zero failures.
+
+[Replacement hardware report](https://github.com/aurora-silicon/mesa/pull/2425#issuecomment-7615269397) ·
+[Replacement hosted Asahi](https://github.com/aurora-silicon/mesa/actions/runs/48748563974)
