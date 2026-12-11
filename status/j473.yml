@@ -43,9 +43,9 @@ features:
     state: working
   boot:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111500-8b06c2ba.log
-    kernel: 8b06c2bae9f9
-    note: EDGE cut c12111500-8b06c2ba
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111900-923daa93.log
+    kernel: 923daa93ee74
+    note: EDGE cut c12111900-923daa93
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -140,9 +140,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111500-8b06c2ba.log
-    kernel: 8b06c2bae9f9
-    note: EDGE cut c12111500-8b06c2ba
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111900-923daa93.log
+    kernel: 923daa93ee74
+    note: EDGE cut c12111900-923daa93
     state: working
   hdcp:
     by: MAC-J616S
@@ -152,8 +152,8 @@ features:
     kernel: 3ab95c81
     note: 'Combined #5585/#5526 display module on Edge: MSI USB-C DP-2 reached Enabled
       on 5/5 requests versus 1/5 on saved a83e69cc, and after both s2idle cycles on
-      each arm. Acer HDMI stayed Desired (-125) on both. The USB-C receiver is a
-      direct sink. Saved kernel and both displays were verified after the trial.'
+      each arm. Acer HDMI stayed Desired (-125) on both. The USB-C receiver is a direct
+      sink. Saved kernel and both displays were verified after the trial.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
@@ -267,9 +267,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111500-8b06c2ba.log
-    kernel: 8b06c2bae9f9
-    note: EDGE cut c12111500-8b06c2ba
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-edge-c12111900-923daa93.log
+    kernel: 923daa93ee74
+    note: EDGE cut c12111900-923daa93
     state: working
   scaler:
     aura: dev-13ecd872706b
