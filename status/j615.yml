@@ -59,10 +59,12 @@ features:
       script, not hardware)'
     state: working
   boot:
+    aura: dev-d25b81542a13
+    by: MAC-J615
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12111500-8b06c2ba.log
-    kernel: 8b06c2bae9f9
-    note: EDGE cut c12111500-8b06c2ba
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-5ad36961-reverify.log
+    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+    note: New EDGE default booted unattended, 0 failed units, SELinux enforcing
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -505,17 +507,20 @@ features:
       B, rc=0) + H.265 encode (790663 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: dev-9616d5cd02a5
+    aura: dev-d25b81542a13
     by: MAC-J615
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-876e1144-reverify.log
-    kernel: 7.3.0-876e1144deec
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-5ad36961-reverify.log
+    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+    note: Magic packet woke it from deep sleep 2 of 2
     state: working
   wifi:
+    aura: dev-d25b81542a13
+    by: MAC-J615
     date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12111500-8b06c2ba.log
-    kernel: 8b06c2bae9f9
-    note: EDGE cut c12111500-8b06c2ba
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-default-5ad36961-reverify.log
+    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+    note: Still connected (5 GHz) after three deep sleeps
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
