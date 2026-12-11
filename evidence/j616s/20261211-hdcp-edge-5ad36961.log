@@ -1,0 +1,71 @@
+# J616s (M4 Pro 16, 27.2) one-shot of released EDGE 5ad369613e0a (contains linux#5526, #5561, #5585), Stage 2 dev-9616d5cd02a5. Samsung S90F on HDMI. 2026-12-11 16:06-16:12. Saved default 876e1144 restored, no failed units.
+## HDMI HDCP: request, then state 2-10 s later; then s2idle (freeze) and deep (mem)
+TV before: 	pwr-state: on (0x00)
+	pwr-state: on (0x00)
+7.3.0-5ad369613e0a-48702933790.1-aurora-edge
+connected
+   1.960 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type0
+   0.807 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type1
+   0.857 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type0
+   0.807 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type1
+   0.857 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type0
+   0.857 s HDMI-A-1: Enabled
+HDMI-A-1     id 88   connected    CP Enabled type0
+freeze rc 0
+HDMI-A-1     id 88   connected    CP Enabled type0
+mem rc 0
+HDMI-A-1     id 88   connected    CP Enabled type0
+2
+0
+[   57.774907] MARK HDCPHDMI
+[   63.692795] MARK HDMI-A-1 type0
+[   65.653727] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[   78.686770] MARK HDMI-A-1 type1
+[   79.493745] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 1 (repeater)
+[   86.528524] MARK HDMI-A-1 type0
+[   87.341655] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[   91.406142] MARK HDMI-A-1 type1
+[   92.213564] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 1 (repeater)
+[   96.227936] MARK HDMI-A-1 type0
+[   97.037470] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  102.120522] MARK HDMI-A-1 type0
+[  102.933381] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  108.277271] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  113.071835] MARK freeze
+[  116.701127] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+[  127.044668] MARK mem
+[  132.468876] apple-dcp 3a2e00000.dcp: HDCP: encrypted, type 0 (repeater)
+## Board sweep: DPMS cycle, decoders, sleep, post checks
+refresh target=3456x2234@60.000 rc=0 actual=│ │ └──3456x2234@60.000
+refresh target=3456x2234@48.000 rc=0 actual=│ │ └──3456x2234@48.000
+refresh target=3456x2234@120.000 rc=0 actual=│ │ └──3456x2234@120.000
+refresh target=3456x2234@120.000+vrr rc=0 actual=│ │ └──3456x2234@120.000+vrr
+gpu_new_faults=0
+internal_mic_rms=-49.1 dBFS samples=151552
+v4l2_capture rc=0 bytes=62208000 distinct_bytes=64
+gst_capture rc=0 bytes=265420800 distinct_bytes=55
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+jpeg_enc rc=0 mjpeg,640,360 psnr=
+prores_dec rc=0 bytes=471040 psnr=average:64.021787
+prores_enc bytes=0 icpf_at=-1
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+bt_devices_6s=26
+RESULT HDMI-A-1 type0 rc=0
+   0.000 s after on HDMI-A-1: Desired
+   1.754 s after on HDMI-A-1: Enabled
+RESULT HDMI-A-1 dpms rc=0
+RESULT HDMI-A-1 type1 rc=0
+RESULT best=HDMI-A-1:type1
+hdcp_row_rc=0
+s2idle rc=0 dt=11s success=2->3 fail=0->0
+deep cycle=1/1 rc=0 dt=16s success=3->4 fail=0->0
+selinux=Enforcing failed=0 next=next_entry=
+Not covered: USB-C DisplayPort HDCP (no monitor on it now; passed earlier today on this Mac with the #5526 test module). prores_enc 0 bytes is a known sweep-script gap, as in earlier runs.
