@@ -13,3 +13,9 @@ The owner ran four kernel-only one-shot reboots on published Edge `84c0668c037fe
 The owner verified the return to saved with boot success and zero failed units, then released K114s. This qualification covers reboot and the observed Wi-Fi and dock availability. GPU, display and sleep qualification remain open.
 
 [Published Edge workflow](https://github.com/aurora-silicon/linux/actions/runs/48711803517) · [Landed source](https://github.com/aurora-silicon/linux/commit/84c0668c037fe1c6f32f87058b1c02d5bb748d4f)
+
+## Deep-sleep follow-up
+
+The first deep sleep on published `84c0668c037f` logged an AOP firmware crash and woke after about three seconds of a requested 20-second sleep. Subsequent sleeps on that boot ran with AOP unavailable. The saved `0bb278a539f2` control passed three of three deep sleeps. It also completed one clean 19-second reboot immediately after the sleep checks.
+
+The initial comparison used one candidate boot and different starting uptimes for the candidate and saved control, 47 and 820 seconds. The owner withdrew the saved-default promotion request and is repeating both arms from fresh boots. The earlier one-shot reboot timings remain recorded above.
