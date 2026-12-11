@@ -231,7 +231,8 @@ features:
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
     note: '27.2: 4K120 and 4K144, SDR and HDR with VRR, all accepted on the S90F.
       Linux #5591 at d02e2b482e86 passed fullscreen VRR, fixed desktop refresh, 30
-      switches and both sleep states. The combined TV-side HDR and VRR hold is pending.
+      switches and both sleep states. The S90F Game Bar confirmed 4K144 with HDR and
+      VRR on during the combined #5584, #5591 and #5593 trial.
       8K60 and 4K240 remain unmeasured.'
     state: partial
   hdmi-out:
@@ -241,8 +242,9 @@ features:
     evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
     issue: https://github.com/aurora-silicon/linux/issues/4703
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: '27.2: 4K picture works and HDR (bt2100) is accepted, no longer -EINVAL.
-      Needs an eye check that the TV shows HDR.'
+    note: '27.2: 4K picture works and HDR (bt2100) is accepted. The S90F Game Bar
+      confirmed 4K144 with HDR and VRR on during the combined #5584, #5591 and
+      #5593 trial. Linux reported an active HDR InfoFrame.'
     state: partial
   hdr:
     aura: dev-13ecd872706b
