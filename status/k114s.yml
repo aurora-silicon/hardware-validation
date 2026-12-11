@@ -95,19 +95,16 @@ features:
       centre. Automatic kernel ownership remains under test. Optical receipt https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7511597902
     state: working
   center-stage:
-    aura: 20261210-main-10f2289c
+    aura: dev-10f2289c6eb7
     by: MAC-K114S
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7578281181
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-center-stage-freshboot-016.log
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 0bb278a539f2
-    note: 'Signed aurora-camera-denoise-framing 0.1.0-14.fc44 on promoted 0bb278a539f2:
-      matches [sensor:imx958-uw], publishes 5 formats + camera.framing.supported=true
-      and accepts camera.framing=true once /sys/class/video4linux/video0/device/sensor
-      is populated after first open. Before first capture, camera-denoise #30 at f438df35d783
-      selected the K114s fallback during a configuration check. Live fresh-boot framing,
-      moving-face coverage and Desk View remain open.'
-    state: partial
+    kernel: 7.3.0-c0f2c875bcdd-48801503723.1-aurora-edge
+    note: 'Default repo aurora-camera-denoise(-framing) 0.1.0-16: fresh boot, before
+      any capture: board apple,k114s, camera.framing.supported=true, zoom max 3.0
+      (was false/ENODATA on -14/-15)'
+    state: working
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
