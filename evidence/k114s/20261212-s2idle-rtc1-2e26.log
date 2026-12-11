@@ -1,0 +1,23 @@
+linux#4447 K114s (M5 Pro) PMU RTC (rtc1 = apple-pmu-rtc) rows on saved Edge 2e26e1528377 (has #4585 + #4708), 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+rtc4447.sh: awake alarm delivery x3 (wakealarm +5 s on rtc1, IRQ count 0->1->2->3, alarm cleared) and named s2idle (mem_sleep=s2idle, rtcwake -d rtc1 -m mem) x3 at 20 s + x6 at 15 s. All 9 woke on time, rc 0, no oops/reboot, same boot_id throughout; mem_sleep restored to deep, 0 failed.
+Used by: linux#4447, hardware-validation k114s.
+
+kernel=7.3.0-2e26e1528377-48784792130.1-aurora-edge boot=b0af6e5e-8cce-48ec-ad53-245fa71f5c3a rtc1=apple-pmu-rtc 28a014000.spmi:pmic@e:rtc mem_sleep=s2idle [deep]
+awake 1: alarm_pending_after=[empty=fired] irq_before=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:0 ] irq_after=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:1 ] proc_alarm=
+awake 2: alarm_pending_after=[empty=fired] irq_before=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:1 ] irq_after=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:2 ] proc_alarm=
+awake 3: alarm_pending_after=[empty=fired] irq_before=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:2 ] irq_after=[arm-pmu:0 28a014000.spmi:pmic@e:rtc:3 ] proc_alarm=
+s2idle 1 rc=0 wall=21s entry=suspend entry (s2idle) exit=1 wakeup_src= oops=0 wifi=connected
+s2idle 2 rc=0 wall=21s entry=suspend entry (s2idle) exit=1 wakeup_src= oops=0 wifi=connected
+s2idle 3 rc=0 wall=21s entry=suspend entry (s2idle) exit=1 wakeup_src= oops=0 wifi=connected
+mem_sleep restored: s2idle [deep] failed=0
+RTCDONE
+boot_id same: yes
+s2idle 4 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+s2idle 5 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+s2idle 6 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+s2idle 7 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+s2idle 8 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+s2idle 9 rc=0 wall=16s entry=suspend entry (s2idle) exit=1 oops=0
+mem_sleep=s2idle [deep] failed=0
+S2DONE
+boot_id same: yes
