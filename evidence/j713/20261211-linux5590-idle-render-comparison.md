@@ -10,6 +10,6 @@ The follow-up on the same head measured the first two frames after idle at 9.7�
 
 ## Revised head
 
-At `3ffc9360596be2ea310c8302126037aae075737d`, J713 retained 201–226 MiB above the starting level after idle, compared with 533–559 MiB on the default. The first two frames after idle took 4.7–4.8 ms against 4.6–4.8 ms. The first 25 renders took 21–28 ms against 21–24 ms. The owner reported matching pixels, zero GPU faults and no quarantined slots. The J713 sleep cycle remains due.
+At `3ffc9360596be2ea310c8302126037aae075737d`, J713 retained 201–226 MiB above the starting level after idle, compared with 533–559 MiB on the default. The first two frames after idle took 4.7–4.8 ms against 4.6–4.8 ms. The first 25 renders took 21–28 ms against 21–24 ms. The owner reported matching pixels, zero GPU faults and no quarantined slots. The same-head follow-up passed two deep-sleep cycles. Rendered pixels still matched after wake, and idle programs continued to release memory.
 
-[Revised-head measurements](https://github.com/aurora-silicon/linux/pull/5590) · [Linux landing](https://github.com/aurora-silicon/linux/commit/9f608c99abcc730f707c15ada9e59c1ad7a304ed)
+[Revised-head measurements](https://github.com/aurora-silicon/linux/pull/5590) · [J713 deep-sleep follow-up](https://github.com/aurora-silicon/linux/pull/5590#issuecomment-7610802253) · [Linux landing](https://github.com/aurora-silicon/linux/commit/9f608c99abcc730f707c15ada9e59c1ad7a304ed)
