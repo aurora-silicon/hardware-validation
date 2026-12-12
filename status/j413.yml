@@ -391,12 +391,14 @@ features:
       https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log'
     state: working
   stub-272:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: os-fw-version 27.2, system-fw-version 27.2, stage2 1.0.0b19
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/apfs/pull/98#issuecomment-7642922938
+    kernel: 38bfb6b2bd37
+    note: 'Running OS and system firmware 27.2, iSCPreboot 27.2.1. Read-only APFS
+      #98 at 76e7459146c3 found three SPI NOR slots and EAN on nvme0n3 via nvme-apple.
+      Status returned 0.'
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
