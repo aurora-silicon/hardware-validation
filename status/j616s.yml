@@ -278,12 +278,14 @@ features:
       events enumerated in libinput
     state: working
   jpeg:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 JPEG hardware encode 640x360 mjpeg PASS
-      (rc=0)'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-media-parity-876e1144deec.log
+    kernel: 876e1144deec
+    note: Saved Edge. Bound hardware pairs video12/13 and video14/15 encoded and decoded
+      16/16 1080p frames (NV12 and NV16). Both encoders and both decoders agreed 8/8
+      each. Decode max error 1 vs libjpeg-turbo. Encode PSNR-Y 36.82–37.53 dB.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
