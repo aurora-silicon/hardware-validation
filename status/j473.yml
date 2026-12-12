@@ -39,9 +39,9 @@ features:
     state: working
   boot:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -135,14 +135,10 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/cb1acb7191cc905d47e7ec1bf44543b8b2b03676/evidence/j473/20261212-stock-gpu-a83e69cc592b.md
-    kernel: a83e69cc592b
-    note: Stub 27.2. Fedora 45 stock Mesa 26.3.0-45, verified gpubench Vulkan conv2d,
-      headless vkmark and Geekbench Vulkan and OpenCL. No GPU faults. Separate EDGE
-      result https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   hdcp:
     by: MAC-J616S
@@ -270,9 +266,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   scaler:
     aura: dev-13ecd872706b

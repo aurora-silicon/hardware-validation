@@ -58,9 +58,9 @@ features:
     state: working
   boot:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -151,9 +151,9 @@ features:
     state: working
   display:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -199,15 +199,10 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-mesa-loop-check.md
-    kernel: 876e1144deec
-    note: 'Borealis counted loop on G16S, 40/40 readbacks, 15 to 5 stores and 15.28%
-      lower median paired GPU time on 4726b8197c24. Mesa #2493 at 92bbbaaba11b and
-      control 4c4d605e5b20 each passed 61 of 216 rasterization cases, 155 unsupported
-      and 0 failed. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-mesa2493-line-stipple.md'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -254,9 +249,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/d65ea473f28dfb6dd763d5a1ae98330879c73180/evidence/j616s/20261212-linux5753-hdmi.md
     issue: https://github.com/aurora-silicon/linux/pull/5753
     kernel: 98411ff3b2ed
-    note: 27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120 and
-      4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller checks
-      on this head. Game Bar and border checks used 3d1b89eef820. No cable replug.
+    note: 27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120
+      and 4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller
+      checks on this head. Game Bar and border checks used 3d1b89eef820. No cable
+      replug.
     state: working
   hdr:
     aura: dev-13ecd872706b
@@ -422,9 +418,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -632,9 +628,9 @@ features:
     state: working
   wifi:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

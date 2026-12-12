@@ -50,14 +50,10 @@ features:
       The saved kernel was restored and checked clean. https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
-    aura: a3f0e0547af6
-    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/aura/pull/806#issuecomment-7643617281
-    kernel: 38bfb6b2bd37
-    note: 'Aura #806 single-use Stage 2. Saved EDGE kernel and DTs, live NVMe root,
-      desktop 2560x1664, keyboard and touchpad, Wi-Fi 3/3, silent audio inventory
-      and M2 Vulkan 300 frames. Restored dev-b93a92cf49ae with zero failed units.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -137,9 +133,9 @@ features:
     state: working
   display:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -178,18 +174,10 @@ features:
       including 0 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-mesa-loop-readback.md
-    kernel: 38bfb6b2bd37
-    note: 'G14G Borealis counted loop and three controls passed 8/8 on e692c5ee3eae
-      and 4726b8197c24. Stores 15 to 5. Equal timestamps preclude timing. Mesa #2198
-      4d9264185fe7 vs df8eba7ac66a on 7.3.0-38bfb6b2bd37-48750247646.1-aurora-edge.
-      Vulkan compute with 96 loop-carried values per lane. Both matched 24,576 outputs
-      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
-      Mesa #2493 at 92bbbaaba11b and control 4c4d605e5b20 each passed 36 of 216 rasterization
-      cases, 180 unsupported and 0 failed. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-mesa2493-line-stipple.md'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -351,9 +339,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -509,7 +497,7 @@ features:
     state: working
   wifi:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121503-487fee35.log
+    kernel: 487fee35a842
+    note: EDGE cut c12121503-487fee35
     state: working
