@@ -569,12 +569,14 @@ features:
       (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed.'
     state: working
   video:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
-      BIT-EXACT vs reference YUV'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-media-parity-876e1144deec.log
+    kernel: 876e1144deec
+    note: Saved Edge, GStreamer 1.28.9. AVD matched every FFmpeg frame MD5 across
+      19 clips (2,407 frames). H.264 660, HEVC 680 including 4K HDR10 and both 8K
+      depths, VP9 480 and AV1 587. Zero scoped faults.
     state: working
   video-enc:
     aura: dev-13ecd872706b
