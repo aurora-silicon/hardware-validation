@@ -171,12 +171,10 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2126#issuecomment-7644042502
-    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
-    note: 'EDGE cut c12120700-eb9e415e Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12120700-eb9e415e.log
-      . Mesa #2126 3f3871f0 G15G modern control with COMPUTE_TI_SPILL_LAUNCH. D24S8
-      1x, 2x, 4x and 4 array layers passed. 347/800 pass, 453 unsupported, 0 failed.
-      No errors, faults, AVCs or failed units.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-mesa-uniform-guards.md
+    kernel: 923daa93ee74
+    note: 'Borealis #1536. All eight guard controls passed result and padding checks.
+      Both versions retained identical preambles, leaving the no-preamble path open.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
