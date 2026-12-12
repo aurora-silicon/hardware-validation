@@ -211,11 +211,10 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-native-controls.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-transform-feedback.md
     kernel: 3d1b89eef820
-    note: 'Native Gallium eb79e3a4eb61. Four isolated post-XFB passes and all five
-      pipeline cases passed, with valid GL timestamps. Borealis unlinked vertex layout
-      still needs #1558 qualification.'
+    note: M5 Pro native GL post-XFB passed 4/4 isolated and 5/5 pipeline on ff866e643588.
+      Borealis unlinked VS layout checked separately.
     state: working
   gpu-neural:
     aura: 1.0.0b19
