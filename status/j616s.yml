@@ -155,15 +155,15 @@ features:
     note: EDGE cut c12121124-3d1b89ee
     state: working
   display-audio:
-    aura: dev-9616d5cd02a5
-    by: MAC-J616S
-    date: '2026-12-11'
-    evidence: evidence/j616s/20261211-hdmi-s90f-876e1144.log
-    issue: https://github.com/aurora-silicon/linux/issues/4702
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: '27.2: HDMI PCM opens and plays (silent), was -62. DP audio ran 618 s clean.
-      Needs an ear check on the TV.'
-    state: partial
+    aura: dev-b93a92cf49ae
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-pipewire-s90f.md
+    kernel: 876e1144deec
+    note: 27.2. S90F native HDMI on 876e1144deec and MSI USB-C DP on 3ab95c81a636
+      each passed EDID naming, logged-in GNOME selection and 618 continuous stereo
+      seconds with zero ERR and no sampled XRUNs. Digital silence only. TV audibility
+      and multichannel playback remain unverified.
+    state: working
   egpu:
     aura: 1.0.0b19
     by: RyanTheTide
