@@ -279,13 +279,15 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Apple MTP keyboard, multi-touch trackpad, Force Click and SMC power/lid
-      events enumerated in libinput
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 876e1144deec
+    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
+      verified by driver readback and the Settings helper at 23bb497e with isolated
+      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log.
+      10/10 simulated add and bind decisions correct with read-only sysfs.
     state: working
   jpeg:
     aura: dev-b93a92cf49ae
