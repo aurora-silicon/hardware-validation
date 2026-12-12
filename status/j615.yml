@@ -311,12 +311,15 @@ features:
       on all 8 cores'
     state: working
   power-profiles:
-    aura: dev-d25b81542a13
-    by: MAC-J615
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-reverify.log
-    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
-    note: 'Promoted default 923daa93 re-verify (zero reboot): powerprofilesctl balanced'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a83893d4af35478da66212c9613dfc9c7b80cadb/evidence/j615/20261212-923daa93-dpaudio-clpc.md#gpu-limit
+    kernel: 923daa93ee74
+    note: Saved 923daa93, GPU terrain 8 s each. Kernel balanced / low-power / balanced,
+      desktop balanced throughout. Heatpipe medians 12.321 / 6.240 / 10.448 W. CLPC
+      and GPU cap agree in 45/45 samples from 2 to 8 s. Low-power cap 1250 to 3750
+      mW and both balanced caps zero. Restored and verified.
     state: working
   prores:
     date: '2026-12-07'
