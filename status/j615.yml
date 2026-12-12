@@ -135,16 +135,16 @@ features:
     note: EDGE cut c12120700-eb9e415e
     state: working
   display-audio:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-dpaudio-card.log
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a83893d4af35478da66212c9613dfc9c7b80cadb/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
     issue: https://github.com/aurora-silicon/linux/issues/4301
-    kernel: f5f6446c0265
-    note: Default f5f6446c registers the Apple USB-C DisplayPort ALSA card (no external
-      sink attached at check). DP audio proven over the TB dock tunnel at linux#4319
-      (MSI jack L/R tones, -48.7 dBFS, crosstalk <= -105.9). DP alt mode through the
-      Plugable dock still to run (hands, MORNING).
+    kernel: 923daa93ee74
+    note: On 923daa93 the live SIO TX 0x66 route and reciprocal DCP audio link are
+      present. ALSA exposes Apple USB-C DisplayPort playback 8,0. Both DP connectors
+      had zero EDID bytes. The EG02 tunnel previously passed stereo, direct USB-C
+      DP Alt Mode playback remains untested.
     state: partial
   egpu:
     aura: 1.0.0b19
