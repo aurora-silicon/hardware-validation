@@ -13,3 +13,14 @@ The table uses the 27 published pairs. The author also reports 9/9 wins for the 
 CPU recording for 500 dispatches with changing push constants on core 7 went from 38.3 to approximately 41 µs with the cache enabled. That adds about 5.4 ns per dispatch. The report gives no paired spread for CPU time. Its uncached 1,264 µs comparison uses a different configuration.
 
 The assertion build at the candidate passed 2,485 compiler tests, 500/500 varying push constant readbacks and 1,004 supported Vulkan CTS cases. The CTS groups covered basic compute pipelines (80), push constants (61), push descriptors (76), scalar uniform buffers (25), robust buffer access (138) and loops (624). The contributor reported zero failures and zero GPU faults.
+
+## Recording time after the cache change
+
+The [contributor’s follow-up](https://github.com/aurora-silicon/mesa/pull/2487#issuecomment-7643070456) gives nine interleaved pairs per comparison on J873g against `ea3fab0e761`. Each run recorded 500 dispatches with changing push constants on core 7. The release builds enabled the compute program cache on both sides and disabled the shader cache.
+
+| Candidate | Base median, µs | Candidate median, µs | Median paired change, µs | Paired range, µs | Candidate wins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before the change | 37.80 | 42.80 | +5.60 | +3.50 to +11.50 | 0/9 |
+| `c4ca05c79882ce7498095be1c68304e1ac9635e0` | 38.60 | 34.10 | −4.30 | −12.40 to −3.70 | 9/9 |
+
+The median paired saving after the change was 8.6 ns per dispatch. The contributor reported 499 fast hits in 500 dispatches. The assertion build at `c4ca05c79882` passed all three chip checks, 9,600 re-encoding cases, 2,485 compiler tests, 500 exact readbacks and 1,004 supported Vulkan CTS cases with no reported GPU faults. These results cover the listed workloads. The earlier GPU timing table covers `7500ccd84801`.
