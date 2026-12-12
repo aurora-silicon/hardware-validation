@@ -373,13 +373,14 @@ features:
       option, read-only root still open.'
     state: partial
   sensors-aop:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'AOP IIO sensors live: lid angle (95), ALS, ALS temp, devmotion6 quaternion,
-      accel, gyro'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-j413-j316s-motion.md
+    kernel: 03dcabfc4e86
+    note: 'Stub 27.2. One-shot Linux #5762 trial. Accelerometer and gyro passed direct
+      and buffered XYZ, three child rebinds and a 21 s RTC wake. Earlier sensor results
+      linked in evidence. Saved boot restored.'
     state: working
   sep:
     aura: dev-13ecd872706b
