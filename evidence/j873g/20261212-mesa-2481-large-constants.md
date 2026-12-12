@@ -12,3 +12,19 @@ Five interleaved release comparisons against `2bf711763bcf7801f556d102b367c635b9
 | Compute, 64 bytes | 0.639 | 0.648 |
 
 The 64-byte compute case took 0.009 ms longer (1.41%). The report provides no per-run spread. The measurements cover G18G only.
+
+## Follow-up at 496bbe4758fd
+
+The [follow-up report](https://github.com/aurora-silicon/mesa/pull/2481#issuecomment-7640813229) covers `496bbe4758fdeed7220fe02c56e0b1e857fc0d4e` on the same J873g and kernel. The assertion test passed with new checks at exactly 32 bytes for compute and 256 bytes for vertex and fragment. The follow-up changed only the test.
+
+The release build ran 262,144 threads with shader caching disabled. Each row summarizes nine interleaved pairs. Times are medians calculated from the published pairs. The last column counts pairs in which the head took less time.
+
+| Compute table | Iterations | Base (ms) | Head (ms) | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| 32 bytes | 256 | 1.418 | 1.428 | 2/9 |
+| 64 bytes | 256 | 2.452 | 0.987 | 9/9 |
+| 128 bytes | 256 | 4.515 | 0.987 | 9/9 |
+| 256 bytes | 128 | 5.541 | 0.661 | 9/9 |
+| 512 bytes | 64 | 490.605 | 0.608 | 9/9 |
+
+The 32-byte control uses the same path in both builds. The heavier 64-byte workload saved 1.431 to 1.505 ms per pair. The original light workload remains a separate measurement. The contributor reported bit-exact results, zero GPU faults and no G13–G17 retest.
