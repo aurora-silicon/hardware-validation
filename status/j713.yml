@@ -185,6 +185,15 @@ features:
     note: 'MSI over USB-C DP 2560x1440@240: HDR bt2100 correct (owner eyes-on) in
       GNOME + sway; fw-27 A007 no longer sent on Type-C'
     state: working
+  factory-data:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401
+    kernel: 3ab95c81a636
+    note: 27.2 stub, saved boot. All 23 raw records matched this Mac’s Hardware cache,
+      including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
+    state: working
   gpu:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
