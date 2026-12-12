@@ -74,7 +74,8 @@ def die(msg):
 def validate():
     errs = []
     bids = {b["id"] for b in boards()}
-    fids = {f["id"] for f in features()}
+    catalog = features()
+    fids = {f["id"] for f in catalog}
     for name in sorted(os.listdir(os.path.join(ROOT, "status"))):
         if not name.endswith(".yml"):
             continue
@@ -87,7 +88,7 @@ def validate():
             if fid not in fids:
                 errs.append(f"{where}: unknown feature")
                 continue
-            if not applies(next(f for f in features() if f["id"] == fid), b):
+            if not applies(next(f for f in catalog if f["id"] == fid), b):
                 errs.append(f"{where}: feature does not exist on this board (see 'boards' in features.yml)")
             st = (e or {}).get("state")
             if st not in STATES:
