@@ -202,7 +202,9 @@ features:
       Prior evidence https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
       . Mesa #2270 3fa338234218 vs a63c13eb3a8a. 799 pass + 321 unsupported, all 1120
       cases identical. Both arms 16/16 pure memory readbacks and 5/5 launches. No
-      new GPU faults, kernel errors, AVCs or failed units.'
+      new GPU faults, kernel errors, AVCs or failed units. Both drivers passed 24/24
+      sampled image cases, including overwrite through a second view. All 12,582,912
+      pixels matched on each arm.'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
