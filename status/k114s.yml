@@ -143,15 +143,13 @@ features:
       (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
     state: working
   deep-sleep:
-    aura: dev-10f2289c6eb7
-    by: RyanTheTide
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5737#issuecomment-7643633540
-    kernel: 74b4887e5659
-    note: Two 20 s PMU RTC wakes. Both recorded PMP firmware return. Live range supplied
-      by Aura on both boots. No on-device coverage of the header fallback. Wi-Fi recovered
-      by 30 s on the repeat. Both displays enabled, zero failed units or new kernel
-      errors vs 3d1b.
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 487fee35 trial deep 3/3 + saved 2/2, aopcrash 0, oops 0, displays+Wi-Fi
+      back
     state: working
   display:
     aura: dev-10f2289c6eb7
