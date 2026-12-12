@@ -189,13 +189,17 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-mesa-guards-stores.md
-    kernel: 3ab95c81a636
+    evidence: https://github.com/aurora-silicon/mesa/pull/605#issuecomment-7644528322
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
     note: 'Borealis compute on G16G. Mesa #1535 and #1543 passed all readbacks and
       padding checks. Median paired GPU time fell 44.76% and 34.17% on the respective
       shaders. #1536 retained its preamble. Mesa #2270 at 3fa338234218 vs a63c13eb3a8a
       on 3ab95c81a636, gpubench ae90a40 Vulkan 1080p depth 2 ABBA BAAB. Texture 751.42
-      vs 751.42 and fill 331.76 vs 331.73 GPU us, no new faults. https://github.com/aurora-silicon/mesa/pull/2270'
+      vs 751.42 and fill 331.76 vs 331.73 GPU us, no new faults. https://github.com/aurora-silicon/mesa/pull/2270
+      Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-mesa-guards-stores.md
+      . Mesa #605 G16G control at cb897247bd55 vs 8b59f2b0a70e. Blend 305 pass, 15
+      unsupported and zero status changes. ABBA ABBA, absolute GPU median change at
+      most 0.05 percent. No new errors or faults.'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
