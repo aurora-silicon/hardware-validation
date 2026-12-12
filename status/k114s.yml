@@ -220,13 +220,10 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
-    kernel: 7.3.0-3d1b89eef820-48886132366.1-aurora-edge
-    note: 'M5 Pro native GL post-XFB passed 4/4 isolated and 5/5 pipeline on ff866e643588.
-      Borealis unlinked VS layout checked separately. Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-transform-feedback.md
-      . Mesa #2198 at 4d9264185fe7 vs df8eba7ac66a, 729 pass, two unsupported and
-      all 731 Vulkan statuses matched. No errors, faults, AVCs or failed units. GLES
-      skipped, LLVM 23 unavailable.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-layer-controls.md
+    kernel: 3d1b89eef820
+    note: Native GL post-XFB 4/4 and pipeline 5/5 on ff866e643588. Borealis 5/5 compile
+      controls confirm implicit Layer at 125 user words. No draw for the Layer test.
     state: working
   gpu-neural:
     aura: 1.0.0b19
