@@ -223,27 +223,27 @@ features:
       wakes the TV.'
     state: working
   hdmi-hfr:
-    aura: dev-9616d5cd02a5
+    aura: dev-b93a92cf49ae
     by: HDMI-HDR-TRACE
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-linux5591-fullscreen-vrr.md
+    date: '2026-12-12'
+    evidence: evidence/j616s/20261212-s90f-hdmi-edge.md
     issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: 7.3.0-aurora-hdrcombo
-    note: '27.2: 4K120 and 4K144, SDR and HDR with VRR, all accepted on the S90F.
-      Linux #5591 at d02e2b482e86 passed fullscreen VRR, fixed desktop refresh, 30
-      switches and both sleep states. The fix landed at 9ed9f6a975e1. The combined
-      trial Game Bar confirmed 4K144 with HDR and VRR on. 8K60 and 4K240 remain unmeasured.'
+    kernel: 3d1b89eef820
+    note: 27.2, F45 Mutter 51.1-31. S90F Game Bar confirmed 4K120 and 4K144 HDR +
+      VRR. Motion near 50 Hz, no blanking or extra mode sets in four fullscreen runs.
+      Link-status remained Bad. 8K60 and 4K240 unmeasured.
     state: working
   hdmi-out:
-    aura: dev-9616d5cd02a5
+    aura: dev-b93a92cf49ae
     by: HDMI-HDR-TRACE
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-linux5584-hdmi-hdr.md
+    date: '2026-12-12'
+    evidence: evidence/j616s/20261212-s90f-hdmi-edge.md
     issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: 7.3.0-aurora-hdrcombo
-    note: '27.2: 4K picture works and HDR (bt2100) is accepted. The S90F Game Bar
-      confirmed 4K144 with HDR and VRR on during the combined trial. Linux reported
-      an active HDR InfoFrame. Linux #5584 landed at c76b8a1b0934.'
+    kernel: 3d1b89eef820
+    note: 27.2, F45 Mutter 51.1-31. S90F native HDMI showed 4K120 and 144 with HDR
+      and VRR. Even borders with Adjust for TV on, edge-to-edge off. Link-status Bad
+      before, during and after the trial failed the strict check. No physical replug
+      in this run.
     state: working
   hdr:
     aura: dev-13ecd872706b
