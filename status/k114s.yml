@@ -170,17 +170,17 @@ features:
       check also passed. GNOME switching remains pending.
     state: working
   egpu:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4494#issuecomment-7439053781
+    aura: dev-10f2289c6eb7
+    by: PASCAL-BOOST
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876
     issue: https://github.com/aurora-silicon/linux/issues/4494
-    kernel: 1675a62307d2
-    note: Saved boot after batch13 exposes GTX 1080 PCI function 0003:03:00.0 through
-      EG02, unbound after Nouveau probe -22. Its companion audio function still enumerates.
-      Earlier exact Edge 43600d85f386/dev-90b2157ae49d exposed Nouveau display and
-      render nodes. Enclosure-only power cycle queued with operator. No reprobe or
-      GPU workload in latest readback.
+    kernel: e1d509f90e42
+    note: GTX 1080 on right TB port with EG02. Nouveau bound with MSI. NVK and Zink
+      passed 8 Vulkan loops, 8 GL loops and 10 fresh clients with zero GPU timeouts.
+      Ten-minute compute load averaged 1685 MHz over the final five minutes, peak
+      80 C. PREOS fan control active. Default sensorless cap remains, measured board
+      power and sustained 1800 MHz still open. Saved EDGE restored.
     state: partial
   ext-display:
     aura: 1.0.0b19
