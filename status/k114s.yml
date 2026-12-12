@@ -153,13 +153,13 @@ features:
       linux#5735)'
     state: working
   display:
-    aura: aa7e95b8-dev-10f2289c6eb7
-    by: MAC-K114S
+    aura: dev-10f2289c6eb7
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-stage2-aa7e95b8-min-brightness.log
-    kernel: 7.3.0-e38bb2bd8211-48823684589.1-aurora-edge
-    note: 'Saved Stage 2 aa7e95b8 (fresh K114s DTB): eDP on, backlight 10..1000 (apple,min-brightness=10
-      clamps 0/1 -> 10), deep 1/1'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    kernel: 3d1b89eef820
+    note: Stage 2 38d97870 (3d1b K114s DTB) keeps apple,min-brightness=10; eDP 3024x1986
+      + DP-2 1920x1080 enabled across deep 5 + s2idle 3 wakes; dcp 5/5 bound
     state: working
   display-audio:
     date: '2026-12-11'
