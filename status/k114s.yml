@@ -320,14 +320,16 @@ features:
       and SMC power/lid events enumerated in libinput
     state: working
   jpeg:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/issues/4463#issuecomment-7520888084
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: 163e7e4ed47c
-    note: 'Encode works; decode still off on T6050. 12-09 decode probe (ee826c09)
-      on camera163: no candidate row-width register gave a bit-exact decode, no faults.'
+    kernel: 3d1b89eef820
+    note: Saved Edge. Bound JPEG encoders video12 and video15 delivered 16/16 NV12
+      and NV16 frames at 1080p, byte-identical on 8/8 pairs. PSNR-Y 36.82–37.53 dB
+      via libjpeg-turbo. T6050 still exposes no hardware JPEG decoder. The earlier
+      probe changed only the first byte per row.
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
