@@ -204,7 +204,9 @@ features:
     kernel: 3ab95c81a636
     note: 'Borealis compute on G16G. Mesa #1535 and #1543 passed all readbacks and
       padding checks. Median paired GPU time fell 44.76% and 34.17% on the respective
-      shaders. #1536 retained its preamble.'
+      shaders. #1536 retained its preamble. Mesa #2270 at 3fa338234218 vs a63c13eb3a8a
+      on 3ab95c81a636, gpubench ae90a40 Vulkan 1080p depth 2 ABBA BAAB. Texture 751.42
+      vs 751.42 and fill 331.76 vs 331.73 GPU us, no new faults. https://github.com/aurora-silicon/mesa/pull/2270'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
