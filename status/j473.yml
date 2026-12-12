@@ -20,18 +20,14 @@ features:
       https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7006139
-    kernel: f5f6446c0265
-    note: 'GB 6.7.1 Vulkan on saved EDGE f5f6446c0265, Mesa overlays (nothing installed),
-      2026-12-06: aurora-wip 3537e239 42,112 / 40,068 (7006144, 7006147) -> mesa#1861
-      head 787942078a27 46,808 / 43,670 (7006139, 7006151); Face Detection 10.9k/11.3k
-      -> 20.7k/17.9k, Background Blur 14.7k/10.6k -> 18.5k/15.0k; 225 compute CTS
-      221/0/4, 0 GPU faults. No same-Mac Metal reference yet (J473 macOS 27.2 HV guest
-      resets, aura#684); J413 (8-core G14G) Metal 42,081. traces/gpu/20261206-agx2-gb6
-      (M2-BEAT-METAL).'
+    date: '2026-12-12'
+    evidence: https://browser.geekbench.com/v6/compute/7013338
+    kernel: a83e69cc592b
+    note: Stub 27.2. Geekbench 6.7.1, stock Fedora 45 Mesa 26.3.0-45 (07d1abe6e6),
+      Apple M2 10-core GPU. Vulkan 46,826 and Rusticl OpenCL 15,019, 8/8 workloads
+      on each. No same-machine Metal result available. OpenCL receipt https://browser.geekbench.com/v6/compute/7013342
     state: working
   bluetooth:
     aura: dev-13ecd872706b
