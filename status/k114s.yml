@@ -676,16 +676,15 @@ features:
       AV1 587. Zero scoped faults.
     state: working
   video-enc:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-mctf-t6050-26b8125.log
-    kernel: ea0e8739eef5
-    note: 'AVE T6050 (26B8125 CRC 1e27a926, DART SID 12): H.264/HEVC 8/8 streams 0
-      decode errors + apple-ave-mctf (/dev/video18, linux#5040 merged ea0e8739eef5,
-      head 8382bdff62d0) 30f 1080p AL8V 121.7 fps, PSNR-Y 30.713461 dB vs clean (inf
-      dB vs Neo ref), byte-identical repeat, l31 74.93 dB, H.264/HEVC non-regression
-      PASS, 0 faults. MSR23/MSR24 apple-scaler AL8V follow-up tracked in linux#5041.'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge. AVE H.264 and HEVC decoded 4/4 1080p frames each at 32.74 and
+      34.93 dB PSNR-Y. Both MSR24 scaler paths through MCTF improved 25.50 to 30.71
+      dB over frames 2–29. Identical repeats, level 31 at 74.93 dB vs input. No scoped
+      faults.
     state: working
   vrr:
     by: MAC-K114S
