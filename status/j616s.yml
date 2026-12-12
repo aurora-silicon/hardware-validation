@@ -73,17 +73,13 @@ features:
       camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801'
     state: working
   camera:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519270374
-    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: 'Camera-only proof with the default command line: 20/20 valid V4L2 buffers
-      and DCP confirmed 264.031 ms before first completion. Separate boot smoke remains
-      open for Touch ID and default audio sink. Saved Aurora restored. Linux #5483
-      at 991c0ebf51a8 in the one-shot gxb1210c batch: 3040x2880 delivered 90 frames
-      at 30 fps before and after s2idle, with 1080p30 working alongside it and no
-      failed units or kernel warnings. https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7592046526'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    kernel: 876e1144deec
+    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
+      one shading preparation. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

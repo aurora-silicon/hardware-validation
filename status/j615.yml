@@ -70,12 +70,13 @@ features:
       camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998'
     state: working
   camera:
-    aura: dev-d25b81542a13
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-sweep.log
-    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
-    note: 2026-12-12 silent zero-reboot re-verify on promoted 923daa93ee74 (Enforcing,
-      0 failed)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    kernel: 923daa93ee74
+    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
+      one shading preparation. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

@@ -73,13 +73,13 @@ features:
       yet witnessed (Macs covered).'
     state: partial
   camera:
-    aura: dev-12e72d8212bb
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7520584668
-    kernel: e6831c7639db
-    note: 'Exact Linux #5149, FW27 matched DTB, default cmdline. 20/20 valid V4L2
-      buffers and DCP present 175.679 ms before first completion. Internal eDP, input
-      enumeration, Wi-Fi and three GPU smokes passed. Saved boot and cleanup verified.'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    kernel: 38bfb6b2bd37
+    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
+      one shading preparation. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

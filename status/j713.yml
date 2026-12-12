@@ -78,24 +78,13 @@ features:
       outline; not merged yet'
     state: partial
   camera:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7513974467
-    kernel: 163e7e4ed47c
-    note: 'Exact #5088 with the matched J713 DTB. V4L2 delivered 20/20 discarded buffers.
-      DCP confirmed the camera indicator 258.144 ms before the first completed buffer.
-      Saved EDGE restored. Contributor row fedora-aurora#718 at exact 43d29da9f2fb19d867a8e6800cff2c9f07bdca98:
-      Fedora 45 CI RPMs published source-path=/dev/video0 for the Apple ISP and delivered
-      12/12 1080p NV12 buffers to a null sink. The authenticated stock packages were
-      reinstalled and the saved boot and denoise source were verified. https://github.com/aurora-silicon/fedora-aurora/pull/718
-      Linux #5483 changed files at 991c0ebf51a8 in one-shot batch gxb1210c: 3040x2880
-      delivered 90 frames at 30 fps before and after s2idle, with 1080p30 working
-      after each switch and zero camera or GPU errors. https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7591403925
-      Linux #5485 changed files at a561a6f500eb in the same batch: 1080p60 delivered
-      180 frames at 60 fps before and after s2idle, and the paired 1080p30 runs delivered
-      90 each. Toggling fps60 removed and restored the 60 fps intervals. Zero camera
-      errors. Saved kernel restored for both rows. https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591404664'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    kernel: 3ab95c81a636
+    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
+      one shading preparation. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

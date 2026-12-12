@@ -54,15 +54,15 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   camera:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7518368139
-    issue: https://github.com/aurora-silicon/linux/pull/5149
-    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: Disconnected internal panel. Exact one-shot test bypass delivered 20/20
-      V4L2 buffers. Default admission returned ENODEV and zero buffers on f5d65518.
-      Saved Aurora restored.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
+    issue: https://github.com/aurora-silicon/linux/pull/5739
+    kernel: 8b06c2bae9f9
+    note: Internal panel disconnected. Saved and trial each delivered 20/20 buffers
+      with one tuning upload and zero shading preparations. Earlier default admission
+      failed with ENODEV. The ISP reports 13.5.0.
     state: partial
   capture-privacy-overlay:
     aura: 1.0.0b19
