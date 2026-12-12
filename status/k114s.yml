@@ -15,8 +15,9 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     kernel: 3d1b89eef820
-    note: Saved Edge. Nine hardware AV1 decodes, all 587 frames matched FFmpeg including
-      both 7680×4320 Main 10 streams (3/3 and 4/4). No scoped AVD faults.
+    note: Saved Edge on the 27.2 stub. Nine hardware AV1 decodes, all 587 frames matched
+      FFmpeg including both 7680×4320 Main 10 streams (3/3 and 4/4). No scoped AVD
+      faults.
     state: working
   battery:
     aura: 1.0.0b19
@@ -328,9 +329,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     issue: https://github.com/aurora-silicon/linux/issues/4463
     kernel: 3d1b89eef820
-    note: Saved Edge. Bound JPEG encoders video12 and video15 delivered 16/16 NV12
-      and NV16 frames at 1080p, byte-identical on 8/8 pairs. PSNR-Y 36.82–37.53 dB
-      via libjpeg-turbo. T6050 still exposes no hardware JPEG decoder. The earlier
+    note: Saved Edge on the 27.2 stub. Bound JPEG encoders video12 and video15 delivered
+      16/16 NV12 and NV16 frames at 1080p, byte-identical on 8/8 pairs. PSNR-Y 36.82–37.53
+      dB via libjpeg-turbo. T6050 still exposes no hardware JPEG decoder. The earlier
       probe changed only the first byte per row.
     state: partial
   kbd-backlight:
@@ -485,10 +486,10 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     kernel: 3d1b89eef820
-    note: Saved Edge. Both MSR24 scalers, video16 and video17, produced identical
-      1080p to 720p NV12 output (4 frames each, PSNR-Y 38.37 dB vs Lanczos) and identical
-      NV12 to AR24 output (B/G/R 35.62/44.05/37.47 dB vs BT.709 limited). Each ran
-      90/90 AL8V DMA-BUF frames through MCTF.
+    note: Saved Edge on the 27.2 stub. Both MSR24 scalers, video16 and video17, produced
+      identical 1080p to 720p NV12 output (4 frames each, PSNR-Y 38.37 dB vs Lanczos)
+      and identical NV12 to AR24 output (B/G/R 35.62/44.05/37.47 dB vs BT.709 limited).
+      Each ran 90/90 AL8V DMA-BUF frames through MCTF.
     state: working
   sdcard:
     aura: 1.0.0b19
@@ -673,9 +674,9 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     kernel: 3d1b89eef820
-    note: Saved Edge, GStreamer 1.28.9. AVD matched FFmpeg on 19/19 clips and 2,407/2,407
-      frames. H.264 660, HEVC 680 including 4K HDR10 and both 8K depths, VP9 480 and
-      AV1 587. Zero scoped faults.
+    note: Saved Edge on the 27.2 stub, GStreamer 1.28.9. AVD matched FFmpeg on 19/19
+      clips and 2,407/2,407 frames. H.264 660, HEVC 680 including 4K HDR10 and both
+      8K depths, VP9 480 and AV1 587. Zero scoped faults.
     state: working
   video-enc:
     aura: dev-b93a92cf49ae
@@ -683,10 +684,10 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
     kernel: 3d1b89eef820
-    note: Saved Edge. AVE H.264 and HEVC decoded 4/4 1080p frames each at 32.74 and
-      34.93 dB PSNR-Y. Both MSR24 scaler paths through MCTF improved 25.50 to 30.71
-      dB over frames 2–29. Identical repeats, level 31 at 74.93 dB vs input. No scoped
-      faults.
+    note: Saved Edge on the 27.2 stub. AVE H.264 and HEVC decoded 4/4 1080p frames
+      each at 32.74 and 34.93 dB PSNR-Y. Both MSR24 scaler paths through MCTF improved
+      25.50 to 30.71 dB over frames 2–29. Identical repeats, level 31 at 74.93 dB
+      vs input. No scoped faults.
     state: working
   vrr:
     by: MAC-K114S
