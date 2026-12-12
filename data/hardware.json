@@ -824,7 +824,7 @@
    "chip_name": "M2 Pro",
    "gpu_gen": "G14X",
    "validation": {
-    "working": 0,
+    "working": 2,
     "applicable": 64,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md"
    }
