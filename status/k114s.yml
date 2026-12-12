@@ -86,15 +86,14 @@ features:
       units.
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
-    kernel: f5f6446c0265
-    note: Fedora 44 aurora9 at 1760129b6dce passed all eight shown and cropped fullscreen
-      states with temporary microphone-only provisioning. DRM confirmed a 96-row crop.
-      Stock graph, packages and shown mode restored. Separate guide-off calibration
-      at fbdb32ee measured a 117.54 x 63.73 px aperture with a 1512.21 px horizontal
-      centre. Automatic kernel ownership remains under test. Optical receipt https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7511597902
+    aura: dev-12e72d8212bb
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7649009896
+    kernel: 8c09f70c7f90
+    note: 'Exact-head linux#5295 (8c09f70c7f90, GNOME): PROLED pill LED-less default
+      camera + HQ/LP/mixed admission after dcp_capture_indicator present, style flip,
+      panel-off revoke/relight, mode 1->2 lock, clean 40 s shutdown/reboot (pstore=0),
+      uncovered=0.'
     state: working
   center-stage:
     aura: dev-10f2289c6eb7

@@ -82,12 +82,13 @@ features:
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
-    kernel: 669c36d9743b
-    note: Exact Fedora 45 aurora9 at 1760129b6dce passed all eight capture states
-      in shown fullscreen at 2880×1864. The camera + HQAI transition had equal green
-      and red stroke counts. Original packages restored.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7649009896
+    kernel: 8c09f70c7f90
+    note: 'Exact-head linux#5295 (8c09f70c7f90, GNOME): strict-mode camera LED auto
+      vs camera=on indicator, HQ/LP/mixed admission after dcp_capture_indicator present,
+      style flip, panel-off revoke/relight, mode 1->2 lock, clean 41 s shutdown/reboot,
+      uncovered=0.'
     state: working
   cpu-info:
     aura: dev-d25b81542a13
