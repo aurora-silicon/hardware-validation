@@ -187,7 +187,9 @@ features:
       and 4726b8197c24. Stores 15 to 5. Equal timestamps preclude timing. Mesa #2198
       4d9264185fe7 vs df8eba7ac66a on 7.3.0-38bfb6b2bd37-48750247646.1-aurora-edge.
       Vulkan compute with 96 loop-carried values per lane. Both matched 24,576 outputs
-      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571'
+      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
+      Mesa #2493 at 92bbbaaba11b and control 4c4d605e5b20 each passed 36 of 216 rasterization
+      cases, 180 unsupported and 0 failed. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-mesa2493-line-stipple.md'
     state: working
   hdcp:
     aura: dev-13ecd872706b

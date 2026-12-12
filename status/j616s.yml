@@ -204,8 +204,10 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-mesa-loop-check.md
     kernel: 876e1144deec
-    note: Borealis counted loop on G16S, 40/40 readbacks, 15 to 5 stores and 15.28%
-      lower median paired GPU time on 4726b8197c24.
+    note: 'Borealis counted loop on G16S, 40/40 readbacks, 15 to 5 stores and 15.28%
+      lower median paired GPU time on 4726b8197c24. Mesa #2493 at 92bbbaaba11b and
+      control 4c4d605e5b20 each passed 61 of 216 rasterization cases, 155 unsupported
+      and 0 failed. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-mesa2493-line-stipple.md'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
