@@ -146,11 +146,12 @@ features:
     aura: dev-10f2289c6eb7
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
-    kernel: 3d1b89eef820
-    note: '3d1b89ee: trial deep 3/3 + saved deep 2/2 via rtc1, no AOP crash, both
-      displays back, Wi-Fi connected, 0 oops (ext DP FIFO syslog noise tracked in
-      linux#5735)'
+    evidence: https://github.com/aurora-silicon/linux/pull/5737#issuecomment-7643633540
+    kernel: 74b4887e5659
+    note: Two 20 s PMU RTC wakes. Both recorded PMP firmware return. Live range supplied
+      by Aura on both boots. No on-device coverage of the header fallback. Wi-Fi recovered
+      by 30 s on the repeat. Both displays enabled, zero failed units or new kernel
+      errors vs 3d1b.
     state: working
   display:
     aura: dev-10f2289c6eb7
