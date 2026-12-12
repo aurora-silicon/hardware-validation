@@ -29,18 +29,15 @@ features:
       sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7006228
-    kernel: f5f6446c0265
-    note: 'GB 6.7.1 Vulkan on saved EDGE f5f6446c0265, Mesa overlays (nothing installed),
-      2026-12-06, same Mac as the native macOS 26.6.2 Metal record 42,081 (https://browser.geekbench.com/v6/compute/6987929):
-      aurora-wip 3537e239 36,468 / 36,662 (0.87x) -> mesa#1861 787942078a27 39,919
-      / 40,526 (0.95-0.96x of Metal). Face 9.7k -> 18.9k (Metal 32.0k), Background
-      Blur 12.0k -> 16.7k (Metal 17.7k); Horizon, Edge, Feature, Stereo >= Metal;
-      Particle 0.45x and Gaussian 0.66x remain. Runs 7006220, 7006222, 7006225, 7006228.
-      traces/gpu/20261206-agx2-gb6 (M2-BEAT-METAL).'
+    date: '2026-12-12'
+    evidence: https://browser.geekbench.com/v6/compute/7013331
+    kernel: 38bfb6b2bd37
+    note: Stub 27.2. Geekbench 6.7.1 on battery (55% at start), stock Fedora 45 Mesa
+      26.3.0-45 (07d1abe6e6), Apple M2. Vulkan 41,398 and Rusticl OpenCL 12,756, 8/8
+      workloads on each. Same Mac Metal 42,081 https://browser.geekbench.com/v6/compute/6987929.
+      OpenCL receipt https://browser.geekbench.com/v6/compute/7013332
     state: working
   bluetooth:
     aura: dev-13ecd872706b
