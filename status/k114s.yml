@@ -520,13 +520,15 @@ features:
       enabled, touchid ready, 0 log errors.'
     state: working
   smc:
-    aura: 1.0.0b19
+    aura: dev-10f2289c6eb7
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: SMC hwmon sensors, 2 fans, AC online=1, lid/power input device, apple-pmu-rtc
-      (rtc1 wakealarm=yes)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    kernel: 3d1b89eef820
+    note: 'SMC hwmon + 2 fans + AC + lid + PMU RTC; NEW with 3d1b (#4857/#5664): thermal
+      zones soc-die-thermal + macsmc_soc_die (power_allocator), cpufreq cooling devices,
+      CPU energy model cpu0/6/12; 18-thread load: die 106.6 C at 10 s then held 99-100
+      C with CPU 4.18 -> ~2 GHz, 61.6 C after'
     state: working
   sme:
     aura: 1.0.0b19
