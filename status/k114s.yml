@@ -171,16 +171,17 @@ features:
     state: working
   egpu:
     aura: dev-10f2289c6eb7
-    by: PASCAL-BOOST
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876
-    issue: https://github.com/aurora-silicon/linux/issues/4494
-    kernel: e1d509f90e42
-    note: GTX 1080 on right TB port with EG02. Nouveau bound with MSI. NVK and Zink
-      passed 8 Vulkan loops, 8 GL loops and 10 fresh clients with zero GPU timeouts.
-      Ten-minute compute load averaged 1685 MHz over the final five minutes, peak
-      80 C. PREOS fan control active. Default sensorless cap remains, measured board
-      power and sustained 1800 MHz still open. Saved EDGE restored.
+    evidence: https://github.com/aurora-silicon/linux/issues/5793
+    issue: https://github.com/aurora-silicon/linux/issues/5793
+    kernel: 3d1b89eef820
+    note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
+      TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
+      reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and
+      10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak
+      of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494.
+      https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876
     state: partial
   ext-display:
     aura: 1.0.0b19
