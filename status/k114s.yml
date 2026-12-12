@@ -10,13 +10,13 @@ features:
       159.2 us)'
     state: working
   av1:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: AV1 hardware decode (v4l2slav1dec) 60/60 frames BIT-EXACT vs ffmpeg reference
-      YUV
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge. Nine hardware AV1 decodes, all 587 frames matched FFmpeg including
+      both 7680×4320 Main 10 streams (3/3 and 4/4). No scoped AVD faults.
     state: working
   battery:
     aura: 1.0.0b19
