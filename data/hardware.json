@@ -217,7 +217,7 @@
    "chip_name": "M1 Pro",
    "gpu_gen": "G13X",
    "validation": {
-    "working": 1,
+    "working": 2,
     "applicable": 62,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j314s.md"
    }
