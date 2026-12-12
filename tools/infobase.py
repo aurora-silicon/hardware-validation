@@ -322,6 +322,9 @@ def render_boards(bl, cl, gl, feats, st_reader, states, cell):
                 page.append(f"| {f['name']} | {cell(e)} | {_kernel_label(e.get('kernel', ''))} | {e.get('date', '')} | "
                             f"{str(e.get('note', '')).replace('|', '/')} |")
             page.append("")
+            if b["id"] in ("k114s", "j413"):
+                with open(os.path.join(ROOT, "evidence", "egpu-drivers.md")) as matrix:
+                    page.append(matrix.read().rstrip())
         fn = f"{b['id']}.md"
         wanted.add(fn)
         with open(os.path.join(ROOT, "Boards", fn), "w") as fh:
