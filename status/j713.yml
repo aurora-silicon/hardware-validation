@@ -261,7 +261,9 @@ features:
     note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
       verified by driver readback and the Settings helper at 23bb497e with isolated
       state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log.
-      Predates Linux PR 5453. Preset selection only.
+      Predates Linux PR 5453. Preset selection only. Native GTK row as active user
+      on 23bb497e, real pkexec, 5/5 selections and reads matched sysfs. Reopened at
+      Firm, restored Medium. Temporary files removed.
     state: working
   jpeg:
     aura: dev-13ecd872706b
