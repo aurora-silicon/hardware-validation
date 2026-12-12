@@ -1,0 +1,130 @@
+# K114s SHUTDOWN row, saved 3d1b89eef820 + Stage 2 38d97870, 2026-12-12
+=== pre.txt
+0799a353-8c57-4209-9d32-169dede6530c
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+=== netconsole.txt
+[  514.526224] k114s netconsole test 11:28:01
+[  520.125247] rfkill: input handler enabled
+[  520.313427] apple-dcp 392e00000.dcp: mode 1920x1080@180: 414090 kHz against one engine's 1640000000 Hz: one engine
+[  520.333130] apple-dcp 392e00000.dcp: set_digital_out_mode(color:96 timing:85) "1920x1080": 180 414090 1920 1968 2000 2080 1080 1083 1088 1106 0x48 0x0
+[  520.333137] apple-dcp 392e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  520.333313] apple-dcp 392e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 96, timingID: 85
+[  520.333814] apple-dcp 392e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 85 colorID: 96. 1920x1080 link: 1
+[  520.333951] apple-dcp 392e00000.dcp: set_digital_out_mode finished:8499
+[  520.574047] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+[  520.578235] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[  521.441628] kauditd_printk_skb: 62 callbacks suppressed
+[  521.441635] audit: type=1305 audit(1797035288.569:1237): op=set audit_pid=0 old=1405 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1
+[  521.444505] audit: type=1131 audit(1797035288.571:1238): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=auditd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  521.444512] audit: type=1131 audit(1797035288.571:1239): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=su
+[  521.462884] audit: type=1131 audit(1797035288.590:1240): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck@dev-disk-by\x2duuid-66A6\x2d5C4A comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? a
+[  521.468280] EXT4-fs (nvme0n1p5): unmounting filesystem a6fe329d-92c1-4016-9343-67cb07a33fcb.
+[  521.493956] zram0: detected capacity change from 16777216 to 0
+[  521.494075] audit: type=1131 audit(1797035288.621:1241): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=succes
+[  521.494199] audit: type=1131 audit(1797035288.621:1242): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck-root comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success
+[  521.494275] audit: type=1131 audit(1797035288.621:1243): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? re
+[  521.494374] audit: type=1131 audit(1797035288.621:1244): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? termina
+[  521.496435] audit: type=1131 audit(1797035288.624:1245): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=
+[  521.536147] audit: type=1131 audit(1797035288.663:1246): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lvm2-monitor comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  521.627207] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  521.645222] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  521.664738] systemd-journald[1123]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  521.692042] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  521.702007] systemd-shutdown[1]: Process 7783 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving
+[  521.702700] systemd-shutdown[1]: Unmounting file systems.
+[  521.703996] (sd-umount)[7785]: Unmounting '/run/credentials/systemd-journald.service'.
+[  521.704545] (sd-remount)[7786]: Remounting '/' read-only with options 'seclabel,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/root'.
+[  521.716967] systemd-shutdown[1]: All filesystems unmounted.
+[  521.716976] systemd-shutdown[1]: Deactivating swaps.
+[  521.716999] systemd-shutdown[1]: All swaps deactivated.
+[  521.717002] systemd-shutdown[1]: Detaching loop devices.
+[  521.718170] systemd-shutdown[1]: All loop devices detached.
+[  521.718174] systemd-shutdown[1]: Stopping MD devices.
+[  521.718279] systemd-shutdown[1]: All MD devices stopped.
+[  521.718282] systemd-shutdown[1]: Detaching DM devices.
+[  521.718367] systemd-shutdown[1]: All DM devices detached.
+[  521.718371] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  521.764386] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  521.764569] systemd-shutdown[1]: Powering off.
+[  521.764579] sn201202x 1-0a: closing the USB4/Thunderbolt session before shutdown
+[  521.773427] sn201202x 1-0a: closed the USB4/Thunderbolt session before shutdown: 0
+[  521.773432] sn201202x 2-0c: closing the USB4/Thunderbolt session before shutdown
+[  521.778427] sn201202x 2-0c: closed the USB4/Thunderbolt session before shutdown: 0
+[  521.778429] sn201202x 1-0c: closing the USB4/Thunderbolt session before shutdown
+[  521.793427] sn201202x 1-0c: closed the USB4/Thunderbolt session before shutdown: 0
+[  521.793433] macsmc-reboot macsmc-reboot: Preparing for reboot (offw (0x6f666677))
+[  521.817186] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+=== pre-2.txt
+d8392efa-326a-4ba3-b983-9425e285b93a
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+=== off-watch-2.txt
+ping-alive samples (s after poweroff, 5 s steps over 200 s): none
+=== netconsole-2.txt
+[ 2738.198038] k114s netconsole test2
+[ 2740.667363] rfkill: input handler enabled
+[ 2740.831163] apple-dcp 392e00000.dcp: mode 1920x1080@180: 414090 kHz against one engine's 1640000000 Hz: one engine
+[ 2740.849159] apple-dcp 392e00000.dcp: set_digital_out_mode(color:96 timing:85) "1920x1080": 180 414090 1920 1968 2000 2080 1080 1083 1088 1106 0x48 0x0
+[ 2740.849164] apple-dcp 392e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[ 2740.849336] apple-dcp 392e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 96, timingID: 85
+[ 2740.849908] apple-dcp 392e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 85 colorID: 96. 1920x1080 link: 1
+[ 2740.850037] apple-dcp 392e00000.dcp: set_digital_out_mode finished:8499
+[ 2741.127846] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+[ 2741.131997] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[ 2741.939340] kauditd_printk_skb: 59 callbacks suppressed
+[ 2741.939347] audit: type=1305 audit(1797038108.834:2795): op=set audit_pid=0 old=1392 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1
+[ 2741.940710] audit: type=1131 audit(1797038108.835:2796): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=auditd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2741.940964] audit: type=1131 audit(1797038108.835:2797): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=su
+[ 2741.966056] audit: type=1131 audit(1797038108.859:2798): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck@dev-disk-by\x2duuid-66A6\x2d5C4A comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? a
+[ 2741.972940] EXT4-fs (nvme0n1p5): unmounting filesystem a6fe329d-92c1-4016-9343-67cb07a33fcb.
+[ 2742.001196] zram0: detected capacity change from 16777216 to 0
+[ 2742.002523] audit: type=1131 audit(1797038108.897:2799): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=succes
+[ 2742.002647] audit: type=1131 audit(1797038108.897:2800): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck-root comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success
+[ 2742.002761] audit: type=1131 audit(1797038108.897:2801): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? re
+[ 2742.002861] audit: type=1131 audit(1797038108.897:2802): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? termina
+[ 2742.003828] audit: type=1131 audit(1797038108.898:2803): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=
+[ 2742.050762] audit: type=1131 audit(1797038108.945:2804): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lvm2-monitor comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 2742.234415] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 2742.255361] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[ 2742.270729] systemd-journald[1113]: Received SIGTERM from PID 1 (systemd-shutdow).
+[ 2742.292004] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[ 2742.298519] systemd-shutdown[1]: Process 10970 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider movin
+[ 2742.298967] systemd-shutdown[1]: Unmounting file systems.
+[ 2742.299809] (sd-umount)[10972]: Unmounting '/run/credentials/systemd-journald.service'.
+[ 2742.300349] (sd-remount)[10973]: Remounting '/' read-only with options 'seclabel,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/root'.
+[ 2742.311043] systemd-shutdown[1]: All filesystems unmounted.
+[ 2742.311050] systemd-shutdown[1]: Deactivating swaps.
+[ 2742.311071] systemd-shutdown[1]: All swaps deactivated.
+[ 2742.311074] systemd-shutdown[1]: Detaching loop devices.
+[ 2742.312206] systemd-shutdown[1]: All loop devices detached.
+[ 2742.312210] systemd-shutdown[1]: Stopping MD devices.
+[ 2742.312308] systemd-shutdown[1]: All MD devices stopped.
+[ 2742.312311] systemd-shutdown[1]: Detaching DM devices.
+[ 2742.312397] systemd-shutdown[1]: All DM devices detached.
+[ 2742.312401] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[ 2742.351165] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 2742.351435] systemd-shutdown[1]: Powering off.
+[ 2742.351449] sn201202x 1-0a: closing the USB4/Thunderbolt session before shutdown
+[ 2742.360064] sn201202x 1-0a: closed the USB4/Thunderbolt session before shutdown: 0
+[ 2742.360069] sn201202x 2-0c: closing the USB4/Thunderbolt session before shutdown
+[ 2742.370084] sn201202x 2-0c: closed the USB4/Thunderbolt session before shutdown: 0
+[ 2742.370093] sn201202x 1-0c: closing the USB4/Thunderbolt session before shutdown
+[ 2742.379073] sn201202x 1-0c: closed the USB4/Thunderbolt session before shutdown: 0
+[ 2742.379079] macsmc-reboot macsmc-reboot: Preparing for reboot (offw (0x6f666677))
+[ 2742.405348] spi-nor spi1.0: NVRAM denied: reason=read-only opcode=66 addr=0x0 addr_bytes=0 len=0 width=1 addr_width=0 dummy=0 dir=0 ro=1 candidate=1 fault=0
+[ 2742.405378] spi-nor spi1.0: Software reset failed: -13
+[ 2742.405578] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+=== post-2.txt
+a4dbd753-c269-4157-b1f9-e312489e08cf
+0
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+=== prev-boot-tail.txt
+[  521.281885] k114s audit: BPF prog-id=62 op=UNLOAD
+[  521.321885] k114s audit: BPF prog-id=41 op=UNLOAD
+[  521.332173] k114s systemd-shutdown[1]: Syncing filesystems and block devices.
+[  521.369160] k114s systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  521.368839] k114s systemd-udevd[1178]: Failed to remove file descriptor "config-serialization" from the store, ignoring: Connection refused
+[  521.369789] k114s systemd-journald[1123]: Journal stopped
+
+  -2 e438bfa5348b4fb9b3ddcf43b419badf Sat 2026-12-12 11:18:04 AEDT Sat 2026-12-12 11:18:24 AEDT
+  -1 0799a3538c5742099d32169dede6530c Sat 2026-12-12 11:18:48 AEDT Sat 2026-12-12 11:28:08 AEDT
+   0 d8392efa326a4ba3b9839425e285b93a Sat 2026-12-12 11:29:28 AEDT Sat 2026-12-12 11:29:58 AEDT
