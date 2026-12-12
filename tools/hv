@@ -154,7 +154,8 @@ def series_file(g):
 def series_counts(g, by="group"):
     gb = [b for b in boards() if (b["group"] if by == "group" else platform_of(b)) == g]
     st = {b["id"]: read_status(b["id"]) for b in gb}
-    cells = [(b, f) for b in gb if not egg(b) for f in features() if applies(f, b["id"])]
+    fl = features()
+    cells = [(b, f) for b in gb if not egg(b) for f in fl if applies(f, b["id"])]
     done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
     na = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
     return gb, st, cells, done, na
@@ -188,6 +189,7 @@ def render_series(g, by="group"):
 
 def render_features():
     bl, fl, sl = boards(), features(), series_list()
+    st = {b["id"]: read_status(b["id"]) for b in bl if not egg(b)}
     out = ["# Tracked features", "", "[Back to the board](README.md)", "",
            "Every feature the board tracks, and which series it applies to. A series only shows the features "
            "its Macs have (for example the OLED touchscreen exists only on the M5 Pro OLED MacBook Pros). "
@@ -201,7 +203,7 @@ def render_features():
             if not gb:
                 row.append("")
                 continue
-            w = sum(1 for b in gb if (read_status(b["id"]).get(f["id"]) or {}).get("state") == "working")
+            w = sum(1 for b in gb if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
             row.append(f"{w}/{len(gb)}")
         only = f" (only {', '.join(f['boards'])})" if f.get("boards") else ""
         out.append(f"| {f['name']}{only} | `{f['id']}` | " + " | ".join(row) + " |")
