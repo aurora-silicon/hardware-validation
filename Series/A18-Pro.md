@@ -58,8 +58,9 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log) |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19581932) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
+| Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-48 of 52 applicable cells working (0 not applicable).
+48 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
