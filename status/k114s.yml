@@ -56,14 +56,15 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    aura: dev-10f2289c6eb7
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5737#issuecomment-7643633540
-    kernel: 74b4887e5659
-    note: 27.2 (26B8125) two guarded boots with matching DTB and GNU build ID. Both
-      displays, 5/5 DCP, keyboard, trackpad, audio sink and Wi-Fi present. Clean repeat
-      with zero failed units and AVCs. Saved 3d1b89eef820 restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-stage2-b93a92cf-promote.log
+    kernel: 3d1b89eef820
+    note: 'Saved default EDGE 3d1b89ee + Stage 2 7db0aca3 (aura dev-b93a92cf49ae,
+      K114s DTB cdf52f69), Stage 1 1.0.0b20-102: verify boot 40 s, boot_success=1,
+      Enforcing, 0 failed, 40 rows = base; trial deep 2/2 + s2idle 2/2, PMP sram-keep
+      0x56000/0x9b000'
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
