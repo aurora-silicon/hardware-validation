@@ -59,11 +59,11 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
     issue: https://github.com/aurora-silicon/linux/pull/5739
-    kernel: 8b06c2bae9f9
-    note: 'Panel disconnected. Saved denoise 12/12 and V4L2 20/20 with uploads but
-      no shading preparation. Linux #5739 identified a vertical coordinate rejection.
-      The selected tuning file matches the boot archive. Earlier default admission
-      failed with ENODEV.'
+    kernel: 03dcabfc4e86
+    note: Panel disconnected. Diagnostic boot delivered 120/120 with one upload but
+      rejected the vertical coordinates. The saved driver also found an out-of-order
+      step. Saved denoise 12/12 and V4L2 20/20. Earlier default admission failed with
+      ENODEV. Optical effect unverified.
     state: partial
   capture-privacy-overlay:
     aura: 1.0.0b19

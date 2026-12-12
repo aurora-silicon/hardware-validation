@@ -37,3 +37,16 @@ The desktop tests selected the unique PipeWire denoise node backed by the built-
 [Linux #5739](https://github.com/aurora-silicon/linux/pull/5739) at `0827241bf783` ran in the [combined kernel](https://github.com/aurora-silicon/cloud-build/actions/runs/48922700570) `7.3.0-m2air-03dcabfc4e86` with Aura `dev-b93a92cf49ae`. The ISP driver tree matches the pull request. With all three debug sites enabled, the driver reported one vertical coordinate rejection, zero shading preparations and one successful upload. V4L2 delivered 120 NV12 buffers in 3,952 ms from first to last. The host rejects this grid before evaluating the shading samples. The change diagnoses the missing correction and leaves the fallback unchanged.
 
 Both motion and GPU checks passed before and after a 21-second s2idle cycle. The test restored all three debug sites, the saved kernel and the original boot files.
+
+## Paired camera trials
+
+The T8112 M2 Air (J413) booted the same combined kernel with ISP 27.2.0. As on the T6000 M1 Pro (J316s), three debug sites covered one 120-buffer NV12 stream to a null sink. We counted completions on the capture handle. The two rows used U-Boot `2026.07-g5c0d5fe1a222` and Aura `dev-b93a92cf49ae`.
+
+| Board | First to last | Grid reads | Shading preparations | Skips | Uploads | Restored kernel |
+| --- | --- | --- | --- | --- | --- | --- |
+| J413 | 3,969 ms | 1 | 1 | 0 | 1 | 38bfb6b2bd37 |
+| J316s | 3,952 ms | 1 | 0 | 1 | 1 | 8b06c2bae9f9 |
+
+J413 also passed motion and offscreen rendering before and after s2idle. Both boots restored the saved files and debug state. These tests verify the two paths through the new message site. They leave the driver’s behaviour unchanged.
+
+On each of the saved J316s and J615 systems we separately counted the ordering of the driver’s cached vertical coordinates at upload during a 12-buffer stream. All 14 steps increased on J615. On J316s the first 12 increased, then one decreased and the last repeated. All coordinates passed the range check. The temporary observer detached and the saved systems stayed healthy. These are checks of driver state. They cannot distinguish a response layout mismatch from bad calibration data by themselves.
