@@ -698,16 +698,17 @@ features:
       fullscreen (mutter policy).'
     state: working
   wake-on-lan:
-    aura: 20261210-main-10f2289c
+    aura: b93a92cf49ae
     by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/3578#issuecomment-7577840483
+    date: '2026-12-12'
+    evidence: evidence/k114s/20261212-wowlan-487fee35.log
     issue: https://github.com/aurora-silicon/linux/issues/3578
-    kernel: 0bb278a539f2
-    note: 'Promoted 0bb278a539f2: wired WoL over USB-C dock Ethernet (17e9:6011, Wake-on
-      g) PASS from s2idle (2/2 woke in 10-12 s on broadcast magic packet, 24-26 s
-      before 35 s rtc1 alarm; negative control slept full 22 s to rtc1). Centauri
-      N1 WoWLAN magic-packet returns -EINVAL (-22), so Wi-Fi wake remains open (linux#3578).'
+    kernel: 487fee35a842
+    note: 'Saved EDGE 487fee35: wired dock WoL (magic, Wake-on g) PASS from s2idle
+      (12-10 row). Wi-Fi: armed WoWLAN any deep sleep now keeps the association (same
+      wiphy/BSSID, gateway at +0 s; unarmed re-creates the wiphy and rejoins <30 s),
+      but Wi-Fi traffic does not wake the host: 40 pings during a 70 s armed deep
+      sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578).'
     state: partial
   wifi:
     date: '2026-12-10'
