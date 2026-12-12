@@ -434,12 +434,14 @@ features:
       row (speakerguardd#375): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-mute-fix-375.log'
     state: working
   stub-272:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: os-fw-version 27.2, system-fw-version 27.2, stage2 1.0.0b19
+    aura: dev-b93a92cf49ae
+    by: M4-272
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-m4-272-saved-handoff.md
+    kernel: 3ab95c81a63636fc7fc21614102dcdc4b285e4b7
+    note: 27.2 stub and system firmware on saved Edge. Stage 2 dev-b93a92cf49ae, GPU
+      handoff v2 and 130 live PMGR offsets within the restore lists. Boot success
+      confirmed and no pending trial.
     state: working
   tb-display-tunnel:
     by: RyanTheTide
