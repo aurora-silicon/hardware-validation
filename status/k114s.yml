@@ -323,7 +323,8 @@ features:
     kernel: 3d1b89eef820
     note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
       verified by driver readback and the Settings helper at 23bb497e with isolated
-      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
+      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log.
+      10/10 simulated add and bind decisions correct with read-only sysfs.
     state: working
   jpeg:
     aura: dev-b93a92cf49ae
