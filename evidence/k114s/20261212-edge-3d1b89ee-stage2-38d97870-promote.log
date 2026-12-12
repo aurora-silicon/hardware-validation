@@ -1,0 +1,227 @@
+# K114s (M5 Pro 14) promotion of rolling EDGE 3d1b89eef820 + Stage 2 38d97870, 2026-12-12 (lane MAC-K114S). Own logs; NOT tainted.
+- Kernel 7.3.0-3d1b89eef820-48886132366.1-aurora-edge (kit kits/kernel/20261212-edge-3d1b89ee, SHA256SUMS ok). K114s-relevant: #4857 T6050 SMC thermal protection, #5664 T6050 CPU energy model, #5667 display crossbar route restore after s2idle, #5649 T6050 BT LE adv, #5625 tas2770.
+- Stage 2 38d97870 = aa7e95b8 (aura 6b583f52 dev-10f2289c6eb7 + U-Boot 5c0d5fe1 + show-notch trailer) with only the K114s DTB replaced by the 3d1b one (99eadbbc -> cdf52f69; energy model, cooling cells, thermal zones; apple,min-brightness=10 kept). Composed with edge.sh compose (AURA = aura part of aa7e).
+- Trial (one-shot, trial guard + dead-man): rows = base + hwmon 14->15; deep 3/3 (dslp-trial.txt), s2idle rtc1 3/3 (s2idle-trial.txt, crossbar restore line per wake), 0 oops; thermal-load.txt: 18-thread load -> die 106.6 C at 10 s, held 99-100 C, CPU 4.18 -> ~2 GHz, 61.6 C after; BT 8 adv instances. base-thermal.txt / trial-thermal.txt: 1 -> 3 thermal zones, energy model cpu0/6/12.
+- ORCH5 GO 11:11 -> promoted 11:11 (both ESP images 38d97870; rollback copies boot-ctxr.bin.pre-edge-aa7e95b8 + pre-edge-20261204 afe08cec; 565bb660 BLS entry kept). Verify reboot 41 s; reboot-row.txt 3/3 (41/43/42 s, pstore 0, 0 failed, Enforcing); dslp-saved.txt deep 2/2.
+- DPTX FIFO-error syslog on ext DP: 3 (565b trial) / 15 (3d1b trial) / 0 (saved) -> linux#5735.
+- Used by: MAC-K114S, EDGE-PROMOTE, FLEET-CADENCE, hardware-validation k114s boot/reboot/deep-sleep/s2idle/smc/display.
+
+=== edge-sh-run/run.log
+dtb apple/t6050-k114s.dtb cdf52f698d53c7f6 (253018) replaces live 99eadbbc95a0ce23 (251294) apple,k114s
+live aa7e95b890a7ab33e5ae0deca050e6a6539c230d8d6154ca05c399c6024a0cb8 aura_part dev-10f2289c6eb7 (4194304 bytes) live_uboot U-Boot 2026.07-g5c0d5fe1a222
+new_aura 6b583f52c8c1c19a064c2cd8bb8e008d2ffa4d9faaac90fe88b655ec2924256d dev-10f2289c6eb7 (4194304 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b'chosen.asahi,show-notch=1\n'
+candidate 38d97870e1bbb6ac003460bc3fc2755831f4f80a0666799eb6a5c91a0470e56c (4852401 bytes)
+2026-12-12 10:52:17 k114s base info: 40 feats, stage2=dev-10f2289c6eb7 failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+2026-12-12 10:52:17 k114s base gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+2026-12-12 10:52:17 k114s base s2idle: SKIPPED (K114s RTC cannot wake s2idle)
+2026-12-12 10:52:40 k114s STAGED fleet-edge-trial (saved state unchanged)
+GUARD ON
+ARMED: armed m1n1/edgetry.bin | edgetry.bin 38d97870; m1n1/boot-ctxr.bin unchanged aa7e95b8
+DEADMAN-ARMED 7.3.0-3d1b89eef820-48886132366.1-aurora-edge 30 min (next boot only)
+next_entry=fleet-edge-trial
+2026-12-12 10:53:01 k114s trial 38d97870 kern=7.3.0-3d1b89eef820-48886132366.1-aurora-edge: reboot
+2026-12-12 10:53:41 k114s back after 40 s boot_id=5a72bf8e
+trial confirmed for this boot (m1n1/edgetry.bin)
+extended: reboot in 45 min
+2026-12-12 10:54:22 k114s ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+2026-12-12 10:57:30 k114s trial info: 40 feats, stage2=dev-10f2289c6eb7 failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+2026-12-12 10:57:30 k114s trial gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+2026-12-12 10:57:30 k114s trial s2idle: SKIPPED (K114s RTC cannot wake s2idle)
+2026-12-12 10:57:31 k114s trial rows done; diff vs AURA-B18-ROWS baseline:
+< FEAT trial=none
+> FEAT trial=m1n1/edgetry.bin
+< FEAT hwmon=14
+> FEAT hwmon=15
+< FEAT kerr_count=28
+> FEAT kerr_count=17
+PROMOTED-IMG m1n1/boot-ctxr.bin 38d97870e1bbb6ac rollback m1n1/boot-ctxr.bin.pre-edge-20261204 afe08ceca61eb45d
+boot.bin=38d97870e1bbb6ac
+old_saved=70e36b2ba01b46258c69ca005845f8cf-7.3.0-565bb6607ea1-48853939143.1-aurora-edge
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+CLEAN: marker none m1n1/boot-ctxr.bin 38d97870
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+2026-12-12 11:11:47 k114s PROMOTED: m1n1/boot-ctxr.bin 38d97870 (old aa7e95b8 -> m1n1/boot-ctxr.bin.pre-edge-20261204) kern=fleet94
+2026-12-12 11:12:00 k114s plain reboot into the promoted default
+2026-12-12 11:12:41 k114s back after 41 s boot_id=163e26f2
+kernel=7.3.0-3d1b89eef820-48886132366.1-aurora-edge stage2=dev-10f2289c6eb7 trial=none
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+boot_success=1
+selinux=Enforcing failed=0
+marker=none
+img=m1n1/boot-ctxr.bin=38d97870e1bbb6ac
+2026-12-12 11:16:30 k114s saved info: 40 feats, stage2=dev-10f2289c6eb7 failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+2026-12-12 11:16:30 k114s saved gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+2026-12-12 11:16:30 k114s saved s2idle: SKIPPED (K114s RTC cannot wake s2idle)
+< FEAT hwmon=14
+> FEAT hwmon=15
+< FEAT kerr_count=28
+> FEAT kerr_count=17
+not-found
+ls: cannot access '/boot/efi/aura-try': No such file or directory
+
+=== base-thermal.txt
+7.3.0-565bb6607ea1-48853939143.1-aurora-edge
+cooling_device0 cooling_device1 thermal_zone0 
+/sys/class/thermal/thermal_zone0 macsmc-battery 26600
+/sys/class/hwmon/hwmon0 nvme
+/sys/class/hwmon/hwmon1 macsmc_battery
+/sys/class/hwmon/hwmon10 tas2764
+/sys/class/hwmon/hwmon11 tas2764
+/sys/class/hwmon/hwmon12 tas2764
+/sys/class/hwmon/hwmon13 tas2764
+/sys/class/hwmon/hwmon2 macsmc_ac
+/sys/class/hwmon/hwmon3 tps6598x_source_psy_1_08
+/sys/class/hwmon/hwmon4 tps6598x_source_psy_1_0a
+/sys/class/hwmon/hwmon5 tps6598x_source_psy_1_0c
+/sys/class/hwmon/hwmon6 tps6598x_source_psy_2_0c
+/sys/class/hwmon/hwmon7 macsmc_hwmon
+/sys/class/hwmon/hwmon8 tas2764
+/sys/class/hwmon/hwmon9 tas2764
+
+=== trial-thermal.txt
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge
+/sys/class/thermal/thermal_zone0 macsmc-battery 26800 power_allocator
+/sys/class/thermal/thermal_zone1 soc-die-thermal 42065 step_wise
+/sys/class/thermal/thermal_zone2 macsmc_soc_die 42065 power_allocator
+cooling_device0 cooling_device1 cooling_device2 cooling_device3 cooling_device4 thermal_zone0 thermal_zone1 thermal_zone2 
+/sys/class/hwmon/hwmon11 tas2764
+/sys/class/hwmon/hwmon12 tas2764
+/sys/class/hwmon/hwmon13 tas2764
+/sys/class/hwmon/hwmon14 tas2764
+cpu0
+cpu12
+cpu6
+cpu0 cpu12 cpu6 
+Dec 12 10:53:25 k114s kernel: thermal_sys: Registered thermal governor 'fair_share'
+Dec 12 10:53:25 k114s kernel: thermal_sys: Registered thermal governor 'step_wise'
+Dec 12 10:53:25 k114s kernel: thermal_sys: Registered thermal governor 'user_space'
+Dec 12 10:53:25 k114s kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Dec 12 10:53:26 k114s kernel: macsmc-hwmon macsmc-hwmon: SoC die zone soc-die-thermal (device tree): hottest of TCMb (1 of 1 keys)
+Dec 12 10:53:30 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: itorContext_v4.cpp:1318: 2DVT thermal sensors valid, using computed virtual temperatures
+17
+
+=== thermal-load.txt
+idle: soc-die-thermal=40612 macsmc_soc_die=40612 
+load+10s: soc-die-thermal=106606 macsmc_soc_die=106606  freq0=4176000 freq12=4104000
+load+20s: soc-die-thermal=99168 macsmc_soc_die=99168  freq0=1992000 freq12=3432000
+load+30s: soc-die-thermal=100012 macsmc_soc_die=100012  freq0=1644000 freq12=3180000
+load+38s: soc-die-thermal=98871 macsmc_soc_die=98871  freq0=2304000 freq12=2292000
+after: soc-die-thermal=61612 macsmc_soc_die=61612 
+/sys/class/thermal/cooling_device0 PCIe_Port_Link_Speed_0000:00:00.0 cur=2/4
+/sys/class/thermal/cooling_device1 PCIe_Port_Link_Speed_0000:00:01.0 cur=3/4
+/sys/class/thermal/cooling_device2 cpufreq-cpu0 cur=0/15
+/sys/class/thermal/cooling_device3 cpufreq-cpu6 cur=0/15
+/sys/class/thermal/cooling_device4 cpufreq-cpu12 cur=0/20
+	Powered: yes
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+Advertising Features:
+	SupportedInstances: 0x08 (8)
+nproc=18
+
+=== dslp-trial.txt
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge up=260s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 10:58:07 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:58:07 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 10:59:01 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 10:59:01 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:59:01 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 10:59:01 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 230 us
+   | Dec 12 10:59:01 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x100 write 0x100, count 2; 6 answers read, codes 0x8
+   | Dec 12 10:59:01 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 10:59:01 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 10:59:01 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 10:59:02 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 10:59:03 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 10:59:03 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 10:59:55 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 10:59:55 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 10:59:55 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 10:59:55 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 250 us
+   | Dec 12 10:59:55 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x200 write 0x200, count 4; 6 answers read, codes 0x8
+   | Dec 12 10:59:55 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 10:59:55 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 10:59:55 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 10:59:56 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 10:59:57 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 10:59:57 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+failed units: 0
+SLPDONE
+
+=== s2idle-trial.txt
+s2idle 1 rc=0 wall=14s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+s2idle 2 rc=0 wall=14s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+s2idle 3 rc=0 wall=14s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+real_oops=0 fifo=0 crossbar=3
+Dec 12 11:00:58 k114s kernel: apple-display-crossbar 38b24c000.mux: output 0: route 0 restored after power loss, link waits for the DCP
+Dec 12 11:01:18 k114s kernel: apple-display-crossbar 38b24c000.mux: output 0: route 0 restored after power loss, link waits for the DCP
+Dec 12 11:01:38 k114s kernel: apple-display-crossbar 38b24c000.mux: output 0: route 0 restored after power loss, link waits for the DCP
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode_changed=1
+	active_changed=1
+crtc[73]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode_changed=1
+	active_changed=1
+crtc[86]: crtc-2
+	active=0
+
+=== reboot-row.txt
+reboot 1 back 41s boot=df3b1652 3d1b89eef820 0 0 Enforcing 
+reboot 2 back 43s boot=e438bfa5 3d1b89eef820 0 0 Enforcing 
+reboot 3 back 42s boot=0799a353 3d1b89eef820 0 0 Enforcing 
+
+=== dslp-saved.txt
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge up=79s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 11:20:28 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 11:20:28 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 48ae00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 2b2e00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 11:20:28 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 410 us
+   | Dec 12 11:20:28 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x0 write 0x0, count 0; 6 answers read, codes 0x8
+   | Dec 12 11:20:28 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 11:20:28 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 11:20:28 k114s kernel: rtkit-helper 294600000.mtp: RTKit: syslog message: kiwi_mgr.c:342: Kiwi crash detected
+   | Dec 12 11:20:29 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 11:20:29 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 11:20:29 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 11:21:22 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 11:21:22 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00004170 (PCLK=41409000
+   | Dec 12 11:21:22 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 11:21:22 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 270 us
+   | Dec 12 11:21:22 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x100 write 0x100, count 2; 6 answers read, codes 0x8
+   | Dec 12 11:21:22 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 11:21:22 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 11:21:22 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 11:21:23 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 11:21:23 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 11:21:24 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+failed units: 0
+SLPDONE
