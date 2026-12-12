@@ -44,3 +44,16 @@ The two loops with a guarded buffer load took less time at 0%, 5% and 50% taken.
 | Particle, 64 iterations | 1.413 → 0.534 | 1.407 → 0.587 | 1.435 → 1.035 | 1.406 → 1.503 |
 
 At 100% taken, the particle medians increased by 64 µs (+4.27%) and 97 µs (+6.90%). The report gives no individual pairs for those two conditions. Register counts fell from 87 to 61 and from 77 to 55 respectively. Output remained bit-exact. The assertion build passed 2,485 unit tests with one skip and all 731 supported Vulkan CTS cases. Two compute cases were unsupported. The contributor reported zero GPU faults.
+
+## Load sinking with the branch always taken
+
+The [contributor’s follow-up](https://github.com/aurora-silicon/mesa/pull/2482#issuecomment-7642600125) isolates load sinking at `210b9d499f27`. Each comparison used nine interleaved release pairs with shader caching disabled. All outputs matched bit for bit.
+
+| Particle loop | Change | Base median, ms | Candidate median, ms | Median paired difference, µs | Candidate faster |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 32 iterations | Unrolling only | 1.502 | 1.500 | −3 | 6/9 |
+| 32 iterations | Unrolling and load sinking | 1.502 | 1.559 | +53 | 1/9 |
+| 64 iterations | Unrolling only | 1.391 | 1.389 | −2 | 6/9 |
+| 64 iterations | Unrolling and load sinking | 1.391 | 1.501 | +110 | 1/9 |
+
+The published pairs show a slowdown on eight of nine runs of each loop when load sinking is enabled. The unrolling-only builds matched baseline shader statistics. With load sinking, the 32-iteration loop grew from 38 to 229 native immediate loads. The 64-iteration loop gained two control-flow drains. These results concern the fully taken path. The earlier gains at lower branch frequencies still apply.
