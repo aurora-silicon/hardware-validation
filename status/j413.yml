@@ -179,7 +179,9 @@ features:
       Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/a2ad6b6ff0d34c75d83232bb29a6e7b86f28c78d/evidence/j413/20261212-stock-gpu-38bfb6b2bd37.md
       . Mesa #2270 3fa338234218 vs a63c13eb3a8a. 663 pass + 457 unsupported, all 1120
       cases identical. Both arms 16/16 pure memory readbacks and 5/5 launches. No
-      new GPU faults, kernel errors, AVCs or failed units.'
+      new GPU faults, kernel errors, AVCs or failed units. Both drivers passed 24/24
+      sampled image cases, including overwrite through a second view. All 12,582,912
+      pixels matched on each arm.'
     state: working
   hdcp:
     aura: dev-13ecd872706b
