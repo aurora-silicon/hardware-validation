@@ -11,12 +11,13 @@ features:
       failures. The peer network was initialized twice. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7592047226'
     state: working
   av1:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD AV1 decode 60/60 frames BIT-EXACT
-      vs reference YUV'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-media-parity-876e1144deec.log
+    kernel: 876e1144deec
+    note: Saved Edge AV1 on AVD. All 587 frames in 9 clips matched FFmpeg exactly,
+      including the two previously failing 7680x4320 Main 10 streams (3/3 and 4/4).
     state: working
   battery:
     aura: 1.0.0b19
