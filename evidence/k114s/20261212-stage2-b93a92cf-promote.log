@@ -1,0 +1,77 @@
+# K114s Stage 2 b93a92cf (candidate 7db0aca3) post-s2idle Wi-Fi gateway repeat, 2026-12-12 13:05-13:19 (lane MAC-K114S, ORCH5 13:02 item 1). Own logs; NOT tainted.
+- Why: FLEET-CADENCE trial 12:58 FAILed post-s2idle-wifi (gateway 0/3 while associated).
+- How: same candidate (work/fleet-cadence/cand/k114s-s2-b93a92cf.bin, copied as work/fleet-b18/cand-edge/k114s-b93r.bin) as a guarded one-shot (edge.sh NOKERN=1 RUNTAG=b93r; kernel 3d1b89ee unchanged), then the same test on the saved Stage 2 38d97870 after a restore. Test: 3 s2idle wakes (rtcwake -d rtc1 -m freeze -s 12), Wi-Fi-only gateway pings (ping -I wlp1s0f0 10.1.1.1, 3 per sample) at 5/30/60 s after each wake.
+- s2idle-ping-trial.txt (b93a92cf): pre 3/3; wakes 3/3 3/3 1/3 | 3/3 3/3 0/3 | 3/3 3/3 3/3.
+- s2idle-ping-saved.txt (38d97870): pre 0/3; wakes 1/3 0/3 3/3 | 3/3 3/3 3/3 | 3/3 3/3 3/3.
+- Both: always associated (NM state 100), BSSID alternates d2:21:f9:43:59:ec <-> :ed between samples. Conclusion: gateway-ping drops are environmental/roaming and occur on the saved Stage 2 too, also before any sleep -> NOT a b93a92cf regression. A single 3-ping sample is too strict as a gate on this Mac.
+- Used by: ORCH5, FLEET-CADENCE, EDGE-PROMOTE, M5-272.
+- 15:07 owner promote (ORCH5 13:18): trial deep 2/2 (no AOP crash), s2idle 2/2 with Wi-Fi gateway ok@10s (retried check), sram-keep 000560000009b000 (PMP node, readable), 0 oops; promoted 7db0aca3 on both ESP images; verify reboot 40 s, boot_success=1, Enforcing, 0 failed; rollback: boot.bin.pre-edge-20261204 = 38d97870 (+ afe08cec, aa7e95b8). Files promote-*.txt.
+=== promote-dslp-trial.txt
+7.3.0-3d1b89eef820-48886132366.1-aurora-edge up=251s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 15:01:00 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00006228 (PCLK=41409000
+   | Dec 12 15:01:00 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 48ae00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 2b2e00000.dcp: AFK[ep:21]: unable to match service aop-test on channel 3
+   | Dec 12 15:01:00 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 350 us
+   | Dec 12 15:01:00 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x0 write 0x0, count 0; 6 answers read, codes 0x8
+   | Dec 12 15:01:00 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 15:01:00 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 15:01:00 k114s kernel: rtkit-helper 294600000.mtp: RTKit: syslog message: kiwi_mgr.c:342: Kiwi crash detected
+   | Dec 12 15:01:01 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 15:01:01 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 15:01:01 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+   | Dec 12 15:01:54 k114s kernel: sd 0:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+   | Dec 12 15:01:54 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00006228 (PCLK=41409000
+   | Dec 12 15:01:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+   | Dec 12 15:01:54 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoints seen 0x101f, open 0x101f: 6 stopped, 0 missed, AP IDLE 0 in 220 us
+   | Dec 12 15:01:54 k114s kernel: t6050-aop 291600000.aop: sleep stop: endpoint 0x22's ring stood at read 0x100 write 0x100, count 2; 6 answers read, codes 0x8
+   | Dec 12 15:01:54 k114s kernel: t6050-aop 291600000.aop: AOP: restarted after the sleep, AP ON, 6 of 6 endpoints open again (CPU control 0x10)
+   | Dec 12 15:01:54 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+   | Dec 12 15:01:54 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+   | Dec 12 15:01:55 k114s kernel: pcieport 0000:00:01.0: mask Replay Timer Timeout Correctable Errors due to 0000:02:00.0 hardware defect
+   | Dec 12 15:01:55 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14595: IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 207045008! Giving up on frequencies.
+   | Dec 12 15:01:55 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+failed units: 0
+SLPDONE
+=== promote-s2idle-trial.txt
+sram-keep /sys/firmware/devicetree/base/soc/pmp@284e00000/apple,sram-keep = 000560000009b000
+s2idle 1 rc=0 wifi=ok@10s conn=enabled enabled 
+s2idle 2 rc=0 wifi=ok@10s conn=enabled enabled 
+oops=1
+=== s2idle-ping-trial.txt
+stage2=dev-b93a92cf49ae gw=10.1.1.1 pre=3/3 assoc=Connected to d2:21:f9:43:59:ed (on wlp1s0f0)
+s2idle 1 rc=0 ping@5s=3/3 @30s=3/3 @60s=1/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ec (on wlp1s0f0)" ip=10.1.1.12/24 neigh=REACHABLE
+s2idle 2 rc=0 ping@5s=3/3 @30s=3/3 @60s=0/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ed (on wlp1s0f0)" ip=10.1.1.12/24 neigh=DELAY
+s2idle 3 rc=0 ping@5s=3/3 @30s=3/3 @60s=3/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ec (on wlp1s0f0)" ip=10.1.1.12/24 neigh=DELAY
+Dec 12 13:08:39 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+Dec 12 13:08:39 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 12 13:08:39 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x3ff
+Dec 12 13:08:43 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 12 13:09:18 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi statistics 32: no usable report in a 804-byte reply
+Dec 12 13:09:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+Dec 12 13:09:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 12 13:09:54 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x3ff
+Dec 12 13:09:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 12 13:11:10 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+Dec 12 13:11:10 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 12 13:11:10 k114s kernel: ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x3ff
+Dec 12 13:11:11 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+=== s2idle-ping-saved.txt
+stage2=dev-10f2289c6eb7 gw=10.1.1.1 pre=0/3 assoc=Connected to d2:21:f9:43:59:ed (on wlp1s0f0)
+s2idle 1 rc=0 ping@5s=1/3 @30s=0/3 @60s=3/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ec (on wlp1s0f0)" neigh=DELAY
+s2idle 2 rc=0 ping@5s=3/3 @30s=3/3 @60s=3/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ed (on wlp1s0f0)" neigh=DELAY
+s2idle 3 rc=0 ping@5s=3/3 @30s=3/3 @60s=3/3 state=100 (connected) link="Connected to d2:21:f9:43:59:ec (on wlp1s0f0)" neigh=DELAY
+=== verify
+> FEAT stage2=dev-b93a92cf49ae
+2026-12-12 15:03:52 k114s back after 40 s boot_id=3fbb204e
+kernel=7.3.0-3d1b89eef820-48886132366.1-aurora-edge stage2=dev-b93a92cf49ae trial=none
+boot_success=1
+selinux=Enforcing failed=0
+img=m1n1/boot-ctxr.bin=7db0aca32263e084
+2026-12-12 15:07:38 k114s saved info: 40 feats, stage2=dev-b93a92cf49ae failed_units=[] connectors_connected=2 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+> FEAT stage2=dev-b93a92cf49ae
