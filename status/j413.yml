@@ -171,7 +171,7 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2270
+    evidence: https://github.com/aurora-silicon/mesa/pull/2126#issuecomment-7644042502
     kernel: 7.3.0-38bfb6b2bd37-48750247646.1-aurora-edge
     note: 'Stub 27.2. Fedora 45 stock Mesa 26.3.0-45, verified gpubench Vulkan conv2d,
       headless vkmark and Geekbench Vulkan and OpenCL. No GPU faults. Separate EDGE
@@ -181,7 +181,9 @@ features:
       cases identical. Both arms 16/16 pure memory readbacks and 5/5 launches. No
       new GPU faults, kernel errors, AVCs or failed units. Both drivers passed 24/24
       sampled image cases, including overwrite through a second view. All 12,582,912
-      pixels matched on each arm.'
+      pixels matched on each arm. Prior evidence https://github.com/aurora-silicon/mesa/pull/2270
+      . Mesa #2126 3f3871f0 G14G control. D24S8 1x, 2x and 4x resolve plus 4 array
+      layers passed. 318/800 pass, 482 unsupported, no faults or failures.'
     state: working
   hdcp:
     aura: dev-13ecd872706b
