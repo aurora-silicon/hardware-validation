@@ -164,10 +164,14 @@ features:
       display attached.'
     state: partial
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a2ad6b6ff0d34c75d83232bb29a6e7b86f28c78d/evidence/j413/20261212-stock-gpu-38bfb6b2bd37.md
+    kernel: 38bfb6b2bd37
+    note: Stub 27.2. Fedora 45 stock Mesa 26.3.0-45, verified gpubench Vulkan conv2d,
+      headless vkmark and Geekbench Vulkan and OpenCL. No GPU faults. Separate EDGE
+      result https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
     state: working
   hdcp:
     aura: dev-13ecd872706b
