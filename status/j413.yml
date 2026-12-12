@@ -50,10 +50,14 @@ features:
       The saved kernel was restored and checked clean. https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
+    aura: a3f0e0547af6
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/aura/pull/806#issuecomment-7643617281
+    kernel: 38bfb6b2bd37
+    note: 'Aura #806 single-use Stage 2. Saved EDGE kernel and DTs, live NVMe root,
+      desktop 2560x1664, keyboard and touchpad, Wi-Fi 3/3, silent audio inventory
+      and M2 Vulkan 300 frames. Restored dev-b93a92cf49ae with zero failed units.'
     state: working
   cam-privacy-led:
     aura: 5bea9d15
