@@ -164,12 +164,14 @@ features:
       + DP-2 1920x1080 enabled across deep 5 + s2idle 3 wakes; dcp 5/5 bound
     state: working
   display-audio:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/k114s/20261211-pipewire-monitor-audio.log
-    kernel: 0bb278a539f2
-    note: Acer DP and Samsung native HDMI named from EDID and each ran 618 continuous
-      stereo seconds with ERR 0 to 0 and no sampled XRUNs. Earlier audible native-HDMI
-      check also passed. GNOME switching remains pending.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-gnome-acer-dp.md
+    kernel: 3d1b89eef820
+    note: Acer DP, named QG270 S3, switched through the GNOME Shell greeter menu and
+      restored on 3d1b89eef820. Earlier 0bb278a539f2 runs measured 618 continuous
+      seconds on each of Acer DP and S90F HDMI with zero ERR or sampled XRUNs. Logged-in
+      desktop and HDMI switching remain unverified.
     state: working
   egpu:
     aura: dev-10f2289c6eb7
