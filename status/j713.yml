@@ -212,7 +212,10 @@ features:
       most 0.05 percent. No new errors or faults. Mesa #2270 3fa338234218 vs a63c13eb3a8a
       on 7.3.0-3ab95c81a636-48483219110.1-aurora-edge. Two identically bound images,
       color barrier then LOAD. Both passed 16/16 and all 4,194,304 pixels. No new
-      errors or faults. https://github.com/aurora-silicon/mesa/pull/2270#issuecomment-7644234724'
+      errors or faults. https://github.com/aurora-silicon/mesa/pull/2270#issuecomment-7644234724
+      Mesa #2198 4d9264185fe7 vs df8eba7ac66a on 7.3.0-3ab95c81a636-48483219110.1-aurora-edge.
+      Vulkan compute with 96 loop-carried values per lane. Both matched 24,576 outputs
+      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
