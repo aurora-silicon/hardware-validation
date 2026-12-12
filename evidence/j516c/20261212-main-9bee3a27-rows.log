@@ -1,0 +1,143 @@
+# J516c (MacBook Pro 16" M3 Max 16-core, T6031) Hardware Validation Sweep
+# Date: 2026-12-12 UTC
+# Tester: malik-na
+# Kernel: pure aurora-silicon/linux@main 9bee3a274a98af4ecffa79027568fe0c0cde21f1 (7.3.0-main9bee3a27+)
+# Image SHA-256: 09a071ee71f66b5fc0987527d9f56134244421da82ee8ff6c6f8d159c0423877
+# Own DTB: t6031-j516c.dtb SHA-256: 363f0a02733994d08264dbd98e21837bb4b605b5f20f2a5ff09b4bed389576bd
+# Firmware: os-fw=27.2, system-fw=27.2, aura Stage 1=1.0.0b18-gbddf4541, Stage 2=1.0.0b20-gd25b8154
+# Cmdline: default stock cmdline (+ panic=10 trial safety)
+
+=== 1. BOOT, WATCHDOG & CLEAN REBOOT ===
+Linux omarchy 7.3.0-main9bee3a27+ #2 SMP PREEMPT_DYNAMIC Sat Dec 12 12:14:22 IST 2026 aarch64 GNU/Linux
+BOOT_ID=e3195e1d-75ef-496b-b696-27e404917d7d
+OS_FW=27.2
+SYS_FW=27.2
+STAGE1=1.0.0b18-gbddf4541
+STAGE2=1.0.0b20-gd25b8154
+Startup finished in 10.908s (firmware) + 1.371s (loader) + 223ms (kernel) + 3.588s (initrd) + 1.696s (userspace) = 17.788s
+graphical.target reached after 1.691s in userspace.
+
+-- Hardware watchdog --
+crw------- 1 root root  10, 130 Dec 12 12:15 /dev/watchdog
+crw------- 1 root root 248,   0 Dec 12 12:15 /dev/watchdog0
+/sys/class/watchdog/watchdog0 -> ../../devices/platform/soc/2a02d4000.watchdog/watchdog/watchdog0
+[    3.898321] systemd[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+[    3.898332] systemd[1]: Watchdog running with a hardware timeout of 30s.
+
+-- Clean reboot out of 7.3.0-main9bee3a27+ back to stock 7.3.0-11-1-ARCH --
+Dec 12 12:25:59 omarchy systemd[1]: Stopped target Local File Systems.
+Dec 12 12:25:59 omarchy systemd[1]: Unmounting /boot/efi...
+Dec 12 12:25:59 omarchy systemd[1]: Unmounting /home...
+Dec 12 12:25:59 omarchy systemd[1]: Unmounting Temporary Directory /tmp...
+Dec 12 12:25:59 omarchy systemd[1]: Unmounting /usr/lib/firmware/vendor...
+Dec 12 12:25:59 omarchy systemd[1]: Unmounting /var/cache/pacman/pkg...
+Dec 12 12:25:59 omarchy systemd[1]: Stopping Flush Journal to Persistent Storage...
+Dec 12 12:25:59 omarchy systemd[1]: boot-efi.mount: Deactivated successfully.
+Post-reboot kernel: 7.3.0-11-1-ARCH (boot_id=72228310-49ae-4af5-a7b3-cceda89c0bc5)
+
+=== 2. POWER PROFILES & APPLE CLPC (16-THREAD LOAD) ===
+/sys/bus/platform/drivers/apple-clpc/performance-controller -> ../../../../devices/platform/performance-controller
+/sys/class/platform-profile/platform-profile-0/choices: low-power balanced performance
+powerprofilesctl list: performance, balanced, power-saver (CpuDriver=cpufreq, PlatformDriver=platform_profile)
+
+16-thread CPU load measurement (SMC PSTR rail + P0/E/P1 scaling_cur_freq/scaling_max_freq kHz):
+CLPC_LOAD profile=power-saver clpc=low-power PSTR_W=16.86 P0=2424000/2424000 E=1704000/1704000 P1=2424000/2424000
+CLPC_LOAD profile=balanced clpc=balanced PSTR_W=30.01 P0=4056000/4056000 E=2568000/2568000 P1=4056000/4056000
+CLPC_LOAD profile=performance clpc=performance PSTR_W=30.52 P0=4056000/4056000 E=2568000/2568000 P1=4056000/4056000
+CLPC_RESTORED=performance/performance
+
+=== 3. VIDEO DECODE (AVD: H.264 / HEVC / VP9) BIT-EXACT VS SW ===
+[    0.068536] platform 2cd080000.avd: Adding to iommu group 4
+[    4.478435] avd 2cd080000.avd: booting hw version: 40000
+avd (platform:2cd080000.avd): /dev/video15, /dev/media0
+
+GStreamer v4l2sl{h264,h265,vp9}dec (30 frames, 640x480@30 -> 13,824,000 B I420) vs software ffmpeg decode:
+AVD_h264: match=BIT_EXACT hw_bytes=13824000 sw_bytes=13824000 avd_irq_delta=60 sha=5e0a30d326ea057b
+AVD_hevc: match=BIT_EXACT hw_bytes=13824000 sw_bytes=13824000 avd_irq_delta=60 sha=1f6aed50e0860f1f
+AVD_vp9: match=BIT_EXACT hw_bytes=13824000 sw_bytes=13824000 avd_irq_delta=60 sha=47ffa16ebe4486d5
+
+=== 4. HARDWARE JPEG ENCODE + DECODE ROUND-TRIP (BOTH ENGINES) ===
+[    0.074433] platform 2cf000000.jpeg: Adding to iommu group 14
+[    0.074829] platform 2cf008000.jpeg: Adding to iommu group 15
+[    4.460056] apple-jpeg 2cf000000.jpeg: JPEG encoder, HWREV 0xf0008
+[    4.466396] apple-jpeg 2cf008000.jpeg: JPEG encoder, HWREV 0xf0008
+Apple JPEG encoder (platform:2cf000000.jpeg): /dev/video10 (apple-jpeg), /dev/video11 (apple-jpeg-dec)
+Apple JPEG encoder (platform:2cf008000.jpeg): /dev/video12 (apple-jpeg), /dev/video13 (apple-jpeg-dec)
+VIDIOC_ENUM_FMT: enc output NV12/NV16 -> capture JPEG; dec output JPEG (dyn-resolution) -> capture NV12/NV16/NV24
+
+IRQs before:
+ 176: 0 (2cf000000.jpeg)
+ 177: 0 (2cf008000.jpeg)
+
+Direct V4L2 M2M multiplanar encode -> decode round-trip (1280x720 NV12):
+JPEG_ROUNDTRIP enc=/dev/video10 dec=/dev/video11 1280x720 NV12 jpg_bytes=34113 dec_bytes=1382400 Y_PSNR=48.59 dB
+JPEG_ROUNDTRIP enc=/dev/video12 dec=/dev/video13 1280x720 NV12 jpg_bytes=34113 dec_bytes=1382400 Y_PSNR=48.59 dB
+
+IRQs after:
+ 176: 2 (2cf000000.jpeg)
+ 177: 2 (2cf008000.jpeg)
+DART/JPEG errors in dmesg: NONE
+
+=== 5. WAKE ON WLAN (3-ARM S2IDLE MAGIC-PACKET TEST) ===
+[    6.217025] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/4 wl0: Apr  4 2024 20:57:11 version 23.30.58.0.41.51.138 FWID 01-baea9d27
+mem_sleep=[s2idle]
+iw phy0 wowlan enable magic-packet -> WoWLAN is enabled: wake up on magic packet
+/sys/class/net/wlan0/device/power/wakeup = enabled
+rtc0: macsmc-rtc (wakeup=enabled, 25 s fallback)
+
+ARM=control dt_s=26.68 rtc_delta=1 wifi_delta=83 succ=0->1 same_boot=yes bssid=unchanged ping_rc=0 boot_id=e3195e1d-75ef-496b-b696-27e404917d7d
+[magic1] sent unicast UDP:9 magic packet at +12.0s
+ARM=magic1  dt_s=12.18 rtc_delta=0 wifi_delta=86 succ=1->2 same_boot=yes bssid=unchanged ping_rc=0 boot_id=e3195e1d-75ef-496b-b696-27e404917d7d
+[magic2] sent unicast UDP:9 magic packet at +12.0s
+ARM=magic2  dt_s=12.25 rtc_delta=0 wifi_delta=89 succ=2->3 same_boot=yes bssid=unchanged ping_rc=0 boot_id=e3195e1d-75ef-496b-b696-27e404917d7d
+
+[  332.659264] PM: suspend entry (s2idle)
+[  333.735885] PM: suspend exit
+[  339.402967] PM: suspend entry (s2idle)
+[  340.421997] PM: suspend exit
+[  348.590256] PM: suspend entry (s2idle)
+[  349.569469] PM: suspend exit
+
+=== 6. BLUETOOTH (PRE- AND POST-3x S2IDLE) ===
+[    4.889236] hci_bcm4377 0000:01:00.1: enabling device (0000 -> 0002)
+[    5.790440] Bluetooth: MGMT ver 1.23
+Pre-sleep:
+  Controller 60:3E:5F:3F:5C:96 (public), Powered: yes
+  bluetoothctl --timeout 6 scan on -> 7 nearby LE + BR/EDR devices discovered, 0 HCI errors
+Post-3x s2idle:
+  Controller 60:3E:5F:3F:5C:96 (public), Powered: yes
+  bluetoothctl --timeout 5 scan on -> BT_POST_COUNT=22 known devices, 0 HCI errors
+
+=== 7. CPU PERFORMANCE COUNTERS (PERF-PMU, ALL 3 CLUSTERS) ===
+/sys/bus/event_source/devices/apple_t6031_pmu: type=10 cpus=0-15
+Direct perf_event_open (PERF_TYPE_HARDWARE cycles & instructions) pinned per cluster:
+  perf P0(cpu0) cycles: count=41708641
+  perf P0(cpu0) instructions: count=286792851
+  perf E(cpu6) cycles: count=41924287
+  perf E(cpu6) instructions: count=286778591
+  perf P1(cpu10) cycles: count=42236093
+  perf P1(cpu10) instructions: count=286796258
+
+=== 8. AOP SENSORS (6/6 IIO DEVICES, POST-3x S2IDLE) ===
+iio:device0: name=aop-sensors-als sample=[in_colortemp_input=5984.012695 in_illuminance_input=2.260157]
+iio:device1: name=aop-sensors-devmotion6 sample=[in_rot_quaternion_raw=1073370944 -28172996 -1597460 -41928]
+iio:device2: name=aop-sensors-als-temp sample=[in_temp_input=24187]
+iio:device3: name=aop-sensors-accel label=accel-base sample=[in_accel_x_raw=-217 in_accel_y_raw=3372 in_accel_z_raw=-64138]
+iio:device4: name=aop-sensors-las sample=[in_angl_raw=98]
+iio:device5: name=aop-sensors-gyro sample=[in_anglvel_x_raw=8000 in_anglvel_y_raw=-12000 in_anglvel_z_raw=4000]
+
+=== 9. NFC (STOCKHOLM ON SPMI) ===
+[    4.488137] apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+
+=== 10. MAGSAFE 3 PD SINK ===
+port0: /sys/devices/platform/soc/2a1188000.spmi/spmi-1/1-06 (hpm5: usb-pd@6, apple,sn201202x) data_role=[device] power_role=[sink] partner=port0-partner
+tps6598x-source-psy-1-06: type=USB online=1 usb_type=C [PD]
+macsmc-ac: type=Mains online=1
+macsmc-battery: type=Battery status=Not charging cap=84 V=12418000 I=0 (charge_control_start_threshold=75 charge_control_end_threshold=80)
+
+=== 11. KERNEL ERR/CRIT AUDIT ===
+dmesg --level=err,crit,alert,emerg (only expected G15C GPU -524 refusal, unused secondary DCP service match, and HID comm report):
+[    1.466489] apple-dcp 306c00000.dcp: AFK[ep:24]: unable to match service dcpexpert-service on channel 9
+[    1.567301..1.567332] aurora-g16 40a400000.gpu: probe with driver aurora-g16 failed with error -524
+[    1.616201] dockchannel-hid 2acb28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+0 BUG/Oops/DART faults.

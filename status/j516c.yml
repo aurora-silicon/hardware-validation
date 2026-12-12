@@ -49,15 +49,15 @@ features:
       tracked in #4168'
     state: broken
   bluetooth:
-    aura: 1.0.0b19-15-g8e806074
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: hci_bcm4377 (hci0) Powered: yes (presence only; no device paired
-      or transfer tested)'
-    state: partial
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: hci_bcm4377 (hci0) Powered: yes pre-sleep and post-3x s2idle;
+      active discovery scan found 7 nearby LE+BR/EDR devices pre-sleep and 22 known
+      post-sleep, 0 HCI errors'
+    state: working
   boot:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -233,16 +233,15 @@ features:
       bound, 0 MT start timeouts (presence only; no remote events injected)'
     state: partial
   jpeg:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: eda745a42a74
-    note: '27.2 stub: both apple-jpeg engines (/dev/video10 + /dev/video11, HWREV
-      0xf0008) encode 1280x720 q75 NV12+NV16 (Y 42.43 dB, 16/16 IRQs each, 0 errors);
-      encode-only, no hardware decode path (#4101)'
-    state: partial
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: both hardware JPEG engines (2cf000000.jpeg /dev/video10->11
+      and 2cf008000.jpeg /dev/video12->13, HWREV 0xf0008) passed 1280x720 NV12 encode+decode
+      M2M round-trip (34,113 B JPEG, Y_PSNR=48.59 dB, 2 IRQs each, 0 DART/JPEG faults)'
+    state: working
   kbd-backlight:
     aura: 70d844e3
     by: acelogic
@@ -253,6 +252,16 @@ features:
       exact, aurora-kbd-light 0.1.0-6 active on ALS+lid; physical LED not visually
       verified remotely'
     state: partial
+  magsafe:
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: MagSafe 3 PD sink on port0 (hpm5 spmi-1/1-06, tps6598x-source-psy-1-06
+      online=1, usb_type=C [PD]), macsmc-ac online=1, macsmc-battery 84% 12.418 V
+      holding 75/80 charge thresholds'
+    state: working
   mics:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -263,15 +272,14 @@ features:
       (576,044 bytes, discarded); WirePlumber 99-asahi.conf hides lpai'
     state: working
   nfc:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    issue: https://github.com/aurora-silicon/linux/issues/4112
-    kernel: eda745a42a74
-    note: '27.2 stub: no Stockholm NFC DT node, /dev/nfc* device, or driver bound
-      (#4112)'
-    state: broken
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: apple-stockholm 3-09 bound on SPMI (NCI 1.0 controller, manufacturer
+      0x04, firmware 41010160, 0 RF interfaces, parked off cleanly)'
+    state: working
   notch:
     aura: 70d844e3
     by: acelogic
@@ -303,25 +311,26 @@ features:
       write / reboot to macOS not exercised remotely'
     state: partial
   perf-pmu:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: eda745a42a74
-    note: '27.2 stub: no hardware CPU PMU in /sys/bus/event_source/devices/; t6031.dtsi
-      lacks cpu_pmu and apple_m1_cpu_pmu.c lacks apple,t6031-pmu on main (b3954aa35)'
-    state: broken
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: apple_t6031_pmu (type=10, cpus=0-15) live; perf_event_open hardware
+      cycles and instructions verified across all 3 clusters (P0 cpu0, E cpu6, P1
+      cpu10)'
+    state: working
   power-profiles:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    kernel: eda745a42a74
-    note: '27.2 stub: power-profiles-daemon 0.30 switches balanced <-> power-saver
-      (P-clusters 4056 -> 2424 MHz idle cap; 16-thread load 84.38 -> 25.15 W -> 85.06
-      W); only balanced + power-saver offered, no performance profile'
-    state: partial
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: apple-clpc platform-profile-0 exposes low-power/balanced/performance;
+      16-thread CPU load verified across power-saver (16.86 W, 2424/1704/2424 MHz),
+      balanced (30.01 W, 4056/2568/4056 MHz), and performance (30.52 W, 4056/2568/4056
+      MHz)'
+    state: working
   prores:
     aura: 70d844e3
     by: acelogic
@@ -332,6 +341,16 @@ features:
     note: '27.2 stub: video-codec@2c5000000 and @287000000 (apple,t6031-prores) present
       in DT, but apple-prores lacks T6031 match; both unbound (#4093)'
     state: broken
+  reboot:
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: /dev/watchdog0 (Apple SoC Watchdog, 30 s hardware timeout under
+      systemd) active; clean systemctl reboot into 7.3.0-main9bee3a27+ (17.788 s)
+      and cleanly back to stock 7.3.0-11-1-ARCH verified in journalctl'
+    state: working
   refresh:
     aura: 193dcca3
     by: acelogic
@@ -371,15 +390,14 @@ features:
       (ADMA 64-bit), mmc0 host up; no SD card inserted'
     state: partial
   sensors-aop:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    issue: https://github.com/aurora-silicon/linux/issues/4109
-    kernel: eda745a42a74
-    note: '27.2 stub: AOP IIO live for ALS (lux + colortemp), ALS temp, lid angle
-      (las), and devmotion6; accelerometer and gyro nodes missing (#4109)'
-    state: partial
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: all 6/6 AOP IIO sensors live post-3x s2idle (als, als-temp,
+      devmotion6, las lid-angle, accel-base, and gyro returning valid samples)'
+    state: working
   sep:
     aura: 70d844e3
     by: acelogic
@@ -463,21 +481,16 @@ features:
       nodes'
     state: broken
   video:
-    aura: 1.0.0b19-15-g8e806074
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: AVD /dev/video12 (libva-v4l2-request-avd) H.264/VP9/AV1 1080p30
-      3/3 bit-exact vs sw (IRQ-proven: 120/120/62) + JPEG enc bound; Gap: ave0/ave1
-      disabled in t6031-peripherals.dtsi.
-      Contributor evidence for linux#5528 on combined 27.2 kernel 7d08a47ce2fb
-      with the same J516c AVD dma-coherent property: 1,860/1,860 NV12 frames
-      from nine clips were bit-exact against software decode under cache pressure.
-      Standalone exact-head J516c and J514c runs are pending.
-      https://github.com/aurora-silicon/linux/pull/5528'
-    state: partial
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: standalone exact-head AVD /dev/video15 (2cd080000.avd hw 40000)
+      GStreamer v4l2sl{h264,h265,vp9}dec 30/30 frames (13,824,000 B I420) bit-exact
+      vs SW ffmpeg on all 3 codecs (60 AVD IRQs each, 0 faults); AV1 and AVE tracked
+      on their own rows'
+    state: working
   video-enc:
     aura: 70d844e3
     by: acelogic
@@ -497,6 +510,17 @@ features:
     kernel: cff875630c61
     note: '27.2 stub: vrr_capable=1, VRR_ENABLED 0<->1 & VRR+HDR atomic rc=0 (no modeset),
       240 Hz-tick ProMotion cadence verified 26.7-120 Hz (EDID floor 47 Hz until #4059)'
+    state: working
+  wake-on-lan:
+    aura: 1.0.0b20-gd25b8154
+    by: malik-na
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261212-main-9bee3a27-rows.log
+    kernel: 9bee3a274a98
+    note: '27.2 stub: s2idle WoWLAN (brcmfmac BCM4388/4, iw phy0 wowlan enable magic-packet)
+      verified 2/2 unicast UDP:9 magic-packet wakes at +12.18/12.25 s (rtc_delta=0,
+      13 s before 25 s macsmc-rtc fallback) + 1/1 26.68 s control (rtc_delta=1), same
+      boot_id and AP BSSID, gateway ping rc=0'
     state: working
   wifi:
     aura: 1.0.0b19-15-g8e806074
