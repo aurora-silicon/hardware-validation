@@ -206,12 +206,15 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log
-    kernel: f5f6446c0265
-    note: keyboard + trackpad (Ryan)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 8b06c2bae9f9
+    note: Stub 13.5. Prior keyboard and trackpad check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log.
+      Saved Linux boot, SPI pressure and haptic capabilities present. Host feedback
+      off. Settings helper at 23bb497e declined, no writes. Firmware remains in control..
+      10/10 simulated add and bind decisions correct with read-only sysfs.
     state: working
   jpeg:
     aura: dev-470e4c9eee8e
