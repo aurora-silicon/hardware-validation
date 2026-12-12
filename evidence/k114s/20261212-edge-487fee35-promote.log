@@ -1,0 +1,66 @@
+K114s (M5 Pro 14, T6050) saved-default promotion of EDGE aurora-edge-20261212-0700, 487fee35a842
+(7.3.0-487fee35a842-48919956020.1-aurora-edge). 2026-12-12, lane MAC-K114S. Own logs; NOT tainted.
+Relevant to K114s: #3784 atc-t6050 restart quiesced USB3 on reset deassert, #5675 DCP panel EDR layer-0 curve,
+#5655 DCP no-surface vblank sleep, #5554 g17 restart accounting, #5652 macsmc debugfs keys.
+Kit kits/kernel/20261212-edge-487fee35 (FLEET-CADENCE cut c12121503, SHA256SUMS ok). K114s DTB cdf52f69 unchanged
+-> kernel-only (edge.sh ktrial/kpromote); Stage 2 7db0aca3 (aura dev-b93a92cf49ae) unchanged.
+- roll.log / edge-sh.log: base, stage, ktrial (trial info 40 feats, 2 connectors, dcp 5/5, Wi-Fi ok, accel0),
+  kpromote (old saved 3d1b kept), verify (41 s, boot_success=1, Enforcing, 0 failed; kerr_count 31 -> 16).
+  The verify phase's exit 1 is only its final `ls /boot/efi/aura-try` (absent = expected).
+- dslp-trial.txt / s2idle-trial.txt: one-shot deep 3/3 (aopcrash 0, oops 0), s2idle rtc1 3/3, displays + Wi-Fi back each time.
+- reboot-row.txt: 3/3 plain reboots 36/43/42 s, pstore 0, 0 failed, Wi-Fi ping 3/3, accel0, SGv2 active
+  (bs=0 at +20 s; boot_success=1 confirmed at ~2 min).
+- dslp-saved.txt: deep 2/2 on the promoted default.
+- MTP "kiwi_mgr.c: Kiwi crash detected" on the FIRST deep wake of each boot: present on every K114s kernel since
+  2e26 (pre-existing, not a regression). Fallback: 3d1b89ee and 565bb660 entries kept.
+Used by: MAC-K114S, FLEET-CADENCE, EDGE-PROMOTE, hardware-validation k114s boot/reboot/deep-sleep/s2idle.
+
+== roll.log
+took k114s
+took k114s-linux
+took k114s-dev
+[18:40:59] phase base
+[18:41:04] phase stage
+[18:41:35] phase ktrial
+[18:50:17] trial: deep 3/3 ok, s2idle rc0 3/3, oops=0
+[18:50:17] phase kpromote
+[18:50:18] phase verify
+[18:54:49] verify fail
+released k114s-dev
+released k114s-linux
+released k114s
+[18:54:49] released
+took k114s
+took k114s-linux
+took k114s-dev
+reboot 1 wall=36s kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active bs=0
+reboot 2 wall=43s kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active bs=0
+reboot 3 wall=42s kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge failed=0 pstore=0 wping=3 received conn=2 accel=accel0 sg=active bs=0
+[18:58:28] DONE
+released k114s-dev
+released k114s-linux
+released k114s
+[18:58:29] released
+== deep trial
+7.3.0-487fee35a842-48919956020.1-aurora-edge up=244s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 3 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+== s2idle trial
+s2idle 1 rc=0 wall=12s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+s2idle 2 rc=0 wall=12s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+s2idle 3 rc=0 wall=12s conn=card1-DP-2=enabled card1-eDP-1=enabled  wifi=connected
+real_oops=0
+failed=0
+== deep saved
+7.3.0-487fee35a842-48919956020.1-aurora-edge up=171s mem_sleep=s2idle [deep] conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 1 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=1 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+deep 2 rc=0 wall=22s entry=suspend entry (deep) aopcrash=0 crash=0 timeout=1 swapfail=0 oops=0 wifi=connected conn: card1-DP-2=enabled card1-eDP-1=enabled 
+== final
+7.3.0-487fee35a842-48919956020.1-aurora-edge
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-487fee35a842-48919956020.1-aurora-edge
+Enforcing
+3ca9bd2d2059400eafa5b6fc16d4ea4f-7.3.0-41.fc44.aurora.aarch64.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-3d1b89eef820-48886132366.1-aurora-edge.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-487fee35a842-48919956020.1-aurora-edge.conf
+70e36b2ba01b46258c69ca005845f8cf-7.3.0-565bb6607ea1-48853939143.1-aurora-edge.conf
