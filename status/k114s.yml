@@ -461,12 +461,13 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: aa7e95b8-dev-10f2289c6eb7
-    by: MAC-K114S
+    aura: dev-10f2289c6eb7
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-565bb660-promote.log
-    kernel: 7.3.0-565bb6607ea1-48853939143.1-aurora-edge
-    note: named s2idle rtc1 3/3 on 565b
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    kernel: 3d1b89eef820
+    note: '3d1b89ee trial: s2idle rtc1 3/3, both displays enabled, Wi-Fi connected,
+      0 oops; #5667 crossbar route restore logs once per wake'
     state: working
   scaler:
     aura: 1.0.0b19
