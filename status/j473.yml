@@ -43,9 +43,9 @@ features:
     state: working
   boot:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12120700-eb9e415e.log
-    kernel: eb9e415e3b1f
-    note: EDGE cut c12120700-eb9e415e
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
+    kernel: 3d1b89eef820
+    note: EDGE cut c12121124-3d1b89ee
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -140,9 +140,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12120700-eb9e415e.log
-    kernel: eb9e415e3b1f
-    note: EDGE cut c12120700-eb9e415e
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
+    kernel: 3d1b89eef820
+    note: EDGE cut c12121124-3d1b89ee
     state: working
   hdcp:
     by: MAC-J616S
@@ -267,9 +267,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12120700-eb9e415e.log
-    kernel: eb9e415e3b1f
-    note: EDGE cut c12120700-eb9e415e
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121124-3d1b89ee.log
+    kernel: 3d1b89eef820
+    note: EDGE cut c12121124-3d1b89ee
     state: working
   scaler:
     aura: dev-13ecd872706b
