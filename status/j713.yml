@@ -57,10 +57,15 @@ features:
     note: controller powered, 8 s scan sees 27 devices
     state: working
   boot:
+    aura: a3f0e0547af6
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/aura/pull/806#issuecomment-7643741679
+    kernel: 3ab95c81a636
+    note: 'Aura #806 single-use Stage 2 on saved EDGE. All 4 ANS and SPMI reg properties
+      match saved byte for byte, 6 nonzero spans, NVMe root, eDP 2560x1664, keyboard
+      and touchpad, Wi-Fi 3/3, silent endpoints, M4 Vulkan 300 frames. Restored dev-b93a92cf49ae
+      with zero failed units.'
     state: working
   cam-privacy-led:
     by: RyanTheTide
