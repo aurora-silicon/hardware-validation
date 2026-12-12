@@ -15,4 +15,4 @@ The GPU node reported `apple,t6040-handoff-version` 2. Each of the two operating
 
 This read-only check covered the running stub and firmware handoff. It left boot settings unchanged. The earlier upgrade and validation runs cover display, sleep, GPU workloads and peripherals. This check did not repeat those runs.
 
-The [previous board entry](https://github.com/aurora-silicon/hardware-validation/blob/d7dfb41b02e0f9d711462e87e7c65b00230cd91f/status/j616s.yml#L500-L510) records the earlier display, sleep, video, camera, GPU and wireless sweeps.
+The [previous board entry](https://github.com/aurora-silicon/hardware-validation/blob/d7dfb41b02e0f9d711462e87e7c65b00230cd91f/status/j616s.yml#L491-L501) records the earlier display, sleep, video, camera, GPU and wireless sweeps.
