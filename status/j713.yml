@@ -197,10 +197,17 @@ features:
       GNOME + sway; fw-27 A007 no longer sent on Type-C'
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/mesa/pull/2270
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'EDGE cut c12121124-3d1b89ee Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12121124-3d1b89ee.log
+      . Mesa #2270 3fa338234218 vs a63c13eb3a8a. Both 799 pass + 321 unsupported,
+      all 1120 statuses identical. 16/16 memory barrier readbacks and 5/5 client launches.
+      No new GPU faults, kernel errors, AVCs or failed units. Both drivers passed
+      24/24 sampled image cases, including overwrite through a second view. All 12,582,912
+      pixels matched on each arm.'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
