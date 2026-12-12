@@ -249,13 +249,12 @@ features:
     aura: dev-b93a92cf49ae
     by: HDMI-HDR-TRACE
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/6e8786bd2e928cd3bbc21c98f02a570f7de1b642/evidence/j616s/20261212-s90f-hdmi-edge.md
-    issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: 3d1b89eef820
-    note: 27.2, F45 Mutter 51.1-31. S90F native HDMI showed 4K120 and 144 with HDR
-      and VRR. Even borders with Adjust for TV on, edge-to-edge off. Link-status Bad
-      before, during and after the trial failed the strict check. No physical replug
-      in this run.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/d65ea473f28dfb6dd763d5a1ae98330879c73180/evidence/j616s/20261212-linux5753-hdmi.md
+    issue: https://github.com/aurora-silicon/linux/pull/5753
+    kernel: 98411ff3b2ed
+    note: 27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120 and
+      4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller checks
+      on this head. Game Bar and border checks used 3d1b89eef820. No cable replug.
     state: working
   hdr:
     aura: dev-13ecd872706b
