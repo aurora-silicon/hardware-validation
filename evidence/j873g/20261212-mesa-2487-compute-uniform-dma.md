@@ -24,3 +24,11 @@ The [contributor’s follow-up](https://github.com/aurora-silicon/mesa/pull/2487
 | `c4ca05c79882ce7498095be1c68304e1ac9635e0` | 38.60 | 34.10 | −4.30 | −12.40 to −3.70 | 9/9 |
 
 The median paired saving after the change was 8.6 ns per dispatch. The contributor reported 499 fast hits in 500 dispatches. The assertion build at `c4ca05c79882` passed all three chip checks, 9,600 re-encoding cases, 2,485 compiler tests, 500 exact readbacks and 1,004 supported Vulkan CTS cases with no reported GPU faults. These results cover the listed workloads. The earlier GPU timing table covers `7500ccd84801`.
+
+## Recording across two workers
+
+The [follow-up at 302c6133414626784c722bc7d20808f8a57a054a](https://github.com/aurora-silicon/mesa/pull/2487#issuecomment-7643603015) used the same J873g with kernel `7.3.0-aurora-j873-ave+` and shader caching disabled. The first worker recorded pipeline A and exited. The second recorded pipeline B in a separate command buffer, then resumed the first buffer with A. Both pipelines used the same scratch and uniform layout. Each of the assertion and release builds returned the expected results in 32 of 32 rounds.
+
+The contributor reported five passing unit suites, 500 exact assertion-build readbacks and 100 passing supported Vulkan CTS cases across API smoke, synchronization smoke and basic compute pipelines. Four further cases were unsupported. No kernel errors were reported.
+
+Across nine interleaved recording pairs pinned to core 7, the medians for 500 dispatches were 37.50 µs on the baseline and 34.70 µs on the new revision. Eight pairs improved. The median paired saving was 2.60 µs.
