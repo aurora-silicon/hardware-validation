@@ -662,13 +662,14 @@ features:
       not force link loss or run a storage workload.'
     state: working
   video:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*dec) 60/60 frames BIT-EXACT
-      vs ffmpeg reference YUV
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge, GStreamer 1.28.9. AVD matched FFmpeg on 19/19 clips and 2,407/2,407
+      frames. H.264 660, HEVC 680 including 4K HDR10 and both 8K depths, VP9 480 and
+      AV1 587. Zero scoped faults.
     state: working
   video-enc:
     aura: 1.0.0b19
