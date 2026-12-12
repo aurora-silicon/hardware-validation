@@ -30,3 +30,17 @@ The [follow-up](https://github.com/aurora-silicon/mesa/pull/2482#issuecomment-76
 | 64 iterations, 100% taken | 1.810 | 1.965 | +0.152 | 8/9 |
 
 The contributor reported identical shader dumps for the first control and matching compiler statistics for the second. Neither initial control slowdown repeated. In the fully taken loop the instruction count rose from 229 to 236 and control-flow drains from zero to two. Median runtime rose 8.56%. All three comparisons produced bit-exact output.
+
+## Narrower G18G change at 210b9d49
+
+The [contributor's isolation run](https://github.com/aurora-silicon/mesa/pull/2482#issuecomment-7642224349) compared nine interleaved release runs per condition on J873g with shader caching disabled. Revision `210b9d499f2794dcac9bb88a06082128e63f4daf` drops pure-ALU branch preservation and retains conditional load sinking and the larger unroll budget. The pure-ALU 64-iteration loop again matched the baseline shader at 229 instructions and zero control-flow drains. At 100% taken the reported paired median difference was zero.
+
+The two loops with a guarded buffer load took less time at 0%, 5% and 50% taken. They took more time at 100%. Each cell shows the reported base and revision medians in milliseconds.
+
+| Fragment workload | 0% taken | 5% taken | 50% taken | 100% taken |
+| --- | ---: | ---: | ---: | ---: |
+| Pure ALU, 64 iterations | 1.473 → 1.473 | 1.464 → 1.444 | 1.445 → 1.441 | 1.410 → 1.412 |
+| Particle, 32 iterations | 1.728 → 0.443 | 1.778 → 0.528 | 1.500 → 1.014 | 1.500 → 1.564 |
+| Particle, 64 iterations | 1.413 → 0.534 | 1.407 → 0.587 | 1.435 → 1.035 | 1.406 → 1.503 |
+
+At 100% taken, the particle medians increased by 64 µs (+4.27%) and 97 µs (+6.90%). The report gives no individual pairs for those two conditions. Register counts fell from 87 to 61 and from 77 to 55 respectively. Output remained bit-exact. The assertion build passed 2,485 unit tests with one skip and all 731 supported Vulkan CTS cases. Two compute cases were unsupported. The contributor reported zero GPU faults.
