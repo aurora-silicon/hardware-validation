@@ -165,12 +165,15 @@ features:
       path.
     state: na
   hdmi-out:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: native HDMI-A-1 1920x1080 active on Acer QG270
-      S3, dcp_bound=2/2, 0 DCP errors'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/aura/issues/699#issuecomment-7643862538
+    kernel: a83e69cc592b
+    note: J473 HDMI-A-1 connected and enabled at 1920x1080 180 Hz. Both EDID block
+      checksums pass, preferred DTD 1920x1080 60 Hz. Stage 1 ca25fefb selects 1024x768
+      60 Hz before Stage 2. Read-only saved boot, no hotplug test. Earlier native
+      evidence at evidence/j473/20261208-hw-validate-r3-84734bd0.log.
     state: working
   headphones:
     aura: 1.0.0b19
