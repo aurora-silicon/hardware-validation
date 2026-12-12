@@ -1,0 +1,26 @@
+# J615 (MacBook Air 15" M3, T8122) default-install crypto-aes & Stage 2 dev-b93a92cf49ae sweep
+# Kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge | Stage 2: dev-b93a92cf49ae (3d22b2e0fa4b02ec)
+
+PHASE=main CRYPTO_ENTRIES=3
+  driver=ctr-aes-apple-sio name=ctr(aes) priority=150 selftest=passed
+  driver=cbc-aes-apple-sio name=cbc(aes) priority=150 selftest=passed
+  driver=ecb-aes-apple-sio name=ecb(aes) priority=150 selftest=passed
+DMCRYPT_CTR_MATCH: size=2MiB cipher_sha=abef944ec1a35e99 roundtrip=MATCH
+DMCRYPT_CBC_MATCH: size=2MiB cipher_sha=91b85f02de084f0a roundtrip=MATCH
+CONCURRENT_STRESS_PASS: threads=8 ctr_ops=200 cbc_ops=200 mismatches=0
+HW_STATS: path=None delta_requests=0 delta_bytes=0
+AES_HW_TEST_PASS: phase=main
+AES_RC=0
+
+DATE=2026-12-12T06:53:50Z HOST=m3-mba KERNEL=7.3.0-923daa93ee74-48721539396.1-aurora-edge BOOT_ID=71808339-6a3e-4b2c-a1ce-712852e9de3b
+STAGE2=3d22b2e0fa4b02ec VER=dev-b93a92cf49ae UBOOT=226.7-g5cd5fe1a222
+HEALTH: selinux=Enforcing failed=0 next=
+EFIVARS_COUNT=21
+avd (platform:289080000.avd):
+Apple JPEG encoder (platform:299000000.jpeg):
+Apple JPEG encoder (platform:299008000.jpeg):
+FaceTime HD Camera (platform:2a4000000.isp):
+Apple AVE video encoder (platform:315100000.video-encode):
+Apple scaler/CSC (platform:31d000000.scaler):
+Apple ProRes encoder (platform:321000000.video-codec):
+lrwxrwxrwx.   1 root root     0 Dec 12 06:53 29e400000.sep -> ../../../../devices/platform/soc/29e400000.sep
