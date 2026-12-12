@@ -222,8 +222,11 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-mesa-layer-controls.md
     kernel: 3d1b89eef820
-    note: Native GL post-XFB 4/4 and pipeline 5/5 on ff866e643588. Borealis 5/5 compile
+    note: 'Native GL post-XFB 4/4 and pipeline 5/5 on ff866e643588. Borealis 5/5 compile
       controls confirm implicit Layer at 125 user words. No draw for the Layer test.
+      Mesa #2198 4d9264185fe7 vs df8eba7ac66a on 7.3.0-3d1b89eef820-48886132366.1-aurora-edge.
+      Vulkan compute with 96 loop-carried values per lane. Both matched 24,576 outputs
+      and preserved 256 trip counts. No new errors or faults. https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571'
     state: working
   gpu-neural:
     aura: 1.0.0b19
