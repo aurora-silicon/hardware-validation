@@ -209,7 +209,10 @@ features:
       Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-mesa-guards-stores.md
       . Mesa #605 G16G control at cb897247bd55 vs 8b59f2b0a70e. Blend 305 pass, 15
       unsupported and zero status changes. ABBA ABBA, absolute GPU median change at
-      most 0.05 percent. No new errors or faults.'
+      most 0.05 percent. No new errors or faults. Mesa #2270 3fa338234218 vs a63c13eb3a8a
+      on 7.3.0-3ab95c81a636-48483219110.1-aurora-edge. Two identically bound images,
+      color barrier then LOAD. Both passed 16/16 and all 4,194,304 pixels. No new
+      errors or faults. https://github.com/aurora-silicon/mesa/pull/2270#issuecomment-7644234724'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
