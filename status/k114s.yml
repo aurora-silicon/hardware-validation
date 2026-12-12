@@ -456,15 +456,13 @@ features:
       V4L2 decode/encode baseline.'
     state: working
   reboot:
-    aura: dev-10f2289c6eb7
-    by: RyanTheTide
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-shutdown-row-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: '3d1b89ee saved default (Stage 2 38d97870): verify + 3/3 plain reboots 41/43/42
-      s, pstore empty; poweroff x2 clean: 0/40 pings over 200 s (no watchdog reboot),
-      netconsole through SMC offw + SCSI cache sync, 0 SError/oops; VDM power-on back
-      in 32-35 s'
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 3/3 plain reboots 36-43 s on promoted 487fee35, pstore 0, Wi-Fi/accel0/SGv2
+      ok
     state: working
   refresh:
     aura: 20261210-main-10f2289c
