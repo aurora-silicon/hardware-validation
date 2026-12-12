@@ -114,13 +114,11 @@ features:
       0 failed)
     state: working
   crypto-aes:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c: dm-crypt via cbc/ctr-aes-apple-sio ciphertext identical
-      to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
+    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: apple-sio-aes-crypto (2a100c000.crypto)
+      ctr/cbc/ecb selftest=passed; dm-crypt 2MiB CTR & CBC ciphertext bit-exact vs
+      aes-ce + 8-thread 400-op stress PASS (0 mismatches)'
     state: working
   deep-sleep:
     aura: dev-d25b81542a13
@@ -308,12 +306,9 @@ features:
       errors across 3/3 deep sleeps'
     state: working
   nvram:
-    aura: dev-3e3cc5689ead
-    by: MAC-J615
-    date: '2026-12-10'
-    evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: EDGE-A 5c54ae5a re-verify (zero reboot)
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
+    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: 21 EFI vars live under /sys/firmware/efi/efivars'
     state: working
   perf-pmu:
     aura: 1.0.0b19
@@ -388,12 +383,10 @@ features:
       0 failed)
     state: working
   sep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple_sep ready in 3115 ms (12 endpoints incl.
-      hdcp), apple-sep hwrng 64 B read OK'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
+    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: apple_sep bound (29e400000.sep),
+      /dev/sep-{bio,bio-rearm,key,pnon} present'
     state: working
   smc:
     aura: dev-d25b81542a13
