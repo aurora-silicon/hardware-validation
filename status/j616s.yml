@@ -584,12 +584,15 @@ features:
       depths, VP9 480 and AV1 587. Zero scoped faults.
     state: working
   video-enc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: AVE V4L2 H.264 encode 60/60 frames (PSNR 21.53
-      dB) + H.265 encode (790301 B)'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-media-parity-876e1144deec.log
+    kernel: 876e1144deec
+    note: Saved Edge. H.264 and HEVC decoded 4/4 1080p frames each at 32.74 and 34.93
+      dB PSNR-Y. Stock scaler to AVE MCTF and back improved 25.50 to 30.71 dB over
+      frames 2–29. Identical 30-frame repeat, level 31 at 74.93 dB vs input, no scoped
+      faults.
     state: working
   vrr:
     aura: dev-3e3cc5689ead
