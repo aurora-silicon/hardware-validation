@@ -147,10 +147,14 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/8b93af895ad31637d477d132c528c59aebd9bfdd/evidence/j316s/20261212-stock-gpu-8b06c2bae9f9.md
+    kernel: 8b06c2bae9f9
+    note: Stub 13.5. Fedora 45 stock Mesa 26.3.0-45, verified gpubench Vulkan conv2d,
+      headless vkmark and Geekbench Vulkan and OpenCL. No GPU faults. Separate EDGE
+      result https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-edge-c12121124-3d1b89ee.log
     state: working
   hdcp:
     aura: 1.0.0b19
