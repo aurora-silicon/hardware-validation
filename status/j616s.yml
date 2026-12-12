@@ -191,17 +191,10 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2270
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: 'Borealis and Gallium Mesa #2198. Parent df8eba7ac66a and head 4d9264185fe7
-      had identical 729 CTS passes, two unsupported, no failures. GLES loop-phi 64/64
-      and FBO passed on both, zero new GPU faults. Prior EDGE evidence at evidence/j616s/20261212-edge-c12121124-3d1b89ee.log.
-      Prior evidence https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
-      . Mesa #2270 3fa338234218 vs a63c13eb3a8a. 799 pass + 321 unsupported, all 1120
-      cases identical. Both arms 16/16 pure memory readbacks and 5/5 launches. No
-      new GPU faults, kernel errors, AVCs or failed units. Both drivers passed 24/24
-      sampled image cases, including overwrite through a second view. All 12,582,912
-      pixels matched on each arm.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-mesa-loop-check.md
+    kernel: 876e1144deec
+    note: Borealis counted loop on G16S, 40/40 readbacks, 15 to 5 stores and 15.28%
+      lower median paired GPU time on 4726b8197c24.
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
