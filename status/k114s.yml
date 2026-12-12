@@ -446,10 +446,12 @@ features:
     aura: dev-10f2289c6eb7
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-shutdown-row-3d1b89ee.log
     kernel: 3d1b89eef820
-    note: '3d1b89ee saved default: verify + 3/3 plain reboots 41/43/42 s, pstore empty,
-      0 failed, Enforcing'
+    note: '3d1b89ee saved default (Stage 2 38d97870): verify + 3/3 plain reboots 41/43/42
+      s, pstore empty; poweroff x2 clean: 0/40 pings over 200 s (no watchdog reboot),
+      netconsole through SMC offw + SCSI cache sync, 0 SError/oops; VDM power-on back
+      in 32-35 s'
     state: working
   refresh:
     aura: 20261210-main-10f2289c
