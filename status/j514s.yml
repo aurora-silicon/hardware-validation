@@ -181,10 +181,11 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
     kernel: 28dcab32468e
-    note: '27.2 stub: AOP ready (aop_voicetrigger ready, aop_audio card0 probed without
-      kernel errors; 2026-12-05 speaker-upgrade verified 3-mic blob at 48 kHz), but
-      tester reported built-in microphone capture not working in desktop check; PipeWire/UCM/ALSA
-      diagnostics requested.'
+    note: '27.2 stub: AOP ready (AppleJ514Mic hpai/lpai registered as card0 with no
+      kernel errors), but desktop capture showed a flat meter on Built-in Audio Multichannel
+      because 28dcab32468e carries linux#5132 (AppleJ514Mic) while installed Debian
+      packages (alsa-ucm-conf-aurora 10.aurora2-6, aurora-audio 4.1.aurora2-8, speakerguardd-v2
+      1.0.0~alpha.2-7) still match AppleJ514HPAI; re-test pending aligned userland.'
     state: partial
   nfc:
     aura: 1.0.0b20-gfaaeed17
@@ -287,9 +288,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
     kernel: 28dcab32468e
     note: '27.2 stub: GL9755 (0000:02:00.0, 17a0:9755) mounted and read 14.8 GiB SDR104
-      SDHC card (ext4), but tester had to reinsert twice and dmesg logged tuning failed
-      at 205 MHz SSC (running SDR104 at 200 MHz without SSC); single-insert reliability
-      follow-up pending.'
+      SDHC card (ext4), but initial insert failed across two boots until re-inserted
+      after dmesg logged tuning failed at 205 MHz SSC (running SDR104 at 200 MHz without
+      SSC); subsequent re-insert in the same boot worked on the first try.'
     state: partial
   sensors-aop:
     aura: 1.0.0b19-gb226aae1

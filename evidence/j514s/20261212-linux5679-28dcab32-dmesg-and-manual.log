@@ -83,7 +83,26 @@ Manual test: Camera video test + green privacy LED -> OK.
 
 Manual test:
 - Wired headphone jack (audio switches cleanly when plugged in) -> OK.
-- Built-in microphone -> not OK (no kernel errors; PipeWire/UCM/ALSA diagnostics requested).
+- Built-in microphone -> flat level meter in GNOME Sound settings. Follow-up diagnostics:
+
+  arecord -l:
+    card 0: AppleJ514Mic [MacBook Pro Microphones], device 0: hpai [HQAI (High Quality Array Interface)]
+    card 0: AppleJ514Mic [MacBook Pro Microphones], device 1: lpai [LPMic (Low-Power Microphone)]
+    card 1: AppleJ514 [MacBook Pro J514], device 0: Primary (*) []
+    card 1: AppleJ514 [MacBook Pro J514], device 2: Speaker Sense (*) []
+
+  wpctl status (Audio Sources / Filters):
+    Sources: * 164. Built-in Audio Multichannel [vol: 1.00]
+    Filters: sgv2.protect.j514 / sgv2.voicing.j514 present; no sgv2.mic.j514 source bound
+
+  dpkg -l alsa-ucm-conf-aurora aurora-audio:
+    alsa-ucm-conf-aurora  10.aurora2-6
+    aurora-audio          4.1.aurora2-8
+
+  Root cause: 28dcab32468e carries linux#5132 (standard ALSA card ID AppleJ514Mic), whereas the
+  installed Debian Aurora packages (alsa-ucm-conf-aurora 10.aurora2-6, aurora-audio 4.1.aurora2-8,
+  speakerguardd-v2 1.0.0~alpha.2-7) still match the older AppleJ514HPAI card ID. Not a J514s
+  hardware/kernel failure; re-test pending aligned userland.
 
 ========================================================================
 == 5. Bluetooth (bluetooth)
@@ -113,7 +132,9 @@ Manual test:
 [ 1429.114823] mmc0: tuning failed at 205 MHz SSC, running SDR104 at 200 MHz without SSC
 [ 1429.166480] mmc0: card aaaa removed
 
-Manual test: SDXC card reader mounts & reads -> OK, but had to reinsert the card twice.
+Manual test: SDXC card reader mounts & reads -> OK, but initial insert failed across two boots
+until re-inserted after the 205 MHz SSC -> 200 MHz fallback triggered; subsequent re-insert in the
+same boot worked on the first try.
 
 ========================================================================
 == 7. USB-C data & power delivery (usb, usb-pd)
@@ -147,8 +168,9 @@ Manual test: USB-C charging OK; USB-A flash drive via adapter connected & read s
 ========================================================================
 [    0.597754] apple_aop 374c00000.aop: RTKit: syslog message: ALSVD6286.cpp:142: [ALS1] VD6286 -- Found device with ID: 0x1c, chipID=0xc5807ac, cfsn=<redacted>
 
-Manual test: Keyboard backlight visibly lights up when adjusted -> OK, but returns to full
-brightness after an unidentified event (likely aurora-kbd-light driven by VD6286 ALS; follow-up pending).
+Manual test: Keyboard backlight visibly lights up when adjusted -> OK, but returned to full
+brightness after an unidentified event (likely aurora-kbd-light driven by VD6286 ALS; tester
+disabled aurora-kbd-light.service).
 
 ========================================================================
 == 9. NFC (nfc) & Neural Engine (ane) probe
