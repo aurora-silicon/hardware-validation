@@ -161,9 +161,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
     issue: https://github.com/aurora-silicon/linux/issues/4682
     kernel: f5f6446c0265
-    note: 'MSI 2560x1440 @ 280 Hz HDR shows; HDR over-exposed on fw 27 (#4682). Likely
-      cause #3841 (A007(0) + no BT.2020 tag on Type-C DP); draft fix linux#4716 awaits
-      an eyes-on HDR row.'
+    note: 'On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed
+      HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected
+      Type-C HDR. J413 still needs a visual check on the fixed kernel with the external
+      display attached.'
     state: partial
   gpu:
     date: '2026-12-12'
@@ -435,10 +436,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/1ca0322edcea5b27427c1f7b3d1f82cf19ee0cd2/evidence/j413/20261208-j413-usb-ncm-pr5035.log
     issue: https://github.com/aurora-silicon/linux/issues/4416
     kernel: f5f6446c0265
-    note: 'USB-C host role works (480M, 10/10 ICMP on saved f5f6446c). Device-role
-      NCM failure (#4416) root-caused to USB 2.0 L1 Hardware LPM and fixed in PR #5035
-      (11712aee4d4f, exact-head J413<->J713 10/10 bidirectional ICMP PASS, DCFG.LPMCap=0);
-      awaiting PR #5035 merge + promoted EDGE cut.'
+    note: 'On the 27.2 stub, saved f5f6446c passed 10/10 host probes at 480 Mb/s.
+      The #5035 trial passed 10/10 in each direction after s2idle with J413 as the
+      NCM device and J713 as host. The fix merged as 528310f51eed and is in 38bfb6b2bd37.
+      Repeat the device-role test on the default install.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
