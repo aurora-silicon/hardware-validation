@@ -180,19 +180,10 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2126#issuecomment-7644042502
-    kernel: 7.3.0-38bfb6b2bd37-48750247646.1-aurora-edge
-    note: 'Stub 27.2. Fedora 45 stock Mesa 26.3.0-45, verified gpubench Vulkan conv2d,
-      headless vkmark and Geekbench Vulkan and OpenCL. No GPU faults. Separate EDGE
-      result https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-edge-c12121124-3d1b89ee.log
-      Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/a2ad6b6ff0d34c75d83232bb29a6e7b86f28c78d/evidence/j413/20261212-stock-gpu-38bfb6b2bd37.md
-      . Mesa #2270 3fa338234218 vs a63c13eb3a8a. 663 pass + 457 unsupported, all 1120
-      cases identical. Both arms 16/16 pure memory readbacks and 5/5 launches. No
-      new GPU faults, kernel errors, AVCs or failed units. Both drivers passed 24/24
-      sampled image cases, including overwrite through a second view. All 12,582,912
-      pixels matched on each arm. Prior evidence https://github.com/aurora-silicon/mesa/pull/2270
-      . Mesa #2126 3f3871f0 G14G control. D24S8 1x, 2x and 4x resolve plus 4 array
-      layers passed. 318/800 pass, 482 unsupported, no faults or failures.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261212-mesa-loop-readback.md
+    kernel: 38bfb6b2bd37
+    note: G14G Borealis counted loop and three controls passed 8/8 on e692c5ee3eae
+      and 4726b8197c24. Stores 15 to 5. Equal timestamps preclude timing.
     state: working
   hdcp:
     aura: dev-13ecd872706b
