@@ -78,8 +78,9 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
     kernel: 38bfb6b2bd37
-    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
-      one shading preparation. Optical effect unverified.
+    note: Saved and trial V4L2 each delivered 20/20 buffers, one upload and one shading
+      preparation. The selected tuning file matches the boot archive. Desktop session
+      unavailable at the login screen. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

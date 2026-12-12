@@ -60,9 +60,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
     issue: https://github.com/aurora-silicon/linux/pull/5739
     kernel: 8b06c2bae9f9
-    note: Internal panel disconnected. Saved and trial each delivered 20/20 buffers
-      with one tuning upload and zero shading preparations. Earlier default admission
-      failed with ENODEV. The ISP reports 13.5.0.
+    note: 'Panel disconnected. Saved denoise 12/12 and V4L2 20/20 with uploads but
+      no shading preparation. Linux #5739 identified a vertical coordinate rejection.
+      The selected tuning file matches the boot archive. Earlier default admission
+      failed with ENODEV.'
     state: partial
   capture-privacy-overlay:
     aura: 1.0.0b19

@@ -83,8 +83,9 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
     kernel: 3ab95c81a636
-    note: Saved and trial each delivered 20/20 buffers with one tuning upload and
-      one shading preparation. Optical effect unverified.
+    note: Saved V4L2 20/20, installed Aurora denoise 12/12 and trial V4L2 20/20. One
+      upload and one shading preparation per stream. The selected file matches the
+      boot archive. Optical effect unverified.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
