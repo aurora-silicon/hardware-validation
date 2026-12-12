@@ -501,15 +501,15 @@ features:
       protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log'
     state: working
   stub-272:
-    by: NEO-272
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-in-place-stub-upgrade-266-272.md
-    kernel: 7.3.0-876e1144deec
-    note: Upgraded in place from 26.6.2 to 27.2 on 2026-12-11 with Stage 1 1.0.0b20-104-ge0deac30.
-      The owner removed the old Aurora Linux stub and verified two plain reboots.
-      Aurora is the default and sole Aurora stub. Display, MSI 2560x1440@280, HDCP
-      type 0/1, s2idle and deep passed on 876e1144. GPU, video, camera and Wi-Fi/BT
-      passed in the 3ab95c81 sweep.
+    aura: dev-b93a92cf49ae
+    by: M4-272
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-m4-272-saved-handoff.md
+    kernel: 876e1144deec58be2475d80f902029c0c0432b1a
+    note: 27.2 stub and system firmware on saved Edge. Upgraded from 26.6.2 on Dec
+      11 with Stage 1 1.0.0b20-104-ge0deac30. Two plain boots after the owner removed
+      the old stub. Dec 12 readback confirmed Stage 2 dev-b93a92cf49ae, GPU handoff
+      v2 and 13/13 PMGR offsets.
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
