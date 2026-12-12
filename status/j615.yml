@@ -212,18 +212,14 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b19
-    by: MAC-J615
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-input-forceclick.log
-    kernel: f5f6446c0265
-    note: 'Promoted default f5f6446c0265 with signed Fedora 45 nautilus-51.2-1.fc45.aurora1,
-      aurora-platform-core-44-63.fc45, sushi-51.2-4.fc45: Apple MTP keyboard, multi-touch
-      trackpad, and Force Click (haptic_press=Y, haptic_deep_keycode=358) present;
-      synthetic uinput/evdev test confirms plain click triggers 0 previewer calls
-      while Force Click (BTN_LEFT+KEY_INFO 358) triggers org.gnome.NautilusPreviewer2.ShowFile
-      on 2/2 distinct files (prior physical keyboard/trackpad/Force Click event check
-      PASS 2026-12-04).'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
+    kernel: 923daa93ee74
+    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
+      verified by driver readback and the Settings helper at 23bb497e with isolated
+      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-input-forceclick.log
     state: working
   jpeg:
     aura: dev-13ecd872706b
