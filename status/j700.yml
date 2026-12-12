@@ -132,7 +132,10 @@ features:
       panel worked and both display processors bound. ANE, AVE and ISP bound, and
       Vulkan used the A18 Pro GPU. Zero GPU faults, oops, WARN or firmware refusals.
       The saved default was restored. The run covered boot and display on 26.6.2.
-      Sleep and J700 firmware 27.2 remain to be tested. https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
+      Sleep remains unverified. The 27.2 diagnostic trials with AVE DART disabled
+      reached SSH but the DCP crashed and display binding failed with -19.
+      See the stub-272 evidence for the two diagnostic runs.
+      Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -333,15 +336,15 @@ features:
       Earlier row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log'
     state: working
   stub-272:
-    by: NEO-FWUPD-TRACE
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261211-native-macos-2721-update.md
-    issue: https://github.com/aurora-silicon/apfs/pull/90
-    kernel: 7.3.0-864126f1e305
-    note: The native macOS 27.2.1 (26B131) update succeeded. A plain Aurora Linux
-      boot reported system firmware 27.2, stub firmware 26.6.2 and zero failed units.
-      The Aurora stub still awaits its own upgrade.
-    state: partial
+    aura: 1.0.0b20-143-geadee9eb
+    by: RyanTheTide
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-aura-800-27-2-display-handoff.md
+    kernel: e5ba1cbb1dd9
+    note: Both os-fw-version and system-fw-version report 27.2 (mBoot-20457.41.3).
+      The trial reached SSH with AVE DART omitted. Linux DCP crashed and display binding
+      failed with -19. This row covers the two firmware versions only.
+    state: working
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide
