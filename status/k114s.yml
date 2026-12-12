@@ -472,14 +472,12 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: dev-10f2289c6eb7
-    by: RyanTheTide
+    aura: dev-b93a92cf49ae
+    by: MAC-K114S
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5737#issuecomment-7643633540
-    kernel: 74b4887e5659
-    note: Two PMU RTC cycles of 20 s each, same boot ID across each wake, zero failed
-      suspends. Both displays enabled. Repeat gateway replies 2/3, 1/3, 3/3 at 5,
-      30, 60 s. No new kernel errors vs 3d1b.
+    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 487fee35 trial s2idle rtc1 3/3, displays+Wi-Fi back, 0 oops
     state: working
   scaler:
     aura: dev-b93a92cf49ae
