@@ -478,13 +478,15 @@ features:
       30, 60 s. No new kernel errors vs 3d1b.
     state: working
   scaler:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple-scaler via v4l2convert: 640x360->320x180 NV12, 5184000/5184000 bytes,
-      PSNR 33.12 dB vs ffmpeg bilinear'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    kernel: 3d1b89eef820
+    note: Saved Edge. Both MSR24 scalers, video16 and video17, produced identical
+      1080p to 720p NV12 output (4 frames each, PSNR-Y 38.37 dB vs Lanczos) and identical
+      NV12 to AR24 output (B/G/R 35.62/44.05/37.47 dB vs BT.709 limited). Each ran
+      90/90 AL8V DMA-BUF frames through MCTF.
     state: working
   sdcard:
     aura: 1.0.0b19
