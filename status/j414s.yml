@@ -1,0 +1,22 @@
+# Status for j414s. Edit with tools/hv set; history: git log -p status/j414s.yml
+features:
+  s2idle:
+    aura: 7cdedb7f80c5
+    by: DjDeveloperr
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/3998#issuecomment-7368077411
+    kernel: 6a2ac7dbaf18
+    note: 2026-12-03 on 27.2. Five-second freeze and wake returned 0, Vulkan smoke
+      8/8 before and after, zero GPU, MMU or RTKit faults. PMU RTC registered as rtc0
+      on J414s per https://github.com/aurora-silicon/linux/pull/3933.
+    state: working
+  stub-272:
+    aura: 7cdedb7f80c5
+    by: DjDeveloperr
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/linux/pull/3998#issuecomment-7368077411
+    kernel: 6a2ac7dbaf18
+    note: 2026-12-03 J414s test unit. Both system and OS firmware 27.2 per https://github.com/aurora-silicon/aura/pull/649.
+      Matched DTB e889ef6ffd0e, G14S registered and Plasma reached the internal panel.
+      Historical result for this unit.
+    state: working
