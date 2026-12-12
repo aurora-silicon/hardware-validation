@@ -38,12 +38,10 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    aura: dev-4b565ff8bf5d
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7648761744
-    kernel: d0bef0f992607c63a582b5781ec7af24689c6288
-    note: 27.2 stub. J473 one-shot boot in 40 s, M2 Vulkan 3x300 frames. Returned
-      to saved EDGE. No eGPU attached.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -138,9 +136,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12121503-487fee35.log
-    kernel: 487fee35a842
-    note: EDGE cut c12121503-487fee35
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   hdcp:
     by: MAC-J616S
@@ -267,12 +265,10 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    aura: dev-4b565ff8bf5d
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7648761744
-    kernel: d0bef0f992607c63a582b5781ec7af24689c6288
-    note: 27.2 stub. J473 s2idle 10 s via apple-pmu-rtc, 1 success and 0 failures
-      on both trial and saved EDGE. Same display and disconnected Wi-Fi messages.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122050-e87e7105.log
+    kernel: e87e7105b37c
+    note: EDGE cut c12122050-e87e7105
     state: working
   scaler:
     aura: dev-13ecd872706b
