@@ -25,25 +25,15 @@ features:
       sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7006551
-    kernel: f5f6446c0265
-    note: 'GB 6.7.1 Vulkan, same session on saved EDGE f5f6446c0265 (2026-12-06 23:10):
-      default mesa-aurora 26.3.0-39 44,869 / 43,079 (https://browser.geekbench.com/v6/compute/7006541
-      , https://browser.geekbench.com/v6/compute/7006554); next-pin candidate aurora-wip
-      d474c409 overlay (includes mesa#1861 AGX2 storage backings + GEMM cmat + fused
-      pairs) 56,021 / 57,336 (https://browser.geekbench.com/v6/compute/7006548 , https://browser.geekbench.com/v6/compute/7006551)
-      = +28.8 % (Face Detection 2.55x, Background Blur 1.65x, Feature Matching 1.50x),
-      compute CTS 221/225 0 failed, 0 GPU faults. Same-Mac macOS Metal 70,738 => 0.80x
-      with the candidate (0.62x default); lowest Gaussian Blur 0.42x, Particle Physics
-      0.44x; Stereo Matching 2.6x faster than Metal. OpenCL PASS 8/8 workloads (rusticl,
-      mesa-aurora-libOpenCL 1:26.3.0-39.fc45.aurora, https://browser.geekbench.com/v6/compute/7003570).
-      linux#4729 (merged 97e069f5, not yet in a saved EDGE) gives the legacy fw 13.5
-      backend a per-client syncobj wait hint: depth-1 conv2d 1.14-1.23x, compute.heavy
-      1.05-1.08x. Depth-1 DVFS (pstate 1 vs macOS P6) remains the largest gap (lane
-      M1-BACKPORT).'
+    date: '2026-12-12'
+    evidence: https://browser.geekbench.com/v6/compute/7013326
+    kernel: 8b06c2bae9f9
+    note: Stub 13.5. Geekbench 6.7.1 on AC, stock Fedora 45 Mesa 26.3.0-45 (07d1abe6e6),
+      Apple M1 Pro. Vulkan 58,687 and Rusticl OpenCL 18,481, 8/8 workloads on each.
+      Same Mac Metal 70,738 https://browser.geekbench.com/v6/compute/6987922. OpenCL
+      receipt https://browser.geekbench.com/v6/compute/7013328
     state: working
   bluetooth:
     aura: 1.0.0b19
