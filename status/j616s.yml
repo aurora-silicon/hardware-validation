@@ -191,10 +191,13 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
+    by: RyanTheTide
     date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12121124-3d1b89ee.log
-    kernel: 3d1b89eef820
-    note: EDGE cut c12121124-3d1b89ee
+    evidence: https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
+    kernel: 876e1144deec
+    note: 'Borealis and Gallium Mesa #2198. Parent df8eba7ac66a and head 4d9264185fe7
+      had identical 729 CTS passes, two unsupported, no failures. GLES loop-phi 64/64
+      and FBO passed on both, zero new GPU faults. Prior EDGE evidence at evidence/j616s/20261212-edge-c12121124-3d1b89ee.log.'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
