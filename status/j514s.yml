@@ -161,12 +161,14 @@ features:
       vulkaninfo and GL/Vulkan benchmarks not run yet.
     state: partial
   hdmi-out:
+    aura: 1.0.0b21.r69.g8785b07e
     by: dolfth
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-hdmi-working.txt
-    kernel: 1a7ab9adbe32
-    note: DP2HDMI hotplug -> 29 modes, card1-HDMI-A-1 connected+enabled at 3840x2160@60,
-      desktop extended; identical to the macOS HDMI baseline for this sink (EDID-capped)
+    evidence: https://gist.github.com/dolfth/006e70d45c806a09ef89d3a65cc97dc5
+    kernel: 1ade2939537b
+    note: 'aurora18 re-verify: hotplug -> 29 modes, card1-HDMI-A-1 connected+enabled
+      at 3840x2160 on Hyprland/Wayland, no DCP faults; identical behavior to aurora11
+      baseline'
     state: working
   headphones:
     aura: 1.0.0b20-gfaaeed17
