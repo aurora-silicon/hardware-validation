@@ -21,23 +21,25 @@ features:
       charge-limit enforcement not exercised (captured on battery).
     state: partial
   bench-cpu:
+    aura: 1.0.0b21.r69.g8785b07e
     by: dolfth
     date: '2026-12-16'
-    evidence: https://browser.geekbench.com/v6/cpu/19597843
-    kernel: 1a7ab9adbe32
-    note: 'SC 2921 / MC 10555 (GB6 6.7.1 AArch64 preview, Omarchy, AC, performance
-      profile, clocks verified 4056/2748 MHz under 40-thread load). macOS comparison
-      target (same 6.7.1): SC 3057 / MC 15447 -> https://browser.geekbench.com/v6/cpu/19604055'
+    evidence: https://browser.geekbench.com/v6/cpu/19606252
+    kernel: 1ade2939537b
+    note: 'SC 3202 / MC 15402 (GB6 6.7.1 AArch64 preview, Omarchy edge, AC, performance
+      profile); GB7 7.1.0: SC 2878 / MC 17352 -> https://browser.geekbench.com/v7/cpu/1112868.
+      Train kernel closes the MC gap: macOS targets SC 3057 / MC 15447 (GB6) -> https://browser.geekbench.com/v6/cpu/19604055,
+      GB6 MC -0.3%, GB7 MC -1.7%; aurora11 was SC 2921 / MC 10555'
     state: working
   bench-gpu:
+    aura: 1.0.0b21.r69.g8785b07e
     by: dolfth
     date: '2026-12-16'
-    evidence: https://browser.geekbench.com/v6/compute/7016266
-    kernel: 1a7ab9adbe32
-    note: 'Vulkan 117782 (GB6 6.7.1 preview). OpenCL not runnable: mesa-aurora 26.3.0-devel
-      ships no Rusticl and there is no standalone package. macOS Metal comparison
-      target (6.7.1): 84578 -> https://browser.geekbench.com/v6/compute/7018134 (Vulkan
-      +39%)'
+    evidence: https://browser.geekbench.com/v6/compute/7018784
+    kernel: 1ade2939537b
+    note: Vulkan 117578 (GB6 6.7.1 preview, aurora18). OpenCL still not runnable (no
+      Rusticl in mesa-aurora 26.3.0-devel). macOS Metal 6.7.1 target 84578 -> https://browser.geekbench.com/v6/compute/7018134
+      (Vulkan +39%)
     state: working
   bluetooth:
     aura: 1.0.0b20-gfaaeed17
