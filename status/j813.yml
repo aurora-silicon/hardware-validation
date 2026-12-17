@@ -112,10 +112,12 @@ features:
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md
     kernel: 7.3.0-10-aurora
-    note: 'Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9 on sensor:imx958-uw:
-      PipeWire publishes camera.framing.supported=true and camera.zoom 1.0-3.0x across
-      6 discrete NV12 modes; live eyes-on face tracking and Desk View still pending.'
-    state: partial
+    note: 'Sys fw 27.2; Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9
+      on sensor:imx958-uw (7.3.0-17): PipeWire camera.framing.supported=true (zoom
+      1.0-3.0x); hands-on eyes-on live 1280x720@30 Wayland preview with camera.framing=true
+      and auto-zoom confirmed smooth face tracking and framing, 0 ISP/ANE faults,
+      0 failed units.'
+    state: working
   cpu-info:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
