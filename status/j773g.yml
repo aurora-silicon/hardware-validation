@@ -225,6 +225,7 @@ features:
     by: DjDeveloperr
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/176
     kernel: c8ac7b988c5a
     note: 27.2 stub, paired -74 with b22.1. HPD high and nonblack scanout at 1920×1280
       60 Hz with native HDMI attached at boot alongside dock DP. Physical hotplug
