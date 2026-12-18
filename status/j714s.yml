@@ -65,6 +65,15 @@ features:
       11-suite PASS (41 pass / 0 warn / 0 fail / 4 skip), execmem-confine 1768 mappings
       0 violations, 0 failed units, 0 Oops/WARN/BUG, 0 DCP probe crashes.'
     state: working
+  cam-privacy-led:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-cam-privacy-led.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: apple-isp /dev/video0 1080p NV12 streamed 5 s;
+      green LED on while streaming, off after stop.'
+    state: working
   camera:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -265,6 +274,16 @@ features:
     kernel: 8537edfad77b4630dee9668293cc67d10619ee74
     note: 'OS FW 27.2 / Aura 1.0.0b21: /sys/class/leds/kbd_backlight (max=255) live
       write/readback verified (128 -> 64 -> 128).'
+    state: working
+  magsafe:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-magsafe.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: Apple 96W on MagSafe 3: PD 20V x 4.69A on port0
+      (sink-only), AC online; charging from 93% ramps 1.2 -> 2.2A+, status Charging,
+      steady amber LED.'
     state: working
   mics:
     aura: 1.0.0b21
