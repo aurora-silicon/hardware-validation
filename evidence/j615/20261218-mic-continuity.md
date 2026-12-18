@@ -20,3 +20,18 @@ All four gaps aligned with changes from 1024 to 512 frames after accounting for 
 Neither initial attempt measured [PR 432](https://github.com/aurora-silicon/speakerguardd/pull/432) at 92b74006. The first used an incorrect session service name after restarting PipeWire. The original configuration hash matched after recovery. The initial mute check covered the protection hold node only. The next preflight found the default output at 0.50 unmuted and refused to proceed before changing the graph. The exact time the volume changed is unknown.
 
 We restored the default output sgv2.voicing.j615 to its original zero volume and muted state. Two readbacks one second apart verified the same default node, zero volume and mute. Neither attempt reached the test audio streams. These checks provide no acoustic result.
+
+## Completed silent comparison with the temporary graph
+
+The [follow-up measurement](https://github.com/aurora-silicon/speakerguardd/pull/432#issuecomment-7825700226) used the configuration from 92b74006e4549f6c10d7fcb6283a8e7e45a3745c on the same boot as the saved baseline. Two muted, zero-input playback cycles produced two grants and two withdrawals.
+
+| Measurement | Saved configuration | Temporary graph |
+| --- | ---: | ---: |
+| Raw microphone cycles at 512 frames | 23 | 0 |
+| Post-start runs of zeros lasting at least 10 ms | 4 | 0 |
+| Processed frames received | 893,440 | 912,384 |
+| Nominal frames from raw cycles | 895,488 | 912,384 |
+
+All 891 raw microphone cycles in the temporary run used 1,024 frames. The processed stream included 66.75 ms of initial zeros. Matching totals over 19.008 seconds cannot rule out sample loss between independently started streams. The speaker trace repeated cycle 1 and omitted cycle 656. This silent test provides no acoustic result.
+
+The final restoration check exited 1. A separate inspection confirmed the original configuration, zero volume and mute, but found the speaker thread on SCHED_OTHER at priority 0 instead of SCHED_RR at priority 20. The comparison therefore does not establish a complete restoration.
