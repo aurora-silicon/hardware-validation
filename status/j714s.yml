@@ -237,6 +237,18 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: internal XDR mini-LED panel exposes HDR via
       dcp (apple-dcp fw 27.2.0, aurora-diag eDP-1 WORKS).'
     state: working
+  headphones:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-headphones.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: 3.5mm headset detected (Headphone + Headset Mic
+      jack); L/R correct, music clean on battery; replug auto-switches. First plug
+      after boot: card profile stayed off (''Failed to set verb HiFi''); manual set-card-profile
+      HiFi crashed wireplumber (SEGV in libspa-alsa, backtrace in evidence), worked
+      after restart. Hum on AC only (PSU ground loop).'
+    state: working
   input:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -448,6 +460,17 @@ features:
       by default on Apple SoCs without SVE (AT_HWCAP2 SME bit unset, prctl(PR_SME_GET_VL)=-1
       on default cmdline).'
     state: partial
+  speakers:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-speakers.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: sink ''MacBook Pro Speakers'' (sgv2.voicing.j714)
+      via speakerguardd v2; left-only/right-only tones heard on correct sides at 15%;
+      protection granted while playing, 0 frames over capacity. Sense binding not
+      bound (no LSID companion).'
+    state: working
   stub-272:
     by: moritzvonhase
     date: '2026-12-05'
