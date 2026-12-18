@@ -258,13 +258,14 @@ features:
       errors.'
     state: working
   kbd-backlight:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: /sys/class/leds/kbd_backlight (max=255) live
-      write/readback verified (128 -> 64 -> 128).'
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-kbd-backlight.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: kbd_backlight (max 255) set via UPower 0 -> 255
+      -> 128 without root; sysfs tracked each step and the backlight visibly went
+      off, full and back.'
     state: working
   mics:
     aura: 1.0.0b21
