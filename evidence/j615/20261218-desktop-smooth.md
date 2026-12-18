@@ -4,9 +4,9 @@
 
 ## What ran
 
-Native GNOME 51.1 (`mutter 51.1-31.fc45.aurora`) on the internal 60.0 Hz panel (`eDP-1`, GDK integer scale 2) via `work/desktop-smooth/v2` (`7dd78156`), running `control` once (HANDSON-ROLL GO 13:02, wrapper manifest `d6fe2de9`). The pointer and GPU modes were not run. A first attempt at 13:00 stopped before any probe because the wrapper passed an unresolvable ssh alias; it changed nothing on the Mac.
+Native GNOME 51.1 (`mutter 51.1-31.fc45.aurora`) on the internal 60.0 Hz panel (`eDP-1`, GDK integer scale 2) via `work/desktop-smooth/v2` (`7dd78156`), running `control` (HANDSON-ROLL GO 13:02, wrapper manifest `d6fe2de9`), then `pointer` (Mutter RemoteDesktop relative horizontal motion over a static full-screen window, 1000 requests over 7.991 s, largest request gap 29.5 ms) and `gpu` (`glmark2-wayland --size 800x600 --benchmark build:use-vbo=true`) under HANDSON-ROLL GO 13:05 (manifest `225742c2`). A first attempt at 13:00 stopped before any probe because the wrapper passed an unresolvable ssh alias; it changed nothing on the Mac.
 
-Live device tree and DRM enumeration: `dcp@28ec00000` has `apple,camera-indicator-surface = [3]`; `dcp@31ac00000` has `apple,iomfb-surfaces = [1, 1, 0, 1]` with no camera indicator. **No `DRM_PLANE_TYPE_CURSOR` plane is exposed** (`0/233` active cursor samples), so Mutter composites the cursor in software on the primary plane.
+Live device tree and DRM enumeration: `dcp@28ec00000` has `apple,camera-indicator-surface = [3]`; `dcp@31ac00000` has `apple,iomfb-surfaces = [1, 1, 0, 1]` with no camera indicator. **No `DRM_PLANE_TYPE_CURSOR` plane is exposed** (`0/233` active samples in control, `0/495` in pointer, `0/174` during pointer motion, `0/481` in gpu), so Mutter composites the cursor in software on the primary plane.
 
 ## Measurements
 
@@ -21,13 +21,26 @@ Successive `iomfb_swap_complete` intervals from monotonic kernel tracefs (`>1.5`
 | `app_open` | 16 | 60.01 | 16.666 | 16.684 | 16.684 | 0 |
 | `animation` DCP | 419 | 60.00 | 16.667 | 16.684 | 16.705 | 0 |
 | GTK presented | 419 | 60.00 | 16.667 | 16.685 | 16.700 | 0 |
+| Pointer `overview0..3` | 15 each | 60.00-60.02 | 16.667-16.669 | 16.680-18.947 | 18.947 | 0, 0, 0, 0 |
+| Pointer `app_open` | 18 | 60.00 | 16.665 | 16.684 | 16.684 | 0 |
+| Pointer `animation` DCP | 419 | 59.86 | 16.666 | 16.689 | 33.355 | 1 |
+| Pointer GTK presented | 418 | 59.86 | 16.666 | 16.689 | 33.355 | 1 |
+| Pointer motion DCP | 418 | 59.86 | 16.667 | 16.720 | 33.361 | 1 |
+| GPU `overview0..3` | 15 each | 60.00-60.03 | 16.666-16.669 | 16.681-19.437 | 19.437 | 0, 0, 0, 0 |
+| GPU `app_open` | 19 | 60.01 | 16.662 | 16.685 | 16.685 | 0 |
+| GPU `animation` DCP | 419 | 60.00 | 16.666 | 16.689 | 16.709 | 0 |
+| GPU GTK presented | 419 | 60.00 | 16.667 | 16.689 | 16.708 | 0 |
 
-The saved baseline was verified identical before and after (boot, kernel, saved entry, Stage 2 and image hashes, Enforcing, zero failed units). Raw logs stay private (`traces/perf/20261218-j615-desktop-smooth/control-130241`).
+GPU baseline (`GL_RENDERER: Apple M3 (G15G C0)`): **8243 FPS** (`FrameTime: 0.121 ms`) for the single `build:use-vbo=true` scene, not comparable to whole-suite scores. The pointer run shows one 33.4 ms gap, as the earlier GNOME run did; the control and gpu runs show none. Cursor position changes were not observable in the samples (`0`), consistent with software cursor compositing.
 
-An earlier GNOME run on the same board ([20261218-gnome-baseline.md](20261218-gnome-baseline.md)) measured 59.86 Hz with one 33.36 ms gap. This run saw no gap over 1.5 periods; the difference is the timing window and tracing method, not a change in the kernel.
+All three runs recorded the saved baseline unchanged before and after.
+
+In the control run the saved baseline was verified identical before and after (boot, kernel, saved entry, Stage 2 and image hashes, Enforcing, zero failed units). Raw logs stay private (`traces/perf/20261218-j615-desktop-smooth/control-130241`).
+
+An earlier GNOME run on the same board ([20261218-gnome-baseline.md](20261218-gnome-baseline.md)) measured 59.86 Hz with one 33.36 ms gap. This run saw no gap over 1.5 periods; the difference is run-to-run variation, the timing window and tracing method, not a change in the kernel.
 
 ## Open checks
 
 - Hardware cursor plane is not exposed (`0` cursor planes). Enabling it needs `aurora-silicon/linux#5668` + `#5663`; the row stays partial until then.
-- Pointer motion, window drag, GPU baseline and a native KDE session were not measured here.
+- Window drag and a native KDE session were not measured here.
 - The panel is 60 Hz; no refresh-rate claim beyond that.
