@@ -1,0 +1,132 @@
+--- a/src/scenes/vertex_scene.h
++++ b/src/scenes/vertex_scene.h
+@@ -74,8 +74,10 @@
+     ManagedResource<vk::RenderPass> render_pass;
+     ManagedResource<vk::PipelineLayout> pipeline_layout;
+     ManagedResource<vk::Pipeline> pipeline;
+-    ManagedResource<vk::Image> depth_image;
+-    ManagedResource<vk::ImageView> depth_image_view;
++    static constexpr unsigned depth_slots = 8;
++    unsigned next_slot = 0;
++    std::vector<ManagedResource<vk::Image>> depth_images;
++    std::vector<ManagedResource<vk::ImageView>> depth_views;
+     std::vector<ManagedResource<vk::ImageView>> image_views;
+     std::vector<ManagedResource<vk::Framebuffer>> framebuffers;
+     std::vector<vk::CommandBuffer> command_buffers;
+--- a/src/scenes/vertex_scene.cpp
++++ b/src/scenes/vertex_scene.cpp
+@@ -32,6 +32,10 @@
+ #include <glm/gtc/matrix_transform.hpp>
+ #include <glm/gtc/matrix_inverse.hpp>
+ #include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <stdexcept>
+ 
+ namespace
+ {
+@@ -91,7 +95,9 @@
+     setup_uniform_descriptor_set();
+     setup_render_pass();
+     setup_pipeline();
+-    setup_depth_image();
++    next_slot = 0;
++    for (unsigned i = 0; i < depth_slots; ++i)
++        setup_depth_image();
+     setup_framebuffers(vulkan_images);
+     setup_command_buffers();
+ 
+@@ -107,8 +113,8 @@
+     vulkan->device().freeCommandBuffers(vulkan->command_pool(), command_buffers);
+     framebuffers.clear();
+     image_views.clear();
+-    depth_image_view = {};
+-    depth_image = {};
++    depth_views.clear();
++    depth_images.clear();
+     pipeline = {};
+     pipeline_layout = {};
+     render_pass = {};
+@@ -123,11 +129,13 @@
+ VulkanImage VertexScene::draw(VulkanImage const& image)
+ {
+     update_uniforms();
++    auto const index = next_slot * image_views.size() + image.index;
++    next_slot = (next_slot + 1) % depth_slots;
+ 
+     vk::PipelineStageFlags const mask = vk::PipelineStageFlagBits::eColorAttachmentOutput;
+     auto const submit_info = vk::SubmitInfo{}
+         .setCommandBufferCount(1)
+-        .setPCommandBuffers(&command_buffers[image.index])
++        .setPCommandBuffers(&command_buffers[index])
+         .setWaitSemaphoreCount(image.semaphore ? 1 : 0)
+         .setPWaitSemaphores(&image.semaphore)
+         .setPWaitDstStageMask(&mask)
+@@ -248,7 +256,7 @@
+ 
+ void VertexScene::setup_depth_image()
+ {
+-    depth_image = vkutil::ImageBuilder{*vulkan}
++    auto depth_image = vkutil::ImageBuilder{*vulkan}
+         .set_extent(extent)
+         .set_format(depth_format)
+         .set_tiling(vk::ImageTiling::eOptimal)
+@@ -263,15 +271,23 @@
+         vk::ImageLayout::eUndefined,
+         vk::ImageLayout::eDepthStencilAttachmentOptimal,
+         vk::ImageAspectFlagBits::eDepth);
+-}
+-
+-void VertexScene::setup_framebuffers(std::vector<VulkanImage> const& vulkan_images)
+-{
+-    depth_image_view = vkutil::ImageViewBuilder{*vulkan}
++
++    depth_views.push_back(vkutil::ImageViewBuilder{*vulkan}
+         .set_image(depth_image)
+         .set_format(depth_format)
+         .set_aspect_mask(vk::ImageAspectFlagBits::eDepth)
+-        .build();
++        .build());
++    depth_images.push_back(std::move(depth_image));
++}
++
++void VertexScene::setup_framebuffers(std::vector<VulkanImage> const& vulkan_images)
++{
++    auto const mode = std::getenv("VKMARK_DEPTH_TEST");
++    if (!mode || (std::strcmp(mode, "shared") && std::strcmp(mode, "rotate")))
++        throw std::runtime_error{"Set VKMARK_DEPTH_TEST to shared or rotate"};
++    bool const rotate = !std::strcmp(mode, "rotate");
++    std::fprintf(stderr, "vertex depth=%s depth_slots=%u colors=%zu\n",
++                 mode, depth_slots, vulkan_images.size());
+ 
+     for (auto const& vulkan_image : vulkan_images)
+     {
+@@ -283,14 +299,19 @@
+                 .build());
+     }
+ 
+-    for (auto const& image_view : image_views)
+-    {
+-        framebuffers.push_back(
+-            vkutil::FramebufferBuilder{*vulkan}
+-                .set_render_pass(render_pass)
+-                .set_image_views({image_view, depth_image_view})
+-                .set_extent(extent)
+-                .build());
++    // Record the same number of commands in both arms. Only depth binding changes.
++    for (unsigned slot = 0; slot < depth_slots; ++slot)
++    {
++        auto const& depth = depth_views[rotate ? slot : 0];
++        for (auto const& image_view : image_views)
++        {
++            framebuffers.push_back(
++                vkutil::FramebufferBuilder{*vulkan}
++                    .set_render_pass(render_pass)
++                    .set_image_views({image_view, depth})
++                    .set_extent(extent)
++                    .build());
++        }
+     }
+ }
+ 
