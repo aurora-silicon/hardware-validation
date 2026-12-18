@@ -393,15 +393,16 @@ features:
       M2M convert PASS (v4l2convert 640x480 NV12 -> 320x240 NV12), 0 kernel errors.'
     state: working
   sdcard:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: sdhci-pci 0000:02:00.0 (Genesys Logic GL9755
-      [17a0:9755] rev 2, mmc0, ADMA 64-bit) bound cleanly; no SDXC card inserted for
-      read/write test.'
-    state: partial
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-sdcard.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2, Aura stage2 1.0.0b21.3: GL9755 [17a0:9755] sdhci-pci;
+      two Samsung SDXC 119G cards detected as UHS-I SDR104, automount OK, hotplug
+      x3 clean; O_DIRECT read ~83-93 MB/s, write ~20-27 MB/s (card-limited), read-back
+      OK.'
+    state: working
   secure-boot:
     aura: 1.0.0b21
     by: DjDeveloperr
