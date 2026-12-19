@@ -1,0 +1,15 @@
+j714s touchid-lid-disable: 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: fprintd-aurora 1.94.5-6 libfprint-aurora 1.94.100-11 aurora-sep 1-32 
+setup: real lid, closed by hand; external Dell U2723QE (USB-C DP) kept the GNOME session; suspend on lid held off
+       with: systemd-inhibit --what=handle-lid-switch
+polled every 0.5 s: logind LidClosed + fprintd Manager.GetDevices (transitions only)
+
+02:51:32.689 lid_closed=false fprintd=([objectpath '/net/reactivated/Fprint/Device/0'],)
+02:51:47.408 lid_closed=true fprintd=(@ao [],)
+02:52:02.652 lid_closed=false fprintd=([objectpath '/net/reactivated/Fprint/Device/1'],)
+02:53:02 end:  - #0: right-index-finger
+Dec 19 02:51:47 systemd-logind[1327]: Lid closed.
+Dec 19 02:52:02 systemd-logind[1327]: Lid opened.
+after reopen, fprintd-verify: Verifying: right-index-finger
+after reopen, fprintd-verify: Verify result: verify-match (done)
