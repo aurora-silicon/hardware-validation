@@ -520,6 +520,17 @@ features:
       a reboot the enrolment was restored and matched again (aurora-sep 22/22 PASS).
       Polkit and suspend not tested.'
     state: working
+  touchid-lid-disable:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-touchid-lid-disable.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2: real lid close with an external 4K display, under a handle-lid-switch
+      inhibit: fprintd GetDevices went 1 -> 0 on LidClosed and back to 1 (Device/1)
+      on open; the enrolled right-index-finger stayed listed and verify matched after
+      reopen.'
+    state: working
   usb:
     aura: 1.0.0b21
     by: DjDeveloperr
