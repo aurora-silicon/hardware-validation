@@ -1,0 +1,1776 @@
+Dec 16 20:15:51 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:15:52 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x200000
+Dec 16 20:15:52 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x80
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: irq 261, io mem 0x702280000
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+Dec 16 20:15:52 j514s kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:15:52 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:15:52 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:15:52 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:15:52 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:15:52 j514s kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:15:52 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:15:52 j514s kernel: hub 1-0:1.0: 1 port detected
+Dec 16 20:15:52 j514s kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+Dec 16 20:15:52 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:15:52 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:15:52 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:15:52 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:15:52 j514s kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:15:52 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:15:52 j514s kernel: hub 2-0:1.0: 1 port detected
+Dec 16 20:15:52 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x20
+Dec 16 20:15:52 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:15:53 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:15:53 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:15:53 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+Dec 16 20:15:53 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:15:53 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:15:53 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: before RUN: LSTX 0x00000003, FW state 0x00000000, CPU ctrl 0x00000010, status 0x0000006c
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: Initializing (protocol version 12)
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: firmware ready: LSTX 0x00000003, FW state 0x01000000, CPU ctrl 0x00000010, status 0x00000068
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: applying PCIe adapter tunable
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: main.c:60: #ACIO FW IS READY# FW_VERSION_STRING=AppleCIOFirmware-480~10483__2026-10-07-21:
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: main.c:61: FW state=1
+Dec 16 20:15:53 j514s kernel: apple-dart 701a80000.iommu: params ae312040 30110003 2a2a0200 00100020, version 0200, 32 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 25 tunables, 0 bypass streams, CTC flush off
+Dec 16 20:15:53 j514s kernel: platform 701f00000.nhi: Adding to iommu group 25
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:396: Entering Phase 3
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:816: Got AT register 10 = 0x00
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:882: Got AT register 12. 3 bytes. 0x00 0xb3 0x03
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:1024: Entering Connected
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=84
+Dec 16 20:15:53 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=84
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=0 entered CL0!
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=1 entered CL0!
+Dec 16 20:15:54 j514s kernel: thunderbolt 0-1: new device found, vendor=0x1e device=0x1112
+Dec 16 20:15:54 j514s kernel: thunderbolt 0-1: LG Electronics UltraWide 5K
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=13, null port=0, hopid=8
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=1, target port=13, hopid=8
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C Intr2AXI bridge enabled
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C clocking /usb4-pcie-tunnel-0/pcie@730000000 before DART probe
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 PCIe-C cold init, status 0x2
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 cold init: debug and fabric tunables
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 cold init: port reset table
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 cold init: PERST off, APPCLK on
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 cold init: oe-fabric and root tunables
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 cold init done, status 0x3 link 0xa9000200 tunstat 0x1
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C populating tunnel children
+Dec 16 20:15:54 j514s kernel: /usb4-pcie-tunnel-0/pcie@730000000: Fixed dependency cycle(s) with /usb4-pcie-tunnel-0/pcie@730000000
+Dec 16 20:15:54 j514s kernel: /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0: Fixed dependency cycle(s) with /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie: host bridge /usb4-pcie-tunnel-0/pcie@730000000 ranges:
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie:      MEM 0x0800000000..0x09ffffffff -> 0x0800000000
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie:      MEM 0x0a00100000..0x0a3fffffff -> 0x0000100000
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie:      MEM 0x0a40000000..0x0a7fffffff -> 0x0040000000
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie: PCIe-C ordered after NHI and before DART resume (cycled power)
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 already clocked, status 0x3
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie: Link up on /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0
+Dec 16 20:15:54 j514s kernel: pcie-apple 730000000.pcie: /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 link up after 0ms
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=15, null port=0, hopid=9
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=16, null port=0, hopid=10
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=2, target port=16, hopid=8
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: display attached: starting the external display processor
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: display attached: starting the external display processor
+Dec 16 20:15:54 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: dpin0: waiting for display driver/firmware readiness
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext CPU power floor active and PMP request acknowledged
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext CPU control 0x10
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext verified asc-firmware: 0x000001000023c000 + 0x604000 at 0x10040000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext verified dcp_data: 0x00000108d31c4000 + 0x300000 at 0x10080000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext verified heap: 0x00000108d21c4000 + 0x1000000 at 0x100c0000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext CPU power floor active and PMP request acknowledged
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext CPU control 0x10
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext verified asc-firmware: 0x000001000023c000 + 0x604000 at 0x10040000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext verified dcp_data: 0x00000108d1ec4000 + 0x300000 at 0x10080000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext verified heap: 0x00000108d0ec4000 + 0x1000000 at 0x100c1000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: _logging_common.cpp:418: [AFK]binary_log_infrastructure_late_init coalescer initialized
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: _logging_common.cpp:418: [AFK]binary_log_infrastructure_late_init coalescer initialized
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcpext RTKit session running
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: dcpext RTKit session running
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: ap_link.c:308: shared memory dva: 0x10ffff00000 0xffffffff00007000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: ap_link.c:285: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: ap_link.c:308: shared memory dva: 0x10ffff00000 0xffffffff00007000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DCPLink ready, RPC alignment 64
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: ap_link.c:285: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DCPLink ready, RPC alignment 64
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0xa0000000000008
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0xa0000000000008
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x8900000200cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x8900000200cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x8a00000100cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x8a00000100cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x8b01000100cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x8b01000100cafe
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x86000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x86000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d2c00000.dcp: external display processor running
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: external display processor running
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-display-crossbar 70304c000.mux: dpin0: T602X route 2, clocks disabled
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 3
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5380: IOMFB: Could not find Product service
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5404: IOMFB: Could not find Backlight service
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5412: IOMFB: Could not find nvram service
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2312: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2346: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:1775: set_device_enabled_gated: current state: 1, requested state: 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:13878: IOMFB setup_video_limits called on secondary display with no timing set
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14223: bool IOMFB::UPPipeDCP_H13P::init_m3_timing_parameters(): Ext entry for init_m3_timing tunable target is 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:13878: IOMFB setup_video_limits called on secondary display with no timing set
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:1775: virtual bool IOMFB::UPPipeDCP_H13P::late_init_ios(bool): Realtime Bandwidth setup failed
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:8189: HPD not present, skipping mode export
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3984: hard_power_state 0 fTimingsUpdatePowerState 1 fControllerPowerState 1 fSoftPowerState 0  newCtrlrState 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4075: IOMFB: power on -> off vmaod 0 aot 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:13137: set_run_mode_safe: no need to defer: 2 -> 1
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:13137: set_run_mode_safe: no need to defer: 1 -> 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:1775: set_device_enabled_gated: current state: 1, requested state: 0
+Dec 16 20:15:54 j514s kernel: apple-dcp 2d6c00000.dcp: external display interface open
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: pcie-apple 730000000.pcie: ECAM at [mem 0x730000000-0x73fffffff] for [bus 00-7f]
+Dec 16 20:15:55 j514s kernel: pcie-apple 730000000.pcie: PCI host bridge to bus 0001:00
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: root bus resource [bus 00-7f]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: root bus resource [mem 0x800000000-0x9ffffffff pref]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: root bus resource [mem 0xa00100000-0xa3fffffff] (bus address [0x00100000-0x3fffffff])
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: root bus resource [mem 0xa40000000-0xa7fffffff pref] (bus address [0x40000000-0x7fffffff])
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: [106b:1015] type 01 class 0x060400 PCIe Root Port
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 00]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: PME# supported from D0 D3hot D3cold
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: Adding to iommu group 26
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Upstream Port
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 00]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: enabling Extended Tags
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: supports D1 D2
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: 8.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s PCIe x4 link at 0001:01:00.0 (capable of 31.504 Gb/s with 8.0 GT/s PCIe x4 link)
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: Adding to iommu group 26
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: ASPM: default states L1
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 00]
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: enabling Extended Tags
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: supports D1 D2
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: Adding to iommu group 26
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: [8086:15ec] type 00 class 0x0c0330 PCIe Endpoint
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0x00000000-0x0000ffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: enabling Extended Tags
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: supports D1 D2
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: Adding to iommu group 26
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: ASPM: default states L1
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:03: busn_res: [bus 03-7f] end is updated to 03
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-7f] end is updated to 03
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-7f] end is updated to 03
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: bridge window [mem 0xa00100000-0xa001fffff]: assigned
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: bridge window [mem 0xa00100000-0xa001fffff]: assigned
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: bridge window [mem 0xa00100000-0xa001fffff]: assigned
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0xa00100000-0xa0010ffff]: assigned
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 03]
+Dec 16 20:15:55 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 02-03]
+Dec 16 20:15:55 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 01-03]
+Dec 16 20:15:55 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: resource 4 [mem 0x800000000-0x9ffffffff pref]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: resource 5 [mem 0xa00100000-0xa3fffffff]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:00: resource 6 [mem 0xa40000000-0xa7fffffff pref]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:01: resource 1 [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:02: resource 1 [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pci_bus 0001:03: resource 1 [mem 0xa00100000-0xa001fffff]
+Dec 16 20:15:55 j514s kernel: pcieport 0001:00:00.0: enabling device (0000 -> 0002)
+Dec 16 20:15:55 j514s kernel: pcieport 0001:00:00.0: PME: Signaling with IRQ 293
+Dec 16 20:15:55 j514s kernel: pcieport 0001:00:00.0: AER: enabled with IRQ 293
+Dec 16 20:15:55 j514s kernel: pcieport 0001:01:00.0: enabling device (0000 -> 0002)
+Dec 16 20:15:55 j514s kernel: pcieport 0001:02:02.0: enabling device (0000 -> 0002)
+Dec 16 20:15:55 j514s kernel: pci 0001:03:00.0: enabling device (0000 -> 0002)
+Dec 16 20:15:55 j514s kernel: platform 722000000.dma: Adding to iommu group 27
+Dec 16 20:15:55 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 1
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: hcc params 0x200077c1 hci version 0x110 quirks 0x0000000200009810
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 2
+Dec 16 20:15:55 j514s kernel: xhci_hcd 0001:03:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:15:55 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:15:55 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:15:55 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:15:55 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:15:55 j514s kernel: usb usb1: SerialNumber: 0001:03:00.0
+Dec 16 20:15:55 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:15:55 j514s kernel: hub 1-0:1.0: 2 ports detected
+Dec 16 20:15:55 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:15:55 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:15:55 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:15:55 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:15:55 j514s kernel: usb usb2: SerialNumber: 0001:03:00.0
+Dec 16 20:15:55 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:15:55 j514s kernel: hub 2-0:1.0: 2 ports detected
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: usb 1-2: new high-speed USB device number 2 using xhci_hcd
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: usb 1-2: New USB device found, idVendor=0451, idProduct=8142, bcdDevice= 1.00
+Dec 16 20:15:55 j514s kernel: usb 1-2: New USB device strings: Mfr=0, Product=0, SerialNumber=1
+Dec 16 20:15:55 j514s kernel: usb 1-2: SerialNumber: 3C020849FD1A
+Dec 16 20:15:55 j514s kernel: hub 1-2:1.0: USB hub found
+Dec 16 20:15:55 j514s kernel: hub 1-2:1.0: 4 ports detected
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+Dec 16 20:15:55 j514s kernel: usb 2-1: New USB device found, idVendor=0451, idProduct=8140, bcdDevice= 1.00
+Dec 16 20:15:55 j514s kernel: usb 2-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Dec 16 20:15:55 j514s kernel: hub 2-1:1.0: USB hub found
+Dec 16 20:15:55 j514s kernel: hub 2-1:1.0: 4 ports detected
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: new full-speed USB device number 3 using xhci_hcd
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: New USB device found, idVendor=043e, idProduct=9a39, bcdDevice= 4.17
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: New USB device strings: Mfr=1, Product=3, SerialNumber=4
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: Product: LG Monitor Controls
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: Manufacturer: LG Electronics Inc.
+Dec 16 20:15:56 j514s kernel: usb 1-2.4: SerialNumber: 109NTHMET929
+Dec 16 20:15:56 j514s kernel: hid-generic 0003:043E:9A39.0006: hiddev96,hidraw5: USB HID v1.11 Device [LG Electronics Inc. LG Monitor Controls] on usb-0001:03:00.0-2.4/input0
+Dec 16 20:15:56 j514s kernel: cdc_acm 1-2.4:1.1: ttyACM0: USB ACM device
+Dec 16 20:15:56 j514s kernel: usbcore: registered new interface driver cdc_acm
+Dec 16 20:15:56 j514s kernel: cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 5
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 7
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#71] if:3 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3685711823
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#69] if:1 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3685716846
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:15:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 9
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 11
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#79] if:7 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3759333045
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#77] if:5 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3759338759
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 13
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 15
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:04 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#87] if:11 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3832967110
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#85] if:9 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3832973300
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:05 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 17
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 19
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#95] if:15 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3906821455
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#93] if:13 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3906827280
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:0
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:09 j514s kernel: apple-dcp 2d6c00000.dcp: Type-C DPTX reconnect failed after 5 attempts: -110
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=83
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:1044: SBX disconnected!
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=84
+Dec 16 20:16:10 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:16:10 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:16:10 j514s kernel: usb 2-1: USB disconnect, device number 2
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=13, null_port_index=0.
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: ration_space_null.c:166: path_configuration_space_rx_path_tear_down - null_port_index=0, physical_queue_
+Dec 16 20:16:10 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:16:10 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 2 deregistered
+Dec 16 20:16:10 j514s kernel: apple-display-crossbar 70304c000.mux: dpin0: T602X route -2, clocks disabled
+Dec 16 20:16:10 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:16:10 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:16:10 j514s kernel: usb 1-2: USB disconnect, device number 2
+Dec 16 20:16:10 j514s kernel: usb 1-2.4: USB disconnect, device number 3
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=15, null_port_index=0.
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=16, null_port_index=0.
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: ration_space_null.c:166: path_configuration_space_rx_path_tear_down - null_port_index=0, physical_queue_
+Dec 16 20:16:10 j514s kernel: thunderbolt 0-1: device disconnected
+Dec 16 20:16:10 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 1 deregistered
+Dec 16 20:16:10 j514s kernel: pci_bus 0001:03: busn_res: [bus 03] is released
+Dec 16 20:16:10 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-03] is released
+Dec 16 20:16:10 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-03] is released
+Dec 16 20:16:10 j514s kernel: pcie-apple 730000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:10 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+Dec 16 20:16:10 j514s kernel: pcie-apple 730000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: router.c:706: Router enter_sleep bit is set.
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-nhi 701f00000.nhi: CIO host router sleep set, ready reported
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: router.c:438: ACIO SLEEP process completed
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-acio 701ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:16:10 j514s kernel: thunderbolt-apple-nhi 701f00000.nhi: CIO controller sleep state 0x2000000: 0
+Dec 16 20:16:10 j514s kernel: pcie-apple 730000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:10 j514s kernel: pci_bus 0001:00: busn_res: [bus 00-7f] is released
+Dec 16 20:16:11 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#103] if:19 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3980269882
+Dec 16 20:16:11 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#101] if:17 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:3980275797
+Dec 16 20:16:16 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:17 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x200000
+Dec 16 20:16:17 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x80
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: irq 288, io mem 0xb02280000
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+Dec 16 20:16:17 j514s kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:16:17 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:16:17 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:17 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:16:17 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:17 j514s kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:16:17 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:16:17 j514s kernel: hub 1-0:1.0: 1 port detected
+Dec 16 20:16:17 j514s kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+Dec 16 20:16:17 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:16:17 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:17 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:16:17 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:17 j514s kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:16:17 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:16:17 j514s kernel: hub 2-0:1.0: 1 port detected
+Dec 16 20:16:17 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x20
+Dec 16 20:16:17 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:18 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:16:18 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:16:18 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+Dec 16 20:16:18 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:16:18 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:16:18 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: before RUN: LSTX 0x00000003, FW state 0x00000000, CPU ctrl 0x00000010, status 0x0000006c
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: Initializing (protocol version 12)
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: firmware ready: LSTX 0x00000003, FW state 0x01000000, CPU ctrl 0x00000010, status 0x00000068
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: applying PCIe adapter tunable
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: main.c:60: #ACIO FW IS READY# FW_VERSION_STRING=AppleCIOFirmware-480~10483__2026-10-07-21:
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: main.c:61: FW state=1
+Dec 16 20:16:18 j514s kernel: apple-dart b01a80000.iommu: params ae312040 30110003 2a2a0200 00100020, version 0200, 32 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 25 tunables, 0 bypass streams, CTC flush off
+Dec 16 20:16:18 j514s kernel: platform b01f00000.nhi: Adding to iommu group 25
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041d
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:396: Entering Phase 3
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:816: Got AT register 10 = 0x00
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:882: Got AT register 12. 3 bytes. 0x00 0xb3 0x03
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:1024: Entering Connected
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=82
+Dec 16 20:16:18 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=84
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=1 entered CL0!
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=0 entered CL0!
+Dec 16 20:16:19 j514s kernel: thunderbolt 0-1: new device found, vendor=0x1e device=0x1112
+Dec 16 20:16:19 j514s kernel: thunderbolt 0-1: LG Electronics UltraWide 5K
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=13, null port=0, hopid=8
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=1, target port=13, hopid=8
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: PCIe-C Intr2AXI bridge enabled
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: PCIe-C clocking /usb4-pcie-tunnel-1/pcie@b30000000 before DART probe
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 PCIe-C cold init, status 0x2
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 cold init: debug and fabric tunables
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 cold init: port reset table
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 cold init: PERST off, APPCLK on
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 cold init: oe-fabric and root tunables
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 cold init done, status 0x3 link 0xa9000200 tunstat 0x1
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: PCIe-C populating tunnel children
+Dec 16 20:16:19 j514s kernel: /usb4-pcie-tunnel-1/pcie@b30000000: Fixed dependency cycle(s) with /usb4-pcie-tunnel-1/pcie@b30000000
+Dec 16 20:16:19 j514s kernel: /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0: Fixed dependency cycle(s) with /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie: host bridge /usb4-pcie-tunnel-1/pcie@b30000000 ranges:
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie:      MEM 0x0c00000000..0x0dffffffff -> 0x0c00000000
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie:      MEM 0x0e00100000..0x0e3fffffff -> 0x0000100000
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie:      MEM 0x0e40000000..0x0e7fffffff -> 0x0040000000
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie: PCIe-C ordered after NHI and before DART resume (cycled power)
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie: port /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 already clocked, status 0x3
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie: Link up on /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0
+Dec 16 20:16:19 j514s kernel: pcie-apple b30000000.pcie: /usb4-pcie-tunnel-1/pcie@b30000000/pci@0,0 link up after 0ms
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=15, null port=0, hopid=9
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=16, null port=0, hopid=10
+Dec 16 20:16:19 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=2, target port=16, hopid=8
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-display-crossbar b0304c000.mux: dpin0: T602X route 2, clocks disabled
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 21
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 23
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: pcie-apple b30000000.pcie: ECAM at [mem 0xb30000000-0xb3fffffff] for [bus 00-7f]
+Dec 16 20:16:20 j514s kernel: pcie-apple b30000000.pcie: PCI host bridge to bus 0001:00
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: root bus resource [bus 00-7f]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: root bus resource [mem 0xc00000000-0xdffffffff pref]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: root bus resource [mem 0xe00100000-0xe3fffffff] (bus address [0x00100000-0x3fffffff])
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: root bus resource [mem 0xe40000000-0xe7fffffff pref] (bus address [0x40000000-0x7fffffff])
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: [106b:1015] type 01 class 0x060400 PCIe Root Port
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 00]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: PME# supported from D0 D3hot D3cold
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: Adding to iommu group 26
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Upstream Port
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 00]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: enabling Extended Tags
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: supports D1 D2
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: 8.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s PCIe x4 link at 0001:01:00.0 (capable of 31.504 Gb/s with 8.0 GT/s PCIe x4 link)
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: Adding to iommu group 26
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: ASPM: default states L1
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 00]
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: enabling Extended Tags
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: supports D1 D2
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: Adding to iommu group 26
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: [8086:15ec] type 00 class 0x0c0330 PCIe Endpoint
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0x00000000-0x0000ffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: enabling Extended Tags
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: supports D1 D2
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: Adding to iommu group 26
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: ASPM: default states L1
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:03: busn_res: [bus 03-7f] end is updated to 03
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-7f] end is updated to 03
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-7f] end is updated to 03
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: bridge window [mem 0xe00100000-0xe001fffff]: assigned
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: bridge window [mem 0xe00100000-0xe001fffff]: assigned
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: bridge window [mem 0xe00100000-0xe001fffff]: assigned
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0xe00100000-0xe0010ffff]: assigned
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 03]
+Dec 16 20:16:20 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 02-03]
+Dec 16 20:16:20 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 01-03]
+Dec 16 20:16:20 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: resource 4 [mem 0xc00000000-0xdffffffff pref]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: resource 5 [mem 0xe00100000-0xe3fffffff]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:00: resource 6 [mem 0xe40000000-0xe7fffffff pref]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:01: resource 1 [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:02: resource 1 [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pci_bus 0001:03: resource 1 [mem 0xe00100000-0xe001fffff]
+Dec 16 20:16:20 j514s kernel: pcieport 0001:00:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:20 j514s kernel: pcieport 0001:00:00.0: PME: Signaling with IRQ 322
+Dec 16 20:16:20 j514s kernel: pcieport 0001:00:00.0: AER: enabled with IRQ 322
+Dec 16 20:16:20 j514s kernel: pcieport 0001:01:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:20 j514s kernel: pcieport 0001:02:02.0: enabling device (0000 -> 0002)
+Dec 16 20:16:20 j514s kernel: pci 0001:03:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 1
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: hcc params 0x200077c1 hci version 0x110 quirks 0x0000000200009810
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 2
+Dec 16 20:16:20 j514s kernel: xhci_hcd 0001:03:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:16:20 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:16:20 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:20 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:16:20 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:20 j514s kernel: usb usb1: SerialNumber: 0001:03:00.0
+Dec 16 20:16:20 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:16:20 j514s kernel: hub 1-0:1.0: 2 ports detected
+Dec 16 20:16:20 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:16:20 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:20 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:16:20 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:20 j514s kernel: usb usb2: SerialNumber: 0001:03:00.0
+Dec 16 20:16:20 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:16:20 j514s kernel: hub 2-0:1.0: 2 ports detected
+Dec 16 20:16:20 j514s kernel: platform b22000000.dma: Adding to iommu group 27
+Dec 16 20:16:20 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: usb 1-2: new high-speed USB device number 2 using xhci_hcd
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: usb 1-2: New USB device found, idVendor=0451, idProduct=8142, bcdDevice= 1.00
+Dec 16 20:16:20 j514s kernel: usb 1-2: New USB device strings: Mfr=0, Product=0, SerialNumber=1
+Dec 16 20:16:20 j514s kernel: usb 1-2: SerialNumber: 3C020849FD1A
+Dec 16 20:16:20 j514s kernel: hub 1-2:1.0: USB hub found
+Dec 16 20:16:20 j514s kernel: hub 1-2:1.0: 4 ports detected
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:20 j514s kernel: usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+Dec 16 20:16:20 j514s kernel: usb 2-1: New USB device found, idVendor=0451, idProduct=8140, bcdDevice= 1.00
+Dec 16 20:16:20 j514s kernel: usb 2-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Dec 16 20:16:20 j514s kernel: hub 2-1:1.0: USB hub found
+Dec 16 20:16:20 j514s kernel: hub 2-1:1.0: 4 ports detected
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: new full-speed USB device number 3 using xhci_hcd
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: New USB device found, idVendor=043e, idProduct=9a39, bcdDevice= 4.17
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: New USB device strings: Mfr=1, Product=3, SerialNumber=4
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: Product: LG Monitor Controls
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: Manufacturer: LG Electronics Inc.
+Dec 16 20:16:21 j514s kernel: usb 1-2.4: SerialNumber: 109NTHMET929
+Dec 16 20:16:21 j514s kernel: hid-generic 0003:043E:9A39.0007: hiddev96,hidraw5: USB HID v1.11 Device [LG Electronics Inc. LG Monitor Controls] on usb-0001:03:00.0-2.4/input0
+Dec 16 20:16:21 j514s kernel: cdc_acm 1-2.4:1.1: ttyACM0: USB ACM device
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:21 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 25
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 27
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:22 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#111] if:23 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4275296278
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#109] if:21 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4275303041
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:23 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:24 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 29
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 31
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:25 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#119] if:27 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4349169801
+Dec 16 20:16:26 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#117] if:25 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4349173750
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:27 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 33
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 35
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:28 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:29 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#127] if:31 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4422867805
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#125] if:29 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4422874179
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:30 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 37
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 39
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:31 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:32 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#135] if:35 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4496612900
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#133] if:33 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4496618634
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:33 j514s kernel: apple-dcp 2d6c00000.dcp: Type-C DPTX reconnect failed after 5 attempts: -110
+Dec 16 20:16:36 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#143] if:39 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4570034283
+Dec 16 20:16:36 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#141] if:37 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4570040382
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=83
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=83
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=84
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:16:39 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:16:39 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:16:39 j514s kernel: usb 2-1: USB disconnect, device number 2
+Dec 16 20:16:39 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 2 deregistered
+Dec 16 20:16:39 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:16:39 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:16:39 j514s kernel: usb 1-2: USB disconnect, device number 2
+Dec 16 20:16:39 j514s kernel: usb 1-2.4: USB disconnect, device number 3
+Dec 16 20:16:39 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 1 deregistered
+Dec 16 20:16:39 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:16:39 j514s kernel: apple-display-crossbar b0304c000.mux: dpin0: T602X route -2, clocks disabled
+Dec 16 20:16:39 j514s kernel: pci_bus 0001:03: busn_res: [bus 03] is released
+Dec 16 20:16:39 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-03] is released
+Dec 16 20:16:39 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-03] is released
+Dec 16 20:16:39 j514s kernel: pcie-apple b30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:39 j514s kernel: thunderbolt 0-1: device disconnected
+Dec 16 20:16:39 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:39 j514s kernel: pcie-apple b30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-nhi b01f00000.nhi: CIO host router sleep set, ready reported
+Dec 16 20:16:39 j514s kernel: thunderbolt-apple-nhi b01f00000.nhi: CIO controller sleep state 0x2000000: 0
+Dec 16 20:16:39 j514s kernel: pcie-apple b30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:16:39 j514s kernel: pci_bus 0001:00: busn_res: [bus 00-7f] is released
+Dec 16 20:16:48 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:48 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x200000
+Dec 16 20:16:48 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x40000
+Dec 16 20:16:48 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x80
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: irq 317, io mem 0xf02280000
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+Dec 16 20:16:48 j514s kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:16:48 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:16:48 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:48 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:16:48 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:48 j514s kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:16:48 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:16:48 j514s kernel: hub 1-0:1.0: 1 port detected
+Dec 16 20:16:48 j514s kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+Dec 16 20:16:48 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:16:48 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:48 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:16:48 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:48 j514s kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+Dec 16 20:16:48 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:16:48 j514s kernel: hub 2-0:1.0: 1 port detected
+Dec 16 20:16:49 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x20
+Dec 16 20:16:49 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:16:49 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:16:49 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:16:49 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+Dec 16 20:16:49 j514s kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+Dec 16 20:16:49 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:16:49 j514s kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: before RUN: LSTX 0x00000003, FW state 0x00000000, CPU ctrl 0x00000010, status 0x0000006c
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: Initializing (protocol version 12)
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: main.c:60: #ACIO FW IS READY# FW_VERSION_STRING=AppleCIOFirmware-480~10483__2026-10-07-21:
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: main.c:61: FW state=1
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: firmware ready: LSTX 0x00000003, FW state 0x01000000, CPU ctrl 0x00000010, status 0x00000068
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: applying PCIe adapter tunable
+Dec 16 20:16:49 j514s kernel: apple-dart f01a80000.iommu: params ae312040 30110003 2a2a0200 00100020, version 0200, 32 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 25 tunables, 0 bypass streams, CTC flush off
+Dec 16 20:16:49 j514s kernel: platform f01f00000.nhi: Adding to iommu group 25
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:396: Entering Phase 3
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:816: Got AT register 10 = 0x00
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:882: Got AT register 12. 3 bytes. 0x00 0xb3 0x03
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:1024: Entering Connected
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:16:49 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:2212: RT Broadcast LOCAL: gen=2, legacy=1, rs_fec=1, usb4=0, l0_en=1, l1_en=1
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=84
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=84
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=0 entered CL0!
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=1 entered CL0!
+Dec 16 20:16:50 j514s kernel: thunderbolt 0-1: new device found, vendor=0x1e device=0x1112
+Dec 16 20:16:50 j514s kernel: thunderbolt 0-1: LG Electronics UltraWide 5K
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=13, null port=0, hopid=8
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=1, target port=13, hopid=8
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: PCIe-C Intr2AXI bridge enabled
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: PCIe-C clocking /usb4-pcie-tunnel-2/pcie@f30000000 before DART probe
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 PCIe-C cold init, status 0x2
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 cold init: debug and fabric tunables
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 cold init: port reset table
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 cold init: PERST off, APPCLK on
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 cold init: oe-fabric and root tunables
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 cold init done, status 0x3 link 0xa9000200 tunstat 0x1
+Dec 16 20:16:50 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: PCIe-C populating tunnel children
+Dec 16 20:16:50 j514s kernel: /usb4-pcie-tunnel-2/pcie@f30000000: Fixed dependency cycle(s) with /usb4-pcie-tunnel-2/pcie@f30000000
+Dec 16 20:16:50 j514s kernel: /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0: Fixed dependency cycle(s) with /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie: host bridge /usb4-pcie-tunnel-2/pcie@f30000000 ranges:
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie:      MEM 0x1000000000..0x11ffffffff -> 0x1000000000
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie:      MEM 0x1200100000..0x123fffffff -> 0x0000100000
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie:      MEM 0x1240000000..0x127fffffff -> 0x0040000000
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie: PCIe-C ordered after NHI and before DART resume (cycled power)
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie: port /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 already clocked, status 0x3
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie: Link up on /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0
+Dec 16 20:16:50 j514s kernel: pcie-apple f30000000.pcie: /usb4-pcie-tunnel-2/pcie@f30000000/pci@0,0 link up after 0ms
+Dec 16 20:16:51 j514s kernel: pcie-apple f30000000.pcie: ECAM at [mem 0xf30000000-0xf3fffffff] for [bus 00-7f]
+Dec 16 20:16:51 j514s kernel: pcie-apple f30000000.pcie: PCI host bridge to bus 0001:00
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: root bus resource [bus 00-7f]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: root bus resource [mem 0x1000000000-0x11ffffffff pref]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: root bus resource [mem 0x1200100000-0x123fffffff] (bus address [0x00100000-0x3fffffff])
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: root bus resource [mem 0x1240000000-0x127fffffff pref] (bus address [0x40000000-0x7fffffff])
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: [106b:1015] type 01 class 0x060400 PCIe Root Port
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 00]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: PME# supported from D0 D3hot D3cold
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: Adding to iommu group 26
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Upstream Port
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 00]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: enabling Extended Tags
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: supports D1 D2
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: 8.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s PCIe x4 link at 0001:01:00.0 (capable of 31.504 Gb/s with 8.0 GT/s PCIe x4 link)
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: Adding to iommu group 26
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: ASPM: default states L1
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: [8086:15ef] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 00]
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0:   bridge window [io  0x0000-0x0fff]
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: enabling Extended Tags
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: supports D1 D2
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: Adding to iommu group 26
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: [8086:15ec] type 00 class 0x0c0330 PCIe Endpoint
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0x00000000-0x0000ffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: enabling Extended Tags
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: supports D1 D2
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: Adding to iommu group 26
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: ASPM: default states L1
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:03: busn_res: [bus 03-7f] end is updated to 03
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-7f] end is updated to 03
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-7f] end is updated to 03
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: bridge window [mem 0x1200100000-0x12001fffff]: assigned
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: bridge window [mem 0x1200100000-0x12001fffff]: assigned
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: bridge window [mem 0x1200100000-0x12001fffff]: assigned
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: BAR 0 [mem 0x1200100000-0x120010ffff]: assigned
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0: PCI bridge to [bus 03]
+Dec 16 20:16:51 j514s kernel: pci 0001:02:02.0:   bridge window [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0: PCI bridge to [bus 02-03]
+Dec 16 20:16:51 j514s kernel: pci 0001:01:00.0:   bridge window [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0: PCI bridge to [bus 01-03]
+Dec 16 20:16:51 j514s kernel: pci 0001:00:00.0:   bridge window [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: resource 4 [mem 0x1000000000-0x11ffffffff pref]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: resource 5 [mem 0x1200100000-0x123fffffff]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:00: resource 6 [mem 0x1240000000-0x127fffffff pref]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:01: resource 1 [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:02: resource 1 [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pci_bus 0001:03: resource 1 [mem 0x1200100000-0x12001fffff]
+Dec 16 20:16:51 j514s kernel: pcieport 0001:00:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:51 j514s kernel: pcieport 0001:00:00.0: PME: Signaling with IRQ 351
+Dec 16 20:16:51 j514s kernel: pcieport 0001:00:00.0: AER: enabled with IRQ 351
+Dec 16 20:16:51 j514s kernel: pcieport 0001:01:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:51 j514s kernel: pcieport 0001:02:02.0: enabling device (0000 -> 0002)
+Dec 16 20:16:51 j514s kernel: pci 0001:03:00.0: enabling device (0000 -> 0002)
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 1
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: hcc params 0x200077c1 hci version 0x110 quirks 0x0000000200009810
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: xHCI Host Controller
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: new USB bus registered, assigned bus number 2
+Dec 16 20:16:51 j514s kernel: xhci_hcd 0001:03:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 16 20:16:51 j514s kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+Dec 16 20:16:51 j514s kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:51 j514s kernel: usb usb1: Product: xHCI Host Controller
+Dec 16 20:16:51 j514s kernel: usb usb1: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:51 j514s kernel: usb usb1: SerialNumber: 0001:03:00.0
+Dec 16 20:16:51 j514s kernel: hub 1-0:1.0: USB hub found
+Dec 16 20:16:51 j514s kernel: hub 1-0:1.0: 2 ports detected
+Dec 16 20:16:51 j514s kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+Dec 16 20:16:51 j514s kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 16 20:16:51 j514s kernel: usb usb2: Product: xHCI Host Controller
+Dec 16 20:16:51 j514s kernel: usb usb2: Manufacturer: Linux 7.3.0-18-1-ARCH xhci-hcd
+Dec 16 20:16:51 j514s kernel: usb usb2: SerialNumber: 0001:03:00.0
+Dec 16 20:16:51 j514s kernel: hub 2-0:1.0: USB hub found
+Dec 16 20:16:51 j514s kernel: hub 2-0:1.0: 2 ports detected
+Dec 16 20:16:51 j514s kernel: platform f22000000.dma: Adding to iommu group 27
+Dec 16 20:16:51 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+Dec 16 20:16:51 j514s kernel: usb 1-2: new high-speed USB device number 2 using xhci_hcd
+Dec 16 20:16:52 j514s kernel: usb 1-2: New USB device found, idVendor=0451, idProduct=8142, bcdDevice= 1.00
+Dec 16 20:16:52 j514s kernel: usb 1-2: New USB device strings: Mfr=0, Product=0, SerialNumber=1
+Dec 16 20:16:52 j514s kernel: usb 1-2: SerialNumber: 3C020849FD1A
+Dec 16 20:16:52 j514s kernel: hub 1-2:1.0: USB hub found
+Dec 16 20:16:52 j514s kernel: hub 1-2:1.0: 4 ports detected
+Dec 16 20:16:52 j514s kernel: usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+Dec 16 20:16:52 j514s kernel: usb 2-1: New USB device found, idVendor=0451, idProduct=8140, bcdDevice= 1.00
+Dec 16 20:16:52 j514s kernel: usb 2-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Dec 16 20:16:52 j514s kernel: hub 2-1:1.0: USB hub found
+Dec 16 20:16:52 j514s kernel: hub 2-1:1.0: 4 ports detected
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: new full-speed USB device number 3 using xhci_hcd
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: New USB device found, idVendor=043e, idProduct=9a39, bcdDevice= 4.17
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: New USB device strings: Mfr=1, Product=3, SerialNumber=4
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: Product: LG Monitor Controls
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: Manufacturer: LG Electronics Inc.
+Dec 16 20:16:52 j514s kernel: usb 1-2.4: SerialNumber: 109NTHMET929
+Dec 16 20:16:52 j514s kernel: hid-generic 0003:043E:9A39.0008: hiddev96,hidraw5: USB HID v1.11 Device [LG Electronics Inc. LG Monitor Controls] on usb-0001:03:00.0-2.4/input0
+Dec 16 20:16:52 j514s kernel: cdc_acm 1-2.4:1.1: ttyACM0: USB ACM device
+Dec 16 20:16:52 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=15, null port=0, hopid=9
+Dec 16 20:16:52 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=16, null port=0, hopid=10
+Dec 16 20:16:52 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=2, target port=16, hopid=8
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-display-crossbar f0304c000.mux: dpin0: T602X route 2, clocks disabled
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 41
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 43
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#151] if:43 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4961810468
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#149] if:41 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:4961815445
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 45
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 47
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:52 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:53 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:54 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 49
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 51
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:55 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#157] if:47 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5066942442
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#155] if:45 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5066948471
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:56 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:57 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 53
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 55
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:58 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:16:59 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#164] if:51 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5143338367
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#162] if:49 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5143343925
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:00 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 57
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 59
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:01 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:02 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#172] if:55 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5217015725
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#170] if:53 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5217022302
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:03 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=88
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=83
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=89
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=2
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+Dec 16 20:17:04 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:17:04 j514s kernel: usb usb2: USB disconnect, device number 1
+Dec 16 20:17:04 j514s kernel: usb 2-1: USB disconnect, device number 2
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=13, null_port_index=0.
+Dec 16 20:17:04 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 2 deregistered
+Dec 16 20:17:04 j514s kernel: xhci_hcd 0001:03:00.0: remove, state 1
+Dec 16 20:17:04 j514s kernel: usb usb1: USB disconnect, device number 1
+Dec 16 20:17:04 j514s kernel: usb 1-2: USB disconnect, device number 2
+Dec 16 20:17:04 j514s kernel: usb 1-2.4: USB disconnect, device number 3
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: ration_space_null.c:166: path_configuration_space_rx_path_tear_down - null_port_index=0, physical_queue_
+Dec 16 20:17:04 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 16 20:17:04 j514s kernel: apple-display-crossbar f0304c000.mux: dpin0: T602X route -2, clocks disabled
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=15, null_port_index=0.
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: iguration_space_tx.c:70: path_configuration_space_tx_path_tear_down - source_port=16, null_port_index=0.
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: ration_space_null.c:166: path_configuration_space_rx_path_tear_down - null_port_index=0, physical_queue_
+Dec 16 20:17:04 j514s kernel: xhci_hcd 0001:03:00.0: USB bus 1 deregistered
+Dec 16 20:17:04 j514s kernel: pci_bus 0001:03: busn_res: [bus 03] is released
+Dec 16 20:17:04 j514s kernel: pci_bus 0001:02: busn_res: [bus 02-03] is released
+Dec 16 20:17:04 j514s kernel: pci_bus 0001:01: busn_res: [bus 01-03] is released
+Dec 16 20:17:04 j514s kernel: thunderbolt 0-1: device disconnected
+Dec 16 20:17:04 j514s kernel: pcie-apple f30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:17:04 j514s kernel: macsmc 36c400000.smc: RTKit: syslog message: aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 16 20:17:04 j514s kernel: pcie-apple f30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: router.c:706: Router enter_sleep bit is set.
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-nhi f01f00000.nhi: CIO host router sleep set, ready reported
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:181: Entering Phase 1. action=0
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: router.c:438: ACIO SLEEP process completed
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: lane_init.c:78: Lane init parmas = 0x0000041f
+Dec 16 20:17:04 j514s kernel: thunderbolt-apple-nhi f01f00000.nhi: CIO controller sleep state 0x2000000: 0
+Dec 16 20:17:04 j514s kernel: pcie-apple f30000000.pcie: PCIe-C hierarchy quiesced before NHI shutdown
+Dec 16 20:17:04 j514s kernel: pci_bus 0001:00: busn_res: [bus 00-7f] is released
+Dec 16 20:17:06 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#180] if:59 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5290442602
+Dec 16 20:17:06 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#178] if:57 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:5290448423
