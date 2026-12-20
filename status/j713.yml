@@ -93,18 +93,18 @@ features:
       physical GRUB arrow/Enter selection at 2b7cca5bb0c8 still pending.
     state: partial
   boot-kbd-usb:
-    aura: 1.0.0b20-g28a8bc29
-    by: kaczordodgers
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261216-boot-kbd.md
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261221-hwv-airs.md
     issue: https://github.com/aurora-silicon/u-boot/issues/126
-    kernel: 508e6329d3ba
-    note: 'Hands-on, stub 26.6.2, uboot-aurora 2026.07.aurora12-1: Magic Keyboard
-      05ac:0321 on a direct cable gives no input in U-Boot or Limine in either port.
-      usb start at => prints No USB controllers found: T8132 clears preboot and U-Boot
-      has no apple,t8132-dwc3 or apple,t8132-atcphy match. 05ac:0321 interface 0 is
-      not a boot keyboard and its ID is not in usb_kbd.c, so it would not bind even
-      with USB.'
+    kernel: 07adaadd88ab
+    note: '27.2 stub. Saved Stage 2 dev-8785b07e4bf4 carries U-Boot 5c0d5fe1a222 (2026-12-01).
+      It lacks both merged fixes: u-boot#128 (41e3d04173, T8132 dwc3/atcphy host bind)
+      and u-boot#138 (4af74e5366, boot keyboard on interface 1), so the 12-16 hands-on
+      failure (Magic Keyboard 05ac:0321, No USB controllers found) still applies.
+      Retest needs a Stage 2 with U-Boot at or after 4af74e5366 and the keyboard on
+      a direct cable in each port (hands).'
     state: broken
   cam-privacy-led:
     aura: dev-8785b07e4bf4
@@ -351,12 +351,16 @@ features:
   mics:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261221-hwv-airs.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/430
     kernel: 07adaadd88ab
-    note: 27.2, saved SGV2 0.82. 48 kHz built-in capture, 50% sweep clean of full-scale
-      samples, recording saturated at 100%.
+    note: '27.2, saved SGV2 0.82. 48 kHz built-in capture, 50% sweep clean. The 100%
+      saturation is in the recording chain: the processed source sgv2.mic.j713 applies
+      the board graph''s fixed pre-DSP boost (linear, >10 dB from 300 Hz to 11 kHz
+      in an offline render) and has no limiter, so the s16 take clips while the raw
+      array has headroom. Not a mixer or gain-range bug. Repeat at 100% on sgv2.mic.raw.j713
+      (or f32) in an audio window.'
     state: partial
   nfc:
     aura: 1.0.0b23
