@@ -379,10 +379,11 @@ one('#clear').onclick=()=>{reset();search.focus()}
 toggle.onclick=()=>{const open=!visible.every(r=>r.open);visible.forEach(r=>r.open=open);sync()}
 document.addEventListener('toggle',sync,true)
 window.addEventListener('hashchange',()=>jump(location.hash))
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]')
- if(a&&a.hash===location.hash)jump(a.hash)
-})
+// The report host sets a trailing-slash asset base. Keep fragments on this document.
+for(const a of all('a[href^="#"]')){
+ a.href=new URL(a.hash,location.href).href
+ a.addEventListener('click',()=>{if(a.hash===location.hash)jump(a.hash)})
+}
 one('#tools').hidden=false
 filter()
 jump(location.hash)
