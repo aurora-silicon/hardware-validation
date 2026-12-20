@@ -1,0 +1,41 @@
+name: board audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: aurora-silicon/linux
+          ref: main
+          path: linux
+          persist-credentials: false
+          sparse-checkout: |
+            drivers
+            sound
+            arch/arm64/boot/dts/apple
+            include/dt-bindings
+            include/uapi/linux
+      - uses: actions/checkout@v4
+        with:
+          repository: aurora-silicon/aura
+          ref: main
+          path: aura
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y device-tree-compiler
+          pip install pyyaml==6.0.2
+      - run: python3 tools/board_audit.py --linux linux --aura aura --linux-ref HEAD --aura-ref HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: board-standardization
+          path: WALL_OF_SHAME.md

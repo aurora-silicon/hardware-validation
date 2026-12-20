@@ -12,7 +12,7 @@ Platform: [MacBook Air](Platform/MacBook-Air.md) · [MacBook Pro](Platform/MacBo
 
 Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, validation)
 
-[All features](Features.md) · [How to update](CONTRIBUTING.md)
+[All features](Features.md) · [Board standardization Wall of Shame](WALL_OF_SHAME.md) · [How to update](CONTRIBUTING.md)
 
 ## Series tracker
 
