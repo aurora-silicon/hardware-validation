@@ -134,17 +134,14 @@ features:
       and active in PipeWire
     state: working
   ext-display:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-06'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/945c80b/evidence/display-20261206/README.txt
+    aura: 1.0.0b23
+    by: o1Vega
+    date: '2026-12-20'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
     issue: https://github.com/aurora-silicon/linux/issues/4774
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: USB-C to DisplayPort drives an HKC IG27Q at 2560x1440 120/144 Hz, but window
-      dragging is visibly choppy. At 120 Hz the drag capture's submission interval
-      was median 16.352 ms, P95 33.675 ms; callback timing is not an independent physical
-      scanout measurement. KWin uses the M5 GPU. Native HDMI and multiple external
-      displays remain untested.
+    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
+    note: Stub 27.2. Native HDMI 1920x1080 at 144 Hz, hardware cursor and smooth Hyprland
+      dragging. Prior USB-C DP/KWin stutter remains open.
     state: partial
   gpu:
     aura: 1.0.0b23
@@ -221,6 +218,14 @@ features:
     note: hdr.enable is accepted and DCP loads the LTM IMem/DMem (ltm_en 1); no visual
       check against reference content yet
     state: partial
+  headphones:
+    aura: 1.0.0b23
+    by: o1Vega
+    date: '2026-12-20'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
+    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
+    note: Stub 27.2. PipeWire auto-switch and 3.5 mm playback passed.
+    state: working
   input:
     aura: 1.0.0b19
     by: wyr1028
@@ -247,6 +252,14 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: brightness 0/128/255 written to /sys/class/leds/kbd_backlight (max 255)
     state: working
+  magsafe:
+    aura: 1.0.0b23
+    by: o1Vega
+    date: '2026-12-20'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
+    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
+    note: Stub 27.2. Charging and amber LED passed. Green LED untested.
+    state: partial
   mics:
     aura: 1.0.0b23
     by: rjianwei
@@ -433,6 +446,15 @@ features:
       their host and enumerate the phone, and the pairing survives moving the cable.
       No host exists when nothing with a data role is attached'
     state: working
+  usb-pd:
+    aura: 1.0.0b23
+    by: o1Vega
+    date: '2026-12-20'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
+    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
+    note: Stub 27.2. Direct charging on all 3 ports. HP TB3 dock passthrough failed.
+      Fast charge and power to devices untested.
+    state: partial
   usb4-pcie:
     by: EliasJernberg
     date: '2026-12-10'
