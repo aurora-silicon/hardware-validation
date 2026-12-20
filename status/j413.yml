@@ -78,6 +78,12 @@ features:
       pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet;
       open issue above still applies. Hands-free re-row is with MAC-J413.'
     state: partial
+  boot-kbd-usb:
+    by: RyanTheTide
+    date: '2026-12-21'
+    note: No USB keyboard attached to J413 (only the USB tether to J713). Needs a
+      hands-on USB keyboard at the boot menu; see u-boot#118.
+    state: untested
   cam-privacy-led:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
@@ -423,6 +429,20 @@ features:
       only the built-in root routers and an XDomain Mac peer); re-row on the current
       default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: working
+  tb-p2p:
+    by: RyanTheTide
+    date: '2026-12-21'
+    note: 'No direct Thunderbolt/USB4 peer cabled to J413: the live J713 <-> J413
+      tether is USB only (no XDomain, checked 2026-12-17). Needs hands: a TB4/USB4
+      cable from J413 to a peer Mac (J473 or J616s run thunderbolt-net today).'
+    state: untested
+  touchid-external:
+    by: RyanTheTide
+    date: '2026-12-21'
+    note: 'No Magic Keyboard with Touch ID tested on J413 (needs hands: pair one and
+      enrol a finger). External Touch ID is tracked in linux#4426; J473 row is broken
+      (fedora-aurora#828).'
+    state: untested
   touchid-internal:
     aura: dev-048369eb64c8
     by: RyanTheTide

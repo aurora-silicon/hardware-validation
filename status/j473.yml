@@ -58,8 +58,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard
     issue: https://github.com/aurora-silicon/hardware-validation/issues/169
     kernel: 07adaadd88ab
-    note: 27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub
-      check provides no paired keyboard registration or GRUB navigation result.
+    note: 27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub check
+      provides no paired keyboard registration or GRUB navigation result.
     state: untested
   cpu-info:
     aura: 1.0.0b23
@@ -94,6 +94,14 @@ features:
       via apple-pmu-rtc PASS (suspend_stats success 1->2, fail 0->0, last_resume=1,
       rc=0); post-deep Vulkan/ANE/end0/wld0/hci0/USB-A/USB4 live, 0 severe faults.'
     state: working
+  desktop-smooth:
+    by: RyanTheTide
+    date: '2026-12-21'
+    note: 'Not measurable remotely on 2026-12-21: HDMI-A-1, DP-1 and DP-2 all disconnected
+      on the saved 7.3.0+ boot (DCP HPD 0 since boot), so no lit output for desktop-smooth
+      v2. Needs the external monitor powered and connected (hands); then run v2 control
+      + pointer.'
+    state: untested
   device-security:
     aura: 1.0.0b23
     date: '2026-12-18'

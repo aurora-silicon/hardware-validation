@@ -157,6 +157,18 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
     kernel: b06c27f1b913
     state: working
+  desktop-smooth:
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261221-desktop-smooth.md
+    issue: https://github.com/aurora-silicon/linux/pull/5668
+    kernel: 07adaadd88ab
+    note: 'Stub 27.2, internal 120 Hz VRR GNOME 50.6: animation 119.79-119.93 Hz (0-1
+      >1.5p), pointer 119.79 Hz (1000 moves, 1 >1.5p), overview 120 Hz after the first
+      transition, app_open 120.01 Hz; 0 DRM cursor planes (dcp@48ae00000 iomfb-surfaces
+      absent). glmark2 not installed; window drag, native KDE and HW cursor pending.'
+    state: partial
   device-security:
     aura: 1.0.0b23
     by: Ryan Murray
