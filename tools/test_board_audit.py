@@ -93,8 +93,9 @@ machine_has(b"apple,j713")
         report = (Path(audit.ROOT) / "WALL_OF_SHAME.md").read_text()
         sections = re.split(r"^### (\w+)$", report, flags=re.M)
         checklists = dict(zip(sections[1::2], sections[2::2]))
-        rows = re.findall(r"^\| \[(\w+)\].*?\| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$",
-                          sections[0], re.M)
+        kinds = audit.KINDS if " | Mesa |" in sections[0] else audit.KINDS[:-1]
+        columns = r" (\d+) \|" * (1 + len(kinds))
+        rows = re.findall(r"^\| \[(\w+)\].*?\|" + columns + "$", sections[0], re.M)
         self.assertTrue(rows)
         self.assertEqual([row[0] for row in rows], list(checklists))
         self.assertEqual(rows, sorted(rows, key=lambda row: (-int(row[1]), row[0])))

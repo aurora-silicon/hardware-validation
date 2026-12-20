@@ -5,6 +5,9 @@ on:
     - cron: '17 6 * * 1'
 permissions:
   contents: read
+concurrency:
+  group: board-audit-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -30,12 +33,51 @@ jobs:
           ref: main
           path: aura
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: aurora-silicon/mesa
+          ref: main
+          path: mesa
+          persist-credentials: false
+          sparse-checkout: src
       - run: |
           sudo apt-get update
           sudo apt-get install -y device-tree-compiler
           pip install pyyaml==6.0.2
-      - run: python3 tools/board_audit.py --linux linux --aura aura --linux-ref HEAD --aura-ref HEAD
+      - name: Refresh checklists, history and dashboard
+        run: |
+          python3 tools/board_audit.py --linux linux --linux-ref HEAD \
+            --aura aura --aura-ref HEAD --mesa mesa --mesa-ref HEAD --dashboard index.html
+          python3 -m unittest discover -s tools -p 'test_board*.py'
       - uses: actions/upload-artifact@v4
         with:
           name: board-standardization
-          path: WALL_OF_SHAME.md
+          path: |
+            WALL_OF_SHAME.md
+            wall_of_shame_history.json
+            index.html
+
+  record:
+    if: github.ref == 'refs/heads/main'
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: board-standardization
+      - name: Record changed counts on main
+        run: |
+          if git diff --quiet -- wall_of_shame_history.json; then
+            exit 0
+          fi
+          git config user.name "aurora-board[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- WALL_OF_SHAME.md wall_of_shame_history.json
+          git commit -s -m "board: record weekly standardization audit"
+          git pull --rebase origin main
+          git push origin HEAD:main

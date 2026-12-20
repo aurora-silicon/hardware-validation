@@ -8,6 +8,8 @@ Follow the J713 cleanup. [Find the radio by its PCIe mapping](https://github.com
 
 ## Ranked cleanup queue
 
+**Outside DT · 135** board-specific code targets. **Device tree · 21** inconsistencies including disabled devices. [Burn-down history](wall_of_shame_history.json)
+
 | Board | SoC | Total | DT | Kernel quirks | Aura | Disabled |
 |---|---|---:|---:|---:|---:|---:|
 | [J613](#j613) | T8122 | 40 | 1 | 23 | 16 | 0 |

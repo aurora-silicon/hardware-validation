@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall of Shame · Board standardization | Aurora Silicon</title>
+<meta name="description" content="Explore $total cleanup targets across $boards Apple silicon boards. Compare the most affected models, filter by chip and go straight to each line of code.">
+<meta name="theme-color" content="#0c1416"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath fill='%23dcff4a' d='M0 22 11 2h6L6 22zm10 0L21 2h6L16 22zm10 0 6-11 6 11z'/%3E%3C/svg%3E">
+<style>:root{color-scheme:dark;--bg:#0c1416;--panel:#162124;--edge:#324245;--ink:#eef3f3;--dim:#b0c0c3;--acid:#dcff4a;--ice:#71dfde;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font:15px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:1220px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+a{color:inherit;text-decoration:none}
+a:hover,nav a:hover,summary:hover,button:hover{color:var(--acid)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+header,footer,nav,.head,.brand,.links,#tools,.filters,h3,label,.cards small{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between}
+header,footer{padding:17px 0;font:600 12px var(--mono);border-bottom:1px solid var(--edge)}
+.brand{gap:10px;text-transform:uppercase;letter-spacing:.105em}
+.brand svg,.kicker,em,.cards>:first-child strong,.row strong,.row:hover b,h3,summary:after{color:var(--acid)}
+nav{gap:24px;color:var(--dim)}
+.hero{position:relative;isolation:isolate;padding:26px 0 23px}
+.die{position:absolute;z-index:-1;right:0;top:0;height:100%;width:49%;object-fit:contain}
+.kicker,.cards>*>span,.axis,h3{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.kicker span{padding:0 7px;color:#6f8789}
+time{color:var(--dim)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,6vw,74px);line-height:1.06;letter-spacing:-.067em;margin:6px 0 7px;font-weight:750}
+em,i{font-style:normal}
+.hero p{color:var(--dim);max-width:58%;font-size:16px}
+.cards,.charts{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(4,1fr)}
+.panel,.cards>*,details{background:var(--panel);border:1px solid var(--edge);border-radius:10px}
+.cards>*{padding:14px 18px;display:grid;grid-template-rows:auto 48px auto;align-items:center}
+.cards>*>span,.head span,.axis,small,.row>:nth-child(3),.row>:last-child,footer,.tags,.links span,#method p,.inside p{color:var(--dim)}
+.cards strong{font:650 36px/1 var(--mono);letter-spacing:-.065em}
+.cards>:nth-child(2) strong,.cards i,.cards b,.links a,.breakdown p b,.stat b,.soc,.head a,footer a{color:var(--ice)}
+.cards>:nth-child(3) strong{font-size:clamp(23px,2.6vw,32px)}
+.cards>:last-child strong{font:650 clamp(16px,1.44vw,17px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.04em}
+.cards b{margin-left:4px;font-family:var(--mono)}
+.cards small{gap:8px;font-size:13px}
+.cards small i{width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 0 3px #dcff4a15;margin-left:3px}
+.cards a:hover,details:hover{border-color:#678185}
+.charts{margin:14px 0 30px;grid-template-columns:1.7fr 1fr}
+.panel{padding:18px 21px 14px;min-width:0}
+h2{font-size:23px;letter-spacing:-.04em;line-height:1.2}
+.head{gap:8px;flex-wrap:wrap}
+.head span{font:500 12px var(--mono)}
+.row,.stat{display:grid;align-items:center}
+.row{grid-template-columns:55px 132px 61px 1fr 34px 13px;gap:10px;font-size:14px;min-height:30px}
+.row:not(.axis){border-top:1px solid #273639}
+.row:not(.axis):hover{background:#1a2a2e}
+.row b,.row strong,.stat b,summary>b,summary strong{font:650 14px var(--mono)}
+.row strong,.stat b,.row>:last-child,.axis>:last-child{text-align:right}
+.row>:nth-child(3){font-size:12px}
+.row.axis{font-size:10px;margin-top:7px}
+.axis>:nth-child(3){font-size:inherit}
+.ticks{display:flex;justify-content:space-between;letter-spacing:0}
+.rail{display:block;background:#29383b;height:9px;border-radius:2px;position:relative}
+.rail i{display:block;height:100%;background:var(--acid);border-radius:2px}
+.ranking .rail:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#0c14164d calc(25% - 1px) 25%)}
+.breakdown{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.distribution+.distribution{border-top:1px solid var(--edge);padding-top:15px}
+.distribution h2{margin-bottom:9px}
+.stat{grid-template-columns:46% 1fr 29px;gap:9px;min-height:28px;font-size:14px}
+.stat .rail i{background:var(--ice)}
+.breakdown p{font-size:13px;color:var(--dim);border-top:1px solid var(--edge);padding-top:11px}
+.breakdown p b{font:600 15px var(--mono)}
+section,details{scroll-margin-top:15px}
+#explorer,#method,footer{border-top:1px solid var(--edge);padding:24px 0}
+#explorer h2,#method h2{font-size:30px}
+#tools{margin:17px 0;gap:12px;flex-wrap:wrap}
+label{flex:1;min-width:230px;border:1px solid var(--edge);border-radius:7px;padding:0 12px;gap:8px;color:var(--dim)}
+label:focus-within{border-color:var(--ice)}
+input,button{color:var(--ink);background:none;border:0;font:inherit}
+input{width:100%;min-width:0;height:38px;font-size:14px}
+input::placeholder{color:var(--dim)}
+input:focus{outline:0}
+button{cursor:pointer;font:600 13px var(--mono);padding:9px 13px;border:1px solid var(--edge);border-radius:7px}
+.filters{gap:4px;flex-wrap:wrap}
+.filters button{color:var(--dim);border-radius:20px}
+.filters button:hover{border-color:var(--acid)}
+.filters [aria-pressed=true]{background:var(--acid);color:var(--bg);border-color:var(--acid)}
+#toggle{min-width:128px}
+h3{margin:21px 0 9px;gap:13px;font-size:14px}
+h3 span{height:1px;flex:1;background:var(--edge)}
+details{margin-bottom:6px;border-radius:7px}
+details[open]{border-color:#557174}
+details:target{border-color:var(--acid)}
+summary{display:grid;align-items:center;grid-template-columns:65px 1.2fr .85fr 1.8fr 36px 16px;gap:12px;padding:10px 15px;cursor:pointer;list-style:none;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:20px var(--mono);text-align:center}
+details[open] summary:after{content:"−"}
+.soc{font:600 13px var(--mono)}
+.soc small{font:12px var(--mono)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;font-size:12px}
+.tags span{background:#233235;padding:2px 7px;border-radius:4px}
+.tags b{font-family:var(--mono);color:var(--ink)}
+summary strong{text-align:center;padding:4px;background:var(--acid);color:var(--bg);border-radius:5px}
+[data-n="0"] strong{background:#243437;color:var(--dim)}
+.inside{padding:0 15px 10px;font-size:14px;overflow-wrap:anywhere}
+.links{flex-wrap:wrap;gap:7px 18px;padding:13px 0;font-size:13px}
+.links a:hover,.finding a:hover{text-decoration:underline}
+.finding{display:grid;grid-template-columns:86px 1.65fr 1fr;gap:12px;border-top:1px solid var(--edge);padding:12px 0}
+.finding b,.finding a,code{font:12px/1.6 var(--mono);color:var(--ice)}
+.finding a{color:var(--acid)}
+#method h2{margin-bottom:14px}
+#method p{margin-top:4px}
+footer{border-bottom:0}
+@media(max-width:1080px){
+.panel{padding:16px}
+.charts{grid-template-columns:1.52fr 1fr}
+.row{grid-template-columns:48px 116px 51px 1fr 34px 12px;gap:7px;font-size:13px}
+.stat{font-size:13px;grid-template-columns:51% 1fr 27px}
+.cards>*{padding:12px}
+.cards small{font-size:12px}
+.cards>:last-child strong{font-size:15px}
+
+summary{grid-template-columns:57px 1.4fr .9fr 1.6fr 35px 15px;gap:9px}
+.filters button{padding:9px 11px}
+}
+@media(max-width:910px){
+.cards,.charts{gap:9px}
+.cards{grid-template-columns:1fr 1fr}
+.cards>*{grid-template-rows:auto 40px auto}
+.cards>:last-child strong{font-size:17px}
+.charts{grid-template-columns:1fr}
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px 23px}
+.distribution+.distribution{border:none;padding:0}
+.breakdown p{grid-column:1/-1}
+.filters{order:3;width:100%}
+summary{grid-template-columns:55px 1.2fr 1fr 34px 16px}
+.tags{grid-area:2/2/3/4}
+summary strong{grid-area:1/4/3/5}
+summary:after{grid-area:1/5/3/6}
+.soc small{display:block}
+.hero p{font-size:14px}
+}
+@media(max-width:660px){
+header{font-size:11px;padding:14px 0}
+nav{gap:12px}
+nav a:first-child{display:none}
+.brand{gap:6px;letter-spacing:.045em}
+.brand svg{width:24px}
+.hero{padding:23px 0 16px}
+.die{width:45%;right:0;top:0;height:76%}
+h1{font-size:clamp(36px,8.6vw,50px);margin:10px 0}
+.hero p{max-width:100%}
+.kicker{font-size:9px;letter-spacing:.04em}
+.kicker span{padding:0 1px}
+.cards>*{padding:11px;grid-template-rows:auto 44px 28px}
+.cards>*>span{font-size:10px;letter-spacing:.025em}
+.cards strong{font-size:29px}
+.cards>:nth-child(3) strong{font-size:21px}
+.cards>:last-child strong{font-size:14px}
+.cards>:last-child b{display:block;margin:2px 0 0}
+.cards small{line-height:1.25;font-size:11px}
+.charts{margin:9px 0 20px}
+.panel{padding:14px 12px}
+h2{font-size:20px}
+.head span{font-size:10px}
+.row{grid-template-columns:49px 1fr 55px 25px 13px;gap:5px;min-height:46px;padding:6px 0;line-height:1.25}
+.row .rail{grid-area:2/1/3/-1;height:5px}
+.axis{display:none}
+.ranking .head{margin-bottom:12px}
+.breakdown{display:flex}
+.distribution+.distribution{padding-top:12px;border-top:1px solid var(--edge)}
+#explorer h2,#method h2{font-size:24px}
+#tools{gap:9px}
+label{min-width:165px;padding:0 8px}
+input{font-size:16px}
+#toggle{min-width:106px;padding:10px 6px;font-size:12px}
+.filters button{padding:8px 11px}
+summary{grid-template-columns:51px 1fr 31px 15px;gap:5px;padding:10px;font-size:13px}
+summary>b,summary strong{font-size:13px}
+.soc{grid-area:2/2/3/4;font-size:12px}
+.soc small{display:inline}
+.tags{grid-area:3/2/4/5;font-size:11px}
+summary strong{grid-area:1/3/2/4}
+summary:after{grid-area:1/4/2/5}
+.finding{display:block}
+.finding b{display:block;margin-bottom:4px}
+.finding div+div{margin-top:5px}
+footer{font-size:10px}
+}
+@media(max-width:420px){
+nav a:last-child{display:none}
+.die{width:41%;top:10px}
+.row{font-size:12px;grid-template-columns:43px 1fr 49px 22px 11px}
+.row b,.row strong{font-size:12px}
+.row>:nth-child(3){font-size:11px}
+.cards{gap:6px}
+.cards>*{padding:9px 8px}
+.cards>:nth-child(3) strong{font-size:19px}
+}
+@media(max-width:360px){
+.die{display:none}
+.cards>:last-child strong{font-size:12px}
+.cards>*>span{font-size:9px}
+}
+@media(min-width:911px) and (max-height:800px){
+header{padding:12px 0}
+.hero{padding:16px 0}
+h1{font-size:clamp(50px,5.1vw,65px)}
+.cards>*{padding-block:10px;grid-template-rows:auto 42px auto}
+.row{min-height:27px}
+.stat{min-height:26px}
+.panel{padding-block:14px 10px}
+}
+@media(min-width:911px) and (max-width:965px){.cards>:last-child strong{font-size:14px}}
+.burn{margin-top:14px;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:32px}
+.metrics,.legend,.dates,.progress,.spot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.metrics{margin:18px 0 12px}
+.metrics div{display:grid;gap:4px}
+.metrics span,.legend,.progress,.dates,.burn p{font:12px/1.45 var(--mono);color:var(--dim)}
+.metrics b{font:600 30px var(--mono)}
+.metrics div:last-child b,.legend em,.spot b,.outside>b,.tags .outside b{color:var(--acid)}
+.burn svg{display:block;width:100%;font:13px var(--mono);fill:var(--dim)}
+.legend{flex-wrap:wrap}
+.legend span:first-child{color:var(--ink)}
+.legend span:last-child,.progress b{color:var(--ice)}
+.dates{padding-left:7%}
+.dates time:only-child{margin:auto}
+.progress{margin:16px 0 7px}
+progress{display:block;width:100%;height:8px;appearance:none;background:#2d3e41;border:0;border-radius:6px;overflow:hidden;accent-color:var(--acid)}
+progress::-webkit-progress-bar{background:#2d3e41}
+progress::-webkit-progress-value{background:var(--acid)}
+progress::-moz-progress-bar{background:var(--acid)}
+.spot{margin-top:14px;border-color:#62743b;background:#1a2821;padding-block:12px;flex-wrap:wrap}
+.spot span{color:var(--dim);font-size:14px}
+.spot a,#outside{border:1px solid #869e4d;border-radius:24px;color:var(--acid);font:600 13px var(--mono);padding:9px 13px}
+.spot a:hover,#outside[aria-pressed=true]{background:var(--acid);color:var(--bg)}
+#outside{white-space:nowrap}
+@media(max-width:910px){
+.burn{grid-template-columns:1fr;gap:20px;margin-top:9px}
+.spot{margin-top:9px}
+}
+@media(max-width:480px){
+.metrics b{font-size:23px}
+.metrics span,.legend,.burn p,.progress,.dates{font-size:10px}
+.burn svg{font-size:17px}
+.legend{gap:4px}
+.spot span{font-size:13px}
+}
+</style></head>
+<body id="top"><header><a href="#top" class="brand"><svg width="30" height="23" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M0 22 11 2h6L6 22zm10 0L21 2h6L16 22zm10 0 6-11 6 11z"/></svg>Aurora Silicon</a>
+<nav><a href="#ranking">Rankings</a><a href="#explorer">Board explorer</a><a href="#method">Methodology</a></nav></header>
+<main><div class="hero"><svg class="die" viewBox="0 0 520 180" aria-hidden="true" fill="none">
+<defs>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".72" fill="#71dfde" opacity=".3"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white"/><stop offset=".83" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".12"/></linearGradient>
+<mask id="mask"><rect width="520" height="180" fill="url(#fade)"/></mask>
+<linearGradient id="silicon" x2="1" y2="1"><stop stop-color="#345252"/><stop offset="1" stop-color="#0d191d"/></linearGradient>
+<pattern id="cells" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5V5H0Z" fill="#71dfde" fill-opacity=".1" stroke="#71dfde" stroke-opacity=".5" stroke-width=".6"/></pattern>
+<g id="traces" stroke="#71dfde" stroke-width="1">
+<path opacity=".45" d="M-56 74h173l24-24h62l57 30M0 83h124l22-22h46l49 26M-12 93h144l20-20h35l49 25M0 104h135l19-19h22l36 18-42 22H91L56 160H0M74 170l35-35h68l45-23M109 168l23-23h48l54-28M158 168l11-11h15l54-29M134 35h87l60 30M165 24h69l51 26M224 12h20l49 25"/>
+<path stroke="#dcff4a" d="M90 114h62l15-15h14M160 35h61l31 16M177 135l28-14"/>
+<g fill="#0c1416"><circle cx="160" cy="35" r="3" stroke="#dcff4a"/><circle cx="90" cy="114" r="3" stroke="#dcff4a"/><circle cx="109" cy="168" r="3"/><circle cx="224" cy="12" r="2"/><circle cx="124" cy="83" r="2"/><circle cx="177" cy="135" r="3" stroke="#dcff4a"/></g>
+</g>
+<path id="plate" d="M309 27 437 91 309 155 181 91Z"/>
+</defs>
+<g mask="url(#mask)"><rect width="520" height="180" fill="url(#dots)"/><use href="#traces"/><use href="#traces" transform="translate(618 0) scale(-1 1)"/>
+<g stroke="#71dfde" stroke-width=".9"><use href="#plate" y="15" opacity=".4"/><use href="#plate" y="9" opacity=".65"/><use href="#plate" y="4" fill="#0c181b"/><use href="#plate" fill="#163334"/>
+<path d="M309 35 420 91 309 147 198 91Z" stroke-dasharray="2 3" stroke-width="5"/>
+<path d="M207 88v8l102 51 102-51v-8" fill="#0b1719"/>
+<path d="M207 88l102-51 102 51-102 51Z" fill="url(#silicon)"/></g>
+<g transform="matrix(1 .5 -1 .5 309 28)" stroke="#71dfde" stroke-width=".9" fill="url(#cells)">
+<rect width="94" height="94" fill="#102324" stroke="#dcff4a" stroke-width="1.6"/>
+<rect x="4" y="4" width="22" height="40"/><rect x="4" y="48" width="22" height="42"/>
+<rect x="30" y="4" width="60" height="13"/><rect x="30" y="78" width="60" height="12"/>
+<rect x="78" y="21" width="12" height="53"/><rect x="30" y="21" width="44" height="53" fill="#233638" stroke="#dcff4a"/>
+<path fill="#dcff4a" stroke="none" transform="translate(34 35) scale(1.1)" d="M0 22 11 2h6L6 22zm10 0L21 2h6L16 22zm10 0 6-11 6 11z"/>
+</g><path stroke="#dcff4a" d="M215 75v8l94 47 94-47v-8M309 122v8"/>
+</g></svg>
+
+<div class="kicker">Board standardization <span>/</span> <time datetime="$day">$day</time></div>
+<h1>Wall of <em>Shame</em></h1>
+<p>Find board ID checks and device tree inconsistencies, then follow each repair to the source.</p></div>
+<section class="cards" aria-label="Audit summary">
+<div><span>Total scored targets</span><strong>$total</strong><small>$outside outside DT · $dt in DT</small></div>
+<a href="#explorer"><span>Boards audited</span><strong>$boards</strong><small>$affected with targets · $clean with none</small></a>
+<a href="#$top"><span>Top offender</span><strong>$top_name <i>— $top_count</i></strong><small>$top_model</small></a>
+<a href="https://github.com/aurora-silicon/hardware-validation/pull/282"><span>Pull request ↗</span><strong>hardware-validation<b>#282</b></strong><small><i></i>Weekly automated audit</small></a>
+</section>
+<section class="panel burn" id="burn">
+<div><h2>Burn-Down Over Time</h2>
+<div class="metrics">
+<div><span>Baseline</span><b>$baseline</b></div>
+<div><span>Current</span><b>$total</b></div>
+<div><span>Fixed So Far</span><b>$fixed</b></div>
+</div>
+<p>$delta</p>
+<div class="progress"><b>$percent% burned down</b><span>$total remaining</span></div>
+<progress value="$percent" max="100" aria-label="Percent burned down">$percent%</progress>
+</div>
+<div><div class="legend"><span>● Total $total</span><em>● Outside DT $outside</em><span>● DT $dt</span></div>
+$trend
+<div class="dates">$dates</div></div>
+</section>
+<section class="panel spot">
+<div><b>Non-DT board-specific slop</b><br><span>$outside targets outside device trees · $dt DT inconsistencies</span></div>
+<a href="#explorer" id="spotlight">Explore outside DT ↓</a>
+</section>
+<section class="charts" id="ranking" aria-label="Cleanup targets">
+<div class="panel ranking"><div class="head"><h2>$ranking_title</h2><span>$top_total of $total targets</span></div>
+<div class="row axis"><span>Board</span><span>Model</span><span>Chip</span><span class="ticks">$ticks</span><span>Total</span></div>
+$ranking
+</div><div class="panel breakdown">
+<div class="distribution"><h2>By subsystem</h2>
+$subsystems
+</div>
+<div class="distribution"><h2>By finding</h2>
+$findings
+</div>
+<p><b>$checks%</b> of all targets involve board ID checks or lookup tables.</p></div></section>
+<section id="explorer"><div class="head"><h2>Board explorer</h2><span id="count" aria-live="polite">$boards boards · $total targets</span></div>
+<div id="tools" hidden><label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search boards, chips and findings" type="search" placeholder="Search boards, chips, findings…" id="search"></label><button id="outside" aria-pressed="false">Outside DT</button><div class="filters" role="group" aria-label="Chip family">
+<button aria-pressed="true">All</button>
+$filters
+</div><button id="toggle">Expand all</button></div><p id="empty" hidden>No boards match. <button id="clear">Clear filters</button></p>
+$sections
+</section><section id="method"><h2>Methodology</h2>
+<p>Each target counts once per board, file and repair. Multiple lines can point to the same repair.</p>
+<p>Outside DT covers board checks and bindings in the listed code repositories. DT includes disabled devices.</p>
+<p>Fixed so far measures the net drop since baseline. New targets and changes in coverage can offset repairs.</p>
+<p>Physical hardware differences, shared TODOs and uncertain firmware handoffs stay unscored.</p>
+<p>Scores measure code cleanup. Check each board’s validation record for hardware support.</p>
+<div class="links"><a href="$base/docs/board-audit.md">Audit method ↗</a>
+<a href="$base/WALL_OF_SHAME.md">Snapshot ↗</a>
+<a href="$base/wall_of_shame_history.json">History ↗</a>
+$sources
+</div></section></main><footer>Aurora Silicon · Hardware validation<a href="#top">Back to top ↑</a></footer><script>(()=>{
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const search=one('#search'), toggle=one('#toggle'), pills=all('.filters button'), rows=all('details')
+const outside=one('#outside')
+const index=rows.map(r=>{
+ const code=r.cloneNode(true)
+ code.querySelectorAll('.dt').forEach(e=>e.remove())
+ return [r,code].map(node=>(node.textContent+' '+r.parentNode.dataset.family).toLowerCase())
+})
+let onlyCode=false
+let family='All', visible=rows
+const plural=(n,s)=>n+' '+s+(n===1?'':'s')
+function sync(){
+ toggle.disabled=!visible.length
+ toggle.textContent=visible.length&&visible.every(r=>r.open)?'Collapse all':'Expand all'
+}
+function filter(f=family){
+ family=f
+ pills.forEach(p=>p.setAttribute('aria-pressed',p.textContent===f))
+ outside.setAttribute('aria-pressed',onlyCode)
+ const q=search.value.trim().toLowerCase().split(/\s+/)
+ const exact=q.length===1&&rows.find(r=>r.id===q[0])
+ visible=rows.filter((r,i)=>{
+  const n=Number(onlyCode?r.dataset.outside:r.dataset.n)
+  r.querySelectorAll('.dt').forEach(e=>e.hidden=onlyCode)
+  const score=r.querySelector('summary strong')
+  score.textContent=n
+  score.setAttribute('aria-label',plural(n,'target'))
+  r.hidden=(onlyCode&&!n)||(f!=='All'&&r.parentNode.dataset.family!==f)||(exact?r!==exact:!q.every(w=>index[i][Number(onlyCode)].includes(w)))
+  return !r.hidden
+ })
+ for(const group of all('.family'))group.hidden=!group.querySelector('details:not([hidden])')
+ one('#count').textContent=plural(visible.length,'board')+' · '+plural(visible.reduce((n,r)=>n+Number(onlyCode?r.dataset.outside:r.dataset.n),0),'target')
+ one('#empty').hidden=visible.length>0
+ sync()
+}
+function reset(){onlyCode=false;search.value='';filter('All')}
+outside.onclick=()=>{onlyCode=!onlyCode;filter()}
+one('#spotlight').onclick=()=>{onlyCode=true;search.value='';filter('All')}
+function jump(hash){
+ const r=document.getElementById(hash.slice(1))
+ if(r?.tagName!=='DETAILS')return
+ if(r.hidden)reset()
+ r.open=true
+ r.scrollIntoView({block:'start'})
+ r.querySelector('summary').focus({preventScroll:true})
+}
+search.oninput=()=>filter()
+pills.forEach(p=>p.onclick=()=>filter(p.textContent))
+one('#clear').onclick=()=>{reset();search.focus()}
+toggle.onclick=()=>{const open=!visible.every(r=>r.open);visible.forEach(r=>r.open=open);sync()}
+document.addEventListener('toggle',sync,true)
+window.addEventListener('hashchange',()=>jump(location.hash))
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a&&a.hash===location.hash)jump(a.hash)
+})
+one('#tools').hidden=false
+filter()
+jump(location.hash)
+})()
+</script></body></html>

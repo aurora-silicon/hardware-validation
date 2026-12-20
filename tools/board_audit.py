@@ -9,13 +9,16 @@ import subprocess
 import tempfile
 from collections import defaultdict
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
+import board_dashboard as dashboard
+
 ROOT = Path(__file__).resolve().parents[1]
 DT = "arch/arm64/boot/dts/apple"
-KINDS = ("DT", "Kernel", "Aura", "Disabled")
+KINDS = ("DT", "Kernel", "Aura", "Disabled", "Mesa")
 BOARD = r"[jk]\d{3}[a-z]{0,2}"
 
 
@@ -44,6 +47,8 @@ class Board:
     chip: str
     facts: dict
     states: dict
+    name: str = ""
+    group: str = ""
     reference: str = ""
     nodes: dict = field(default_factory=dict)
     files: set = field(default_factory=set)
@@ -56,6 +61,15 @@ class Board:
 
     def score(self, kind=None):
         return sum(k in KINDS and (kind is None or k == kind) for k, _, _ in self.items)
+
+    def detail(self):
+        facts = [self.facts[k] for k in ("display.panel", "camera", "speakers") if k in self.facts]
+        detail = " · ".join(facts)
+        if self.reference:
+            detail += f" · compare {self.reference.upper()}" if self.reference != self.id else " · reference"
+        if not self.files:
+            detail += " · **No primary DTS found**"
+        return detail.strip(" ·")
 
     def present(self, feature):
         if self.states.get(feature) == "➖" or (feature == "mics" and "mics" not in self.facts):
@@ -72,7 +86,8 @@ def inventory():
         page = (ROOT / "Boards" / f"{key}.md").read_text()
         facts = dict(re.findall(r"^\| ([^|]+?) \| ([^|]+?) \|", page.split("## Validation")[0], re.M))
         states = dict(re.findall(r'^\| <a id="([^"]+)".*?\| \[?([✅⚠❌⬜➖])', page, re.M))
-        boards[key] = Board(key, row["soc"], row.get("chip", ""), facts, states)
+        boards[key] = Board(key, row["soc"], row.get("chip", ""), facts, states,
+                            row["name"], row["group"])
     return boards
 
 
@@ -343,7 +358,7 @@ def source_sites(kind, path, code, boards):
             if path == "src/kboot.c" and key in ("j293", "j493"):
                 action = "Resolve the Touch Bar through its SPI and ADT links instead of selecting a model path."
             boards[key].add(kind, (path, n), action)
-        if kind == "Aura":
+        if kind in ("Aura", "Mesa"):
             number = re.search(r"\bboard(?:_id)?\s*[!=]=\s*(0x[\da-f]+|\d+)\b", line, re.I)
             if number and not seen:
                 context = " ".join(lines.get(i, "") for i in range(n - 4, n + 1))
@@ -356,13 +371,16 @@ def source_sites(kind, path, code, boards):
         if re.search(r"\b(?:if|else if|return|match|case)\b|&&|\|\|", line):
             identifiers = re.sub(r'"[^"]*"', "", line)
             for key in {m[1].lower() for m in IDENT.finditer(identifiers)} - seen:
-                if key in boards and (kind == "Aura" or re.search("apple|asahi|aurora|brcm|macsmc|tipd|magicmouse", path)):
-                    boards[key].add("Verify", (path, n), f"{kind} board-named branch. Confirm it tests a capability before renaming.")
+                if key in boards and (kind in ("Aura", "Mesa") or re.search("apple|asahi|aurora|brcm|macsmc|tipd|magicmouse", path)):
+                    label = "Mesa verify" if kind == "Mesa" else "Verify"
+                    boards[key].add(label, (path, n),
+                                    f"{kind} board-named branch. Confirm it tests a capability before renaming.")
 
 
 def scan_code(repo, rev, kind, boards):
-    roots = ("drivers", "sound") if kind == "Kernel" else ("src", "rust")
-    globs = [f"{d}/*.{ext}" for d in roots for ext in ("c", "h", "rs", "S")]
+    roots = {"Kernel": ("drivers", "sound"), "Aura": ("src", "rust"), "Mesa": ("src",)}[kind]
+    extensions = ("c", "h", "rs", "S") + (("cpp", "cc", "hpp") if kind == "Mesa" else ())
+    globs = [f"{d}/*.{ext}" for d in roots for ext in extensions]
     result = subprocess.run(
         ["git", "-C", repo, "grep", "--threads=4", "-ilE", r"[jk][0-9]{3}|board(_id)? *[!=]=",
          rev, "--", *globs], env=dict(os.environ, GIT_NO_LAZY_FETCH="1", LC_ALL="C"),
@@ -370,46 +388,49 @@ def scan_code(repo, rev, kind, boards):
     if result.stderr:
         raise SystemExit(result.stderr)
     if result.returncode == 1:
-        raise SystemExit(f"No source matches in {repo} at {rev}. Check the repository and revision.")
+        if not git(repo, "ls-tree", rev, "--", *roots):
+            raise SystemExit(f"Missing {kind} source tree in {repo} at {rev}")
+        return
     result.check_returncode()
     paths = [line.split(":", 1)[1] for line in result.stdout.splitlines()]
     for path, code in blobs(repo, rev, paths):
         source_sites(kind, path, code, boards)
 
 
-def render(boards, linux, aura):
+def render(boards, linux, aura, mesa=None):
+    commits = {"linux": linux, "aura": aura}
+    if mesa:
+        commits["mesa"] = mesa
+    sources = (" and " if not mesa else ", ").join(
+        f"[{repo.title()} `{sha}`](https://github.com/aurora-silicon/{repo}/tree/{sha})"
+        for repo, sha in commits.items()
+    )
+    kinds = [kind for kind in KINDS if mesa or kind != "Mesa"]
     ranked = sorted(boards.values(), key=lambda b: (-b.score(), b.id))
     out = [
         "# Board standardization Wall of Shame", "",
         "Pick a checkbox, follow the source at the pinned revision, then check the board’s validation evidence. "
         "Scores count cleanup sites. See the validation pages for hardware support.", "",
-        f"Sources are [Linux `{linux}`](https://github.com/aurora-silicon/linux/tree/{linux}) "
-        f"and [Aura `{aura}`](https://github.com/aurora-silicon/aura/tree/{aura}). "
-        "See [scope and regeneration](docs/board-audit.md).", "",
+        f"Sources are {sources}. See [scope and regeneration](docs/board-audit.md).", "",
         "Follow the J713 cleanup. [Find the radio by its PCIe mapping](https://github.com/aurora-silicon/linux/commit/bc931ac277) "
         "and [MTP by its IOMMU link](https://github.com/aurora-silicon/linux/commit/1e248a479b). "
         "Keep stream, IRQ, ownership and firmware checks. "
         "[Leave palm policy to the classifier](https://github.com/aurora-silicon/linux/commit/13c62a0270f6) "
         "and keep physical units in DT.", "",
         "## Ranked cleanup queue", "",
-        "| Board | SoC | Total | DT | Kernel quirks | Aura | Disabled |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        dashboard.summary(boards), "",
+        "| Board | SoC | Total | DT | Kernel quirks | Aura | Disabled |" + (" Mesa |" if mesa else ""),
+        "|---|---|---:|---:|---:|---:|---:|" + ("---:|" if mesa else ""),
     ]
     for b in ranked:
-        counts = " | ".join(str(b.score(k)) for k in KINDS)
+        counts = " | ".join(str(b.score(k)) for k in kinds)
         out.append(f"| [{b.id.upper()}](#{b.id}) | {b.soc} | {b.score()} | {counts} |")
     out.extend(["", "## Checklists", "",
                 "One point per board, file and repair target. Line numbers after the first link are additional sites in the same file. "
                 "Shared TODOs, uncertain matches and loader checks are outside the score. "
                 "Zero means no scored match in this scan. See coverage on each board.", ""])
     for b in ranked:
-        facts = [b.facts[k] for k in ("display.panel", "camera", "speakers") if k in b.facts]
-        detail = " · ".join(facts)
-        if b.reference:
-            detail += f" · compare {b.reference.upper()}" if b.reference != b.id else " · reference"
-        if not b.files:
-            detail += " · **No primary DTS found**"
-        out.extend([f"### {b.id.upper()}", "", f"[Hardware and validation](Boards/{b.id}.md) · {detail.strip(' ·')}", ""])
+        out.extend([f"### {b.id.upper()}", "", f"[Hardware and validation](Boards/{b.id}.md) · {b.detail()}", ""])
         if not b.score():
             out.extend(["No scored matches.", ""])
         for scored in (True, False):
@@ -417,8 +438,8 @@ def render(boards, linux, aura):
             for (kind, path, action), lines in sorted(b.items.items()):
                 if (kind in KINDS) != scored:
                     continue
-                repo = "aura" if path.startswith(("src/", "rust/")) else "linux"
-                sha = linux if repo == "linux" else aura
+                repo = dashboard.repository(kind, path)
+                sha = commits[repo]
                 numbers = sorted(lines)
                 cite = f"{repo}:{path}:{numbers[0]}"
                 link = f"[`{cite}`](https://github.com/aurora-silicon/{repo}/blob/{sha}/{path}#L{numbers[0]})"
@@ -441,6 +462,10 @@ def main():
     for repo in ("linux", "aura"):
         parser.add_argument("--" + repo, type=Path, default=ROOT.parent / repo)
         parser.add_argument("--" + repo + "-ref", default="origin/main")
+    parser.add_argument("--mesa", type=Path, help="Include public Mesa userspace sources")
+    parser.add_argument("--mesa-ref", default="origin/main")
+    parser.add_argument("--history", type=Path, help="Defaults to wall_of_shame_history.json beside the report")
+    parser.add_argument("--dashboard", type=Path, help="Write a self-contained HTML dashboard")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "WALL_OF_SHAME.md")
     args = parser.parse_args()
@@ -456,13 +481,29 @@ def main():
         raise SystemExit("No matching Apple DTs in the Linux snapshot")
     scan_code(args.linux, linux, "Kernel", boards)
     scan_code(args.aura, aura, "Aura", boards)
+    commits = {"linux": linux, "aura": aura}
+    if args.mesa:
+        commits["mesa"] = git(args.mesa, "rev-parse", "--verify", args.mesa_ref + "^{commit}").decode().strip()
+        scan_code(args.mesa, commits["mesa"], "Mesa", boards)
     compare(boards)
-    report = render(boards, linux, aura)
+    report = render(boards, **commits)
+    history_path = args.history or args.output.with_name("wall_of_shame_history.json")
+    today = datetime.now(timezone.utc).date()
+    current = dashboard.snapshot(boards, commits, today)
+    history, changed = dashboard.history_with(history_path, current)
+    print(dashboard.delta(history, changed))
     if args.check:
         if args.output.read_text() != report:
             raise SystemExit(f"{args.output} needs regeneration")
-    else:
-        args.output.write_text(report)
+        if changed:
+            raise SystemExit(f"{history_path} needs regeneration")
+        return
+    if args.dashboard:
+        revision = git(ROOT, "rev-parse", "HEAD").decode().strip()
+        args.dashboard.write_text(dashboard.render(boards, current, history, changed, revision))
+    args.output.write_text(report)
+    if changed:
+        dashboard.save_history(history_path, history)
 
 
 if __name__ == "__main__":
