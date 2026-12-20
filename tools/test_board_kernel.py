@@ -130,6 +130,21 @@ class BoardKernelTest(unittest.TestCase):
             self.assertTrue(any("pin.label must be a quoted string" in e for e in errs))
             self.assertTrue(any("pin.firmware must be a scalar string" in e for e in errs))
 
+    def test_hv_cell_resolves_links_from_nested_pages(self):
+        hv = _load_hv()
+        evidence = "evidence/j700/boot.log"
+        cases = [
+            ({"state": "working", "evidence": evidence},
+             "[✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/boot.log)"),
+            ({"state": "partial", "evidence": evidence, "issue": "linux#4117"},
+             "[⚠️](https://github.com/aurora-silicon/linux/issues/4117)"),
+            ({"state": "broken", "issue": "https://example.com/issue#comment"},
+             "[❌](https://example.com/issue#comment)"),
+        ]
+        for entry, expected in cases:
+            with self.subTest(entry=entry):
+                self.assertEqual(hv.cell(entry), expected)
+
     def test_hv_series_cell_and_pin_banner(self):
         hv = _load_hv()
         pin = {"label": "stable", "kernel": "9259190d828f8f123868fff6f5842888ac0b2f99", "aura": "v1.0.0b21.1", "firmware": "27.2"}

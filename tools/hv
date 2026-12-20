@@ -111,6 +111,7 @@ def cell(e, pin=None):
     if pin and infobase.is_stale_working(e, pin):
         icon = f"{icon}⏳"
     link = e.get("issue") if e["state"] in ("broken", "partial") and e.get("issue") else e.get("evidence")
+    link = infobase._resolve_link(link)
     return f"[{icon}]({link})" if link else icon
 
 
