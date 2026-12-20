@@ -176,13 +176,15 @@ features:
   desktop-smooth:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-desktop-smooth.md
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261221-hwv-status.md
     issue: https://github.com/aurora-silicon/linux/pull/5668
     kernel: 07adaadd88ab
-    note: 'Stub 27.2, internal 120 Hz GNOME 51.1: animation 120.0 Hz (0 >1.5p), pointer
-      119.93 Hz (1 >1.5p), overview 120 Hz steady; 0 DRM cursor planes (SW cursor
-      fallback). Native KDE and HW cursor plane pending.'
+    note: 'Stub 27.2, internal 120 Hz GNOME 51.1: animation 120.0 Hz, pointer 119.93
+      Hz, overview 120 Hz steady (12-18). 21 Dec: still 0 DRM cursor planes (3 primary
+      + 3 overlay) on saved 07adaadd88ab; linux#5668 (901786b9) and #6801 (befc14ec)
+      are not in it, so the HW cursor row waits on the fleet promotion. Native KDE
+      pending.'
     state: partial
   device-security:
     aura: 1.0.0b23
@@ -683,14 +685,14 @@ features:
   wake-on-lan:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261221-hwv-status.md
     issue: https://github.com/aurora-silicon/linux/issues/6376
     kernel: 07adaadd88ab
     note: 'Saved default 07adaadd88ab: WoWLAN magic packet wakes s2idle in 0.45 s
-      (44 s before the 90 s RTC backstop), but not deep sleep, which is the default
-      mem_sleep: brcmfmac logs ''WoWLAN wakes only from suspend-to-idle here'' because
-      the T6041 DT lacks apple,wowl-deep-hot-resume (linux#6376).'
+      (12-15), not deep sleep (the default mem_sleep; DT lacks apple,wowl-deep-hot-resume).
+      Fix linux#6719 is a draft at a1fc8764 with no hardware row; earlier heads cold-reset
+      at the deep wake with WoWLAN armed. Needs an exact-head J616s one-shot row.'
     state: partial
   wifi:
     aura: 1.0.0b23
