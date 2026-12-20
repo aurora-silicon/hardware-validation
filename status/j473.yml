@@ -58,8 +58,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard
     issue: https://github.com/aurora-silicon/hardware-validation/issues/169
     kernel: 07adaadd88ab
-    note: 27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub
-      check provides no paired keyboard registration or GRUB navigation result.
+    note: 27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub check
+      provides no paired keyboard registration or GRUB navigation result.
     state: untested
   cpu-info:
     aura: 1.0.0b23
@@ -288,14 +288,14 @@ features:
     state: working
   speakers:
     aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-speakers-425-offline.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/425
     kernel: 07adaadd88ab
-    note: 27.2, saved SGV2 0.75. Speaker device error, grant released after 185 ms,
-      heartbeat age 195 ms, PCM closed. 0 s audible. J616s neighbour stream started
-      but its mic was muted. No acoustic credit.
+    note: '27.2, saved SGV2 0.75. The 12-18 release after 185 ms followed a speaker
+      PCM open failure (ENODEV) while the greeter held the display, as in #425. speakerguardd#436
+      (merged 12-20, not in 0.75) withholds grants on sink errors. Seat0 now belongs
+      to the active user with PCM access. Acoustic row pending a sound window.'
     state: partial
   stub-272:
     aura: 1.0.0b23
@@ -324,14 +324,16 @@ features:
     state: working
   touchid-external:
     aura: dev-8785b07e4bf4
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/issues/828#issuecomment-7739900244
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-touchid-external-setprotocol.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/828
-    kernel: 43398ada4fb7f70f42f52c03cc6c4622f8c75225
-    note: J473, stub 27.2, Magic Keyboard 004C:029F over stock BlueZ UHID on linux#6313.
-      SEP bound. Input and Bluetooth capabilities appeared, then identification failed
-      before pairing. No bio node. Automatic pairing off. USB, typing, HIDP and fingerprint
-      operation untested here. Earlier HIDP result was on 7ac46b3b only. See linux#4426.
+    kernel: 07adaadd88ab
+    note: 'J473, stub 27.2, saved kernel (no keyboard Touch ID driver; linux#6313
+      still draft). Cause of the 12-16 identification failure on #6313: stock BlueZ
+      UHID never selected Report protocol. With bluez 5.88-1.aurora2 (fedora-aurora#836)
+      the keyboard 004C:029F accepts SET_PROTOCOL(Report) in 46 ms on reconnect, input
+      kept. Identification on a #6313 kernel with this BlueZ still to run (no finger
+      needed).'
     state: broken
   usb:
     aura: 1.0.0b23
