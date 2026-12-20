@@ -42,3 +42,14 @@ Moved off the per-board hardware feature tables on 2026-12-14 (previously tracke
 | `j713` (M4 Air) | `debian-kde` post-#128 (24.7s / 10.2s) | `nixos-kde` pre-#128 (`0.1.13` initrd hang) | [20261220-firstboot-qa-matrix.md](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md) |
 | `k114s` (M5 Pro) | Boot 1 & 2 reach DM (`fedora-kde` 28.2s/14.8s, `debian-kde` 19.2s/12.2s) | Both flag `speakerguardd-v2-provision.service` `status=2/INVALIDARGUMENT` before OOBE user creation | [20261220-firstboot-qa-matrix.md](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md) |
 | `j700` (MacBook Neo) | — | Skipped (unplugged at 12% battery during window) | [20261220-firstboot-qa-matrix.md](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md) |
+
+### EFI mount selection during first boot
+
+[Installer #705](https://github.com/aurora-silicon/aurora-installer/pull/705#issuecomment-7893287295) fixes the busy unmount recorded above. The Wi-Fi helper now skips the temporary mount that the Stage 2 commit service owns. These checks cover the helper at `22db466d4702`, merged in [8d200571a430](https://github.com/aurora-silicon/aurora-installer/commit/8d200571a43064aa2e970727745671205d654729).
+
+| Mac | Test | Result |
+|---|---|---|
+| J615 M3 Air | Debian KDE 50602324403 with the patched helper | On the first boot the helper used its own mount at `/run/aurora-wifi-firmware-esp`. Stage 2 commit finished on both boots. The second boot deferred the firmware download after a DNS error. |
+| J316s M1 Pro | Saved Fedora 45, firmware 27.2, Linux `07adaadd88ab`, Aura `dev-8785b07e4bf4` | A read-only run of `find_esp` against the live device tree and mount table reused `/boot/efi`. One `findmnt` call, no new mount, same boot and zero failed units. |
+
+The [first-boot matrix](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md) retains the original failure for comparison. A distribution needs the updated helper before this fix applies to an unmodified installation.

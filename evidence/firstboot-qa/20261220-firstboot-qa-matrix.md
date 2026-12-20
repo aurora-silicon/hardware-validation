@@ -36,7 +36,7 @@
 | `j615` | M3 Air 15 | `fedora-kde` | `payload-fedora-kde-50645910319` | none | ✅ **PASS** | PASS (16.9s) | PASS (14.8s) | `7.3.0-78.fc45`, 0 failed units |
 | `j473` | M2 mini | `fedora-kde` | `payload-fedora-kde-50554933888` | `#128` injected | ✅ **PASS** | PASS (31.5s) | PASS (15.1s) | `7.3.0-75.fc44.aurora.aarch64`, SELinux Enforcing, 0 failed units |
 | `j473` | M2 mini | `omarchy-hyprland` | `payload-omarchy-hyprland-50603483386` | **Unmodified** | ❌ FAIL (Boot 2 bug) | PASS (16.1s) | 9.6s (`oobe_ready`) | `7.3.0-1-80-ARCH`, `oobe_mode=text`, Boot 1 0 failed; Boot 2 hit `aurora-lib-guard.service` SIGTERM |
-| `j473` | M2 mini | `arch-kde` | `payload-arch-kde-50592177203` | `#128` injected | ❌ FAIL (bug) | 20.2s (DM up) | 9.6s (DM up) | `7.3.0-1-80-ARCH`; caught `aurora-lib-guard.service` SIGTERM at `switch_root` (Boot 1 & 2) |
+| `j473` | M2 mini | `arch-kde` | `payload-arch-kde-50581000134` | `#128` injected | ❌ FAIL (bug) | 20.2s (DM up) | 9.6s (DM up) | `7.3.0-1-80-ARCH`; caught `aurora-lib-guard.service` SIGTERM at `switch_root` (Boot 1 & 2) |
 | `j615` | M3 Air 15 | `debian-kde` | `payload-debian-kde-50602324403` | **Unmodified** | ❌ FAIL (Boot 1 bug) | 18.4s (DM up) | PASS (10.5s) | `7.3.0-10-aurora`; Boot 1 caught `aurora-stage2-commit.service` `exit 32` (`umount: /run/.system-efi: target is busy`); Boot 2 0 failed |
 | `j616s` | M4 Pro 16 | `fedora-kde` | `payload-fedora-kde-50554933888` | `#128` injected | ✅ **PASS** | PASS (30.0s) | PASS (15.8s) | `7.3.0-75.fc44.aurora.aarch64`, SELinux Enforcing, 0 failed units |
 | `j616s` | M4 Pro 16 | `debian-kde` | `payload-debian-kde-50602324403` | **Unmodified** | ❌ FAIL (bug) | FAIL (61.5s) | FAIL (61.3s) | Early reboot before initrd attach (even with stripped `rhgb` cmdline); same payload passes on `j413`/`j473`/`j713` |
@@ -67,11 +67,9 @@ After 21:37 every lab-Mac QA boot uses the self-returning safe one-shot (aurora-
 | `j473` | M2 mini | `debian-kde` | `payload-debian-kde-50618658100` (newest) | none | ✅ **PASS** | PASS (23.0s) | PASS (10.8s) | 0 failed units |
 | `j615` | M3 Air 15 | `debian-gnome` | `payload-debian-gnome-50618660187` (newest) | none | ✅ **PASS** | PASS (19.8s) | PASS (12.5s) | 0 failed units |
 | `j316s` | M1 Pro | `debian-minimal` | `payload-debian-minimal-50618662264` (newest) | none | ✅ **PASS** | PASS (17.2s) | PASS (9.9s) | 0 failed units |
-
 | `j473` | M2 mini | `arch-kde` | `payload-arch-kde-50632422832` (kernel -82) | none | ❌ FAIL (Boot 2 bug) | PASS (11.0s) | FAIL (9.7s) | `aurora-lib-guard.service` (payload predates alarm-aurora#869) |
 | `j615` | M3 Air 15 | `arch-kde` | `payload-arch-kde-50632422832` (kernel -82) | alarm-aurora#869 as initrd drop-in | ✅ **PASS** | PASS (11.8s) | PASS (9.5s) | lib-guard finished on both boots |
 | `j316s` | M1 Pro | `arch-gnome` | `payload-arch-gnome-50632430828` (kernel -82) | none | ❌ FAIL (bug) | FAIL (24.5s) | FAIL (22.0s) | `aurora-lib-guard.service` on both boots (payload predates alarm-aurora#869, merged 01:45) |
-
 | `j413` | M2 Air | `debian-kde` | `payload-debian-kde-50618658100` (newest) | none | ✅ **PASS** | PASS (19.6s) | PASS (9.7s) | 0 failed units |
 | `j473` | M2 mini | `fedora-kde` | `payload-fedora-kde-50645910319` (first post-#128 Fedora KDE) | none | ✅ **PASS** | PASS (16.1s) | PASS (17.5s) | `7.3.0-78.fc45`, SELinux Enforcing, 0 failed units |
 | `j413` | M2 Air | `fedora-kde` | `payload-fedora-kde-50645910319` | none | ✅ **PASS** | PASS (16.4s) | PASS (14.3s) | `7.3.0-78.fc45`, 0 failed units |
