@@ -81,22 +81,37 @@ These ran on the booted `ad0d84f4f9dd` kernel, after a hibernation and a deep sl
 - **Regression line**: 0 WARN/BUG/Oops, 0 failed units, 0 new kernel error lines against the previous boot. SELinux is not
   enabled.
 
+## Owner checks on the same boot
+
+The owner confirmed these by eye and ear on 2026-12-21, on the same boot and kernel.
+
+- **External display**: the picture on the HDMI monitor through the USB-C to HDMI adapter is correct.
+- **Speakers**: sound plays from the built-in speakers through speakerguardd v2 (6 amplifiers, the guard active).
+- **Display audio**: sound plays from the HDMI monitor through the same adapter. Only stereo was tried.
+- **MagSafe**: the charge LED is amber while charging and green once charging stops at the charge limit. The MagSafe supply
+  reads online.
+- **Battery and charge limit**: the end threshold is set to 80%, and a write of 85 read back as 85 before it was restored. With
+  the charger online, the battery sits at 88% with 0 mA and status "Not charging", so charging stays stopped above the limit.
+- **Touch ID**: the owner enrolled the right index finger through fprintd. On the sensor in the power key:
+  - `fprintd-verify` returned `verify-match`;
+  - `sudo` with no password available succeeded by fingerprint alone;
+  - the locked Plasma screen (`loginctl lock-session`) unlocked by fingerprint, with the match logged 1 s before the session
+    unlocked and no password entered.
+- **Wi-Fi, Bluetooth and Force Click** work in daily use.
+
 ## Not covered or not passing
 
 These rows were left untested on the board.
 
-- **Speakers / display audio**: no sound was confirmed by ear. The speaker playback check failed: it played to the default
-  sink, which was the HDMI output, so the speakers were not checked.
 - **Video decode (AVD)**: not run. The decoder takes parsed slices, so a plain V4L2 M2M client cannot drive it.
-- **Touch ID**: the sensor binds and takes interrupts, but nothing was enrolled. Matching is unavailable on this boot.
 - **SMC / thermal**: the SoC die zone reads 37–45 °C with its trips, but no cooling device is bound, because this board has no DT
   cooling map.
-- **Battery charge limit**: set and read back (85, then 80), but the stop at the limit was not seen.
-- **MagSafe**: the supply is online, but the LED colour was not observed.
 - **AES engine**: registered, but the kernel self-tests are off in this build.
 
 ## Observations on rows that already exist
 
-- **Trackpad Force Click strength**: the parameter is missing in this kernel. The keyboard and trackpad themselves work, and
-  they work after every wake.
+- **Trackpad**: the feature test's Force Click strength readout is missing in this kernel. Force Click itself works, and the
+  keyboard and trackpad work after every wake.
 - **Wi-Fi**: 2 locally generated disconnects this boot. Their cause was not checked.
+- **Speakers**: the feature test's automatic playback check failed. It played to the default sink, which was the HDMI output at
+  the time. The owner check above covers the speakers.

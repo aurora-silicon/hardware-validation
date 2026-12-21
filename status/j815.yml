@@ -11,6 +11,17 @@ features:
       output (100.00% luma within 1); parks 3 s after the run; works after hibernation
       and deep sleep.'
     state: working
+  battery:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Charge limit 80% (85 written and read back, then restored);
+      charger online, battery held at 88% with 0 mA, Not charging; owner saw charging
+      (amber LED) before the limit.'
+    state: working
   bluetooth:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -80,6 +91,17 @@ features:
     note: eDP-1 2880x1864@60; brightnessctl 55/250/500 readback and DPMS off/on via
       niri worked; SMC total power follows brightness (0.676 W off to 9.63 W at 500/500).
     state: working
+  display-audio:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Owner heard sound from an HDMI monitor via a USB-C
+      to HDMI adapter (stereo only; multichannel not tried); jack and ELD present,
+      back after hibernation and deep sleep.'
+    state: working
   ext-display:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -87,9 +109,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
     kernel: ad0d84f4f9dd
     note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). USB-C to HDMI adapter: DP-2 on an active CRTC, KWin
-      desktop extended at 1920x1080@60 (38 modes); reconnects after hibernation and
-      deep sleep.'
+      user4k=on pcie_aspm=off). USB-C to HDMI adapter: owner confirmed the picture;
+      DP-2 on an active CRTC, KWin desktop extended at 1920x1080@60 (38 modes); reconnects
+      after hibernation and deep sleep.'
     state: working
   gpu:
     aura: 1.0.0b23-9-g1a73c44b
@@ -121,6 +143,16 @@ features:
     note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
       user4k=on pcie_aspm=off). Both engines: encode 720p/1080p 4/4 (worst luma 42.6
       dB); hardware decode vs software decoder Y 77.1 dB, max diff 1.'
+    state: working
+  magsafe:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). MagSafe supply online; owner saw the LED amber while
+      charging and green once charging stopped at the charge limit.'
     state: working
   perf-pmu:
     aura: 1.0.0b23-9-g1a73c44b
@@ -163,6 +195,17 @@ features:
       user4k=on pcie_aspm=off). All 6 AOP IIO sensors live: ALS 130 lux / 4790 K,
       lid angle 96 deg, accel 1.00 g at rest, gyro; after hibernation and deep sleep.'
     state: working
+  speakers:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Owner heard sound from the built-in speakers through
+      speakerguardd v2 (6 amps, guard active); cards back after hibernation and deep
+      sleep.'
+    state: working
   stub-272:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -171,6 +214,17 @@ features:
     kernel: ad0d84f4f9dd
     note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
       user4k=on pcie_aspm=off). Stub and system firmware both 27.2 (Aura Stage 2 1.0.0b23-9-g1a73c44b).'
+    state: working
+  touchid-internal:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Owner enrolled the right index finger (fprintd); fprintd-verify
+      match, sudo by fingerprint alone (no password available), locked Plasma screen
+      unlocked by fingerprint.'
     state: working
   video-enc:
     aura: 1.0.0b23-9-g1a73c44b
