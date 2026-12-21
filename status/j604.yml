@@ -21,12 +21,11 @@ features:
     aura: 1.0.0b23
     date: '2026-12-21'
     evidence: evidence/j604/20261221-alarm-85-live.md#native-hdmi
-    issue: https://github.com/aurora-silicon/linux/pull/4186
     kernel: 14684aee7579824f311c42ad54018e6d62ac089a
-    note: Stub 27.2. Owner confirmed native HDMI-A-1 at 2560x1440 ~60 Hz alongside
-      eDP at 120 Hz on saved locally patched Aurora -85. Cold modeset verified; hot-plug
-      cycle, suspend and audio pending.
-    state: partial
+    note: Stub 27.2. Native HDMI-A-1 at 2560x1440 about 60 Hz on saved locally patched
+      Aurora -85. Owner confirmed boot and unplug/replug. Kernel logged HPD transitions
+      and restored the modeset.
+    state: working
   mics:
     aura: 1.0.0b23
     date: '2026-12-21'
