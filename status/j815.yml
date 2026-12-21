@@ -1,5 +1,26 @@
 # Status for j815. Edit with tools/hv set; history: git log -p status/j815.yml
 features:
+  ane:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Camera-denoise network on the ANE matches the reference
+      output (100.00% luma within 1); parks 3 s after the run; works after hibernation
+      and deep sleep.'
+    state: working
+  bluetooth:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Factory address, powered, 10 s scan found 13 devices;
+      stays up through hibernation and deep sleep. No device paired.'
+    state: working
   boot:
     aura: 1.0.0b20
     by: EvgeniiDev
@@ -59,6 +80,28 @@ features:
     note: eDP-1 2880x1864@60; brightnessctl 55/250/500 readback and DPMS off/on via
       niri worked; SMC total power follows brightness (0.676 W off to 9.63 W at 500/500).
     state: working
+  ext-display:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). USB-C to HDMI adapter: DP-2 on an active CRTC, KWin
+      desktop extended at 1920x1080@60 (38 modes); reconnects after hibernation and
+      deep sleep.'
+    state: working
+  gpu:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Borealis Vulkan on Apple M5 (G17G C0); top pstate
+      12 / 1578 MHz under load; headless vkmark 21276 baseline, 20629 after hibernation,
+      14769 after deep sleep.'
+    state: working
   input:
     aura: 1.0.0b20
     by: EvgeniiDev
@@ -69,6 +112,26 @@ features:
       in /proc/bus/input/devices; internal keyboard and trackpad used for login and
       desktop.
     state: working
+  jpeg:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Both engines: encode 720p/1080p 4/4 (worst luma 42.6
+      dB); hardware decode vs software decoder Y 77.1 dB, max diff 1.'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). perf counts cycles/instructions on both core types:
+      P 4.19 GHz IPC 5.45, E 2.70 GHz IPC 4.12.'
+    state: working
   power-profiles:
     aura: 1.0.0b20
     by: EvgeniiDev
@@ -78,6 +141,46 @@ features:
     note: 'powerprofilesctl: performance/balanced/power-saver via platform_profile,
       all three set and read back; screen-off idle identical in all three (0.642-0.667
       W).'
+    state: working
+  prores:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Encode 10x 1080p NV16, ffmpeg decodes them (worst
+      luma 66.4 dB); hardware decode of a 1080p 422 HQ frame vs software Y 66.7 dB,
+      max diff 1.'
+    state: working
+  sensors-aop:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). All 6 AOP IIO sensors live: ALS 130 lux / 4790 K,
+      lid angle 96 deg, accel 1.00 g at rest, gyro; after hibernation and deep sleep.'
+    state: working
+  stub-272:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Stub and system firmware both 27.2 (Aura Stage 2 1.0.0b23-9-g1a73c44b).'
+    state: working
+  video-enc:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
+    kernel: ad0d84f4f9dd
+    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). AVE: H.264 Baseline, H.264 and HEVC with B-frames
+      encodes pass; MCTF pre-filter not exercised.'
     state: working
   wifi:
     aura: 1.0.0b20
