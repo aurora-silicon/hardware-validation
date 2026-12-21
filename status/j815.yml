@@ -11,6 +11,17 @@ features:
       output (100.00% luma within 1); parks 3 s after the run; works after hibernation
       and deep sleep.'
     state: working
+  av1:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). avd (501080000.avd, /dev/video10) via GStreamer v4l2slav1dec
+      decodes 15/15 640x480 AV1 frames bit-exact vs ffmpeg software decode (max_diff=0,
+      31 IRQs).'
+    state: working
   battery:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -54,6 +65,16 @@ features:
       buffer starvation (#7057) is addressed; aurora-camera-denoise masked (no H17
       ANE model yet).'
     state: partial
+  cpu-info:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). lscpu + apple-cpufreq (schedutil): 4 P-cores (policy0,
+      300-4464 MHz) + 6 E-cores (policy1, 300-2964 MHz), 10/10 online.'
+    state: working
   cpufreq:
     aura: 1.0.0b20
     by: EvgeniiDev
@@ -71,6 +92,16 @@ features:
     kernel: 5c54ae5ad223
     note: 'apple_idle driver: cpu0 state0/state1 WFI, latency 1 us each; usage/time
       counters advance (no deeper state exposed).'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). apple_aes hardware AES drivers (ctr/cbc/ecb-aes-apple-sio,
+      priority 150) all selftest: passed in /proc/crypto.'
     state: working
   deep-sleep:
     aura: 1.0.0b20
@@ -144,6 +175,16 @@ features:
       user4k=on pcie_aspm=off). Both engines: encode 720p/1080p 4/4 (worst luma 42.6
       dB); hardware decode vs software decoder Y 77.1 dB, max diff 1.'
     state: working
+  kbd-backlight:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). /sys/class/leds/kbd_backlight/brightness write 0 ->
+      64 -> 0 verified (max 255).'
+    state: working
   magsafe:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -153,6 +194,67 @@ features:
     note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
       user4k=on pcie_aspm=off). MagSafe supply online; owner saw the LED amber while
       charging and green once charging stopped at the charge limit.'
+    state: working
+  mics:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). AppleJ815Mic (HQAI, card 0) 48 kHz 3-channel capture
+      via PipeWire verified (94208 frames, RMS 8.5, 166484/282624 non-zero samples).'
+    state: working
+  mte:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). 1046832 KiB mte-tag-storage, AT_HWCAP2 MTE=1, prctl
+      PR_MTE_TCF_SYNC rc=0; PROT_MTE irg/stg valid read (0x5a) and synchronous mismatched-tag
+      fault (SIGSEGV si_code=9) verified.'
+    state: working
+  nfc:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). apple-stockholm 0-09: NCI 1.0 controller, manufacturer
+      0x04, firmware 41010160, 0 RF interfaces, parked off.'
+    state: working
+  notch:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). apple-dcp 286e00000.dcp detects 64 px notch (shown,
+      2880x1864).'
+    state: working
+  nvme:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). APPLE SSD AP0512Z (465.9 GiB, 32.85 C), TRIM advertised
+      (4K/2T), 256 MiB O_DIRECT read 10.3 GB/s; survives s2idle, deep sleep, and hibernation.'
+    state: working
+  nvram:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). /dev/mtd/by-name/nvram (/dev/mtd3, 1 MiB) readable
+      via aurora-nvram read (36 variables parsed; read-only check).'
     state: working
   perf-pmu:
     aura: 1.0.0b23-9-g1a73c44b
@@ -185,6 +287,37 @@ features:
       luma 66.4 dB); hardware decode of a 1080p 422 HQ frame vs software Y 66.7 dB,
       max diff 1.'
     state: working
+  reboot:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). Clean reboots across test kernels and apple_wdt (/dev/watchdog0)
+      live.'
+    state: working
+  s2idle:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). 10.6 s RTC-alarm s2idle suspend and wake (success=1
+      fail=0) with speakerguardd-v2 active, 0 oops, 0 failed units.'
+    state: working
+  scaler:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). apple-scaler (305000000.scaler, MSR23, /dev/video17)
+      via GStreamer v4l2convert scales 15/15 640x480 NV12 frames to 320x240 NV12 (1705845/1728000
+      non-zero bytes).'
+    state: working
   sensors-aop:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -194,6 +327,39 @@ features:
     note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
       user4k=on pcie_aspm=off). All 6 AOP IIO sensors live: ALS 130 lux / 4790 K,
       lid angle 96 deg, accel 1.00 g at rest, gyro; after hibernation and deep sleep.'
+    state: working
+  sep:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). apple_sep 30a600000.sep ready in 829 ms (12 endpoints,
+      key store open, xART 12 live records, 0 malformed), /dev/sep-{bio,key,attest,pnon}
+      live, /dev/hwrng read 64 B; survives deep sleep and hibernation.'
+    state: working
+  smc:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). macsmc_hwmon exposes 59/59 temp, 34/34 voltage, 27/27
+      current, 41/41 power channels (0 read errors); 18 CPU die thermal zones (sustainable_power=15000)
+      bound to cpufreq-cpu0/cpu1; 20 s 10-thread load 34.2-36.2 C -> 102.2 C (52.07
+      W peak) and cooled cleanly; AC online and RTC wake verified.'
+    state: working
+  sme:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). AT_HWCAP2 SME=1 SME2=1 (sme/sme2/sme2p1, 64-byte SVL);
+      userspace rdsvl/smstart/zero {za}/smstop verified (svl=64 bytes).'
     state: working
   speakers:
     aura: 1.0.0b23-9-g1a73c44b
@@ -225,6 +391,40 @@ features:
       user4k=on pcie_aspm=off). Owner enrolled the right index finger (fprintd); fprintd-verify
       match, sudo by fingerprint alone (no password available), locked Plasma screen
       unlocked by fingerprint.'
+    state: working
+  usb:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). 3 Type-C ports (port0-port2, PD rev 2.0) and 2 Thunderbolt/USB4
+      domains (409ac0000.acio, 401ac0000.acio) bound; survive s2idle, deep sleep,
+      and hibernation.'
+    state: working
+  usb-pd:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). tps6598x PD controllers (3-08, 3-0a, 3-0c) bound,
+      port0 sink PD 2.0 + port0-partner, tps6598x_source_psy_3_08 live (20.0 V, 1.74
+      A).'
+    state: working
+  video:
+    aura: 1.0.0b23-9-g1a73c44b
+    by: m0d16l14n1
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
+    kernel: 90c4a208ce5f
+    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
+      user4k=on pcie_aspm=off). avd (501080000.avd, /dev/video10) via GStreamer v4l2codecs
+      decodes 640x480 streams bit-exact vs ffmpeg software decode (max_diff=0): H.264
+      v4l2slh264dec (30/30, 30 IRQs), HEVC v4l2slh265dec (30/30, 30 IRQs), VP9 v4l2slvp9dec
+      (30/30, 60 IRQs).'
     state: working
   video-enc:
     aura: 1.0.0b23-9-g1a73c44b
