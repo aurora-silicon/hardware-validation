@@ -69,21 +69,22 @@ features:
     note: 1440x1080 and 1920x1080 capture tested; Center Stage framing was not tested
     state: partial
   cpu-info:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpu-x.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: '10 cores: 4 performance (max 4608 MHz) + 6 efficiency (max 3048 MHz)'
+    aura: 1.0.0b23
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: '10 cores online: 4 performance (cpu0,7-9, part 0x063, max 4608 MHz) + 6
+      efficiency (cpu1-6, part 0x062, max 3048 MHz).'
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpufreq-load.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: under load policy0 reaches 4608000 and policy1 reaches 3048000, both drop
-      to 300000/1992000 when idle
+    aura: 1.0.0b23
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: 'schedutil: policy0 (0,7-9) idle 300000 kHz, 1P pinned (cpu7) and 10-core
+      load 4608000 kHz; policy1 (1-6) idle 972000 kHz, 10-core load 3048000 kHz.'
     state: working
   cpuidle:
     aura: 1.0.0b19
@@ -117,12 +118,12 @@ features:
     state: working
   display:
     aura: 1.0.0b23
-    by: rjianwei
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
-    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
-    note: eDP-1 3024x1964@120 XRGB8888 cm=srgb, backlight 250/600, 0 XR24 errors in
-      dmesg
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: card1 (apple-drm) eDP-1 3024x1964@120 Hz XRGB8888, colorManagementPreset=edid,
+      hardwareCursorsInUse=true, backlight 600/600, 0 XR24 errors.
     state: working
   display-audio:
     aura: 1.0.0b23
@@ -270,22 +271,32 @@ features:
       rms 73.6)
     state: working
   mte:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/mte-support.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: kernel reports detected Memory Tagging Extension and Store Only MTE Tag
-      Check and reserves mte-tag-storage; no userspace MTE program run; kernel detection
-      and tag storage only, no MTE program run
+    aura: 1.0.0b23
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: CONFIG_ARM64_MTE=y and kernel reserves mte-tag-storage@103ae200000 (522720
+      KiB), but default cmdline passes arm64.nomte so mte is absent from /proc/cpuinfo
+      Features; no userspace MTE program run.
+    state: partial
+  nfc:
+    aura: 1.0.0b23
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: '27.2 stub, linux-aurora 7.3.0.aurora1-84: apple-stockholm binds 0-09 (/soc/spmi@390914000/nfc@9,
+      apple,stockholm-nci): NCI 1.0 controller, manufacturer 0x04, firmware 41010160,
+      0 RF interfaces; parked off. No /sys/class/nfc/ exposed.'
     state: partial
   notch:
     aura: 1.0.0b23
-    by: rjianwei
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
-    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
-    note: notch=shown active on eDP-1; Hyprland reserved top 32 px
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: DT asahi,show-notch=1; Hyprland eDP-1 reserved top 32 px (0 32 0 0).
     state: working
   nvme:
     aura: 1.0.0b20.r20261213-1
@@ -370,16 +381,14 @@ features:
       stub 27.2
     state: working
   sensors-aop:
-    aura: 1.0.0b20
+    aura: 1.0.0b23
     by: tony-nexartis
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261215-sensors-aop-84734bd09c79.log
-    kernel: 84734bd09c79f298a478c7483a1ba611621d6964
-    note: 'Stub 27.2, stock linux-aurora 7.3.0.aurora1-57 / aura 1.0.0b20-3: all 6
-      AOP IIO sensor devices bound and reading live values (aop-sensors-als 241 lux
-      / 4354 K, aop-sensors-als-temp 30.5 C, aop-sensors-las 114 deg, aop-sensors-accel
-      3-axis at 100 Hz, aop-sensors-gyro 3-axis at 100 Hz, aop-sensors-devmotion6
-      quaternion at 50 Hz)'
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: 'All 6 AOP IIO sensors bound and reading live: las (112), als-temp (26.1
+      C, 1 Hz), als (95.9 lux, 2606 K), devmotion6 (quaternion, 50 Hz), accel (3-axis,
+      100 Hz), gyro (3-axis, 100 Hz).'
     state: working
   sep:
     aura: 1.0.0b23
@@ -392,22 +401,27 @@ features:
     state: working
   smc:
     aura: 1.0.0b23
-    by: rjianwei
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
-    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
-    note: macsmc 38c600000.smc active (59 temp channels, fan 0 rpm idle, lid/accel/gyro/ALS
-      269 lux 5340 K)
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: 'macsmc 38c600000.smc active: macsmc_hwmon 59 temp channels, 1 fan (0 rpm
+      idle), macsmc_soc_die 26/26 keys, macsmc-rtc (rtc1), macsmc-input, macsmc-reboot.'
     state: working
   sme:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/sme-mte.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: sme sme2 sme2p1 and the SME matrix extensions are in /proc/cpuinfo; no SME
-      workload run; CPU flags only, no SME workload run
-    state: partial
+    aura: 1.0.0b23
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-sme.log
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: 'Stub 27.2, linux-aurora 7.3.0.aurora1-84 / aura 1.0.0b23-2: AT_HWCAP SVE=0,
+      AT_HWCAP2 SME=1 SME2=1 SME2P1=1, rdsvl=64 bytes (16 fp32 lanes, 16x16 za0.s).
+      Compiled with clang 23.1.7 -march=armv8-a+sme+sme2 (armv9-a emits non-streaming
+      SVE addvl and SIGILLs): single fmopa 1000x16x16 (256k elems vs fmaf ref) 0 mismatches,
+      2x accum fmopa non-dyadic (256k elems vs fmaf ref) 0 mismatches, ZA context-switch
+      across 50 ms usleep 256/256 bit-exact, SME2 multi-vector add/mova vgx2 32/32
+      exact, SVCR=0 after smstop, 0 kernel faults.'
+    state: working
   speakers:
     aura: 1.0.0b23
     by: rjianwei
@@ -419,12 +433,13 @@ features:
     state: working
   stub-272:
     aura: 1.0.0b23
-    by: rjianwei
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
-    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
-    note: Stub 27.2 (GPU/AVE fw 26B123), linux-aurora 7.3.0.aurora1-76 / aura 1.0.0b23-1
-      / uboot-aurora 2026.07.aurora15-16
+    by: tony-nexartis
+    date: '2026-12-21'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261221-5d87fa79-live-sweep.md
+    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
+    note: 'aurora-stub offer --status up-to-date: os-fw/system-fw 27.2, stage1/stage2
+      1.0.0b23 (trial pending: no), linux-aurora 7.3.0.aurora1-84 / aura 1.0.0b23-2
+      / uboot-aurora 2026.07.aurora15-17.'
     state: working
   touchid-internal:
     aura: 1.0.0b23

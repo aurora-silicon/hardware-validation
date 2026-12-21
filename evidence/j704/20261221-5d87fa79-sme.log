@@ -1,0 +1,31 @@
+# J704 (apple,j704, T8142 / M5) SME / SME2 live userspace verification
+# Date: 2026-12-21
+# Kernel: linux-aurora 7.3.0.aurora1-84 (7.3.0-1-84-ARCH, commit 5d87fa79150ac61d161df0f5e2408d04d9a296c8)
+# Aura: 1.0.0b23-2 (stage1 1.0.0b23, stage2 1.0.0b23, os-fw/system-fw 27.2)
+# Compiler: clang 23.1.7 (-O2 -Wall -Wextra -march=armv8-a+sme+sme2)
+# Note: -march=armv9-a+sme+sme2 emits non-streaming SVE (addvl) in main prologue and SIGILLs (exit 132) because SVE=0.
+
+## Kernel SME detection (journalctl -k -b)
+[    0.002485] CPU features: detected: SME2
+[    0.004988] SME: minimum available vector length 64 bytes per vector
+[    0.004988] SME: maximum available vector length 64 bytes per vector
+[    0.004988] SME: default vector length 64 bytes per vector
+/proc/sys/abi/sme_default_vector_length: 64
+CONFIG_ARM64_SME=y
+
+## /proc/cpuinfo Features (cpu0)
+fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16 cssc sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16 hbc apple_apflg
+
+## sme_verify stdout (exit 0)
+AT_HWCAP=0xefb3ffff SVE=0
+AT_HWCAP2=0x17e53fba6181 SME=1 SME2=1 SME2P1=1
+rdsvl: 64 bytes (16 fp32 lanes, 16x16 za0.s tile)
+single fmopa (fmaf ref): 1000 iterations x 16x16 = 256000 elements, mismatches=0
+accum fmopa (2x, non-dyadic fmaf ref): 1000 iterations x 16x16 = 256000 elements, mismatches=0
+ZA context-switch (50 ms sleep): 16x16 = 256 elements, mismatches=0
+SME2 multi-vector add za.s[w8,0,vgx2] + mova vgx2: 32 lanes, mismatches=0
+SVCR after smstop: 0x0
+RESULT: PASS (bit-exact, 0 mismatches)
+
+## Post-run kernel check
+0 kernel faults/warnings in last 5 min
