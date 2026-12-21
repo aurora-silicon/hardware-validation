@@ -29,6 +29,28 @@ Moved off the per-board hardware feature tables on 2026-12-14 (previously tracke
 - **What it checks:** real distro payload kernel + initrd first-boot path (per-install root/boot/ESP ID changes via `aurora-initrd-root`, root grow, `aurora-firstboot`, Plymouth animation/messages, graphical DM or text OOBE readiness, Boot 2 idempotency, zero failed systemd units, read-only `speakerguardd` status, and VM power-cut recovery for `CHANGING_FSID_V2` and mid-firstboot).
 - **Tooling / CI:** [`tools/aurora-firstboot-qa`](https://github.com/aurora-silicon/aurora-platform/pull/131) (`aurora-platform#131`), payload CI hook ([`aurora-distributions#122`](https://github.com/aurora-silicon/aurora-distributions/pull/122)), and full sweep receipt [evidence/firstboot-qa/20261220-firstboot-qa-matrix.md](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md).
 
+### Images on offer, 22 December 2026
+
+First and second boot time per Mac; a dash means not tested. J316s has no working screen, so its passes do not cover the picture. [Notes and limits](evidence/firstboot-qa/20261222-firstboot-qa-matrix.md)
+
+| Payload | J316s (M1 Pro) | J413 (M2) | J473 (M2) | J615 (M3) | J713 (M4) | K114s (M5 Pro) | J700 (A18 Pro) |
+|---|---|---|---|---|---|---|---|
+| `arch-gnome-50648942996` | – | – | – | 15 / 13 s | – | – | – |
+| `arch-kde-50648933077` | 12 / 10 s | 13 / 10 s | – | 12 / 9 s | 13 / 10 s | 14 / 12 s | – |
+| `arch-minimal-50648952638` | – | – | – | 11 / 9 s | – | – | – |
+| `debian-gnome-50673159439` | 25 / 22 s | 13 / 11 s | – | 14 / 12 s | – | – | – |
+| `debian-kde-50673156295` | 13 / 10 s | 11 / 10 s | 14 / 13 s | 12 / 11 s | 12 / 11 s | 13 / 14 s | – |
+| `debian-minimal-50673162625` | 12 / 10 s | 11 / 10 s | 10 / 12 s | 11 / 10 s | – | – | – |
+| `fedora-gnome-50642176075` | – | – | – | 17 / 15 s | – | – | – |
+| `fedora-kde-50645910319` | 20 / 15 s | 16 / 14 s | 21 / 19 s | 17 / 15 s | 20 / 16 s | 20 / 18 s | 47 / 45 s |
+| `fedora-minimal-50642178723` | 13 / 11 s | – | 15 / 11 s | – | – | – | – |
+| `nixos-gnome-50648578450` | 25 / 23 s | – | 23 / 22 s | – | 21 / 17 s | 14 / 14 s | – |
+| `nixos-kde-50648575663` | – | – | 11 / 9 s | – | – | – | – |
+| `nixos-minimal-50648572799` | – | – | – | 10 / 10 s | – | – | – |
+| `omarchy-hyprland-50809462085` | 28 / 106 s | 33 / 95 s | – | 26 / 92 s | 30 / 103 s | – | – |
+| `ubuntu-gnome-50700443945` | 25 / 23 s | – | see note | 14 / 13 s | – | – | – |
+| `ubuntu-minimal-50700441209` | – | – | 10 / 10 s | 11 / 11 s | – | – | – |
+
 ### Summary (2026-12-20 sweep)
 
 | Target | Profiles Passed | Profiles Flagging Real Bugs / Pending | Receipt |
