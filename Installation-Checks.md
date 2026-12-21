@@ -31,25 +31,25 @@ Moved off the per-board hardware feature tables on 2026-12-14 (previously tracke
 
 ### Images on offer, 22 December 2026
 
-First and second boot time per Mac; a dash means not tested. J316s has no working screen, so its passes do not cover the picture. [Notes and limits](evidence/firstboot-qa/20261222-firstboot-qa-matrix.md)
+First and second boot time per Mac; a dash means not tested. J316s and J473 had no screen, so their passes do not cover the picture. [Notes and limits](evidence/firstboot-qa/20261222-firstboot-qa-matrix.md)
 
 | Payload | J316s (M1 Pro) | J413 (M2) | J473 (M2) | J615 (M3) | J713 (M4) | K114s (M5 Pro) | J700 (A18 Pro) |
 |---|---|---|---|---|---|---|---|
-| `arch-gnome-50648942996` | – | – | – | 15 / 13 s | – | – | – |
-| `arch-kde-50648933077` | 12 / 10 s | 13 / 10 s | – | 12 / 9 s | 13 / 10 s | 14 / 12 s | – |
-| `arch-minimal-50648952638` | – | – | – | 11 / 9 s | – | – | – |
-| `debian-gnome-50673159439` | 25 / 22 s | 13 / 11 s | – | 14 / 12 s | – | – | – |
+| `arch-gnome-50648942996` | 21 / 22 s | – | 23 / 21 s | 15 / 13 s | 19 / 15 s | 16 / 14 s | 49 / 47 s |
+| `arch-kde-50648933077` | 12 / 10 s | 13 / 10 s | – | 12 / 9 s | 13 / 10 s | 14 / 12 s | 24 / 152 s (fix added) |
+| `arch-minimal-50648952638` | – | – | 10 / 9 s | 11 / 9 s | 16 / 10 s | 12 / 12 s | – |
+| `debian-gnome-50673159439` | 25 / 22 s | 13 / 11 s | – | 14 / 12 s | 17 / 15 s | 15 / 14 s | 47 / 47 s |
 | `debian-kde-50673156295` | 13 / 10 s | 11 / 10 s | 14 / 13 s | 12 / 11 s | 12 / 11 s | 13 / 14 s | – |
-| `debian-minimal-50673162625` | 12 / 10 s | 11 / 10 s | 10 / 12 s | 11 / 10 s | – | – | – |
-| `fedora-gnome-50642176075` | – | – | – | 17 / 15 s | – | – | – |
+| `debian-minimal-50673162625` | 12 / 10 s | 11 / 10 s | 10 / 12 s | 11 / 10 s | 11 / 10 s | – | – |
+| `fedora-gnome-50642176075` | 20 / 13 s | – | 17 / 16 s | 17 / 15 s | 21 / 20 s | 20 / 19 s | 50 / 45 s |
 | `fedora-kde-50645910319` | 20 / 15 s | 16 / 14 s | 21 / 19 s | 17 / 15 s | 20 / 16 s | 20 / 18 s | 47 / 45 s |
-| `fedora-minimal-50642178723` | 13 / 11 s | – | 15 / 11 s | – | – | – | – |
-| `nixos-gnome-50648578450` | 25 / 23 s | – | 23 / 22 s | – | 21 / 17 s | 14 / 14 s | – |
-| `nixos-kde-50648575663` | – | – | 11 / 9 s | – | – | – | – |
-| `nixos-minimal-50648572799` | – | – | – | 10 / 10 s | – | – | – |
-| `omarchy-hyprland-50809462085` | 28 / 106 s | 33 / 95 s | – | 26 / 92 s | 30 / 103 s | – | – |
-| `ubuntu-gnome-50700443945` | 25 / 23 s | – | see note | 14 / 13 s | – | – | – |
-| `ubuntu-minimal-50700441209` | – | – | 10 / 10 s | 11 / 11 s | – | – | – |
+| `fedora-minimal-50642178723` | 13 / 11 s | – | 15 / 11 s | 12 / 11 s | 14 / 11 s | – | – |
+| `nixos-gnome-50648578450` | 25 / 23 s | – | 23 / 22 s | 17 / 13 s | 21 / 17 s | 14 / 14 s | 26 / 26 s |
+| `nixos-kde-50648575663` | – | – | 11 / 9 s | 13 / 11 s | 17 / 13 s | – | 24 / 24 s |
+| `nixos-minimal-50648572799` | – | – | 9 / 9 s | 10 / 10 s | 11 / 10 s | – | – |
+| `omarchy-hyprland-50809462085` | 28 / 106 s | 33 / 95 s | 27 / 104 s | 26 / 92 s | 30 / 103 s | 12 / 11 s | 28 / 103 s |
+| `ubuntu-gnome-50700443945` | 25 / 23 s | – | 24 / 20 s | 14 / 13 s | 20 / 16 s | 19 / 19 s | 49 / 47 s |
+| `ubuntu-minimal-50700441209` | – | – | 10 / 10 s | 11 / 11 s | 12 / 11 s | – | 45 / 44 s |
 
 ### Summary (2026-12-20 sweep)
 
