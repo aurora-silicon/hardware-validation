@@ -12,20 +12,21 @@ features:
     aura: 1.0.0b23
     date: '2026-12-21'
     evidence: evidence/j604/20261221-alarm-85-live.md#external-display
+    issue: https://github.com/aurora-silicon/linux/pull/6962
     kernel: 14684aee7579824f311c42ad54018e6d62ac089a
-    note: Stub 27.2, backport of linux#6962. Owner confirmed DP-3 at 2560x1440 ~180
-      Hz over USB-C DP Alt Mode alongside eDP at 120 Hz; both dcpexts bound and Aura
-      trial committed. HDMI, TB display tunneling and suspend not tested.
-    state: working
+    note: 'Stub 27.2. Stock -85 lacks the handoff. With the local #6962 DTB backport,
+      the owner verified USB-C DP Alt Mode at 2560x1440 about 180 Hz.'
+    state: partial
   hdmi-out:
     aura: 1.0.0b23
     date: '2026-12-21'
     evidence: evidence/j604/20261221-alarm-85-live.md#native-hdmi
+    issue: https://github.com/aurora-silicon/linux/pull/4186
     kernel: 14684aee7579824f311c42ad54018e6d62ac089a
-    note: Stub 27.2. Native HDMI-A-1 at 2560x1440 about 60 Hz on saved locally patched
-      Aurora -85. Owner confirmed boot and unplug/replug. Kernel logged HPD transitions
-      and restored the modeset.
-    state: working
+    note: Stub 27.2. Stock -85 lacks native HDMI. The local driver and DTB backport
+      restored 2560x1440 at about 60 Hz at boot and after unplug/replug, confirmed
+      by the owner and kernel modeset logs.
+    state: partial
   mics:
     aura: 1.0.0b23
     date: '2026-12-21'
