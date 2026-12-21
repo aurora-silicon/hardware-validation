@@ -1,0 +1,62 @@
+# Status for j604. Edit with tools/hv set; history: git log -p status/j604.yml
+features:
+  ane:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#neural-engine
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. H16 ABI 3, accel0 open, ANE denoise executed both test models
+      with full changed output.
+    state: working
+  ext-display:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#external-display
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2, backport of linux#6962. Owner confirmed DP-3 at 2560x1440 ~180
+      Hz over USB-C DP Alt Mode alongside eDP at 120 Hz; both dcpexts bound and Aura
+      trial committed. HDMI, TB display tunneling and suspend not tested.
+    state: working
+  hdmi-out:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#native-hdmi
+    issue: https://github.com/aurora-silicon/linux/pull/4186
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. Owner confirmed native HDMI-A-1 at 2560x1440 ~60 Hz alongside
+      eDP at 120 Hz on saved locally patched Aurora -85. Cold modeset verified; hot-plug
+      cycle, suspend and audio pending.
+    state: partial
+  mics:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#microphone
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. Default sgv2.mic.j604 48 kHz capture; HQAI present and LP hidden
+      in PipeWire.
+    state: working
+  sdcard:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#sdxc-reader
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. GL9755 bound. One insertion timed out; a later reinsert enumerated
+      a 116 GiB SDXC card at SDR104 after transient -110 errors. Owner confirmed access;
+      first-insert reliability remains open.
+    state: partial
+  secure-boot:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#security-feature-availability
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. Five measurement nodes visible; UEFI Secure Boot is disabled
+      in Setup Mode, lockdown none. Enforcing chain unverified.
+    state: partial
+  video-enc:
+    aura: 1.0.0b23
+    date: '2026-12-21'
+    evidence: evidence/j604/20261221-alarm-85-live.md#video-encoding-and-noise-filtering
+    kernel: 14684aee7579824f311c42ad54018e6d62ac089a
+    note: Stub 27.2. Apple AVE H.264 and HEVC decoded 60/60 frames each. AVE MCTF
+      output fed both hardware encoders at 1080p and decoded 12/12 frames per codec.
+    state: working
