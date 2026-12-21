@@ -22,8 +22,8 @@ parameters are not known to this kernel and are ignored (it logs that).
 
 The unattended cycle script stops the desktop session, runs every check, then sleeps or hibernates and checks again after each
 wake. Hibernation means a real image write, power-off and cold restore, and the boot ID is the same before and after.
-GPU = headless `vkmark` score (clear + cube). HID = all 6 internal keyboard and trackpad interfaces registered and taking
-interrupts. Audio = the speaker and microphone cards plus both DisplayPort audio cards, and speakerguardd v2 active.
+GPU = headless `vkmark` score (clear + cube). HID = the internal keyboard and trackpad input devices are present, and 6 of 6 report requests to the
+trackpad controller are answered, with its interrupts advancing. Audio = the speaker and microphone cards plus both DisplayPort audio cards, and speakerguardd v2 active.
 Ext = the USB-C DisplayPort partner reconnected and its connector reported connected.
 
 **Run A, kernel `ad0d84f4f9dd`** (`baseline → hibernate → deep sleep`, USB-C to HDMI adapter and monitor attached):
@@ -37,8 +37,8 @@ Ext = the USB-C DisplayPort partner reconnected and its connector reported conne
 - The hibernation restore took about 21 s from power-on to a working system. Deep sleep lasted 18.6 s and ended on a timed wake.
 - After the restore, the GPU driver stops the instance left from before hibernation and probes the GPU again. The GPU was
   usable about 3 s later.
-- 0 DisplayPort or DisplayPort-audio service admission failures after the restore. The kernel before this head had 8 per
-  restore, and the external display stayed dark.
+- 0 DisplayPort or DisplayPort-audio service admission failures after the restore. On the kernel before this head these
+  services failed admission after a restore, and the external display stayed dark.
 - `ad0d84f4f9dd` adds only that external-display change on top of `fb2f319c2618`. The rest of the stack is identical.
 
 **Run B, kernel `fb2f319c2618` (same Aura and Mesa)** (`baseline → sleep → hibernate → sleep → sleep → hibernate`): 6/6 PASS.
@@ -47,11 +47,12 @@ Ext = the USB-C DisplayPort partner reconnected and its connector reported conne
 | --- | --- | ---: | ---: | --- | --- | ---: | ---: |
 | 0 | baseline | – | 21580 | OK | 6/6 | 0 | 0 |
 | 1 | deep sleep | 18.4 s | 20261 | OK | 6/6 | 0 | 0 |
-| 2 | hibernate | 19 s | 21135 | OK, camera ANE path live | 6/6 | 0 | 0 |
+| 2 | hibernate | 19 s | 12178 | OK, camera ANE path live | 6/6 | 0 | 0 |
 | 3 | deep sleep | 18.5 s | 15394 | OK | 6/6 | 0 | 0 |
 | 4 | deep sleep | 18.5 s | 20311 | OK | 6/6 | 0 | 0 |
-| 5 | hibernate | 18 s | 20863 | OK, camera ANE path live | 6/6 | 0 | 0 |
+| 5 | hibernate | 18 s | 18200 | OK, camera ANE path live | 6/6 | 0 | 0 |
 
+GPU scores are taken at each step's check, after the other checks. A run taken right after each restore scored 21135 and 20863.
 In Run B the display, Wi-Fi, BT, SEP, AOP and USB columns were OK at every step, with 0 SELinux denials at the end.
 
 ## Device checks on the same boot, after both runs
@@ -84,8 +85,8 @@ These ran on the booted `ad0d84f4f9dd` kernel, after a hibernation and a deep sl
 
 These rows were left untested on the board.
 
-- **Speakers / display audio**: no sound was confirmed by ear. The speaker playback check failed only because the default sink
-  was the HDMI output.
+- **Speakers / display audio**: no sound was confirmed by ear. The speaker playback check failed: it played to the default
+  sink, which was the HDMI output, so the speakers were not checked.
 - **Video decode (AVD)**: not run. The decoder takes parsed slices, so a plain V4L2 M2M client cannot drive it.
 - **Touch ID**: the sensor binds and takes interrupts, but nothing was enrolled. Matching is unavailable on this boot.
 - **SMC / thermal**: the SoC die zone reads 37–45 °C with its trips, but no cooling device is bound, because this board has no DT
@@ -93,6 +94,9 @@ These rows were left untested on the board.
 - **Battery charge limit**: set and read back (85, then 80), but the stop at the limit was not seen.
 - **MagSafe**: the supply is online, but the LED colour was not observed.
 - **AES engine**: registered, but the kernel self-tests are off in this build.
+
+## Observations on rows that already exist
+
 - **Trackpad Force Click strength**: the parameter is missing in this kernel. The keyboard and trackpad themselves work, and
   they work after every wake.
-- **Wi-Fi**: 2 locally generated disconnects this boot, from the sleep and hibernation cycles.
+- **Wi-Fi**: 2 locally generated disconnects this boot. Their cause was not checked.
