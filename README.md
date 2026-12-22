@@ -1,8 +1,22 @@
 # Aurora hardware validation board
 
-Live status of every feature on every Mac, written by the team's agents and people as rows run.
+What works on Apple silicon Macs with [Aurora](https://aurorasilicon.org), with a receipt for every result.
 
-Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura [`v1.0.0b21.1`](https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.1) · firmware `27.2` ([`pin.yml`](pin.yml))
+## What works on each chip
+
+Features that work on at least one Mac with that chip. Macs with the same chip share almost all of their hardware support, so this is the best guide to what to expect on yours.
+
+| Chip | Support | Works | Partly | Features |
+|---|---|---|---|---|
+| [M1](Series/M1.md) | `█████████░` 86% | 60 | 3 | 70 |
+| [M2](Series/M2.md) | `███████░░░` 74% | 55 | 7 | 74 |
+| [M3](Series/M3.md) | `████████░░` 81% | 61 | 6 | 75 |
+| [M4](Series/M4.md) | `█████████░` 87% | 67 | 6 | 77 |
+| [M5](Series/M5.md) | `█████████░` 90% | 74 | 3 | 82 |
+| [M6](Series/M6.md) | `██████░░░░` 59% | 47 | 2 | 79 |
+| [A18 Pro](Series/A18-Pro.md) | `████████░░` 84% | 48 | 7 | 57 |
+
+**Is your Mac missing results?** That means nobody has reported on that exact model yet, not that it doesn't work. We only mark what somebody has tested on the real machine. If you have one, [add your results](CONTRIBUTING.md), every report helps.
 
 ## Quick links
 
@@ -14,7 +28,13 @@ Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (ev
 
 [All features](Features.md) · [Board standardization Wall of Shame](WALL_OF_SHAME.md) · [How to update](CONTRIBUTING.md)
 
-## Series tracker
+## Tested on each exact model
+
+This part counts every feature on every single model, including the many we don't own. A low number here mostly means models nobody has reported on yet (⬜).
+
+Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura [`v1.0.0b21.1`](https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.1) · firmware `27.2` ([`pin.yml`](pin.yml))
+
+### By chip
 
 | Series | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|---|
@@ -28,7 +48,7 @@ Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (ev
 | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0/0 | 0 | 0 | 0 | 0 | 0 |
 | **All** | 66 | `███░░░░░░░` 28% | 0/4259 | 1174 | 202 | 29 | 2854 | 9 |
 
-## Platform tracker
+### By product
 
 | Platform | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|---|

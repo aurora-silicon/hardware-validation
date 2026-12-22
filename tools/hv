@@ -232,22 +232,55 @@ def bar(frac, width=10):
     return "█" * n + "░" * (width - n)
 
 
+def chip_support(g):
+    """Features proven (working / partial) on at least one Mac of a series, and how many apply."""
+    gb, st, cells, _, _ = series_counts(g)
+    best = {}
+    for b, f in cells:
+        s = (st[b["id"]].get(f["id"]) or {}).get("state", "untested")
+        if s != "na":
+            best.setdefault(f["id"], set()).add(s)
+    working = sum(1 for s in best.values() if "working" in s)
+    partial = sum(1 for s in best.values() if "working" not in s and "partial" in s)
+    return working, partial, len(best)
+
+
+def render_chip_support(sl):
+    out = ["## What works on each chip", "",
+           "Features that work on at least one Mac with that chip. Macs with the same chip share almost all of their "
+           "hardware support, so this is the best guide to what to expect on yours.", "",
+           "| Chip | Support | Works | Partly | Features |", "|---|---|---|---|---|"]
+    for g in sl:
+        working, partial, total = chip_support(g)
+        if total:
+            pct = working / total
+            out.append(f"| [{g}]({series_file(g)}) | `{bar(pct)}` {pct:.0%} | {working} | {partial} | {total} |")
+    return out + [""]
+
+
 def render():
     os.makedirs(os.path.join(ROOT, "Series"), exist_ok=True)
     wanted = set()
     sl = series_list()
     pin = infobase.target_pin()
     out = ["# Aurora hardware validation board", "",
-           "Live status of every feature on every Mac, written by the team's agents and people as rows run.", ""]
-    if pin:
-        out += [infobase.format_pin_banner(pin), ""]
+           "What works on Apple silicon Macs with [Aurora](https://aurorasilicon.org), with a receipt for every result.", ""]
+    out += render_chip_support(sl)
+    out += ["**Is your Mac missing results?** That means nobody has reported on that exact model yet, not that it doesn't "
+            "work. We only mark what somebody has tested on the real machine. If you have one, "
+            "[add your results](CONTRIBUTING.md), every report helps.", ""]
     out += ["## Quick links", "",
            "Series: " + " · ".join(f"[{g}]({series_file(g)})" for g in sl), "",
            "Platform: " + " · ".join(f"[{p}]({platform_file(p)})" for p in platform_list()), "",
            "Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, "
            "validation)", "",
            "[All features](Features.md) · [Board standardization Wall of Shame](WALL_OF_SHAME.md) · [How to update](CONTRIBUTING.md)", "",
-           "## Series tracker", ""]
+           "## Tested on each exact model", "",
+           "This part counts every feature on every single model, including the many we don't own. A low number here "
+           "mostly means models nobody has reported on yet (⬜).", ""]
+    if pin:
+        out += [infobase.format_pin_banner(pin), ""]
+    out += ["### By chip", ""]
     if pin:
         out += ["| Series | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
                 "|---|---|---|---|---|---|---|---|---|"]
@@ -283,12 +316,12 @@ def render():
     pct = tot["working"] / app if app else 0
     if pin:
         out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot_on_pin}/{app} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
-        out += ["", "## Platform tracker", "",
+        out += ["", "### By product", "",
                 "| Platform | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
                 "|---|---|---|---|---|---|---|---|---|"]
     else:
         out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
-        out += ["", "## Platform tracker", "",
+        out += ["", "### By product", "",
                 "| Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
                 "|---|---|---|---|---|---|---|---|"]
     os.makedirs(os.path.join(ROOT, "Platform"), exist_ok=True)
