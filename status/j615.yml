@@ -518,11 +518,11 @@ features:
     state: working
   video:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora4-edge1.md
+    kernel: dd09ebad
+    note: 7.4.0-aurora4 H.264+HEVC 600/600 hw VA-API framemd5 identical (+1228 AVD
+      IRQs, 0 errs)
     state: working
   video-enc:
     aura: dev-8785b07e4bf4
