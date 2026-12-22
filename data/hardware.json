@@ -2030,7 +2030,7 @@
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
-    "working": 12,
+    "working": 23,
     "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md"
    }
@@ -3172,7 +3172,7 @@
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
-    "working": 0,
+    "working": 10,
     "applicable": 80,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k116c.md"
    }
