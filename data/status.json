@@ -8836,12 +8836,12 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#video",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora4-edge1.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora4-edge1.md",
+     "kernel": "dd09ebad",
      "aura": "dev-8785b07e4bf4",
-     "note": "Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed units, Enforcing, 0 faults)",
+     "note": "7.4.0-aurora4 H.264+HEVC 600/600 hw VA-API framemd5 identical (+1228 AVD IRQs, 0 errs)",
      "matches_pin": false
     },
     "av1": {
