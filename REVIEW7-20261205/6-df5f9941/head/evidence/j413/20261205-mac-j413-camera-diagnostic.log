@@ -1,0 +1,16 @@
+# J413 guarded camera diagnostic, 2026-12-05 AEDT.
+Linux 1675a62307d2a1033e06be35d8b2a97b06600701; Aura 1.0.0b19; stub and system firmware 27.2.
+Default kernel and cmdline. A one-shot Stage 2 carried the diagnostic J413 DTBs with the machine-reported ISP filter properties. The Aura and U-Boot code bytes were unchanged.
+FW27 DTB SHA256 a2bf5114e0d1b46e22baffd3a83de59d46acfac43360fc62dcd9e03df0b30c04.
+
+Fresh trial boot, 20 NV12 frames to fakesink.
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.793810573
+
+After three 15-second deep cycles with the Apple PMU RTC, 20 more NV12 frames to fakesink.
+deep_entries=3
+deep_exits=3
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.799944049
+The kernel scan returned no ISP DART fault or ISP firmware-start error. No image data was retained.
+Lab diagnostic only. This row does not qualify the saved install.

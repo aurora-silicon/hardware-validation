@@ -1,0 +1,8 @@
+APFS #53 37556d7b21f539f7884e52c688963994f0646916
+Author-reported exact bare-metal K114s result, 16 KiB pages, SELinux enforcing.
+https://github.com/aurora-silicon/apfs/pull/53#issuecomment-7436133163
+Kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge. No reboot.
+207 native aarch64 Rust tests passed, including the in-memory delete checks.
+Read-only inspection of the existing Apple NVMe container completed cleanly.
+A disposable 32 MiB image passed ordinary volume create/delete, hash verification
+and allocation map verification. Zero failed systemd units reported.

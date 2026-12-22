@@ -1,0 +1,31 @@
+K114S M5 Pro saved Fedora 44 default, 2026-12-05.
+Linux commit 1675a62307d2a1033e06be35d8b2a97b06600701. Default command line, Aura 1.0.0b19, stub 27.2.
+Stock GStreamer V4L2 AVE encode, software ffprobe and FFmpeg decode/PSNR on buildbox, synthetic inputs, 12 frames in each case.
+2026-12-05T17:01:33+11:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+Aura 1.0.0b19
+Stub 27.2
+4c6d2ff10604c495fcf885c97056e2090c3b99baef4aaddf7830f9ce65d5c3ee  ./1080-nv12.raw
+16544a2b94639ff0da75db03f870ccec3869a55c9ee4cff4fd0221cb60e447de  ./1080-p010.raw
+2287fcf01f18c5bf5cb3dde0bd4d6a02e7661074550854050394b38f49153a31  ./2160-nv12.raw
+AVE encoder nodes: /dev/video14
+MCTF node count: 0
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected 1 Request API decoder
+AVE codec=h264 profile=auto 1920x1080 node=video14 bytes=193157
+AVE codec=h264 profile=high 1920x1080 node=video14 bytes=204777
+AVE codec=h265 profile=auto 1920x1080 node=video14 bytes=219299
+AVE codec=h264 profile=auto 3840x2160 node=video14 bytes=251240
+AVE codec=h265 profile=auto 3840x2160 node=video14 bytes=205443
+AVE codec=h265 profile=main-10 1920x1080 node=video14 bytes=216837
+encode_rc=0
+next_entry=
+Enforcing
+failed_units=0
+1080-nv12-h264-auto-video14.h264 codec_name=h264 profile=Baseline width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:39.099981
+1080-nv12-h264-high-video14.h264 codec_name=h264 profile=High width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:40.487754
+1080-nv12-h265-auto-video14.h265 codec_name=hevc profile=Main width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:42.044478
+2160-nv12-h264-auto-video14.h264 codec_name=h264 profile=Baseline width=3840 height=2160 pix_fmt=yuv420p nb_read_frames=12  PSNR y:35.835788
+2160-nv12-h265-auto-video14.h265 codec_name=hevc profile=Main width=3840 height=2160 pix_fmt=yuv420p nb_read_frames=12  PSNR y:37.307380
+1080-p010-h265-main-10-video14.h265 codec_name=hevc profile=Main 10 width=1920 height=1080 pix_fmt=yuv420p10le nb_read_frames=12  PSNR y:42.135833
+Six encode and software decode cases passed. No AVE timeout, DART fault, BUG or Oops matched in the test interval.

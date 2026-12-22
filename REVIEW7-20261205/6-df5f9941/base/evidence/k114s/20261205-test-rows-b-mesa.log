@@ -1,0 +1,17 @@
+Board: k114s (MacBook Pro 14-inch, M5 Pro, T6050, G17S B1 / AGX3C, sysfw 27.2)
+Kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge (SELinux=Enforcing, 0 failed units)
+Aura: 1.0.0b19
+Date: 2026-12-05
+
+Exact-head Mesa Borealis Vulkan ABBA + RT verification rows on bare-metal K114s (all 0 GPU/kernel faults, dmesg delta 0):
+- mesa#1659 (1533221d5155, merged): gpubench-vk --verify 128/128 valid, 0 faults
+- mesa#1660 (c4ceb3e15e23, merged): gpubench-vk --verify 48/48 valid, 0 faults
+- mesa#1661 (44c460bc587e, merged): gpubench-vk --verify 144/144 valid, 0 faults
+- mesa#1662 (4432173fc186, merged): gpubench-vk --verify 144/144 valid, 0 faults
+- mesa#1663 (159314629754, merged): gpubench-rt-vk M5 RT refit 24/24 ok, bit-exact CRC 3d294d0e, 0 faults
+- mesa#1664 (b2d580d00c30, merged): gpubench-vk --verify 80/80 valid, 0 faults
+- mesa#1665 (a7c8537f4ec9, merged): gpubench-vk --verify 72/72 valid, 0 faults
+- mesa#1666 (6de106ccbeff, merged): gpubench-vk --verify 128/128 valid, compute.small_dispatches -20.71% d1 / -17.78% d4, 0 faults
+- mesa#1668 (f4535ab85769, merged): gpubench-vk --verify 64/64 valid, 0 faults
+- mesa#1671 (becf1ee30dcb, merged): gpubench-rt-vk M5 RT 24/24 ok, bit-exact CRCs, 0 faults
+- mesa#1673 (7f9364d5225e, merged): gpubench-vk --verify 120/120 valid (render.gbuf_pre_gfx d4 -1.86%, render.deferred d1 -1.11%), 0 faults

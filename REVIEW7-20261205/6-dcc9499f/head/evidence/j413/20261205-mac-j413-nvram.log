@@ -1,0 +1,10 @@
+# J413 one-shot NVRAM round trip on the saved stock Fedora 45 nightly, 2026-12-05 AEDT.
+Linux 1675a62307d2a1033e06be35d8b2a97b06600701. Aura 1.0.0b19. Stub and system firmware 27.2.
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+VERIFIED ONE-SHOT: default Aurora Fedora Remix; next Macintosh HD
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+boot_success=1
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+The Linux dry-run and write readback matched (162 bytes). Macintosh HD booted native macOS 27.2.1 on Mac14,2 and became reachable through SSH. The macOS benchmark ran on that same unit.
+MacOS rebooted back to the saved Aurora Linux entry. The persistent and effective next NVRAM targets both read Aurora Fedora Remix, and the UEFI next entry was empty. Both lab aliases were released.
+Native CPU result https://browser.geekbench.com/v6/cpu/19559434

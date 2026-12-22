@@ -1,0 +1,58 @@
+# j616s Geekbench 6.7.1 (Linux ARM preview), 2026-12-05 13:22-13:33 AEDT (lane BOARD-SYNC, j616s lock), nightly 1675a623 + aura b19, on AC, idle before (load 0.14), power profile as found = Performance (tuned aurora-performance).
+########## CPU
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge profile=balanced tuned=aurora-performance date=2026-12-05T13:22:21+11:00
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Pro (16-inch, M4 Pro)
+  Motherboard                   Apple Inc. J616s
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 14 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 85 revision 1
+  Base Frequency                4.51 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+Memory Information
+  Size                          22.9 GB
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+Upload succeeded. Visit the following link and view your results online:
+  https://browser.geekbench.com/v6/cpu/19559083
+Visit the following link and add this result to your profile:
+
+########## GPU Vulkan (default Mesa: mesa-aurora 26.3.0-30)
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge tuned= aurora-performance date=2026-12-05T13:26:34+11:00
+NOTE: memlock 4 GiB via prlimit (workaround until VK-MEMLOCK)
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Pro (16-inch, M4 Pro)
+  Motherboard                   Apple Inc. J616s
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 14 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 85 revision 1
+  Base Frequency                4.51 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+Memory Information
+  Size                          22.9 GB
+Vulkan Information
+  Device Name                   Apple M4 Pro (G16S B1)
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+Upload succeeded. Visit the following link and view your results online:
+  https://browser.geekbench.com/v6/compute/7003373
+Visit the following link and add this result to your profile:
+
+########## GPU OpenCL: not run: mesa-aurora-libOpenCL is not installed on this Mac (the Fedora images include it); GPU fault lines in the kernel log during the runs: 0

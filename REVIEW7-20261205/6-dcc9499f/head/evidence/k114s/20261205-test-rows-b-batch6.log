@@ -1,0 +1,10 @@
+Date: 2026-12-05 (22:23-22:27 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, G17S B1, Aura 1.0.0b19, sysfw 27.2, Fedora 44)
+Kernel: 7.3.0-trb-b6 (k-batch6 7197d62fda20 atop main ca91aadf9ac8, guarded one-shot, AES-disabled t6050-k114s.dtb 0a8a0797ac3d)
+Boot ID: ee952c5e (48s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=d0e7f30e), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4489 (bce2dccdd2d7): apple_centauri_t6050 wlp1s0f0 UP, 117 channels (2.4/5/6 GHz), host power state awake rc=0, TX defaults rc=0 -> PASS (merged).
+- linux#4482 (e1157f187857): H17 ANE ABI 3 /dev/accel/accel0 ready -> PASS.
+- linux#4473 (d23dc629ecca): gpubench-vk render.light d1 12,197 (99.56 us), d4 63,992 (19.86 us); render.heavy 3.58 Gpix/s; compute.edge CRC 27c79e6d valid=true -> PASS.
+- linux#4461 (c09ca9f44158): apple-dart 384000000.iommu AS 42->42, TB5 JHL9480 + GTX 1080 0003:03:00.0 linked up in 0ms, 0 DART faults -> PASS.
+- linux#4486 / #4455 / #4470: clean non-regression (AppleK114 + CS42L84 rev 36 silent, 0 faults) -> PASS.

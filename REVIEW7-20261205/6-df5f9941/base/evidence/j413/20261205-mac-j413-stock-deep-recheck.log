@@ -1,0 +1,27 @@
+J413 saved and running Fedora 45 Nightly, 2026-12-05 AEDT.
+Three ordinary deep suspend-to-RAM cycles. Apple PMU RTC wake after 17 s. No additional storage workload, default command line, no staged kernel or Aura.
+
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.
+Cycle 1 requested 17 s on PMU RTC rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Sat Dec  5 09:46:04 2026
+Cycle 1 returned to the same boot, SGv2 active, no failed units
+Cycle 2 requested 17 s on PMU RTC rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Sat Dec  5 09:46:26 2026
+Cycle 2 returned to the same boot, SGv2 active, no failed units
+Cycle 3 requested 17 s on PMU RTC rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Sat Dec  5 09:46:47 2026
+Cycle 3 returned to the same boot, SGv2 active, no failed units
+PM: suspend entry (deep)
+PM: suspend exit
+PM: suspend entry (deep)
+PM: suspend exit
+PM: suspend entry (deep)
+PM: suspend exit
+deep enter=3 exit=3 fatal=0
+Host verified the same boot ID before and after the three cycles.
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.

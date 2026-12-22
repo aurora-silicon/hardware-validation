@@ -1,0 +1,14 @@
+2026-12-05 AEDT, J616s MacBook Pro 16-inch M4 Pro, internal eDP 3456x2234 at 120 Hz
+Exact Linux #3361 source e03f4b3b894f9a99f0c97b70895aab4d22f6b31f, kernel release 7.3.0+, Aura 1.0.0b19, stub 26.6.2.
+Hosted ARM64 artifact 15927896859 from run 47496733808 verified by its ZIP SHA-256 and the packaged SHA256SUMS.
+Both J616s artifact DTBs matched the respective saved DTB bytes. The paired Aura Stage 2 also matched the saved image byte-for-byte.
+Booted via guarded Aura and GRUB one-shot. The trial image hash matched the verified artifact. The command line matched the saved boot.
+20/20 alternating VRR_ENABLED nonblocking live page flips completed and property readback matched. These flips omit ALLOW_MODESET.
+One enabling flip and the follow-up after 61.008 s idle both passed. 22 DCP swap completions. Minimum requests: 11 at 24 Hz, 10 at 120 Hz.
+No live modeset, DCP/RTKit/DART fault in the scoped callback, or display-manager restore failure. Ordinary platform smoke passed with internal display, 3/3 DCP, Wi-Fi and hardware GPU.
+The desktop path emitted zero adaptive timestamp events. Physical scanout timing remains tracked in #4405. The active-panel 13.5 peer rows are separate.
+Restored signed saved 1675a62307d2 and Aura 1.0.0b19. Original Stage 2, saved entry, boot_success=1, empty next entry, Enforcing, zero failed units and USB4 peer verified.
+Trial EFI file and marker, BLS, kernel, initramfs, System.map, config and modules removed before lock release.
+Hosted artifact: https://github.com/aurora-silicon/cloud-build/actions/runs/47496733808
+Released baseline: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+VRR tracker: https://github.com/aurora-silicon/linux/issues/4405

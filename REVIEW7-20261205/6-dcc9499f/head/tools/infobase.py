@@ -1,0 +1,358 @@
+"""Hardware information base: chips.yml, gpus.yml and the hardware facts in boards.yml.
+
+Used by tools/hv: `hv check` calls validate(), `hv render` calls render() (Chips.md, GPUs.md, Boards/).
+Links: board.chip -> chips.yml id, chip.gpu.gen -> gpus.yml id. chips' board lists and gpus' chip lists are derived
+from those links when rendering, so each fact is written once.
+
+Every fact carries a source: an entry's `src:` map names one source per field path ("cpu", "gpu.cores", ...). A key
+covers its children, and `default` covers every field without its own key. Source strings start with one of SOURCES.
+"""
+import os
+import re
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SOURCES = ("apple-spec:", "dt:", "adt:", "mesa:", "kernel:", "site:", "measured:", "asahi-docs:", "board:")
+# Keys that are identity/bookkeeping, not facts: they need no source.
+NO_SRC = {"id", "name", "soc", "group", "tester", "family", "tier", "src", "note", "easter_egg", "spec_url",
+          "discussion", "chip", "boards", "chips", "variant", "mesa_chip"}
+TIERS = ("base", "pro", "max", "ultra", "a-series", "dtk")
+
+
+def _load(name, key):
+    p = os.path.join(ROOT, name)
+    if not os.path.exists(p):
+        return []
+    with open(p) as f:
+        return (yaml.safe_load(f) or {}).get(key) or []
+
+
+def chips():
+    return _load("chips.yml", "chips")
+
+
+def gpus():
+    return _load("gpus.yml", "gpus")
+
+
+def boards():
+    return _load("boards.yml", "boards")
+
+
+def _leaves(d, prefix=""):
+    """Field paths of filled values (dicts recurse; lists and scalars are leaves)."""
+    for k, v in d.items():
+        if (k in NO_SRC and not prefix) or k == "note":
+            continue
+        p = f"{prefix}{k}"
+        if isinstance(v, dict):
+            yield from _leaves(v, p + ".")
+        elif v not in (None, "", [], {}):
+            yield p
+
+
+def _covered(path, src):
+    if "default" in src:
+        return True
+    parts = path.split(".")
+    return any(".".join(parts[:i]) in src for i in range(1, len(parts) + 1))
+
+
+def _check_src(where, e, errs):
+    src = e.get("src") or {}
+    if not isinstance(src, dict):
+        errs.append(f"{where}: src must be a map of field -> source")
+        return
+    for k, v in src.items():
+        # Several sources for one field are joined with " + ".
+        if not isinstance(v, str) or not all(p.strip().startswith(SOURCES) for p in v.split(" + ")):
+            errs.append(f"{where}: src.{k} must start with one of {', '.join(SOURCES)}")
+    for p in _leaves(e):
+        if not _covered(p, src):
+            errs.append(f"{where}: field {p} has no source (add src.{p.split('.')[0]})")
+
+
+def validate():
+    errs = []
+    cl, gl, bl = chips(), gpus(), boards()
+    cids, gids = {}, {}
+    for c in cl:
+        w = f"chips.yml:{c.get('id')}"
+        for k in ("id", "name", "family", "soc"):
+            if not c.get(k):
+                errs.append(f"{w}: missing {k}")
+        if c.get("id") in cids:
+            errs.append(f"{w}: duplicate id")
+        cids[c.get("id")] = c
+        if c.get("tier") and c["tier"] not in TIERS:
+            errs.append(f"{w}: tier must be one of {TIERS}")
+        if c.get("boards"):
+            errs.append(f"{w}: boards are derived from boards.yml 'chip'; remove the list")
+        _check_src(w, c, errs)
+    for g in gl:
+        w = f"gpus.yml:{g.get('id')}"
+        if not g.get("id"):
+            errs.append(f"{w}: missing id")
+        if g.get("id") in gids:
+            errs.append(f"{w}: duplicate id")
+        gids[g.get("id")] = g
+        if g.get("chips"):
+            errs.append(f"{w}: chips are derived from chips.yml gpu.gen; remove the list")
+        _check_src(w, g, errs)
+    for c in cl:
+        gp = c.get("gpu") or {}
+        for gen in [gp.get("gen")] + list(gp.get("alt_gen") or []):
+            if gen and gen not in gids:
+                errs.append(f"chips.yml:{c['id']}: gpu gen {gen} not in gpus.yml")
+    for b in bl:
+        w = f"boards.yml:{b.get('id')}"
+        ch = b.get("chip")
+        if ch:
+            if ch not in cids:
+                errs.append(f"{w}: chip {ch} not in chips.yml")
+            elif cids[ch]["soc"].upper() != str(b.get("soc", "")).upper():
+                errs.append(f"{w}: soc {b.get('soc')} differs from chip {ch} soc {cids[ch]['soc']}")
+        elif cl and not b.get("easter_egg"):
+            errs.append(f"{w}: missing chip (chips.yml id)")
+        _check_src(w, b, errs)
+    return errs
+
+
+# ---------------------------------------------------------------- rendering
+
+def anchor(s):
+    return re.sub(r"[^a-z0-9 -]", "", str(s).lower()).replace(" ", "-")
+
+
+def _fmt(v):
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, list):
+        return ", ".join(_fmt(x) for x in v)
+    if isinstance(v, dict):
+        return "; ".join(f"{k.replace('_', ' ')} {_fmt(x)}" for k, x in v.items())
+    return str(v)
+
+
+def _src_link(s):
+    if " + " in s:
+        return " + ".join(_src_link(p.strip()) for p in s.split(" + "))
+    kind, _, rest = s.partition(":")
+    url = {
+        "dt": f"https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/{rest}",
+        "kernel": f"https://github.com/aurora-silicon/linux/blob/main/{rest}",
+        "adt": f"https://github.com/aurora-silicon/adt-collection/blob/main/{rest}",
+        "mesa": f"https://github.com/aurora-silicon/mesa/blob/aurora-wip/{rest}",
+        "site": "https://github.com/aurora-silicon/aurora-silicon.github.io/blob/main/src/data/devices.json",
+        "board": f"https://github.com/aurora-silicon/hardware-validation/blob/main/{rest}",
+    }.get(kind)
+    if kind == "adt" and rest.startswith("github.com/"):
+        url = "https://" + rest
+    if kind in ("apple-spec", "measured", "asahi-docs"):
+        url = rest
+    label = {"apple-spec": "Apple spec", "dt": "DT", "adt": "ADT", "mesa": "Mesa", "kernel": "kernel",
+             "site": "site", "measured": "measured", "asahi-docs": "Asahi docs", "board": "board"}.get(kind, kind)
+    short = rest.rsplit("/", 1)[-1] if kind in ("dt", "adt", "mesa", "kernel", "board") else ""
+    text = f"{label} {short}".strip()
+    return f"[{text}]({url})" if url and url.startswith("http") else text
+
+
+def _facts(e, rel=""):
+    """Field | value | source table for one entry."""
+    src = e.get("src") or {}
+    out = ["| Field | Value | Source |", "|---|---|---|"]
+    for k, v in e.items():
+        if k in NO_SRC or v in (None, "", [], {}):
+            continue
+        if isinstance(v, dict):
+            rows = [(f"{k}.{kk}", vv) for kk, vv in v.items() if vv not in (None, "", [], {})]
+        else:
+            rows = [(k, v)]
+        for p, vv in rows:
+            parts = p.split(".")
+            s = next((src[".".join(parts[:i])] for i in range(len(parts), 0, -1) if ".".join(parts[:i]) in src),
+                     src.get("default", ""))
+            out.append(f"| {p.replace('_', ' ')} | {_fmt(vv).replace('|', '/')} | {_src_link(s) if s else ''} |")
+    return out
+
+
+def _series_file(g):
+    return "Series/" + g.replace(" ", "-") + ".md"
+
+
+def _cpu(c):
+    cpu = c.get("cpu") or {}
+    tiers = [(t, cpu.get(f"{t.lower()}_cores")) for t in ("P", "M", "E")]
+    s = " + ".join(f"{n}{t}" for t, n in tiers if n)
+    mhz = "/".join(f"{cpu[k] / 1000:.2f}".rstrip("0").rstrip(".") for k in ("p_max_mhz", "m_max_mhz", "e_max_mhz")
+                   if cpu.get(k))
+    return f"{s} ({mhz} GHz)" if mhz else s
+
+
+def _gpu(c, rel=""):
+    gp = c.get("gpu") or {}
+    if not gp.get("gen"):
+        return ""
+    gens = [gp["gen"]] + list(gp.get("alt_gen") or [])
+    link = " / ".join(f"[{x}]({rel}GPUs.md#{anchor(x)})" for x in gens)
+    cores = gp.get("cores", "")
+    cores = "/".join(str(x) for x in cores) if isinstance(cores, list) else str(cores)
+    return f"{link} {gp.get('isa', '')}" + (f", {cores} cores" if cores else "")
+
+
+def _bcount(bid, st_reader, feats):
+    st = st_reader(bid)
+    app = [f for f in feats if not f.get("boards") or bid in f["boards"]]
+    w = sum(1 for f in app if (st.get(f["id"]) or {}).get("state") == "working")
+    na = sum(1 for f in app if (st.get(f["id"]) or {}).get("state") == "na")
+    return w, len(app) - na
+
+
+def render_chips(cl, bl):
+    by_chip = {}
+    for b in bl:
+        by_chip.setdefault(b.get("chip"), []).append(b)
+    out = ["# Chips", "", "[Back to the board](README.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md)", "",
+           "Every Apple silicon chip the project targets. Generated from `chips.yml` by `tools/hv render`; every value "
+           "has a source (details per chip below). soc = the kernel DT SoC id.", "",
+           "| Chip | SoC | Year | CPU (max clocks) | GPU | Neural Engine | Memory | Macs |", "|---|---|---|---|---|---|---|---|"]
+    for c in cl:
+        mem = c.get("memory") or {}
+        memtxt = " ".join(x for x in [str(mem.get("type", "")), f"{mem['bandwidth_gbs']} GB/s" if mem.get("bandwidth_gbs") else ""] if x)
+        ane = c.get("ane") or {}
+        macs = ", ".join(f"[{b['id']}](Boards/{b['id']}.md)" for b in by_chip.get(c["id"], []))
+        out.append(f"| [{c['name']}](#{anchor(c['name'])}) | {c['soc']} | {c.get('year', '')} | {_cpu(c)} | {_gpu(c)} | "
+                   f"{str(ane.get('cores', '')) + '-core' if ane.get('cores') else ''} | {memtxt} | {macs} |")
+    out.append("")
+    for c in cl:
+        out += [f"## {c['name']}", "", f"`{c['id']}` · SoC {c['soc']} · {c.get('family', '')} family"
+                + (f" · [series page]({_series_file(c['family'])})" if c.get("family") else ""), ""]
+        if c.get("note"):
+            out += [c["note"], ""]
+        macs = by_chip.get(c["id"], [])
+        if macs:
+            out += ["Macs: " + ", ".join(f"[{b['name']}](Boards/{b['id']}.md)" for b in macs), ""]
+        out += _facts(c) + [""]
+    return "\n".join(out)
+
+
+def render_gpus(gl, cl):
+    by_gen = {}
+    for c in cl:
+        gp = c.get("gpu") or {}
+        for gen in [gp.get("gen")] + list(gp.get("alt_gen") or []):
+            if gen:
+                by_gen.setdefault(gen, []).append(c)
+    out = ["# GPUs", "", "[Back to the board](README.md) · [Chips](Chips.md) · [Boards](Boards/README.md)", "",
+           "Every Apple GPU generation, by the Mesa chip name. Generated from `gpus.yml` by `tools/hv render`.", "",
+           "| GPU | ISA | Chips | Mesa | Driver status |", "|---|---|---|---|---|"]
+    for g in gl:
+        chips_ = ", ".join(f"[{c['name']}](Chips.md#{anchor(c['name'])})" for c in by_gen.get(g["id"], []))
+        drv = g.get("driver") or {}
+        status = drv.get("mesa", "") if isinstance(drv, dict) else str(drv)
+        out.append(f"| [{g['id']}](#{anchor(g['id'])}) | {g.get('isa', '')} | {chips_} | {g.get('path', '')} | {_fmt(status)} |")
+    out.append("")
+    for g in gl:
+        out += [f"## {g['id']}", ""]
+        cs = by_gen.get(g["id"], [])
+        if cs:
+            out += ["Chips: " + ", ".join(f"[{c['name']}](Chips.md#{anchor(c['name'])})" for c in cs), ""]
+        if g.get("note"):
+            out += [g["note"], ""]
+        bench = g.get("bench") or []
+        if bench:
+            out += ["Benchmarks: " + " · ".join(f"[{x.get('name', 'result')}]({x['url']})" for x in bench if x.get("url")), ""]
+        out += _facts({k: v for k, v in g.items() if k != "bench"}) + [""]
+    return "\n".join(out)
+
+
+def render_boards(bl, cl, gl, feats, st_reader, states, cell):
+    cid = {c["id"]: c for c in cl}
+    os.makedirs(os.path.join(ROOT, "Boards"), exist_ok=True)
+    wanted = {"README.md"}
+    idx = ["# Boards", "", "[Back to the board](../README.md) · [Chips](../Chips.md) · [GPUs](../GPUs.md)", "",
+           "Every Mac model (J/K code), its chip and GPU, and how far its validation is. Generated by `tools/hv render` "
+           "from `boards.yml`, `chips.yml`, `gpus.yml` and `status/`.", "",
+           "| Board | Mac | Chip | GPU | Display | Validation |", "|---|---|---|---|---|---|"]
+    for b in bl:
+        c = cid.get(b.get("chip"), {})
+        d = b.get("display") or {}
+        dtxt = " ".join(x for x in [f'{d["size_in"]}"' if d.get("size_in") else "", d.get("res", ""),
+                                    f"{d['refresh_max_hz']} Hz" if d.get("refresh_max_hz") else ""] if x)
+        if b.get("easter_egg"):
+            val = "❓"
+        else:
+            w, app = _bcount(b["id"], st_reader, feats)
+            val = f"{w}/{app} working"
+        idx.append(f"| [`{b['id']}`]({b['id']}.md) | {b['name']} | "
+                   + (f"[{c['name']}](../Chips.md#{anchor(c['name'])})" if c else b.get("soc", ""))
+                   + f" | {_gpu(c, '../') if c else ''} | {dtxt} | [{val}](../{_series_file(b['group'])}) |")
+        page = [f"# {b['name']} (`{b['id']}`)", "",
+                f"[All boards](README.md) · [{b['group']} series board](../{_series_file(b['group'])}) · "
+                "[Chips](../Chips.md) · [GPUs](../GPUs.md)", ""]
+        line = []
+        if c:
+            line.append(f"Chip: [{c['name']}](../Chips.md#{anchor(c['name'])}) (SoC {c['soc']})")
+            if (c.get("gpu") or {}).get("gen"):
+                line.append(f"GPU: {_gpu(c, '../')}")
+        if b.get("tester"):
+            line.append(f"Usual tester: {b['tester']}")
+        if b.get("spec_url"):
+            line.append(f"[Apple tech specs]({b['spec_url']})")
+        if b.get("discussion"):
+            line.append(f"[Discussion]({b['discussion']})")
+        page += [" · ".join(line), "", "## Hardware", ""] + _facts(b, "../") + [""]
+        if not b.get("easter_egg"):
+            st = st_reader(b["id"])
+            page += ["## Validation", "", "| Feature | State | Kernel | Date | Note |", "|---|---|---|---|---|"]
+            for f in feats:
+                if f.get("boards") and b["id"] not in f["boards"]:
+                    continue
+                e = st.get(f["id"]) or {}
+                page.append(f"| {f['name']} | {cell(e)} | {str(e.get('kernel', ''))[:12]} | {e.get('date', '')} | "
+                            f"{str(e.get('note', '')).replace('|', '/')} |")
+            page.append("")
+        fn = f"{b['id']}.md"
+        wanted.add(fn)
+        with open(os.path.join(ROOT, "Boards", fn), "w") as fh:
+            fh.write("\n".join(page) + "\n")
+    with open(os.path.join(ROOT, "Boards", "README.md"), "w") as fh:
+        fh.write("\n".join(idx) + "\n")
+    for name in os.listdir(os.path.join(ROOT, "Boards")):
+        if name.endswith(".md") and name not in wanted:
+            os.remove(os.path.join(ROOT, "Boards", name))
+
+
+def export(cl, gl, bl, feats, st_reader):
+    """data/hardware.json: the whole information base, links resolved, for other tools (the website's device data)."""
+    import json
+    cid = {c["id"]: c for c in cl}
+    out = {"source": "https://github.com/aurora-silicon/hardware-validation (generated by tools/hv render)",
+           "boards": [], "chips": cl, "gpus": gl}
+    for b in bl:
+        e = {k: v for k, v in b.items() if k != "src"}
+        c = cid.get(b.get("chip"))
+        if c:
+            e["chip_name"] = c["name"]
+            e["gpu_gen"] = (c.get("gpu") or {}).get("gen")
+        if not b.get("easter_egg"):
+            w, app = _bcount(b["id"], st_reader, feats)
+            e["validation"] = {"working": w, "applicable": app,
+                               "page": f"https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/{b['id']}.md"}
+        out["boards"].append(e)
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    with open(os.path.join(ROOT, "data", "hardware.json"), "w") as fh:
+        json.dump(out, fh, indent=1, ensure_ascii=False, sort_keys=False)
+        fh.write("\n")
+
+
+def render(feats, st_reader, states, cell):
+    cl, gl, bl = chips(), gpus(), boards()
+    export(cl, gl, bl, feats, st_reader)
+    with open(os.path.join(ROOT, "Chips.md"), "w") as fh:
+        fh.write(render_chips(cl, bl) + "\n")
+    with open(os.path.join(ROOT, "GPUs.md"), "w") as fh:
+        fh.write(render_gpus(gl, cl) + "\n")
+    render_boards(bl, cl, gl, feats, st_reader, states, cell)

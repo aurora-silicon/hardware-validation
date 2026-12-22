@@ -1,0 +1,16 @@
+J473 Mac mini M2, stock Fedora 45, 2026-12-05 AEDT.
+Kernel 1675a62307d2 (build 47318133913.1), Aura Stage 2 1.0.0b19, stub 27.2.
+Signed Fedora 45 Testing release testing-f45-20261204.1, Mesa
+1:26.3.0-39.fc45.aurora (d1c183b2c3). RPM signatures passed on J473.
+Upgraded the four installed Mesa RPMs alongside two power-profile packages.
+
+Stock Rusticl found Apple M2 (G14G B0) with the installed Btrfs root runtime
+and bundled Mesa libclc 22.1.8.3. No driver environment override.
+Two OpenCL compute probes: 2,097,152 exact results over eight runs.
+Geekbench 6.7.1 OpenCL, 8/8 workloads: https://browser.geekbench.com/v6/compute/7003640
+Geekbench 6.7.1 Vulkan, 8/8 workloads: https://browser.geekbench.com/v6/compute/7003649
+OpenCL check reported zero AVCs and zero failed units.
+
+Saved/running Linux and native boot selectors matched before and after.
+GRUB one-shot empty, boot_success=1, SELinux Enforcing, 0 failed units.
+Balanced restored. Signed userspace retained and test staging removed.

@@ -1,0 +1,167 @@
+HOST Apple MacBook Neo kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=26.6.2 date=2026-12-05T00:25:36Z user=user
+### bench-cpu
+ac_online=1 bat=100%
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19558775
+gb6-cpu rc=0
+### bench-gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverInfo         = Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp
+	apiVersion         = 1.4.363
+	deviceName         = llvmpipe (LLVM 23.1.5, 128 bits)
+OpenCL vendors: none
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Vulkan Information
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7003192
+gb6-vk rc=0
+gb6-ocl SKIP (no OpenCL ICD installed on default image)
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  5 10:34 accel0
+sections built: buffer IDs {'input0': 5, 'output0': 4, 'input1': 6}, BAR refs [(6, 5), (7, 4), (8, 6)], tasks 1
+device /dev/accel/accel0, H17
+loaded in 20.8 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1]
+case 0 run 0: 4096/4096 exact, max 0 ulp
+case 0 run 9: 4096/4096 exact, max 0 ulp
+host latency over 10 runs: p50 112.1 us, p90 295.4 us, p99 295.4 us, mean 154.3 us
+PASS
+ane-run rc=0
+### prores
+=== HOST ===
+neo
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+apple,j700 apple,t8140 apple,arm-platform 
+ffmpeg-avd-8.1-1.fc45.aarch64
+ffmpeg-free-9.0.2-3.fc45.aarch64
+gstreamer1-plugins-good-1.28.9-1.fc45.aarch64
+gstreamer1-plugins-good-qt-1.28.9-1.fc45.aarch64
+gstreamer1-plugins-good-qt6-1.28.9-1.fc45.aarch64
+no /lib/firmware/apple/prores*
+[    0.003093] CPU features: detected: RCpc load-acquire (LDAPR)
+[    4.076627] apple-prores 295000000.video-codec: ProRes codec, id 0x40010
+ENC_DEV=/dev/video12 DEC_DEV=/dev/video13
+=== V4L2 DECODE (prores-dec vs SW ffmpeg) ===
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 459.3
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 460.0
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 499.5
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 450.7
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 136.0
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 358.5
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 353.1
+=== V4L2 ENCODE (prores-enc -> SW ffmpeg decode check) ===
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 1424.8
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 1593.3
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 1529.3
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 1494.6
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 1003.7
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 967.4
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 372.0
+=== FFMPEG prores_v4l2m2m ===
+ DEVIL. prores               Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks prores_ks_vulkan)
+ D.VIL. prores_raw           Apple ProRes RAW
+FFMPEG_DEC	MISSING_prores_v4l2m2m
+FFMPEG_ENC	MISSING_prores_v4l2m2m
+=== GSTREAMER v4l2proresdec / v4l2proresenc ===
+GST_DEC_PLUGIN=MISSING
+GST_ENC_PLUGIN=MISSING
+DONE_PRORES_ROW
+prores rc=0
+### video-enc
+ENC h264 rc=0 bytes=1112113 decode_errors=0 stream=[h264,Baseline,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:34.377201 u:40.284974 v:40.563738 average:35.629283
+ENC h265 rc=0 bytes=1303598 decode_errors=3 stream=[hevc,Main,1920,1080,unknown,N/A] decoded_frames=0/60 
+MCTF /dev/video15 rc=0 bytes=94003200 expect=93312000 
+### power-profiles
+tuned-ppd=active aurora-power-budget=active CLPC=/sys/kernel/debug/302800000.power-management:performance-controller@1/status
+/sys/class/platform-profile/platform-profile-0/name:apple-clpc
+/sys/class/platform-profile/platform-profile-0/choices:low-power balanced performance
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4044000 cpuinfo_max=4044000
+  policy1 scaling_max=2424000 cpuinfo_max=2424000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE power-saver: ppd=power-saver tuned=powersave
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4044000 cpuinfo_max=4044000
+  policy1 scaling_max=2424000 cpuinfo_max=2424000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE performance: ppd=performance tuned=aurora-performance
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4044000 cpuinfo_max=4044000
+  policy1 scaling_max=2424000 cpuinfo_max=2424000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4044000 cpuinfo_max=4044000
+  policy1 scaling_max=2424000 cpuinfo_max=2424000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+LOAD power-saver idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.244W macsmc_hwmon/SMC PP3l=0.057W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.010W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.001W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.001W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.063W macsmc_hwmon/SMC PPBR=0.063W macsmc_hwmon/SMC PPMC=0.596W macsmc_hwmon/SMC PPSM=0.477W macsmc_hwmon/SMC PPab=0.014W macsmc_hwmon/SMC PPbb=0.094W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.050W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.007W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.005W macsmc_hwmon/SMC PPil=0.004W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.002W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.063W macsmc_hwmon/SMC Pb1f=0.062W macsmc_hwmon/SMC Pb2f=0.056W macsmc_hwmon/Total System Power=2.449W macsmc_hwmon/AC Input Power=2.244W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=0.020W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.170W macsmc_hwmon/SMC PP2b=0.020W macsmc_hwmon/SMC PP3b=0.157W 
+LOAD power-saver busy: policy0=2688000 policy1=2424000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=10.724W macsmc_hwmon/SMC PP3l=0.097W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.011W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.005W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.001W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.063W macsmc_hwmon/SMC PPBR=0.063W macsmc_hwmon/SMC PPMC=8.814W macsmc_hwmon/SMC PPSM=7.052W macsmc_hwmon/SMC PPab=0.832W macsmc_hwmon/SMC PPbb=1.732W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.058W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.008W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.006W macsmc_hwmon/SMC PPil=0.021W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.002W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.063W macsmc_hwmon/SMC Pb1f=0.062W macsmc_hwmon/SMC Pb2f=0.055W macsmc_hwmon/Total System Power=10.888W macsmc_hwmon/AC Input Power=10.724W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=3.818W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.186W macsmc_hwmon/SMC PP2b=0.024W macsmc_hwmon/SMC PP3b=0.147W 
+LOAD balanced idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.258W macsmc_hwmon/SMC PP3l=0.059W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.009W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.002W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.000W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.047W macsmc_hwmon/SMC PPBR=0.047W macsmc_hwmon/SMC PPMC=0.613W macsmc_hwmon/SMC PPSM=0.491W macsmc_hwmon/SMC PPab=0.014W macsmc_hwmon/SMC PPbb=0.009W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.045W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.007W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.005W macsmc_hwmon/SMC PPil=0.006W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.002W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.047W macsmc_hwmon/SMC Pb1f=0.045W macsmc_hwmon/SMC Pb2f=0.049W macsmc_hwmon/Total System Power=2.333W macsmc_hwmon/AC Input Power=2.258W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=0.020W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.182W macsmc_hwmon/SMC PP2b=0.026W macsmc_hwmon/SMC PP3b=0.238W 
+LOAD balanced busy: policy0=2472000 policy1=2424000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=10.463W macsmc_hwmon/SMC PP3l=0.099W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.013W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.000W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.001W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.051W macsmc_hwmon/SMC PPBR=0.051W macsmc_hwmon/SMC PPMC=8.565W macsmc_hwmon/SMC PPSM=6.854W macsmc_hwmon/SMC PPab=0.769W macsmc_hwmon/SMC PPbb=1.705W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.053W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.007W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.006W macsmc_hwmon/SMC PPil=0.021W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.002W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.051W macsmc_hwmon/SMC Pb1f=0.050W macsmc_hwmon/SMC Pb2f=0.055W macsmc_hwmon/Total System Power=10.596W macsmc_hwmon/AC Input Power=10.463W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=3.167W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.175W macsmc_hwmon/SMC PP2b=0.020W macsmc_hwmon/SMC PP3b=0.264W 
+LOAD performance idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.263W macsmc_hwmon/SMC PP3l=0.061W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.010W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.001W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.001W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.055W macsmc_hwmon/SMC PPBR=0.055W macsmc_hwmon/SMC PPMC=0.610W macsmc_hwmon/SMC PPSM=0.488W macsmc_hwmon/SMC PPab=0.014W macsmc_hwmon/SMC PPbb=0.007W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.045W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.007W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.005W macsmc_hwmon/SMC PPil=0.005W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.003W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.055W macsmc_hwmon/SMC Pb1f=0.056W macsmc_hwmon/SMC Pb2f=0.058W macsmc_hwmon/Total System Power=2.314W macsmc_hwmon/AC Input Power=2.263W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=0.023W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.177W macsmc_hwmon/SMC PP2b=0.020W macsmc_hwmon/SMC PP3b=0.158W 
+LOAD performance busy: policy0=2688000 policy1=2424000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=10.304W macsmc_hwmon/SMC PP3l=0.104W macsmc_hwmon/SMC PP4b=0.000W macsmc_hwmon/SMC PP4l=0.011W macsmc_hwmon/SMC PP5b=0.000W macsmc_hwmon/SMC PP5l=0.002W macsmc_hwmon/SMC PP6b=0.000W macsmc_hwmon/SMC PP6l=0.000W macsmc_hwmon/SMC PP7b=0.000W macsmc_hwmon/SMC PP8b=0.000W macsmc_hwmon/SMC PP9l=0.000W macsmc_hwmon/SMC PBat=0.054W macsmc_hwmon/SMC PPBR=0.054W macsmc_hwmon/SMC PPMC=8.405W macsmc_hwmon/SMC PPSM=6.727W macsmc_hwmon/SMC PPab=0.772W macsmc_hwmon/SMC PPbb=1.704W macsmc_hwmon/SMC PPbl=0.004W macsmc_hwmon/SMC PPcb=0.000W macsmc_hwmon/SMC PPcl=0.056W macsmc_hwmon/SMC PPdb=0.000W macsmc_hwmon/SMC PPgl=0.008W macsmc_hwmon/SMC PBwo=0.018W macsmc_hwmon/SMC PPhl=0.006W macsmc_hwmon/SMC PPil=0.023W macsmc_hwmon/SMC PR1l=0.000W macsmc_hwmon/SMC PR2l=0.000W macsmc_hwmon/SMC PRil=0.002W macsmc_hwmon/SMC PZC0=0.000W macsmc_hwmon/SMC PZC1=0.000W macsmc_hwmon/SMC PZCB=0.000W macsmc_hwmon/SMC PZCU=0.000W macsmc_hwmon/SMC PZD1=0.000W macsmc_hwmon/SMC PDCP=0.605W macsmc_hwmon/SMC PZT0=0.000W macsmc_hwmon/SMC Pb0f=0.054W macsmc_hwmon/SMC Pb1f=0.056W macsmc_hwmon/SMC Pb2f=0.058W macsmc_hwmon/Total System Power=10.477W macsmc_hwmon/AC Input Power=10.304W macsmc_hwmon/SMC PDTP=0.623W macsmc_hwmon/SMC PP0b=2.625W macsmc_hwmon/SMC PP1b=0.000W macsmc_hwmon/SMC PP1l=0.180W macsmc_hwmon/SMC PP2b=0.022W macsmc_hwmon/SMC PP3b=0.155W 
+RESTORED profile=balanced
+### usb + sensors-aop + speakers-check
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2109:2122 VIA Labs, Inc. USB2.0 Hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/2p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+port0 dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes
+port1 dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes
+iio aop-sensors-als: in_illuminance_input=47.746410 
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-12-05 10:34:17 AEDT; 59min ago
+ Invocation: 1a8089720a18465b9b685e90be4260a9
+### dmesg-errors
+> [ 3459.492942] ane_t6021 400000000.ane: ANE map: firmware heap tail at 0x1000036c000 bytes 0x14000
+> [ 3459.494626] ane_t6021 400000000.ane: ANE map: reserved preload, SID0 on three DARTs, DAPF verified
+> [ 3459.507372] ane_t6021 400000000.ane: H17 ANE: SET_SNE_PMU_BASE2 (0x29) 0x300700000 on ring IO: 0
+> [ 3459.507577] ane_t6021 400000000.ane: H17 ANE: first bring-up for a request: 0
+> [ 3459.508246] ane_t6021 400000000.ane: H17 LOAD program 0 0
+> [ 3459.508442] ane_t6021 400000000.ane: H17 CREATE process 0 0
+> [ 3459.519019] ane_t6021 400000000.ane: H17 TERMINATE and UNLOAD 0 0
+> [ 3461.925028] ane_t6021 400000000.ane: H17 ANE: firmware stopped, status 0x6e
+> [ 3461.925059] ane_t6021 400000000.ane: H17 ANE: powered down
+> [ 3461.925063] ane_t6021 400000000.ane: H17 ANE: idle: parked until the next request
+> [ 3461.925091] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x23ff
+> [ 3530.054627] apple-ave 285100000.video-codec: DART0 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3530.054639] apple-ave 285100000.video-codec: DART1 before start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3530.057342] apple-ave 285100000.video-codec: DART0 after start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3530.057351] apple-ave 285100000.video-codec: DART1 after start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3531.627909] apple-ave 285100000.video-codec: DART0 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3531.627920] apple-ave 285100000.video-codec: DART1 before start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3531.630667] apple-ave 285100000.video-codec: DART0 after start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3531.630676] apple-ave 285100000.video-codec: DART1 after start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+> [ 3532.456486] apple-ave 285100000.video-codec: DART0 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/1001a019 12:9/1001a019
+selinux=Enforcing failed=0 next=next_entry=
+BSYNC2_J700_DONE
+
+### video-enc (buildbox ffmpeg SW decode verification of J700 HEVC bitstream)
+J700_BUILDBOX_HEVC_VERIFY decode_errors=0 stream=[hevc,Main,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:37.300516 u:43.079264 v:43.238600 average:38.531497
+
+### power-profiles (direct /sys/class/platform-profile write follow-up)
+before: pp=balanced clpc=profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+direct low-power idle: pp=low-power clpc=profile: low-power power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 3144000 cpu1 2424000 p0max=3144000 p1max=2424000
+direct low-power busy: p0=2916000 p1=2424000 clpc=profile: low-power power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 3144000 cpu1 2424000
+restored: pp=balanced clpc=profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0 p0max=4044000
+/sys/firmware/acpi/platform_profile: absent

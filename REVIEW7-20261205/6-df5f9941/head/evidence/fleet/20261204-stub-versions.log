@@ -1,0 +1,9 @@
+# Lab Macs: stub (asahi,os-fw-version) and system firmware (asahi,system-fw-version) read live from /chosen, 2026-12-05 00:0x AEDT
+j615 27.2 sys=27.2
+j616s 26.6.2 sys=27.2 (system fw raised 12-04 by a non-erase DFU revive; 27.2 stub pending)
+j700 26.6.2 sys=26.6.2 (revive pending)
+k114s 27.2 sys=27.2
+j316s 13.5 sys=26.2 (last in the upgrade order)
+j413 27.2 sys=27.2
+j473 27.2 sys=27.2
+j713 27.2 sys=27.2

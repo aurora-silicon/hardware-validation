@@ -1,0 +1,44 @@
+name: board
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+concurrency:
+  group: board-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml==6.0.2
+      - run: python3 tools/hv check
+  render:
+    # Many agents write status/*.yml at once; rendering here instead of in every writer keeps their
+    # pushes conflict-free. The bot commit only touches generated pages.
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install pyyaml==6.0.2
+      - name: render and push generated pages
+        run: |
+          git config user.name "aurora-board[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin main
+            python3 tools/hv render
+            git add -N Series Platform Boards data 2>/dev/null || true
+            git add -A README.md Features.md Chips.md GPUs.md Series Platform Boards data
+            git diff --cached --quiet && exit 0
+            git commit -q -m "board: render generated pages"
+            git push -q origin HEAD:main && exit 0
+            git reset -q --hard origin/main
+            sleep $((i * 3))
+          done
+          exit 1

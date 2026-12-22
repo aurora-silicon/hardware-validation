@@ -1,0 +1,5 @@
+J713 Apple M4 Air, saved Edge 1675a62307d2, Aura 1.0.0b19, 27.2 stub, Fedora 45 system Mesa -39 d1c183b2.
+GPUBench ae90a40 standard Vulkan, normal ICD selection, on AC, no reboot. All 111 cases completed and no GPU error lines were recorded. Kernel and boot ID matched after staging cleanup; saved default, empty next entry, Enforcing and zero failed units verified.
+This record will pair with same-J713 native Metal using the seven standard chunks. The historical Linux comparison spans different kernel and Mesa releases and cannot identify an individual contribution.
+
+{'ok': 111}; signed Mesa d1c183b2; 108 matches versus prior Linux-only fleet91/Mesa -30; geometric mean 2.597x; 103 at/above old Linux. Health {'gpu_log_lines': '', 'gpu_other_lines': '      4 aurora-edge xhci-hcd', 'desktop_alive': None, 'stopped': None}.

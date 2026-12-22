@@ -1,0 +1,149 @@
+=== TIMESTAMP ===
+2026-12-05T04:24:57+00:00
+=== BATTERY / AC ===
+ac=1 bat=100% status=Full
+=== BASELINE STATE ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+VERSION_ID=45
+PRETTY_NAME="Aurora Fedora Remix 45"
+Enforcing
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+aurora-power-budget-0.1.13-6.fc45.noarch
+aurora-firstboot-0.1.13-6.fc45.noarch
+package power-profiles-daemon is not installed
+tuned-2.28.0-1.fc45.noarch
+tuned-ppd-2.28.0-1.fc45.noarch
+kernel-aurora-7.3.0-40.fc44.aurora.aarch64
+package mesa-aurora is not installed
+aura-1.0.0~b13.1-1.fc44.aarch64
+ORIG_PROF=balanced
+PPD list:
+Platform profile before:
+bash: line 28: powerprofilesctl: command not found
+platform-profile-0: name=apple-clpc choices=low-power balanced performance profile=balanced
+status.json before:
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+(none)
+
+=== DNF REPO & DRY-RUN UPGRADE (aurora-power-budget only) ===
+repo id               repo name
+aurora                Aurora Silicon for Fedora
+fedora                Fedora 45 - aarch64
+fedora-cisco-openh264 Fedora 45 openh264 (From Cisco) - aarch64
+updates               Fedora 45 - aarch64 - Updates
+Updating and loading repositories:
+ Fedora 45 - aarch64 - Updates          100% |   9.4 KiB/s |  11.7 KiB |  00m01s
+ Fedora 45 openh264 (From Cisco) - aarc 100% | 797.0   B/s | 987.0   B |  00m01s
+ Fedora 45 - aarch64                    100% |  27.7 KiB/s |  34.2 KiB |  00m01s
+ Aurora Silicon for Fedora              100% | 170.0 KiB/s |   1.5 KiB |  00m00s
+Repositories loaded.
+Package                          Arch   Version          Repository      Size
+Upgrading:
+ aurora-power-budget             noarch 0:0.1.13-10.fc45 aurora      62.8 KiB
+   replacing aurora-power-budget noarch 0:0.1.13-6.fc45  aurora      30.4 KiB
+
+Transaction Summary:
+ Upgrading:          1 package
+ Replacing:          1 package
+
+Total size of inbound packages is 36 KiB. Need to download 36 KiB.
+After this operation, 32 KiB extra will be used (install 63 KiB, remove 30 KiB).
+Warning: A pending offline transaction initiated by the following command will be invalidated: dnf5daemon-server
+Operation aborted by the user.
+=== SIGNED DNF UPGRADE aurora-power-budget ===
+Updating and loading repositories:
+Last metadata expiration check: 0:00:01 ago on 2026-12-05 04:25:00.
+Repositories loaded.
+Package                          Arch   Version          Repository      Size
+Upgrading:
+ aurora-power-budget             noarch 0:0.1.13-10.fc45 aurora      62.8 KiB
+   replacing aurora-power-budget noarch 0:0.1.13-6.fc45  aurora      30.4 KiB
+
+Transaction Summary:
+ Upgrading:          1 package
+ Replacing:          1 package
+
+Total size of inbound packages is 36 KiB. Need to download 36 KiB.
+After this operation, 32 KiB extra will be used (install 63 KiB, remove 30 KiB).
+Warning: A pending offline transaction initiated by the following command will be invalidated: dnf5daemon-server
+[1/1] aurora-power-budget-0:0.1.13-10.f 100% | 113.4 KiB/s |  36.2 KiB |  00m00s
+--------------------------------------------------------------------------------
+[1/1] Total                             100% |  92.5 KiB/s |  36.2 KiB |  00m00s
+Running transaction
+[1/4] Verify package files              100% | 125.0   B/s |   1.0   B |  00m00s
+[2/4] Prepare transaction               100% |  15.0   B/s |   2.0   B |  00m00s
+[3/4] Upgrading aurora-power-budget-0:0 100% |   1.6 MiB/s |  64.8 KiB |  00m00s
+[4/4] Removing aurora-power-budget-0:0. 100% |   7.0   B/s |   8.0   B |  00m01s
+Warning: Pending offline transaction has been invalidated.
+To reschedule, run: dnf5daemon-server
+Complete!
+aurora-power-budget-0.1.13-10.fc45.noarch
+aurora-firstboot-0.1.13-6.fc45.noarch
+=== ENABLE & RESTART POWER SERVICES ===
+active
+active
+Dec 05 04:25:02 j713-lab systemd[1]: Stopping aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon)...
+Dec 05 04:25:02 j713-lab systemd[1]: aurora-power-budget.service: Deactivated successfully.
+Dec 05 04:25:02 j713-lab systemd[1]: Stopped aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 05 04:25:02 j713-lab systemd[1]: Started aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 05 04:25:02 j713-lab aurora-power-budget[59005]: kernel apple-clpc profile handler present: it gets each profile; the CPU is capped here only while it does not hold power-saver
+Dec 05 04:25:02 j713-lab aurora-power-budget[59005]: clusters: policy0 912000-4464000 kHz x4, ceiling 2616000, policy1 900000-2892000 kHz x6, ceiling 2892000; power-saver CPU budget 3349 mW (energy-model units)
+Dec 05 04:25:02 j713-lab aurora-power-budget[59005]: apple-clpc (platform-profile-0): balanced for balanced
+Dec 05 04:25:03 j713-lab systemd[1]: Started aurora-power-modes.service - Power profile legs beyond the CPU budget, and Low Power Mode scheduling (Apple silicon).
+Dec 05 04:25:03 j713-lab systemd[1]: Stopping aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon)...
+Dec 05 04:25:03 j713-lab systemd[1]: Stopping aurora-power-modes.service - Power profile legs beyond the CPU budget, and Low Power Mode scheduling (Apple silicon)...
+Dec 05 04:25:03 j713-lab systemd[1]: aurora-power-modes.service: Deactivated successfully.
+Dec 05 04:25:03 j713-lab systemd[1]: Stopped aurora-power-modes.service - Power profile legs beyond the CPU budget, and Low Power Mode scheduling (Apple silicon).
+Dec 05 04:25:03 j713-lab systemd[1]: Started aurora-power-modes.service - Power profile legs beyond the CPU budget, and Low Power Mode scheduling (Apple silicon).
+Dec 05 04:25:03 j713-lab systemd[1]: aurora-power-budget.service: Deactivated successfully.
+Dec 05 04:25:03 j713-lab systemd[1]: Stopped aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 05 04:25:03 j713-lab systemd[1]: Started aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 05 04:25:03 j713-lab aurora-power-modes[59524]: legs: rt_floor (found 0), aspm (found powersupersave); low_power_mode=never
+Dec 05 04:25:03 j713-lab aurora-power-budget[59529]: kernel apple-clpc profile handler present: it gets each profile; the CPU is capped here only while it does not hold power-saver
+Dec 05 04:25:03 j713-lab aurora-power-budget[59529]: clusters: policy0 912000-4464000 kHz x4, ceiling 2616000, policy1 900000-2892000 kHz x6, ceiling 2892000; power-saver CPU budget 3349 mW (energy-model units)
+Dec 05 04:25:03 j713-lab aurora-power-budget[59529]: apple-clpc (platform-profile-0): balanced for balanced
+=== PROFILE TRANSITION MATRIX ===
+--- SET power-saver ---
+bash: line 60: powerprofilesctl: command not found
+2026-12-05T04:25:22+00:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aurora-power-budget-0.1.13-10.fc45.noarch
+tuned-2.28.0-1.fc45.noarch
+tuned-ppd-2.28.0-1.fc45.noarch
+package power-profiles-daemon is not installed
+ORIG_PROFILE=balanced
+AVAILABLE_PROFILES:
+aa{sv} 3 2 "Profile" s "power-saver" "Driver" s "tuned" 2 "Profile" s "balanced" "Driver" s "tuned" 2 "Profile" s "performance" "Driver" s "tuned"
+=== SET power-saver ===
+dbus ActiveProfile=power-saver
+platform-profile-0: name=apple-clpc choices=low-power balanced performance profile=low-power
+policy0: max=2088000 hwmax=4464000
+policy1: max=2172000 hwmax=2892000
+budget_status={"profile": "power-saver", "capping": false, "budget_mw": 3349, "kernel_profiles": {"platform-profile-0": "low-power"}, "reason": "kernel apple-clpc holds power-saver"}
+modes_status={"profile": "power-saver", "source": "adapter", "low_power_mode": "never", "legs": {"rt_floor": "0", "aspm": "powersupersave"}, "restore": null}
+rt_floor=0 aspm=default performance powersave [powersupersave] 
+=== SET performance ===
+dbus ActiveProfile=performance
+platform-profile-0: name=apple-clpc choices=low-power balanced performance profile=performance
+policy0: max=4464000 hwmax=4464000
+policy1: max=2892000 hwmax=2892000
+budget_status={"profile": "performance", "capping": false, "budget_mw": 3349, "kernel_profiles": {"platform-profile-0": "performance"}}
+modes_status={"profile": "performance", "source": "adapter", "low_power_mode": "never", "legs": {"rt_floor": "0", "aspm": "powersupersave"}, "restore": null}
+rt_floor=0 aspm=default performance powersave [powersupersave] 
+=== SET balanced ===
+dbus ActiveProfile=balanced
+platform-profile-0: name=apple-clpc choices=low-power balanced performance profile=balanced
+policy0: max=4464000 hwmax=4464000
+policy1: max=2892000 hwmax=2892000
+budget_status={"profile": "balanced", "capping": false, "budget_mw": 3349, "kernel_profiles": {"platform-profile-0": "balanced"}}
+modes_status={"profile": "balanced", "source": "adapter", "low_power_mode": "never", "legs": {"rt_floor": "0", "aspm": "powersupersave"}, "restore": null}
+rt_floor=0 aspm=default performance powersave [powersupersave] 
+=== RESTORE balanced ===
+restored ActiveProfile=balanced
+restored platform-profile-0=balanced
+=== FINAL HEALTH ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+Enforcing
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=

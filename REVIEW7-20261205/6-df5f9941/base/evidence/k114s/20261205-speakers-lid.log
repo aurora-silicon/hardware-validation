@@ -1,0 +1,211 @@
+# k114s speakers + touchid-lid-disable rows, 2026-12-05 (lane BOARD-SYNC-2, saved default 7.3.0-1675a62307d2 / aura 1.0.0b19, no reboot/default change; hostnames normalized to 'k114s')
+
+########## k114s.log ##########
+=== SGV2 SPEAKER ROW START 2026-12-05T12:19:21+11:00 ===
+host=k114s kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aurora-audio-4.1-19.fc44.noarch
+aurora-speaker-upgrade-0.1-0.31.20261130git51a0d09f4b5b.fc44.noarch
+pipewire-1.6.11-1.fc44.aurora2.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44.noarch
+wireplumber-0.5.19-1.fc44.aarch64
+=== CHECK SPEAKERSAFETYD ===
+speakersafetyd: inactive (not active)
+=== CHECK SPEAKERGUARDD-V2 ===
+speakerguardd-v2.service: inactive
+○ speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: inactive (dead) (Result: exec-condition) since Sat 2026-12-05 05:29:52 AEDT; 6h ago
+ Invocation: 63c0c2a8e4934af2a04559fc2253d060
+  Condition: start condition unmet at Sat 2026-12-05 05:29:52 AEDT; 6h ago
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+   Mem peak: 19.6M
+        CPU: 63ms
+
+Dec 05 05:29:52 k114s systemd[1]: Starting speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)...
+Dec 05 05:29:52 k114s speakerguardd-gate[2103]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 05:29:52 k114s systemd[1]: speakerguardd-v2.service: Skipped due to 'exec-condition'.
+Dec 05 05:29:52 k114s systemd[1]: Condition check resulted in speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity) being skipped.
+REFUSED/INACTIVE: speakerguardd-v2.service is inactive (stopping; do not bypass)
+Dec 05 11:06:58 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:06:58 k114s speakerguardd-gate[13866]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:06:58 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:06:58 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:08:34 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:08:34 k114s speakerguardd-gate[16474]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:08:34 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:08:34 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:12:58 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:12:58 k114s speakerguardd-gate[19140]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:12:58 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:12:58 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:12:58 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:12:58 k114s speakerguardd-gate[19221]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:12:58 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:12:58 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:16:33 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:16:33 k114s speakerguardd-gate[22530]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:16:33 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:16:33 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:16:33 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:16:33 k114s speakerguardd-gate[22610]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:16:33 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:16:33 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:16:45 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:16:45 k114s speakerguardd-gate[25406]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:16:45 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:16:45 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:16:45 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:16:45 k114s speakerguardd-gate[25486]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:16:45 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:16:45 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:36:08 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:36:08 k114s speakerguardd-gate[27978]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:36:08 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:36:08 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+Dec 05 11:36:08 k114s systemd[1]: Starting speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2)...
+Dec 05 11:36:08 k114s speakerguardd-gate[28061]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 11:36:08 k114s systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+Dec 05 11:36:08 k114s systemd[1]: Condition check resulted in speakerguardd-v2-seat.service - Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+=== AMIXER AppleK114 ===
+Simple mixer control 'Headphone',0
+Simple mixer control 'Headphone Playback Mux',0
+Simple mixer control 'Speaker',0
+Simple mixer control 'Speaker Playback Mux',0
+Simple mixer control 'Speaker Protection Sleeps',0
+Simple mixer control 'Speaker Sample Rate',0
+Simple mixer control 'Speaker Variant ID',0
+Simple mixer control 'Speaker Volume Unlock',0
+Simple mixer control 'Headset Mic',0
+Simple mixer control 'Jack ADC HPF',0
+Simple mixer control 'Jack ADC PGA',0
+Simple mixer control 'Jack ADC Preamp',0
+Simple mixer control 'Jack ADC WNF',0
+Simple mixer control 'Jack DAC',0
+Simple mixer control 'Jack DACA Select',0
+Simple mixer control 'Jack DACB Select',0
+Simple mixer control 'Jack HPF Corner Frequency',0
+Simple mixer control 'Jack SDOUT1 Select',0
+Simple mixer control 'Jack WNF Corner Frequency',0
+Simple mixer control 'Left Tweeter Amp Fault Status',0
+Simple mixer control 'Left Tweeter Amp Gain',0
+Simple mixer control 'Left Tweeter ISENSE',0
+Simple mixer control 'Left Tweeter Speaker',0
+Simple mixer control 'Left Tweeter VSENSE',0
+Simple mixer control 'Left Woofer 1 Amp Fault Status',0
+Simple mixer control 'Left Woofer 1 Amp Gain',0
+Simple mixer control 'Left Woofer 1 ISENSE',0
+Simple mixer control 'Left Woofer 1 Speaker',0
+Simple mixer control 'Left Woofer 1 VSENSE',0
+Simple mixer control 'Left Woofer 2 Amp Fault Status',0
+Simple mixer control 'Left Woofer 2 Amp Gain',0
+Simple mixer control 'Left Woofer 2 ISENSE',0
+Simple mixer control 'Left Woofer 2 Speaker',0
+Simple mixer control 'Left Woofer 2 VSENSE',0
+Simple mixer control 'Right Tweeter Amp Fault Status',0
+Simple mixer control 'Right Tweeter Amp Gain',0
+Simple mixer control 'Right Tweeter ISENSE',0
+Simple mixer control 'Right Tweeter Speaker',0
+Simple mixer control 'Right Tweeter VSENSE',0
+Simple mixer control 'Right Woofer 1 Amp Fault Status',0
+=== AURORA-SPEAKER-UPGRADE CHECK ===
+aurora-speaker-upgrade: check: identity: pass: k114s, AID49
+aurora-speaker-upgrade: macOS 26B8125 restore image (UniversalMac_27.2_26B8125_Restore.ipsw), by ranges
+aurora-speaker-upgrade: 24 MiB fetched from Apple
+aurora-speaker-upgrade: tuning AID49 from macOS 26B8125 (UniversalMac_27.2_26B8125_Restore.ipsw)
+aurora-speaker-upgrade: check: acquire: pass: UniversalMac_27.2_26B8125_Restore.ipsw
+aurora-speaker-upgrade: check: compile: refused: speakerguardd-provision: FAILED on k114s (7.3.0-1675a62307d2-47318133913.1-aurora-edge); speakerguardd will not start and the speakers stay at the kernel's floor:
+speakerguardd-provision:   - lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted
+speakerguardd-provision: microphone: absent on k114s; the distribution's microphone graph stays in use (the speakers are not affected):
+speakerguardd-provision:   - no microphone capture PCM on card AppleK114HPAI after 20 s
+aurora-speaker-upgrade: check: REFUSED: speakerguardd v2 could not compile this Mac's tuning
+rc=1
+=== DP AUDIO / ELD ===
+=== DP AUDIO PLAYBACK TEST (2s 1kHz via card9/10 PipeWire sink 66) ===
+    api.alsa.card.longname = "Apple USB-C DisplayPort audio"
+    api.alsa.card.name = "Apple USB-C DisplayPort"
+    api.alsa.open.ucm = "true"
+    api.alsa.path = "hw:USBC,0"
+    api.alsa.pcm.card = "9"
+    api.alsa.pcm.stream = "playback"
+    audio.channels = "2"
+    audio.position = "[ FL, FR ]"
+    factory.name = "api.alsa.pcm.sink"
+  * node.description = "Built-in Audio USB-C DisplayPort Output [QG270 S3] (Stereo)"
+  * node.name = "alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink"
+=== DP AUDIO PLAYBACK ===
+--- pcm0p status @0.5s ---
+access: MMAP_INTERLEAVED
+format: S24_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 1024
+buffer_size: 16384
+state: RUNNING
+owner_pid   : 28099
+trigger_time: 24701.124693392
+tstamp      : 24701.580121843
+delay       : 2304
+avail       : 14080
+avail_max   : 14592
+-----
+hw_ptr      : 22272
+appl_ptr    : 24576
+--- pcm0p status @1.3s ---
+state: RUNNING
+owner_pid   : 28099
+trigger_time: 24701.124693392
+tstamp      : 24702.381247468
+delay       : 2816
+avail       : 13568
+avail_max   : 14592
+-----
+hw_ptr      : 60672
+appl_ptr    : 63488
+dp_pw_play_rc=0
+=== FPRINTD CHECK ===
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: left-index-finger
+ - #1: right-index-finger
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+User ryan has no fingers enrolled for Apple secure enclave fingerprint sensor.
+
+########## k114s-touchid-lid.log ##########
+=== BEFORE === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: left-index-finger
+    - #1: right-index-finger
+=== OPEN_WITH_UINPUT === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: left-index-finger
+    - #1: right-index-finger
+=== LID_CLOSED === LidClosed=b true fprintd_rc=1
+   No devices available
+=== LID_REOPENED === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: left-index-finger
+    - #1: right-index-finger
+=== AFTER_CLEANUP === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: left-index-finger
+    - #1: right-index-finger

@@ -1,0 +1,374 @@
+# j316s hands-free hardware-validation sweep, 2026-12-05 (lane BOARD-SYNC), saved default boot: nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Scripts: hvsweep.sh (pass 1) + hvsweep2.sh (pass 2) (evidence/fleet/20261205-board-sync-scripts/) (silent: no audio playback, no reboot/sleep, brightness/kbd/charge-limit restored).
+# Lines 'RESULT' are the script's own verdicts; the board cells cite the named sections. Decode references = ffmpeg on x86 (md5 of yuv420p).
+
+########## PASS 1
+HOST Apple MacBook Pro (16-inch, M1 Pro, 2021) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=13.5 boot=70abf602-2fc9-4d19-bf86-a2004886d8af date=2026-12-04T22:25:52Z user=ryan
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-25.fc45.aurora.aarch64 next_entry=empty selinux=Enforcing
+RESULT boot untested session=wayland default=/boot/vmlinuz-7.3.0-25.fc45.aurora.aarch64
+### stub-272
+os-fw-version=13.5 stage2=1.0.0b19
+### display
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-DP-2 status=disconnected enabled=disabled modes=
+card1-DP-3 status=disconnected enabled=disabled modes=
+card1-eDP-1 status=disconnected enabled=disabled modes=
+card1-HDMI-A-1 status=disconnected enabled=disabled modes=
+apple-panel-bl max=500 was=300 set=250 actual=1 restored=300
+RESULT display untested no connected eDP
+### notch
+chosen show-notch=present
+[    1.061461] apple-dcp 38bc00000.dcp: Detected display with notch of 16 pixel (shown)
+card1-eDP-1 modes: 
+/proc/device-tree/soc/dcp@38bc00000 notch-height=00000010
+/proc/device-tree/soc/dcp@38bc00000 notch-height=00000010
+Logical monitors:
+### refresh
+### ext-display
+card1-DP-1 status=disconnected enabled=disabled monitor= '' mode=[]
+card1-DP-2 status=disconnected enabled=disabled monitor= '' mode=[]
+card1-DP-3 status=disconnected enabled=disabled monitor= '' mode=[]
+card1-HDMI-A-1 status=disconnected enabled=disabled monitor= '' mode=[]
+### display-audio
+ 0 [AppleJ316HPAI  ]: aop_audio - MacBook Pro J316 HPAI
+                      MacBook Pro J316 High-Power Audio Interface
+ 1 [AppleJ316      ]: macaudio - MacBook Pro J316
+                      MacBook Pro J316
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+### gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple M1 Pro (G13S C0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-be147e3625), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":100,"runs":2,"run_ms":200,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":257.0715,"p5":248.7555,"p95":265.3876,"n":2,"samples":[247.8315,266.3116]},"latency_us":{"unit":"us","better":"lower","median":226.103,"p5":205.8679,"p95":320.7114,"n":1558},"submit_cpu_us":{"unit":"us","better":"lower","median":55.625,"p5":41.5769,"p95":75.5412,"n":1558},"record_cpu_us":{"unit":"us","better":"lower","median":11.792,"p5":9.25,"p95":16.542,"n":1558},"gpu_us":{"unit":"us","better":"lower","median":46.125,"p5":34.333,"p95":51.125,"n":1783},"gpu_gap_us":{"unit":"us","better":"lower","median":290.75,"p5":189.792,"p95":349.9709,"n":1783},"us_per_submit_timed":{"unit":"us","better":"lower","median":347.2222,"p5":319.9837,"p95":347.2222,"n":3,"samples":[347.2222,347.2222,316.9572]}},"counts":{"submits":1558},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"executor":{"api":"gl","renderer":"Apple M1 Pro (G13S C0)","vendor":"Mesa","version":"4.6 (Core Profile) Mesa 26.3.0-devel (git-be147e3625)","suite_sha":"ae90a40","loader_driver_override":"","compute":true,"timer_queries":true,"fma":true,"timer_bits":64},"warmup_ms":300,"runs":1,"run_ms":300,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":310.2378,"p5":310.2378,"p95":310.2378,"n":1,"samples":[310.2378]},"latency_us":{"unit":"us","better":"lower","median":314.916,"p5":210.7452,"p95":383.5195,"n":967},"submit_cpu_us":{"unit":"us","better":"lower","median":81.25,"p5":60.1373,"p95":106.8581,"n":967},"record_cpu_us":{"unit":"us","better":"lower","median":9.917,"p5":9.042,"p95":13.75,"n":967},"gpu_us":{"unit":"us","better":"lower","median":214.6875,"p5":145.9181,"p95":250.9024,"n":2582},"gpu_gap_us":{"unit":"us","better":"lower","median":127.188,"p5":90.3331,"p95":165.8246,"n":2582},"us_per_submit_timed":{"unit":"us","better":"lower","median":350.4673,"p5":335.3804,"p95":361.528,"n":3,"samples":[362.757,350.4673,333.7041]}},"counts":{"submits":967},"status":"ok","primary":"us_per_submit"}
+gpubench vk rc=0 gl rc=0
+### gpu-rt-mesh
+ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+	meshShaderQueries                      = true
+	meshShader                             = true
+	rayQuery = true
+	rayTracingPipeline                                    = true
+	taskShader                             = true
+device: Apple M1 Pro (G13S C0) (Mesa 26.3.0-devel (git-be147e3625), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"skip","reason":"device lacks VK_KHR_acceleration_structure/ray_query"}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### gpu-neural
+VK_KHR_cooperative_matrix
+VK_NV_cooperative_matrix2
+### speakers
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+### headphones
+numid=1,iface=CARD,name='Headphone Jack'   : values=off numid=41,iface=MIXER,name='Headphone Switch'   : values=on numid=50,iface=MIXER,name='Headphone Playback Mux' numid=38,iface=MIXER,name='Jack ADC HPF Switch'   : values=on numid=35,iface=MIXER,name='Jack ADC PGA Capture Volume'   : values=24 numid=34,iface=MIXER,name='Jack ADC Preamp Capture Volume'   : values=1 numid=36,iface=MIXER,name='Jack ADC WNF Switch'   : values=on numid=33,iface=MIXER,name='Jack DAC Playback Volume'   : values=0,0 numid=69,iface=MIXER,name='Jack DACA Select' numid=70,iface=MIXER,name='Jack DACB Select' numid=39,iface=MIXER,name='Jack HPF Corner Frequency'   : values=1 numid=71,iface=MIXER,name='Jack SDOUT1 Select' numid=37,iface=MIXER,name='Jack WNF Corner Frequency'   : values=1 
+### mics
+default source=
+mic rms -34.2 dBFS over 149914 samples (room ambience)
+### camera
+node=/dev/video0
+led=
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1152x1152
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1328
+		Size: Discrete 1328x1760
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+		Size: Discrete 480x640
+		Size: Discrete 640x480
+		Size: Discrete 720x1280
+capture rc=0 bytes=93312000 uniq_bytes_sample=99 led_during= led_after=
+### wifi
+iface=wld0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -60 dBm
+	rx bitrate: 360.0 MBit/s
+	tx bitrate: 400.0 MBit/s
+	channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+	txpower 31.00 dBm
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.134/3.965/5.555/1.124 ms
+### wifi-6ghz
+6GHz channels enabled: 0 disabled: 0
+country AU: DFS-ETSI
+country 99: DFS-UNSET
+associated freq=5745
+scan-dump BSS on 6 GHz: 0
+### wifi7
+EHT lines: 0
+### thread
+no ieee802154 class device
+### bluetooth
+	Name: RyanMBP-Fedora
+	Powered: yes
+	Discovering: no
+devices seen in 8 s scan: 26
+### input
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple SPI Keyboard	Capabilities:            keyboard 
+Device:                  Apple SPI Trackpad	Capabilities:            pointer gesture
+Device:                  Apple SPI Trackpad Force Click	Capabilities:            keyboard 
+Device:                  MacBook Pro J316 Headphone Jack	Capabilities:            keyboard 
+Device:                  cs42l84-remote-gestures	Capabilities:            keyboard 
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+### sep
+[   10.631834] apple_sep 396400000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   10.631888] apple_sep 396400000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[   10.632021] apple_sep 396400000.sep: scrd: cold-match credential established true (2 live)
+[   10.664688] apple_sep 396400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+/sys/bus/platform/drivers/apple_sep
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+trusted key add: 1020364136
+keyctl_read_alloc: Permission denied
+trusted key len=0
+### smc
+macsmc_battery: temp=21900; 
+macsmc_ac: 
+macsmc_hwmon: PMU IP6b=0; PMU IP7b=284; PMU IP8b=0; PMU IP9b=66; PMU IPab=0; Rail IR0b=0; Rail IR0l=10; Rail IR0s=0; Rail IR1b=0; Rail IR3b=225; AC Input Current=140; Rail IR4b=0; Rail IR5b=256; Rail IR6b=0; Rail IR8b=0; Rail IRab=67; PMU IPMC=108; PMU IPSC=295; PMU IPBR=13; E-cluster IP0b=0; PMU IP0s=0; PMU IP1l
+fans: 0 0 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 2920a1300.spmi:pmic@f:rtc wakealarm=yes
+### battery
+status=Full
+capacity=100
+cycle_count=116
+voltage_now=12709000
+current_now=0
+energy_full=87096000
+energy_full_design=99111600
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+### magsafe + usb-pd
+macsmc-ac: type=Mains online=1 usb_type= 
+macsmc-battery: type=Battery online= usb_type= POWER_SUPPLY_VOLTAGE_MAX=13007000 POWER_SUPPLY_VOLTAGE_NOW=12709000 
+tps6598x-source-psy-8-0038: type=USB online=0 usb_type=[C] PD 
+tps6598x-source-psy-8-003a: type=USB online=1 usb_type=C [PD] 
+tps6598x-source-psy-8-003b: type=USB online=0 usb_type=[C] PD 
+tps6598x-source-psy-8-003f: type=USB online=0 usb_type=[C] PD 
+port0 dr=host [device] pr=source [sink] opmode=default partner=no 
+port1 dr=host [device] pr=source [sink] opmode=default partner=yes 0.0
+port2 dr=host [device] pr=source [sink] opmode=default partner=no 
+port3 dr=[device] pr=[sink] opmode=usb_power_delivery partner=yes 0.0
+8-0038 8-003a 8-003b 8-003f 
+input6::capslock input6::compose input6::kana input6::numlock input6::scrolllock kbd_backlight 
+### cpu-info
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Model name:                              Icestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+CPU(s) scaling MHz:                      65%
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+Model name:                              Firestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+CPU(s) scaling MHz:                      22%
+CPU max MHz:                             3228.0000
+CPU min MHz:                             600.0000
+policy0 cpus=0 1 max=2064000 min=600000 gov=schedutil
+policy2 cpus=2 3 4 5 max=3228000 min=600000 gov=schedutil
+policy6 cpus=6 7 8 9 max=3228000 min=600000 gov=schedutil
+RESULT cpu-info working online 0-9 (10 CPUs), 3 cpufreq clusters
+### cpufreq
+policy0 cpu0 idle=600000 busy=2064000 max=2064000 after=600000
+policy2 cpu2 idle=1056000 busy=3228000 max=3228000 after=1056000
+policy6 cpu6 idle=1056000 busy=3228000 max=3228000 after=1980000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### cpuidle
+driver=apple_idle governor=menu
+cpu0 WFI:+17x/0.0% CPU PD:+448x/97.0%
+cpu1 WFI:+83x/0.2% CPU PD:+1242x/94.3%
+cpu2 WFI:+0x/0.0% CPU PD:+107x/97.8%
+cpu3 WFI:+0x/0.0% CPU PD:+93x/98.0%
+cpu4 WFI:+0x/0.0% CPU PD:+100x/98.1%
+cpu5 WFI:+0x/0.0% CPU PD:+98x/98.1%
+cpu6 WFI:+0x/0.0% CPU PD:+131x/97.9%
+cpu7 WFI:+13x/0.0% CPU PD:+448x/97.7%
+cpu8 WFI:+0x/0.0% CPU PD:+132x/99.9%
+cpu9 WFI:+0x/0.0% CPU PD:+99x/98.4%
+### perf-pmu
+apple_firestorm_pmu apple_icestorm_pmu breakpoint kprobe software tracepoint uprobe 
+paranoid=2
+cpu0: cycles=1035644596 instructions=2424654508
+cpu2: cycles=1587487532 instructions=5089370332
+cpu6: cycles=1579430148 instructions=5052711860
+### sme
+
+sme_default_vector_length=
+sme exec rc=-4 
+### sleep this boot
+mem_sleep=[s2idle]
+### reboot
+  -2 be8df40206024a6997b73ee78526814d Fri 2026-12-04 23:55:09 AEDT Sat 2026-12-05 02:02:02 AEDT
+  -1 1f5420f761e645a38e68d7fb7d4d986d Sat 2026-12-05 02:02:35 AEDT Sat 2026-12-05 02:05:42 AEDT
+   0 70abf6022fc94d19bf86a2004886d8af Sat 2026-12-05 02:06:40 AEDT Sat 2026-12-05 09:26:39 AEDT
+prev boot kernel: Linux version 7.3.0-aurora-m1m2t6n
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+RuntimeWatchdogUSec=1min RebootWatchdogUSec=1min 
+### nvram
+/dev/mtd0 /dev/mtd0ro /dev/mtd1 /dev/mtd1ro /dev/mtd2 /dev/mtd2ro /dev/mtd3 /dev/mtd3ro /dev/mtd4 /dev/mtd4ro  /dev/mtd: by-name 
+dev:    size   erasesize  name
+mtd0: 00004000 00004000 "aura_stage1.log"
+mtd1: 00004000 00004000 "aura_stage2.log"
+mtd2: 00070000 00004000 "adt"
+mtd3: 00100000 00001000 "nvram"
+mtd4: 00700000 00001000 "firmware"
+asahi-nvram read: 39 variables
+
+### nvme
+nvme0n1 APPLE SSD AP1024R 931.8G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 3231 MB/s, cold read 1509 MB/s, sha MATCH
+/: 66.7 GiB (71629303808 bytes) trimmed
+new nvme error lines: 0
+### ane
+crw-rw----+ 1 root accel 261, 0 Dec  5 02:06 accel0
+[    2.388434] [drm] Initialized ane 1.0.0 for 285c04000.ane on minor 0
+[    2.388437] ane 285c04000.ane: loaded ane
+### media nodes
+video0=apple-isp video10=apple-prores video11=apple-prores-decode video12=apple-jpeg video13=apple-jpeg video14=apple-ave video15=apple-scaler video16=avd 
+### video
+v4l2convert v4l2h264enc v4l2h265enc v4l2jpegenc v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec v4l2video13jpegenc 
+h264: rc=0 frames=60 hw_md5=7fffcec10338 sw_md5=17f77ba4037f DIFF
+/home/ryan/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/sw-hevc.yuv: No such file or directory
+hevc: rc=0 frames=60 hw_md5=141e1998463c sw_md5= DIFF
+### av1
+/home/ryan/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/d-av1.yuv: No such file or directory
+stat: cannot statx '/var/lib/aurora-test/hvsweep/d-av1.yuv': No such file or directory
+/home/ryan/bsync-kit/hvsweep.sh: line 211: /(640*360*3/2) : arithmetic syntax error: operand expected (error token is "/(640*360*3/2) ")
+### video-enc
+h264 enc rc=0 bytes=216452 h264,640,360,60 psnr=average:21.558969
+h265 enc rc=0 bytes=243463 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+### prores
+/dev/video10=apple-prores
+/dev/video11=apple-prores-decode
+/dev/video10 out: 'NV16' 'P216' 'NV24' 'P416'  cap: 'PRES' 
+/dev/video11 out: 'PRES' 'PRRW'  cap: 'NV16' 'P216' 'NV24' 'P416' 
+### scaler
+scaler rc=0 bytes=6220800 expect=5184000 psnr=average:8.815065
+apple-scaler
+### usb
+### usb4-pcie + tb5
+-[0000:00]-+-00.0-[01]--+-00.0  Broadcom Inc. and subsidiaries BCM4387 802.11ax Dual Band Wireless LAN Controller
+           |            \-00.1  Broadcom Inc. and subsidiaries BRCM4387 Bluetooth Controller
+           \-01.0-[02]----00.0  Genesys Logic, Inc GL9755 SD Host Controller
+### usb-a + ethernet + wol
+wld0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-4620c22064b4  DOWN           XX:XX:XX:XX:XX:XX <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+### hdmi-cec
+no cec device
+### sdcard
+mmc0 02:00.0 SD Host controller: Genesys Logic, Inc GL9755 SD Host Controller (rev 01)
+### sensors-aop
+aop-sensors-las: in_angl_raw=125 in_angl_raw=125 
+aop-sensors-als: in_illuminance_input=146.448165 
+aop-sensors-devmotion6: in_rot_quaternion_raw=1073732736 681106 4363101 -2767  
+aop-sensors-als-temp: in_temp_input=20687 in_temp_sampling_frequency=1 
+aop-sensors-accel: in_accel_x_raw=551 in_accel_y_raw=-63 in_accel_z_raw=-65519 
+aop-sensors-gyro: in_anglvel_x_raw=32000 in_anglvel_y_raw=12000 in_anglvel_z_raw=28000 in_anglvel_x_raw=32000 in_anglvel_y_raw=12000 in_anglvel_z_raw=28000 
+### kbd-backlight
+kbd_backlight max=255 set max->255 set 0->0 restored 127
+### crypto-aes
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+cbc-aes-apple-sio key=128: [Errno 2] No such file or directory
+cbc-aes-apple-sio key=256: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=128: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=256: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=128: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=256: [Errno 2] No such file or directory
+### touchscreen
+### new kernel warnings during sweep
+DONE
+
+########## PASS 2
+HOST Apple MacBook Pro (16-inch, M1 Pro, 2021) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 date=2026-12-04T22:36:32Z user=ryan
+### gpu
+user session=1 type=wayland
+render.light api=None renderer=None version= us_per_submit_median=220.1326
+render.light api=gl renderer=Apple M1 Pro (G13S C0) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-be147e3625) us_per_submit_median=314.4654
+gpubench render.light vk rc=0 gl rc=0
+### gpu-rt-mesh
+device: Apple M1 Pro (G13S C0) (Mesa 26.3.0-devel (git-be147e3625), Borealis, derived from Honeykrisp)
+rt.rays {}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### video
+v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec 
+h264: rc=0 frames=60 hw_md5=7fffcec10338 ref_md5=afe1f8b90959 DIFF psnr_vs_ref=average:24.933091
+hevc: rc=0 frames=60 hw_md5=141e1998463c ref_md5=c8edf2aa3279 DIFF psnr_vs_ref=average:20.164120
+vp9: rc=0 frames=60 hw_md5=ec91706d7c99 ref_md5=fca3b51896a9 DIFF psnr_vs_ref=average:20.124132
+### av1
+no v4l2slav1dec element (no AV1 decoder exposed)
+### scaler
+scaler 640x360->320x180 NV12 rc=0 bytes=5184000 expect=5184000 psnr_vs_ffmpeg_bilinear=average:35.773743
+### crypto-aes (dm-crypt, apple driver vs CPU driver, bit-exact ciphertext)
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=87b4f401a2f2 vs cbc-aes-ce ct=87b4f401a2f2 BIT-EXACT; decrypt roundtrip hw=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=3c0dacd13e29 vs cbc-aes-ce ct=3c0dacd13e29 BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=fd8bab04ba4e vs ctr-aes-ce ct=fd8bab04ba4e BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=d34267f9dece vs ctr-aes-ce ct=d34267f9dece BIT-EXACT; decrypt roundtrip hw=OK
+driver       : ctr-aes-apple-sio
+driver       : cbc-aes-apple-sio
+apple driver refcnt/use: refcnt : 1 refcnt : 1 refcnt : 1 
+### prores
+dec=/dev/video11 enc=/dev/video10
+prores HW decode rc=0 bytes=471040 psnr_vs_ffmpeg_decode=average:64.021787
+EOS EVENT
+K
+prores HW encode bytes=0 icpf_at=-1
+<
+### sep
+Joined session keyring: 254234296
+trusted key add (session keyring): 249992468
+sealed blob bytes=226
+trusted source=
+### mics
+internal source=
+### camera (gst)
+gst capture rc=0 bytes=70963200 distinct_bytes=61
+### type-c ports
+port0 dev=8-0038 of=usb-pd label=USB-C Left Back psy=tps6598x-source-psy-8-0038  online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+port1 dev=8-003f of=usb-pd label=USB-C Left Front psy=tps6598x-source-psy-8-003f  online=0  dr=host [device] pr=source [sink] opmode=default partner=yes
+port2 dev=8-003b of=usb-pd label=USB-C Right psy=tps6598x-source-psy-8-003b  online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+/var/lib/aurora-test/bsync-kit/hvsweep2.sh: line 126: /sys/devices/platform/soc/39b040000.i2c/i2c-8/8-003a/of_node/connector/label: No such file or directory
+port3 dev=8-003a of=usb-pd label=? psy=tps6598x-source-psy-8-003a  online=1  dr=[device] pr=[sink] opmode=usb_power_delivery partner=yes
+usb-pd@38: USB-C Left Back  magsafe=0
+usb-pd@3a:   magsafe=0
+usb-pd@3b: USB-C Right  magsafe=0
+usb-pd@3f: USB-C Left Front  magsafe=0
+macsmc-ac: online=1; battery status=Full current_now=0
+### boot + sleep history
+boot -11 kernel=7.3.0-b7p3534+ end=unclean/none s2idle=3 deep=0 exits=3
+boot -10 kernel=7.3.0-aurora-edge end=reboot s2idle=0 deep=0 exits=0
+boot  -9 kernel=7.3.0-mrp4207 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -8 kernel=7.3.0-aurora-edge end=reboot s2idle=0 deep=0 exits=0
+boot  -7 kernel=7.3.0-aurora-m1m2t6 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -6 kernel=7.3.0-aurora-edge end=reboot s2idle=0 deep=0 exits=0
+boot  -5 kernel=7.3.0-aurora-m1m2t6 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -4 kernel=7.3.0-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -3 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -2 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=reboot s2idle=2 deep=0 exits=2
+boot  -1 kernel=7.3.0-aurora-m1m2t6n end=unclean/none s2idle=0 deep=0 exits=0
+boot   0 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=0 deep=0 exits=0
+DONE

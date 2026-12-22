@@ -1,0 +1,24 @@
+J616s H16G synthetic output correctness, 2026-12-05 AEDT
+Saved signed Linux 1675a62307d2 and candidate 7.3.0-trb-b1 from ffa2cdc5d7b119c206e810b16249e80a925f0571, both Aura 1.0.0b19, stock cmdline.
+Kernel #4027 modifies ane_h16_accel.c. That file and the PR documentation match exact d309550e34af in the test batch. Other disjoint batch changes were present.
+Saved baseline and candidate agree on each full copy-mode output digest and all 16 classifications. Every candidate mmap comparison matched. Fresh output 458752 bytes was zero before first execution. The 360654 captured padding bytes remained zero in stock and candidate, so this fixture has no observed untouched poisoned range.
+output_fresh bytes=458752 zero=458752
+output_copy run=1 bytes=458752 sha256=0d156091b0ccbf91b24a0cc1a6e63d1e942c9c4ebad4c7fb251d1f7fd7ca50e6 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=2 bytes=458752 sha256=754286dfda832d2add169c13e1743188a72d77db8c00559dd18d57f4a1e8ab56 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=3 bytes=458752 sha256=4ddc14f85316d97c3372dc8f739b0d8ed248ad2e26731255db42f382d6e8ff78 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=4 bytes=458752 sha256=d48428a31695cada2d4813b777526ac62d7df61fef459732448275f02c88fcb3 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=5 bytes=458752 sha256=6d73363d48348c0dd1364e43a0db67d8794d249c02c6ce7a8853baa8cb9f9abf mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=6 bytes=458752 sha256=54bddc08180842fcba5faa1908373726263753f90f0efca5f027bfdf975b0729 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=7 bytes=458752 sha256=9255b3e9fc792f671f84542132f6f4ec094156a0e13a48f6cd379561e7f6a6cc mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=8 bytes=458752 sha256=430b6c12bd928f90033a20870ac7aaf4f27bfe7d0a807c830589a0b5ca0bd7dc mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=9 bytes=458752 sha256=1498ff0c364693f5fe0364d237b138aa1700f8e2a33b93545d2b45f615bca2ad mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=10 bytes=458752 sha256=31199ef92225eb62b1a8950ed708b19bea98c022e61f8b169fc2d0d5c934f722 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=11 bytes=458752 sha256=f752f8147c41d215d1f82958b2b9a4e01bca159b7bbadffd3ef7818acccce879 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=12 bytes=458752 sha256=1895b26321347b95ca0d8b0218be87f9a1a02146a648687cc51558d1186db5e3 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=13 bytes=458752 sha256=93a9d470cb2fd874b17efcef026a95738cb4f48b4fc40106b74414c255dc9646 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=14 bytes=458752 sha256=4610468d611e4d0465b676b74069a86f256a6493b94f249368ea52aeed44caff mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=15 bytes=458752 sha256=b7ec70f2eed1b5a1195a04bc59d961c05b40989eb6f1e7f339be6d33c04ea976 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+output_copy run=16 bytes=458752 sha256=08098e4144e993adaa0689cc8bf5fd0b0faf3fb169d69866c4a0e6fed8e54d60 mmap_match=yes padding_bytes=360654 padding_zero=360654 padding_ff=0 padding_other=0 padding_changed=0
+top-1 16/16
+PASS
+Scope is H16G correctness and fresh surface zeroing. Test durations include output inspection and are not a performance comparison.

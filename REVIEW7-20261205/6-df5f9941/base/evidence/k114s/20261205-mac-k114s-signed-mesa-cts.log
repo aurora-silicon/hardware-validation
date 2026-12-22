@@ -1,0 +1,85 @@
+K114s MacBook Pro 14-inch M5 Pro (G17S B1), 2026-12-05 15:46 AEDT
+Saved Fedora 44 boot, kernel 1675a62307d2 (7.3.0-1675a62307d2-47318133913.1-aurora-edge)
+Aura 1.0.0b19, committed Stage 2 hash 14e04d71 (short), stub and system firmware 27.2.
+Runtime installed through the normal signed Fedora Testing package transaction on this existing root.
+Mesa commit d1c183b2c39e8be2a5ffd3b99c350c241b793725, Fedora 26.3.0-39.fc44.aurora.
+Used the installed system Borealis ICD as the desktop user without environment overrides.
+
+=== Installed runtime ===
+mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc44.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-39.fc44.aurora.aarch64
+ocl-icd-2.3.4-2.fc44.aarch64
+AC=1
+battery=100
+
+=== Vulkan feature and matrix query ===
+Device vendor=0x10005 name=Apple M5 Pro (G17S B1)
+VK_KHR_cooperative_matrix advertised=True
+VK_NV_cooperative_matrix2 advertised=True
+VK_KHR_ray_query advertised=True
+VK_KHR_ray_tracing_pipeline advertised=False
+VK_KHR_acceleration_structure advertised=True
+VK_EXT_mesh_shader advertised=True
+Matrix M=16 N=16 K=16 A=3 B=3 C=5 Result=5 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=3 B=3 C=5 Result=5 scope=3 saturating=1
+Matrix M=16 N=16 K=16 A=7 B=7 C=9 Result=9 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=7 B=7 C=5 Result=5 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=7 B=7 C=5 Result=5 scope=3 saturating=1
+Matrix M=16 N=16 K=16 A=3 B=7 C=5 Result=5 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=3 B=7 C=5 Result=5 scope=3 saturating=1
+Matrix M=16 N=16 K=16 A=7 B=3 C=5 Result=5 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=7 B=3 C=5 Result=5 scope=3 saturating=1
+Matrix M=16 N=16 K=16 A=1000491002 B=1000491002 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000491002 B=1000491003 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000491003 B=1000491002 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000491003 B=1000491003 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000491002 B=1000491002 C=1000491002 Result=1000491002 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=0 B=0 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=1000141000 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=1000141000 C=1000141000 Result=1000141000 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=0 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=0 B=1000141000 C=1 Result=1 scope=3 saturating=0
+vkCreateDevice with VK_KHR_cooperative_matrix: VkResult=0
+Matrix component IDs: FP16=0, FP32=1, signed INT8=3, signed INT32=5, unsigned INT8=7, unsigned INT32=9, BF16=1000141000.
+
+=== Vulkan CTS, one run per case ===
+CTS sha256=d3ef839af652df22ee79e3c9746ff43175feb4776ceb40cce94bbbe339ec3c7f
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.float16_float32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.sint8_sint32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.uint8_uint32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.mesh_shader.ext.api.draw.draw_count_1.no_indirect_args.no_count_limit.no_count_offset.no_task_shader'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+gpu_faults=0
+
+=== Software traversal / mesh baseline ===
+gpubench-rt-vk --test rt.rays --param preset=medium --param kind=coherent
+Ray query status ok; 5/5 valid samples; 163 Mray/s median; 772 submits.
+Sample throughput (Mray/s): 154.8, 163, 163.4, 162.5, 163.3
+The signed Mesa pin traverses the M5 acceleration structure in shader code. Ray-tracing pipeline is not advertised.
+Source: https://github.com/aurora-silicon/mesa/blob/d1c183b2c39e8be2a5ffd3b99c350c241b793725/src/asahi/vulkan/hk_physical_device.c#L2336-L2344
+
+Saved boot selection verified, next_entry empty, SELinux Enforcing, zero failed units. CTS staging directory removed.

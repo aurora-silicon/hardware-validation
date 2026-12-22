@@ -1,0 +1,42 @@
+J616s ProRes drain, EOS and decoder restart A/B, 2026-12-05 17:18 AEDT
+Saved Linux 1675a62307d2, Aura 1.0.0b19, default cmdline. Signed installed driver vs unsigned candidate module from f8c6930a7b79 built with matching module ABI. Exact init and cleanup relocations 0x130 and 0x4d8, matching stock.
+A/B run by MAC-J316S under the J616s hardware lease. Candidate SHA-256 follows. Earlier mismatched module has a separate diagnostic record.
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+GLOBAL_TAINT_PRE=4
+MOD_TAINT_PRE=
+Enforcing
+d708c2f9fc9981da14a3b65df8d2e5bcdda699e45728e7778ef524bc171b3b06  apple-prores.ko
+[enc-stop-queued-cap] LAST buf: idx=0 bytesused=0 flags=0x104001 ts=1.000003 field=1 tc.frames=3
+[enc-stop-queued-cap] FAIL: leaked timestamp 1.000003
+[enc-stop-queued-cap] FAIL: leaked non-zero timecode
+[enc-stop-queued-cap] FAIL: V4L2_EVENT_EOS not delivered (errno=2 No such file or directory)
+[enc-stop-delayed-cap] LAST buf: idx=0 bytesused=0 flags=0x104001 ts=1.000003 field=1 tc.frames=3
+[enc-stop-delayed-cap] FAIL: leaked timestamp 1.000003
+[enc-stop-delayed-cap] FAIL: leaked non-zero timecode
+[enc-stop-delayed-cap] FAIL: V4L2_EVENT_EOS not delivered (errno=2 No such file or directory)
+[dec-seq-reset] using /dev/video12
+[dec-seq-reset] pass1 frame 0: seq=0
+[dec-seq-reset] pass1 frame 1: seq=1
+[dec-seq-reset] pass2 frame 0: seq=2
+[dec-seq-reset] FAIL: expected sequence=0 after STREAMOFF/STREAMON, got 2
+SUMMARY: FAIL (7 failures)
+[enc-stop-queued-cap] LAST buf: idx=0 bytesused=0 flags=0x104001 ts=0.000000 field=1 tc.frames=0
+[enc-stop-queued-cap] EOS event received (seq=0)
+[enc-stop-queued-cap] PASS
+[enc-stop-delayed-cap] LAST buf: idx=0 bytesused=0 flags=0x104001 ts=0.000000 field=1 tc.frames=0
+[enc-stop-delayed-cap] EOS event received (seq=1)
+[enc-stop-delayed-cap] PASS
+[dec-seq-reset] using /dev/video12
+[dec-seq-reset] pass1 frame 0: seq=0
+[dec-seq-reset] pass1 frame 1: seq=1
+[dec-seq-reset] pass2 frame 0: seq=0
+[dec-seq-reset] PASS
+SUMMARY: PASS (0 failures)
+candidate apple_prores cleanly unloaded!
+RESTORED_MOD_TAINT=
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+GLOBAL_TAINT_POST=12292 (historical global taint bit from unsigned insmod; live apple_prores module taint is empty)
+Enforcing
+boot_success=1
+next_entry=
+The temporary test module was removed and the signed stock module reloaded, with an empty live module taint. Saved boot, USB4 peer, Enforcing, and zero failed units verified. The saved driver still has the measured gap until a signed release contains the fix.

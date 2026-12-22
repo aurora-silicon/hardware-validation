@@ -1,0 +1,33 @@
+# J413 MacBook Air M2, 2026-12-05 AEDT. Fedora 45 saved default
+Linux 1675a62307d2a1033e06be35d8b2a97b06600701; Aura 1.0.0b19; stub and system firmware 27.2.
+
+Command: timeout 34 gst-launch-1.0 v4l2src device=/dev/video0 num-buffers=20 ! video/x-raw,format=NV12 ! fakesink
+Ran as root from SSH because logind did not grant that SSH session a capture ACL. No frames retained.
+
+
+## fresh
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+stub=27.2
+suspends=0
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.789554229
+camera_status=0
+
+## after-deep
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+stub=27.2
+suspends=1
+Execution ended after 0:00:01.003226986
+ERROR: from element /GstPipeline:pipeline0/GstV4l2Src:v4l2src0: Failed to allocate required memory.
+Buffer pool activation failed
+ERROR: from element /GstPipeline:pipeline0/GstV4l2Src:v4l2src0: Internal data stream error.
+camera_status=1
+[   12.811113] PM: suspend entry (deep)
+[   14.327259] PM: suspend exit
+[   21.117098] apple-dart 22c4a8000.iommu: translation fault: status:0x80000400 stream:0 code:0x400 (unknown) at 0xf00a83920
+[   22.121080] apple-isp 22a000000.isp: [isp_firmware_boot_stage1] never received first magic number from firmware
+[   22.121985] apple-isp 22a000000.isp: failed to start camera: -19
+
+Wake source selected by name: apple-pmu-rtc (rtc1). One 17-second PMU RTC deep cycle.

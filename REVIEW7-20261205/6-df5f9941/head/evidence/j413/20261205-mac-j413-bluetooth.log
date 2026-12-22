@@ -1,0 +1,8 @@
+# Firmware and saved-default Bluetooth acceptance, 2026-12-05 AEDT.
+J413, MacBook Air M2, exact Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2.
+The paired peer was the controlled J713 test fixture.
+RESULT mode=pair status=PASS discover_s=0.96 rssi=0 pair_s=4.89 paired=True bonded=True hid_dev=/dev/input/event7 hid_s=1.4 keys_down=5 keys_up=5
+RESULT pair=OK discover_s=4.66 pair_s=4.48 bonded=True legacy=False sdp_uuids=0e5a,110a,110b,110c,110e,111e,111f,1200,1800,1801,180a l2ping=n/a
+Both device bonds were test-only. Both adapters returned to their original flags and bond counts.
+RESTORE PASS: original bonds and flags match; both saved boots are healthy
+The local wrapper returned 1 during final reporting. Both protocol results, exact-default health and separate cleanup were independently checked.

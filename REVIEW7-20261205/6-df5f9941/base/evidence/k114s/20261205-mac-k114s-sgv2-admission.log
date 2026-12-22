@@ -1,0 +1,24 @@
+K114S saved Linux 1675a62307d2a1033e06be35d8b2a97b06600701 and live Aura 1.0.0b19, stub 27.2.
+Read-only SpeakerGuard v2 admission inventory. The speakers were silent. A separate #343 virtual null-sink test on this saved boot passed without speaker playback.
+2026-12-05T18:59:00+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+stub=27.2
+boot_success=1
+next_entry=
+pipewire-1.6.11-1.fc44.aurora2.aarch64
+wireplumber-0.5.19-1.fc44.aarch64
+ActiveState=inactive
+SubState=dead
+UnitFileState=enabled
+Result=exec-condition
+Dec 05 18:25:19 k114s systemd[1]: Starting speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)...
+Dec 05 18:25:19 k114s speakerguardd-gate[2173]: speakerguardd-gate: not starting: k114s is unqualified: lsid on AID49: no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted: no speaker daemon runs, the kernel's own limit holds the speakers (AppleK114)
+Dec 05 18:25:19 k114s systemd[1]: speakerguardd-v2.service: Skipped due to 'exec-condition'.
+Dec 05 18:25:19 k114s systemd[1]: Condition check resulted in speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity) being skipped.
+ 1 [AppleK114HPAI  ]: aop_audio - MacBook Pro K114 HPAI
+ 2 [AppleK114      ]: macaudio - MacBook Pro K114
+active
+Enforcing
+failed_units=0
+Virtual sink receipt: https://github.com/aurora-silicon/speakerguardd/pull/343#issuecomment-7434506455

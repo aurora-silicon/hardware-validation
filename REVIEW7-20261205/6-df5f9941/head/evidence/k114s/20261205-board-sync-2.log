@@ -1,0 +1,176 @@
+HOST Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=27.2 date=2026-12-05T00:38:43Z user=user
+### bench-cpu
+ac_online=1 bat=100%
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19558816
+gb6-cpu rc=0
+### bench-gpu
+OpenCL vendors: none
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Vulkan Information
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7003205
+gb6-vk rc=0
+gb6-ocl SKIP (no OpenCL ICD installed on default image)
+### mte
+AT_HWCAP2=0x17e53fbe6181 MTE=1
+PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+tag_readback: granule0=5 (expect 5) granule1=9 (expect 9)
+matching_tag_rw=OK
+mismatch_fault=SIGSEGV(SEGV_MTESERR) PASS
+mte-test rc=0
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  5 11:36 accel0
+sections built: buffer IDs {'input0': 5, 'output0': 4, 'input1': 6}, BAR refs [(6, 5), (7, 4), (8, 6)], tasks 1
+device /dev/accel/accel0, H17
+loaded in 17.5 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1]
+case 0 run 0: 4096/4096 exact, max 0 ulp
+case 0 run 9: 4096/4096 exact, max 0 ulp
+host latency over 10 runs: p50 156.5 us, p90 295.6 us, p99 295.6 us, mean 163.1 us
+PASS
+ane-run rc=0
+### prores
+=== HOST ===
+k114s
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+apple,k114s apple,t6050 apple,arm-platform 
+ffmpeg-free-8.1.3-3.fc44.aurora1.aarch64
+gstreamer1-plugins-good-1.28.9-1.fc44.aurora1.aarch64
+gstreamer1-plugins-good-gtk-1.28.9-1.fc44.aurora1.aarch64
+gstreamer1-plugins-good-qt6-1.28.9-1.fc44.aurora1.aarch64
+no /lib/firmware/apple/prores*
+[    0.007554] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.141831] platform 48d000000.prores: Adding to iommu group 21
+[    7.441593] apple-prores 48d000000.prores: ProRes codec, id 0x40018
+ENC_DEV=/dev/video11 DEC_DEV=/dev/video12
+=== V4L2 DECODE (prores-dec vs SW ffmpeg) ===
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 561.8
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 994.0
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 500.5
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 499.6
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 175.4
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 379.9
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 451.7
+=== V4L2 ENCODE (prores-enc -> SW ffmpeg decode check) ===
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 2524.2
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 3108.8
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 3049.2
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 2933.1
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 2045.4
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 2015.2
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 780.8
+=== FFMPEG prores_v4l2m2m ===
+ DEVIL. prores               Apple ProRes (iCodec Pro) (decoders: prores prores_v4l2m2m) (encoders: prores prores_aw prores_ks prores_v4l2m2m)
+ D.VIL. prores_raw           Apple ProRes RAW
+FFMPEG_DEC	1080-p0	p216	EXACT_VS_V4L2	ff=7117119385eda1e9cfa2b74893da7cc9	v4l=7117119385eda1e9cfa2b74893da7cc9
+FFMPEG_DEC	1080-p3	p216	EXACT_VS_V4L2	ff=f5d90660dd830fc21f6e487c6b1bddd5	v4l=f5d90660dd830fc21f6e487c6b1bddd5
+FFMPEG_DEC	1080-p4	p416	EXACT_VS_V4L2	ff=4fe0340b68426f811f92d6e607cca631	v4l=4fe0340b68426f811f92d6e607cca631
+FFMPEG_DEC	4k-p3	p216	EXACT_VS_V4L2	ff=132cfa452c089a0f30dd85f436c23e0a	v4l=132cfa452c089a0f30dd85f436c23e0a
+FFMPEG_ENC	p0	size=1086297	sw_err=0	probe=apco,bt709,bt709,bt709
+FFMPEG_ENC	p3	size=5342869	sw_err=0	probe=apch,bt709,bt709,bt709
+FFMPEG_ENC	p4	size=7971063	sw_err=0	probe=ap4h,bt709,bt709,bt709
+=== GSTREAMER v4l2proresdec / v4l2proresenc ===
+GST_DEC_PLUGIN=PRESENT
+GST_ENC_PLUGIN=PRESENT
+GST_DEC	PASS	size=33177600	md5=3f1ad93ed24ed8ff163eefdf329563ad
+GST_ENC	PASS	size=1086397	sw_err=0
+DONE_PRORES_ROW
+prores rc=0
+### video-enc
+ENC h264 rc=0 bytes=1092333 decode_errors=0 stream=[h264,Baseline,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:34.256122 u:40.189552 v:40.471587 average:35.511208
+ENC h265 rc=0 bytes=1280618 decode_errors=3 stream=[hevc,Main,1920,1080,unknown,N/A] decoded_frames=0/60 
+MCTF node=none
+### power-profiles
+tuned-ppd=active aurora-power-budget=active CLPC=/sys/kernel/debug/286806000.power-management:performance-controller@1/status
+/sys/class/platform-profile/platform-profile-0/name:apple-clpc
+/sys/class/platform-profile/platform-profile-0/choices:low-power balanced performance
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": "balanced", "capping": false, "kernel_profiles": {"platform-profile-0": "balanced"}, "reason": "no energy model"}
+  policy0 scaling_max=4380000 cpuinfo_max=4380000
+  policy12 scaling_max=4608000 cpuinfo_max=4608000
+  policy6 scaling_max=4380000 cpuinfo_max=4380000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu6 0 cpu12 0
+PROFILE power-saver: ppd=power-saver tuned=powersave
+/sys/class/platform-profile/platform-profile-0/profile:low-power
+{"profile": "power-saver", "capping": false, "kernel_profiles": {"platform-profile-0": "low-power"}, "reason": "kernel apple-clpc holds power-saver"}
+  policy0 scaling_max=2964000 cpuinfo_max=4380000
+  policy12 scaling_max=2880000 cpuinfo_max=4608000
+  policy6 scaling_max=2964000 cpuinfo_max=4380000
+profile: low-power power 1831 mW (3 new of 21 readings) ceilings (kHz): cpu0 2964000 cpu6 2964000 cpu12 2880000
+PROFILE performance: ppd=performance tuned=aurora-performance
+/sys/class/platform-profile/platform-profile-0/profile:performance
+{"profile": "performance", "capping": false, "kernel_profiles": {"platform-profile-0": "performance"}, "reason": "no energy model"}
+  policy0 scaling_max=4380000 cpuinfo_max=4380000
+  policy12 scaling_max=4608000 cpuinfo_max=4608000
+  policy6 scaling_max=4380000 cpuinfo_max=4380000
+profile: performance power 1831 mW (3 new of 21 readings) ceilings (kHz): cpu0 0 cpu6 0 cpu12 0
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": "balanced", "capping": false, "kernel_profiles": {"platform-profile-0": "balanced"}, "reason": "no energy model"}
+  policy0 scaling_max=4380000 cpuinfo_max=4380000
+  policy12 scaling_max=4608000 cpuinfo_max=4608000
+  policy6 scaling_max=4380000 cpuinfo_max=4380000
+profile: balanced power 1831 mW (3 new of 21 readings) ceilings (kHz): cpu0 0 cpu6 0 cpu12 0
+LOAD power-saver idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=8.338W macsmc_hwmon/Total System Power=9.200W macsmc_hwmon/AC Input Power=8.338W macsmc_hwmon/3.8 V Rail Power=3.285W macsmc_hwmon/Heatpipe Power=1.768W 
+LOAD power-saver busy: policy0=1992000 policy12=2292000 policy6=2304000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=36.088W macsmc_hwmon/Total System Power=38.165W macsmc_hwmon/AC Input Power=36.088W macsmc_hwmon/3.8 V Rail Power=30.574W macsmc_hwmon/Heatpipe Power=24.141W 
+LOAD balanced idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=8.396W macsmc_hwmon/Total System Power=8.664W macsmc_hwmon/AC Input Power=8.396W macsmc_hwmon/3.8 V Rail Power=3.362W macsmc_hwmon/Heatpipe Power=1.832W 
+LOAD balanced busy: policy0=4380000 policy12=4608000 policy6=4380000  macsmc_battery/power1_input=-39.094W macsmc_ac/power1_input=86.709W macsmc_hwmon/Total System Power=131.065W macsmc_hwmon/AC Input Power=86.709W macsmc_hwmon/3.8 V Rail Power=114.599W macsmc_hwmon/Heatpipe Power=93.133W 
+LOAD performance idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=9.063W macsmc_hwmon/Total System Power=9.519W macsmc_hwmon/AC Input Power=9.063W macsmc_hwmon/3.8 V Rail Power=3.594W macsmc_hwmon/Heatpipe Power=1.995W 
+LOAD performance busy: policy0=4380000 policy12=4608000 policy6=4380000  macsmc_battery/power1_input=-30.204W macsmc_ac/power1_input=86.660W macsmc_hwmon/Total System Power=120.349W macsmc_hwmon/AC Input Power=86.660W macsmc_hwmon/3.8 V Rail Power=107.042W macsmc_hwmon/Heatpipe Power=87.016W 
+RESTORED profile=balanced
+direct_pp_before=balanced
+direct_pp_low_power=balanced clpc=profile: balanced power 2117 mW (19 new of 162 readings) ceilings (kHz): cpu0 0 cpu6 0 cpu12 0
+  direct_low_power policy0 scaling_max=4380000
+  direct_low_power policy12 scaling_max=4608000
+  direct_low_power policy6 scaling_max=4380000
+direct_pp_restored=balanced
+### tb + sensors-aop + nfc-dt + display-audio + speakers-check
+iio aop-sensors-devmotion6: in_rot_quaternion_raw= 
+iio aop-sensors-als-temp: in_temp_input=21656 in_temp_sampling_frequency=1 
+iio aop-sensors-als: in_illuminance_input=185.181121 
+○ speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: inactive (dead) (Result: exec-condition) since Sat 2026-12-05 05:29:52 AEDT; 6h ago
+ Invocation: 63c0c2a8e4934af2a04559fc2253d060
+### dmesg-errors
+> [22422.904293] ane_t6021 508000000.neural-processor: ANE map: firmware heap tail at 0x1000036c000 bytes 0x14000
+> [22422.905149] ane_t6021 508000000.neural-processor: ANE map: reserved preload, SID0 on three DARTs, DAPF verified
+> [22422.914141] ane_t6021 508000000.neural-processor: H17 ANE: SET_SNE_PMU_BASE2 (0x29) 0x280900000 on ring IO: 0
+> [22422.914173] ane_t6021 508000000.neural-processor: H17 ANE: first bring-up for a request: 0
+> [22422.914647] ane_t6021 508000000.neural-processor: H17 LOAD program 0 0
+> [22422.914721] ane_t6021 508000000.neural-processor: H17 CREATE process 0 0
+> [22422.922506] ane_t6021 508000000.neural-processor: H17 TERMINATE and UNLOAD 0 0
+> [22425.416699] ane_t6021 508000000.neural-processor: H17 ANE: firmware stopped, status 0x6e
+> [22425.416818] ane_t6021 508000000.neural-processor: H17 ANE: powered down
+> [22425.416826] ane_t6021 508000000.neural-processor: H17 ANE: idle: parked until the next request
+> [22425.416950] ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x3ff
+> [22470.874374] apple-ave 2283100000.video-encoder: DART0 before start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22470.874396] apple-ave 2283100000.video-encoder: DART1 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22470.876353] apple-ave 2283100000.video-encoder: DART0 after start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22470.876367] apple-ave 2283100000.video-encoder: DART1 after start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22472.321207] apple-ave 2283100000.video-encoder: DART0 before start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22472.321221] apple-ave 2283100000.video-encoder: DART1 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22472.323198] apple-ave 2283100000.video-encoder: DART0 after start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+> [22472.323209] apple-ave 2283100000.video-encoder: DART1 after start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10027a15 12:80/0
+selinux=Enforcing failed=0 next=next_entry=
+BSYNC2_K114S_DONE
+
+### video-enc (buildbox ffmpeg SW decode verification of K114s HEVC bitstream)
+K114S_BUILDBOX_HEVC_VERIFY decode_errors=0 stream=[hevc,Main,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:37.335275 u:43.093017 v:43.250963 average:38.563759
+
+### sleep-check
+mem_sleep=[s2idle]
+rtc_irqs=104: apple_spmi 2 Edge macsmc-rtc

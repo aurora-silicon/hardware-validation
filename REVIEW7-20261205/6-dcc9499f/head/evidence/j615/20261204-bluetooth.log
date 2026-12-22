@@ -1,0 +1,5 @@
+# J615 Bluetooth, hands-on by RyanTheTide 2026-12-04 ~22:10 AEDT (device addresses masked)
+kernel 7.3.0-aurora-edge, stub 27.2, default cmdline
+Connected: AirPods Pro (A2DP playback heard + headset mic input used), Xbox Wireless Controller (HID input)
+PipeWire: bluez_output.XX.1 (sink), bluez_input.XX (source)
+Input: Xbox Wireless Controller -> /dev/input/event6 + js0

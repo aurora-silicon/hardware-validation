@@ -1,0 +1,67 @@
+K114S saved Fedora 44 EDGE, Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2, matching DTB.
+GTK Rec.2100 PQ fullscreen fill in a normal GNOME desktop, stock display pipeline, temporary BT.2100 setting.
+GDM autologin was used only to enter the lab desktop. The original GDM configuration was back in place before measurements and the greeter was restored after them.
+
+First test:
+test_session_class=user restored_config_before_measurement=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541
+preserved_eDP_mode=3024x1986@120.000+vrr
+preserved_DP_mode=1920x1080@180.002
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 1
+srgb 0 lux=130.505279
+pq 594 lux=132.273773
+pq 700 lux=135.351974
+srgb 0 lux=129.872360
+fill ['srgb', '0']
+fill ['pq', '594']
+fill ['pq', '700']
+fill ['srgb', '0']
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 0
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+Enforcing
+0
+restored_gdm_sha=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541 seat0_class=greeter
+hdr_desktop_ssh_rc=0
+
+Repeat with stimulus order reversed:
+test_session_class=user restored_config_before_measurement=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541
+preserved_eDP_mode=3024x1986@120.000+vrr
+preserved_DP_mode=1920x1080@180.002
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 1
+srgb 0 lux=129.989044
+pq 700 lux=135.351974
+pq 594 lux=132.259979
+srgb 0 lux=130.005996
+pq 594 lux=132.230163
+pq 700 lux=135.482177
+srgb 0 lux=130.005996
+fill ['srgb', '0']
+fill ['pq', '700']
+fill ['pq', '594']
+fill ['srgb', '0']
+fill ['pq', '594']
+fill ['pq', '700']
+fill ['srgb', '0']
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 0
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+Enforcing
+0
+restored_gdm_sha=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541 seat0_class=greeter
+hdr_desktop_ssh_rc=0
+
+In the reversed repeat, the black references were 129.99–130.01 lux, PQ 594 132.23–132.26 lux and PQ 700 135.35–135.48 lux. EDR was on during the fills and went back to zero when SDR was restored.

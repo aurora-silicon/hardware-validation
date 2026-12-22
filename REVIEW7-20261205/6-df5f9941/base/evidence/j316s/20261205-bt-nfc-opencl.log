@@ -1,0 +1,278 @@
+# J316s (MacBook Pro 16" M1 Pro, T6000) Bluetooth pairing, Stockholm NFC, and OpenCL/Vulkan evidence, 2026-12-05 AEDT (lane MAC-J316S)
+# Saved default boot: kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge (linux main 1675a62307d2), aura 1.0.0b19, stub 13.5, Enforcing, 0 failed units.
+
+########## Stockholm NFC (apple-stockholm 5-0c)
+[    6.679091] apple-stockholm 5-0c: NCI 1.0 controller, manufacturer 0x04, firmware b90102b2, 5 RF interfaces; parked off
+DRIVER=apple-stockholm
+OF_FULLNAME=/soc/spmi@29382d300/nfc@c
+OF_COMPATIBLE_0=apple,t6000-stockholm-spmi
+OF_COMPATIBLE_1=apple,stockholm-spmi
+
+########## Geekbench 6.7.1 OpenCL (Mesa 1:26.3.0-39.fc45.aurora, rusticl, default env, 0 GPU faults)
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Pro (16-inch, M1 Pro)
+  Motherboard                   Apple Inc. J316s
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 10 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 2 part 37 revision 0
+  Base Frequency                2.06 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod
+
+Memory Information
+  Size                          14.9 GB
+
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple M1 Pro (G13S C0)
+  Device Driver Version         26.3 .0-devel (git-d1c183b2c3)
+  Maximum Frequency             1296 MHz
+  Compute Units                 16
+  Device Memory                 14.9 GB
+
+
+OpenCL
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7003570
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/compute/7003570/claim?key=[redacted]
+
+
+########## Geekbench 6.7.1 Vulkan (0 GPU faults)
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Pro (16-inch, M1 Pro)
+  Motherboard                   Apple Inc. J316s
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 10 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 2 part 37 revision 0
+  Base Frequency                2.06 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod
+
+Memory Information
+  Size                          14.9 GB
+
+Vulkan Information
+  Device Name                   Apple M1 Pro (G13S C0)
+
+
+Vulkan
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7003558
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/compute/7003558/claim?key=[redacted]
+
+
+########## Bluetooth SSP pairing + bonding + BR/EDR connect + SDP/A2DP + clean unpair
+	LegacyPairing: no
+	CablePairing: no
+	UUID: IrMC Sync                 (00001104-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX Object Push          (00001105-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX File Transfer        (00001106-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Client   (0000112e-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Server   (0000112f-0000-1000-8000-00805f9b34fb)
+	UUID: Message Access Server     (00001132-0000-1000-8000-00805f9b34fb)
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (00005005-0000-1000-8000-0002ee000001)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	Modalias: usb:v1D6Bp0246d0556
+DBG: cs_proxies is empty
+[RyanPC-Arch]> disconnect 70:1A:B8:2A:3C:48
+Attempting to disconnect from 70:1A:B8:2A:3C:48
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Player /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/avrcp/player0 [default]
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Transport /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep6/fd0 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep1 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep2 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep3 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep4 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep5 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep6 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep7 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep8 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep9 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep10 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep11 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep12 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep13 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep14 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep15 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep16 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep17 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep18 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep19 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep20 
+[RyanPC-Arch]> 
+                                                                               
+[DEL] Endpoint /org/bluez/hci0/dev_70_1A_B8_2A_3C_48/sep21 
+[RyanPC-Arch]> remove 70:1A:B8:2A:3C:48
+[RyanPC-Arch]> 
+                                                                               
+[CHG] Device 70:1A:B8:2A:3C:48 ServicesResolved: no
+[RyanPC-Arch]> 
+                                                                               
+[SIGNAL] BREDR.Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[RyanPC-Arch]> 
+                                                                               
+[SIGNAL] Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[RyanPC-Arch]> 
+[bluetoothctl]> 
+                                                                               
+[CHG] Device 70:1A:B8:2A:3C:48 Connected: no
+[bluetoothctl]> 
+                                                                               
+Disconnection successful
+[bluetoothctl]> 
+                                                                               
+Device has been removed
+[bluetoothctl]> 
+                                                                               
+[DEL] Device 70:1A:B8:2A:3C:48 RyanPC-Arch
+[bluetoothctl]> quit
+[bluetoothctl]> 
+                           
+
+=== BUILDBOX BT OUTPUT ===
+80 (public)
+	Name: RyanMBP-Fedora
+	Alias: RyanMBP-Fedora
+	Class: 0x006c010c (7078156)
+	Icon: computer
+	Paired: yes
+	Bonded: yes
+	Trusted: no
+	Blocked: no
+	Connected: no
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	Modalias: usb:v1D6Bp0246d0557
+[bluetoothctl]> discoverable off
+[bluetoothctl]>                                                                                Failed to set discoverable off: org.bluez.Error.Failed
+[bluetoothctl]> pairable off
+[bluetoothctl]>                                                                                hci0 new_settings: powered ssp br/edr le secure-conn wide-band-speech cis-central cis-peripheral ll-privacy 
+[bluetoothctl]>                                                                                Changing pairable off succeeded
+[bluetoothctl]>                                                                                [CHG] Controller 70:1A:B8:2A:3C:48 Discoverable: no
+[bluetoothctl]>                                                                                [CHG] Controller 70:1A:B8:2A:3C:48 Connectable: no
+[bluetoothctl]>                                                                                [CHG] Controller 70:1A:B8:2A:3C:48 Pairable: no
+[bluetoothctl]> remove BC:D0:74:5B:63:80
+[bluetoothctl]>                                                                                [DEL] Device BC:D0:74:5B:63:80 RyanMBP-Fedora
+[bluetoothctl]>                                                                                Device has been removed
+[bluetoothctl]> quit
+[bluetoothctl]>                            

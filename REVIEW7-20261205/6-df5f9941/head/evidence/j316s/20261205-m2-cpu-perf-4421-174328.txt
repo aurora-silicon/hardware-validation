@@ -1,0 +1,18 @@
+J316s (T6000) silent Linux #4421 regression using the signed exact kernel, matching DTB and saved command line.
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+source=4e9479400a703544c96f2cbdad4f5cac02e8541f running cmdline matches the saved boot apart from BOOT_IMAGE
+kernel=7.3.0-aurora-ci boost=1 expected_boost=1 page_size=16384
+policy0 cpus=0 1 min=600000 max=2064000 governor=schedutil
+policy2 cpus=2 3 4 5 min=600000 max=3228000 governor=schedutil
+policy6 cpus=6 7 8 9 min=600000 max=3228000 governor=schedutil
+socket_wakeup_us n=200 median=26.40 p95=197.61 max=5347.50
+placement busy_s=0.0005 sleep_s=0.01 {'policy0': 30}
+placement busy_s=0.008 sleep_s=0.002 {'policy0': 1, 'policy2': 17, 'policy6': 12}
+freq_summary n=50 min=2.8905 p10=3.1678 median=3.1810 p90=3.1841 max=3.1845 sink=1
+low-power profile unavailable on this boot
+fleet_inventory {"display": [{"connector": "DP-1", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "DP-2", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "DP-3", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "HDMI-A-1", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "eDP-1", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}], "eld": {}, "pcm": {"AppleJ316/c": 2, "AppleJ316/p": 2, "AppleJ316HPAI/c": 2, "HDMI/p": 1, "USBC/p": 1}, "protection": "active", "render": ["aurora"]}
+input_events 8
+fleet_triangle {"cases": 1, "rc": 0, "status": "pass"}
+custom.cfg byte-identical
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+ACC reached E 2064 MHz and P/P 3036 MHz with all CPUs busy. All three policies returned to 600 MHz at idle. Wi-Fi carried SSH. No display connector was active. Saved kernel, boot_success=1, Stage 2 digest and custom.cfg verified after return; both aliases released.

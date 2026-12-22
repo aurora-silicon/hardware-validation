@@ -1,0 +1,4 @@
+Date: 2026-12-05 (22:18 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, G17S B1, F44, 7.3.0-1675a62307d2, boot_id=59076b2e, SELinux=Enforcing, failed=0, zero reboot)
+PR: aurora-silicon/mesa#1705 (305c0b1b15241df1e5cb85745dafeac3662015d7, libvulkan_asahi.so sha256:551cbe8964de1ca9)
+Result: PASS — render.light d1 9,600 (130.21 us), d4 40,360 (31.01 us); compute.edge d1 4,800 (7,962.62 Mpix/s), d4 8,880 (14,739.15 Mpix/s, CRC 27c79e6d valid:true); 10/10 short-lived VK clients; DMESG_FAULT_DELTA=0.

@@ -1,0 +1,16 @@
+K114S saved default, 21:54 AEDT, stub 27.2. EG02 remains attached. Read-only display audio connector and ELD inventory.
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19
+connector=card1-DP-2 edid_bytes=256
+connector=card1-DP-6 edid_bytes=256
+card=USBC_1
+  : values=on
+eld_monitor=MPG 325CQRXF sad_count=1 first_sad_channels=2
+card=HDMI
+  : values=off
+eld_monitor= sad_count=0 first_sad_channels=0
+card=USBC
+  : values=on
+eld_monitor=QG270 S3 sad_count=1 first_sad_channels=2
+Acer QG270 S3 and MSI MPG 325CQRXF both exposed valid two-channel sinks through their registered DP audio cards. Native HDMI was disconnected and its ELD was empty.
+This read-only row ran without playback. Earlier DP digital-silence testing advanced the hardware pointer, but its line-out capture was near baseline. Physical audio validation remains pending.
+Earlier receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log

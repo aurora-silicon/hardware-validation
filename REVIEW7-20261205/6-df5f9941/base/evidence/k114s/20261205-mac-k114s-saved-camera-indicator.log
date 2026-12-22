@@ -1,0 +1,25 @@
+2026-12-05T19:20:44+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+/sys/devices/platform/soc/580000000.isp
+saved_indicator_binding=absent
+VIDIOC_QUERYCAP: ok
+VIDIOC_G_FMT: ok
+VIDIOC_S_FMT: ok
+Format Video Capture:
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	Field             : None
+	Bytes per Line    : 1920
+	Size Image        : 3110400
+	Colorspace        : Rec. 709
+	Transfer Function : Rec. 709
+	YCbCr/HSV Encoding: Rec. 709
+	Quantization      : Limited Range
+	Flags             : 
+capture_exit=0
+boot_success=1
+next_entry=
+failed_units=0
+
+Method: saved default command line, no reboot. Thirty NV12 1920x1080 frames went to /dev/null. No image data retained. Visual indicator illumination was not observed.

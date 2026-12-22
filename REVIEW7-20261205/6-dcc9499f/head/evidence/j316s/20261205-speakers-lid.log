@@ -1,0 +1,122 @@
+# j316s speakers + touchid-lid-disable rows, 2026-12-05 (lane BOARD-SYNC-2, saved default 7.3.0-1675a62307d2 / aura 1.0.0b19, no reboot/default change; hostnames normalized to 'j316s')
+
+########## j316s.log ##########
+=== SGV2 SPEAKER ROW START 2026-12-05T12:18:34+11:00 ===
+host=j316s kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aurora-audio-4.1-18.fc45.noarch
+aurora-speaker-upgrade-0.1-0.31.20261130git51a0d09f4b5b.fc45.noarch
+pipewire-1.6.9-1.fc45.aurora9.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.noarch
+wireplumber-0.5.19-1.fc45.aarch64
+=== CHECK SPEAKERSAFETYD ===
+speakersafetyd: inactive (not active)
+=== CHECK SPEAKERGUARDD-V2 ===
+speakerguardd-v2.service: active
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-12-05 12:12:10 AEDT; 6min ago
+ Invocation: 6e566c1156e743a0a085c2f58a83915c
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+    Process: 1836 ExecCondition=/usr/libexec/speakerguardd-v2/speakerguardd-gate v2 (code=exited, status=0/SUCCESS)
+    Process: 1902 ExecStartPre=/usr/libexec/speakerguardd-v2/speakerguardd-gate interface (code=exited, status=0/SUCCESS)
+   Main PID: 1951 (speakerguardd)
+     Status: "supervising"
+      Tasks: 5 (limit: 9330)
+     Memory: 14.5M (peak: 17.7M)
+        CPU: 494ms
+     CGroup: /system.slice/speakerguardd-v2.service
+             └─1951 /usr/libexec/speakerguardd-v2/speakerguardd --card AppleJ316 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin
+
+Dec 05 12:12:11 j316s speakerguardd[1951]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 05 12:12:11 j316s speakerguardd[1951]: engine sense binding: not bound: the unit has no LSID companion
+Dec 05 12:12:11 j316s speakerguardd[1951]: sense binding withdrawn
+Dec 05 12:12:11 j316s speakerguardd[1951]: engine sense binding: none
+Dec 05 12:12:12 j316s speakerguardd[1951]: protection ready: every check holds, granted while a stream plays
+Dec 05 12:12:12 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:12:12 j316s speakerguardd[1951]: engine sense binding: not bound: the unit has no LSID companion
+Dec 05 12:12:12 j316s speakerguardd[1951]: sense binding withdrawn
+desktop_user=ryan uid=1000
+=== PIPEWIRE DEFAULT SINK/SOURCE ===
+default_sink=sgv2.voicing.j316 (MacBook Pro Speakers)
+default_source=sgv2.mic.j316 (MacBook Pro Microphone)
+orig_sink_state=Volume: 0.20 (vol=0.20 muted=0)
+generated /var/lib/aurora-test/bsync2-spk/sweep.wav: 7.00s stereo 48kHz
+=== PLAYBACK WINDOW START 2026-12-05 12:18:35 (vol=0.50) ===
+active_sink_state=Volume: 0.50
+pw_play_rc=0
+restored_sink_state=Volume: 0.20
+=== SPEAKERGUARDD-V2 JOURNAL (WINDOW) ===
+Dec 05 12:18:37 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:18:37 j316s speakerguardd[1951]: engine sense binding: none
+Dec 05 12:18:37 j316s speakerguardd[1951]: protection granted
+Dec 05 12:18:37 j316s speakerguardd[1951]: engine sense binding: not bound: the unit has no LSID companion
+Dec 05 12:18:37 j316s speakerguardd[1951]: wake: the first 343 frames (7.1 ms) held until the amps played; 0 frames over capacity since start
+=== SPEAKERGUARDD-V2 JOURNAL (BOOT SUMMARY) ===
+Dec 05 12:12:10 j316s speakerguardd[1951]: self-check: j316s wiring b8b8759a56381137 (derived), kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge, params 20e3dd772009
+Dec 05 12:12:10 j316s speakerguardd[1951]: V/I sense initialized: 12 switches enabled and read back
+Dec 05 12:12:10 j316s speakerguardd[1951]: crossover declared to the kernel: true
+Dec 05 12:12:10 j316s speakerguardd[1951]: j316s: card 1 (AppleJ316), speaker PCM 1 "Secondary" (1 substreams), blob 0x68218319 at 11890 mV full scale
+Dec 05 12:12:10 j316s speakerguardd[1951]: not granting: the protect stage was built with no wiring, the self-check proved b8b8759a56381137
+Dec 05 12:12:11 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:12:11 j316s speakerguardd[1951]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 05 12:12:11 j316s speakerguardd[1951]: sense binding withdrawn
+Dec 05 12:12:12 j316s speakerguardd[1951]: protection ready: every check holds, granted while a stream plays
+Dec 05 12:12:12 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:12:12 j316s speakerguardd[1951]: sense binding withdrawn
+Dec 05 12:12:13 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:12:13 j316s speakerguardd[1951]: sense binding withdrawn
+Dec 05 12:18:37 j316s speakerguardd[1951]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 12:18:37 j316s speakerguardd[1951]: protection granted
+=== MIC CAPTURE ANALYSIS ===
+mic_wav: sr=48000 ch=1 sw=2 dur=12.93s peak=0.2351
+rms_dbfs: pre_quiet=-51.2 pink=-37.3 (delta=+13.9 dB) gap=-52.3 sweep=-27.9 (delta=+23.3 dB) post_quiet=-51.2
+band_low_160_315Hz: quiet=-89.3 pink=-78.9 (+10.4 dB) sweep=-61.1 (+28.2 dB)
+band_mid_500_1600Hz: quiet=-106.6 pink=-87.5 (+19.1 dB) sweep=-70.7 (+35.9 dB)
+band_high_2200_4500Hz: quiet=-122.0 pink=-83.1 (+38.9 dB) sweep=-79.0 (+43.0 dB)
+=== SGV2 SPEAKER ROW DONE 2026-12-05T12:18:49+11:00 ===
+
+########## j316s-touchid-lid.log ##########
+=== m1pro fprintd / lid state ===
+aurora-touchid-rearm-1-5.fc45.aarch64
+fprintd-1.94.5-99.fc45.aurora3.aarch64
+fprintd-pam-1.94.5-99.fc45.aurora3.aarch64
+libfprint-1.94.100-1.fc45.aurora11.aarch64
+libfprint-selinux-1.94.100-1.fc45.aurora11.noarch
+b false
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+=== BEFORE === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user ryan on Apple secure enclave fingerprint sensor (press):
+    - #0: left-middle-finger
+    - #1: left-index-finger
+=== OPEN_WITH_UINPUT === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user ryan on Apple secure enclave fingerprint sensor (press):
+    - #0: left-middle-finger
+    - #1: left-index-finger
+=== LID_CLOSED === LidClosed=b true fprintd_rc=1
+   No devices available
+=== LID_REOPENED === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user ryan on Apple secure enclave fingerprint sensor (press):
+    - #0: left-middle-finger
+    - #1: left-index-finger
+=== AFTER_CLEANUP === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user ryan on Apple secure enclave fingerprint sensor (press):
+    - #0: left-middle-finger
+    - #1: left-index-finger

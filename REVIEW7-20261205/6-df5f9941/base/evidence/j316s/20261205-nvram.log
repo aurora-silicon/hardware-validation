@@ -1,0 +1,37 @@
+# J316s (MacBook Pro 16" M1 Pro, T6000) one-shot NVRAM round-trip, 2026-12-05 AEDT
+# Kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge (1675a62307d2a1033e06be35d8b2a97b06600701)
+# Aura: 1.0.0b19 | Stub: 13.5 | System fw: 26.2
+
+=== PRE-FLIGHT ===
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+saved_entry=aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+boot_success=1
+selinux=Enforcing failed_units=0
+nvram_var_count=39
+pre_persistent=Aurora
+pre_next=Aurora
+
+=== ONE-SHOT BLESS ===
+sudo aurora-bless --next --set-boot "Macintosh HD" --yes
+post_bless_persistent=Aurora
+post_bless_next=Macintosh HD
+VERIFIED ONE-SHOT: persistent=Aurora next=Macintosh HD
+
+=== NATIVE MACOS BOOT ===
+ProductName:    macOS
+ProductVersion: 26.2
+BuildVersion:   25C56
+hw.model:       MacBookPro18,1
+hw.pagesize:    16384
+hw.ncpu:        10
+AC Power, 100% charged -> clean reboot back to saved Aurora
+
+=== POST-RETURN LINUX VERIFICATION ===
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+saved_entry=aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+selinux=Enforcing failed_units=0
+post_persistent=Aurora
+post_next=Aurora
+RESULT: PASS

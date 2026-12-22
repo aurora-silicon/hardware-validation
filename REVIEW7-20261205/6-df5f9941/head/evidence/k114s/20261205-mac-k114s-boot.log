@@ -1,0 +1,21 @@
+K114S default install, 2026-12-05 AEDT.
+Linux 1675a62307d2a1033e06be35d8b2a97b06600701, 7.3.0-1675a62307d2-47318133913.1-aurora-edge.
+Saved Aura Stage 2 1.0.0b19 SHA256 14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1, paired t6050-k114s DTB, stub 27.2.
+
+NVRAM round trip, same day's ISP-ANE-DOORBELL one-shot:
+14:18:06 Linux preflight: running saved EDGE kernel; Enforcing; 0 failed units.
+default=Aurora Fedora Remix
+14:18:08 one-shot Macintosh HD on k114s (default unchanged) + reboot
+Will set volume Macintosh HD as the boot target for next boot only
+next=Macintosh HD default=Aurora Fedora Remix
+14:18:33 Macintosh HD boot reached the enrolled proxy; the diagnostic guest then booted XNU and reached SSH at 14:20:55.
+14:25:25 Linux restored: saved EDGE kernel, default=Aurora Fedora Remix, next_entry empty, Enforcing, 0 failed units.
+The published row covers the one-shot NVRAM path. Persistent startup selection and recovery were outside this test.
+
+15:08 live baseline, same saved kernel:
+sleep modes=[s2idle]
+power states=freeze mem
+rtc0 macsmc-rtc
+rtc1 apple-pmu-rtc
+SELinux Enforcing; 0 failed units; empty next_entry.
+No deep-sleep mode is advertised. The presence of 'mem' in /sys/power/state does not imply deep sleep.

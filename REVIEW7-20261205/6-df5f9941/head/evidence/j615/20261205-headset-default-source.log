@@ -1,0 +1,117 @@
+# J615 headphones / headset default source (asahi-audio#53), 2026-12-05, silent rows (nothing played)
+## J615 live state (read-only), kernel 7.3.0-1675a62307d2 edge, aura 1.0.0b19
+aurora-audio-4.1-23.fc45.noarch
+speakerguardd-v2-1.0.0~alpha.2-0.70.20261203gitddbb58f69fa0.fc45.aarch64
+wireplumber-0.5.19-1.fc45.aarch64
+pipewire-1.6.11-1.fc45.aurora1.aarch64
+alsa-ucm-conf-aurora-10-11.fc45.noarch
+  AppleJ615HPAI: numid=1,iface=CARD,name='Internal Mic Jack' -> :values=on
+  AppleJ615: numid=1,iface=CARD,name='Headphone Jack' -> :values=off
+  AppleJ615: numid=2,iface=CARD,name='Headset Mic Jack' -> :values=off
+  2-004b reg 0x1288 = 0x00  tip=0 ring=0 (3=plugged 1=transition 0=empty)
+card alsa_card.platform-sound: active profile off (jack empty); stored WirePlumber default-profile:
+alsa_card.platform-sound=off
+aurora-audio 4.1-23 installed: Thu 03 Dec 2026 06:30:41 AM UTC (issue #53 report: 2026-12-03 03:43 UTC, before it)
+/usr/share/wireplumber/scripts/device/asahi-jack-switch.lua
+rpm -V aurora-audio clean
+-rw-r--r--. 1 root root  3984 Dec  3 00:00 asahi-jack-switch.lua
+
+## Jack sandbox (buildbox; WirePlumber 0.5.19 + PipeWire 1.6.12 Fedora 45 = J615 versions; asahi-audio conf; dummy ALSA card with
+## the cs42l84 UCM layout and user-space Headphone/Headset Mic Jack controls; sgv2 voicing 1000 / mic 2005 stand-ins)
+### run11: main, no stored profile
+### start (nothing plugged)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 1: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 1: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 2: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 2: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones plugged (no mic)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### run12: main, stored off (J615 state)
+### start (nothing plugged)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 1: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 1: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 2: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 2: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones plugged (no mic)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### run15-seed1: asahi-audio#57 d99f45c8, stored off
+### start (nothing plugged)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 1: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 1: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 2: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 2: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones plugged (no mic)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### run15-seed0: asahi-audio#57 d99f45c8, no stored profile
+### start (nothing plugged)
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 1: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 1: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### cycle 2: headset plugged (both jacks on, as cs42l84 reports SND_JACK_HEADSET)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"HiFi__Headset__source"}
+### cycle 2: unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones plugged (no mic)
+  default.audio.sink = {"name":"HiFi__Headphones__sink"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+### plain headphones unplugged
+  default.audio.sink = {"name":"sgv2.voicing.fake"}
+  default.audio.source = {"name":"sgv2.mic.fake"}
+Lua errors run15: 0 (main: 'table index is nil' on each unplug)

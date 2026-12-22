@@ -1,0 +1,21 @@
+K114s kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 firmware=27.2 UTC=2026-12-05T04:09:19Z
+AC=1 battery=100%
+### n1
+01:00.0 ff00: 106b:1900 (rev 01)
+01:00.1 0d20: 106b:1902 (rev 01)
+01:00.2 0d11: 106b:1903 (rev 01)
+0000:01:00.0 driver=apple_centauri_t6050
+0000:01:00.1 driver=
+0000:01:00.2 driver=btcentauri_t6050
+### wifi-6ghz/wifi7
+phy=phy0 enabled_6ghz=32 disabled_6ghz=27 EHT_MAC_PHY=0 width_320=0 MLO=0
+country AU: DFS-ETSI
+associated MHz=5745.0
+management route=enu1u2i5 (non-WLAN)
+fresh passive scan rc=0
+6GHz BSS=0
+### thread
+ieee802154 devices=0
+ieee802154_phy devices=0
+CONFIG_IEEE802154=m
+CONFIG_MAC802154=m

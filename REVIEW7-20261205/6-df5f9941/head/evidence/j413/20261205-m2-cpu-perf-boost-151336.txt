@@ -1,0 +1,126 @@
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+AC verified
+phase=one boost=0 cpus=4 max=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+cpu=4 freq_summary n=20 min=1.3923 p10=3.0932 median=3.1357 p90=3.1445 max=3.1446 sink=1
+phase=many boost=0 cpus=4 5 6 7 max=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+cpu=4 freq_summary n=20 min=2.4333 p10=3.1270 median=3.1382 p90=3.1440 max=3.1442 sink=1
+cpu=5 freq_summary n=20 min=2.4346 p10=3.1297 median=3.1419 p90=3.1452 max=3.1454 sink=1
+cpu=6 freq_summary n=20 min=2.4379 p10=3.1280 median=3.1420 p90=3.1450 max=3.1454 sink=1
+cpu=7 freq_summary n=20 min=2.4351 p10=3.1259 median=3.1424 p90=3.1452 max=3.1453 sink=1
+thermal macsmc-battery=19400
+thermal cpu-e0-thermal=30311
+thermal cpu-p0-thermal=36429
+thermal cpu-p1-thermal=34647
+thermal cpu-p2-thermal=36787
+thermal cpu-p3-thermal=34930
+thermal macsmc_soc_die=36787
+phase=one boost=1 cpus=4 max=3204000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+cpu=4 freq_summary n=20 min=2.4835 p10=3.3862 median=3.4207 p90=3.4368 max=3.4374 sink=1
+phase=many boost=1 cpus=4 5 6 7 max=3504000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+cpu=4 freq_summary n=20 min=2.4089 p10=3.1262 median=3.1388 p90=3.1422 max=3.1440 sink=1
+cpu=5 freq_summary n=20 min=2.4126 p10=3.1323 median=3.1408 p90=3.1439 max=3.1454 sink=1
+cpu=6 freq_summary n=20 min=2.4159 p10=3.1296 median=3.1402 p90=3.1444 max=3.1454 sink=1
+cpu=7 freq_summary n=20 min=2.4176 p10=3.1260 median=3.1411 p90=3.1445 max=3.1454 sink=1
+thermal macsmc-battery=19400
+thermal cpu-e0-thermal=30900
+thermal cpu-p0-thermal=37094
+thermal cpu-p1-thermal=35261
+thermal cpu-p2-thermal=37357
+thermal cpu-p3-thermal=35452
+thermal macsmc_soc_die=37357
+phase=one boost=1 cpus=4 max=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+dvfs one requested=3504000 acc_status=3504000
+cpu=4 freq_summary n=20 min=2.4882 p10=3.3949 median=3.4250 p90=3.4365 max=3.4387 sink=1
+phase=many boost=1 cpus=4 5 6 7 max=3504000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+dvfs many requested=3504000 acc_status=3204000
+cpu=4 freq_summary n=20 min=2.4236 p10=3.1306 median=3.1395 p90=3.1436 max=3.1442 sink=1
+cpu=5 freq_summary n=20 min=2.4248 p10=3.1345 median=3.1408 p90=3.1452 max=3.1456 sink=1
+cpu=6 freq_summary n=20 min=2.4285 p10=3.1342 median=3.1423 p90=3.1451 max=3.1456 sink=1
+cpu=7 freq_summary n=20 min=2.4289 p10=3.1342 median=3.1426 p90=3.1449 max=3.1458 sink=1
+thermal macsmc-battery=19400
+thermal cpu-e0-thermal=31198
+thermal cpu-p0-thermal=37469
+thermal cpu-p1-thermal=35636
+thermal cpu-p2-thermal=37698
+thermal cpu-p3-thermal=35855
+thermal macsmc_soc_die=37698
+phase=one boost=0 cpus=4 max=3504000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+dvfs one requested=3204000 acc_status=3204000
+cpu=4 freq_summary n=20 min=2.4255 p10=3.1154 median=3.1384 p90=3.1452 max=3.1460 sink=1
+phase=many boost=0 cpus=4 5 6 7 max=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+dvfs many requested=3204000 acc_status=3204000
+cpu=4 freq_summary n=20 min=2.4219 p10=3.1319 median=3.1402 p90=3.1431 max=3.1435 sink=1
+cpu=5 freq_summary n=20 min=2.4240 p10=3.1304 median=3.1415 p90=3.1442 max=3.1445 sink=1
+cpu=6 freq_summary n=20 min=2.4207 p10=3.1314 median=3.1419 p90=3.1446 max=3.1447 sink=1
+cpu=7 freq_summary n=20 min=2.4249 p10=3.1284 median=3.1423 p90=3.1447 max=3.1447 sink=1
+thermal macsmc-battery=19400
+thermal cpu-e0-thermal=31314
+thermal cpu-p0-thermal=37577
+thermal cpu-p1-thermal=35745
+thermal cpu-p2-thermal=37824
+thermal cpu-p3-thermal=36005
+thermal macsmc_soc_die=37824
+restored boost=0
+restored policy0 max=2424000
+restored policy4 max=3204000
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0

@@ -1,0 +1,26 @@
+adf0102f145cbd446d2f14ffc0c0926345234c1a
+j700: stub-272 note (stays on 26.6.2 stub); record absent kbd backlight, notch, refresh
++66 -5 files=2
+DjDeveloperr
+## What
+
+- `stub-272` (J700): new note. The old one said "revive pending (DFU host role fix)", which is no longer the plan. Owner decision 2026-12-09: Neo stays on the 26.6.2 stub. Its system firmware goes to 27.2 later through a native macOS Software Update (Macintosh HD's boot object back to stock first), then the 27.2 stub. State stays `partial`. The issue link moves from the closed aurora-installer#238 to apfs#90, the merged plan that has the macOS-update route.
+- New evidence `evidence/j700/20261210-stub-fw-kbd-notch-refresh.md` records why J700 has no `kbd-backlight`, `notch` or `refresh` rows:
+  - **kbd-backlight:** the J700 ADT (live 26.6.2, 27.2, 27.3) has no `fpwm*/kbd-backlight` node. J713 and J613 have `/arm-io/fpwm1/kbd-backlight`. Neo's `/sys/class/leds` has no `kbd_backlight`.
+  - **notch:** J700 `/product` has no `partially-occluded-display` (J613 and J713 have it). The boot framebuffer is the full 2408x1506 panel, and no `apple,notch-height` is set.
+  - **refresh:** the panel is a fixed 60 Hz LCD (boards.yml, Apple spec).
+  - All three features' `boards:` lists already leave J700 out, so the board shows ➖. No status rows are added.
+
+## Tested
+
+- Read only on Neo (default entry `j700-aurora`, 7.3.0+): the live ADT and FDT were copied off and compared with the adt-collection J700, J713 and J613 dumps. Only node and property names are compared.
+- `tools/hv check` passes.
+
+## Risk
+
+Data only. One status row changes and one evidence file is added.
+
+## Not yet
+
+- Two userspace reads on Neo, waiting until it is free: the eDP-1 DRM mode list (expected: a single 2408x1506 60 Hz mode) and a kernel log check that the DCP "Detected display with notch" line is absent. I'll add them to the evidence file in this PR.
+

@@ -1,0 +1,26 @@
+K114S saved Fedora 44 Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2.
+At 18:42–18:43 AEDT, Apple N1 was associated at 5745 MHz. The first bound gateway probe got 0/3 replies, and the repeat got 3/3.
+The saved kernel precedes EHT parser #4282. A prior exact #4059 one-shot with that parser also reported zero EHT/320 MHz/MLO lines, documented in 20261205-mac-k114s-4059-exact.log.
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+mesa=mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+driver=apple_centauri_t6050 phy=phy0
+reported_bands=3
+EHT/320 MHz/MLO capability lines=0
+	freq: 5745.0
+3 packets transmitted, 0 received, 100% packet loss, time 2034ms
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+mesa=mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+driver=apple_centauri_t6050 phy=phy0
+reported_bands=3
+EHT/320 MHz/MLO capability lines=0
+	freq: 5745.0
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 6.944/6.987/7.050/0.045 ms
+gateway_ping_status=0
+failed_units=0
+Enforcing
+active
+boot_success=1
+next_entry=

@@ -1,0 +1,32 @@
+# J713 saved-default signed Fedora 45 Mesa -39 RT/mesh check
+# Linux 1675a62307d2, Aura Stage 2 1.0.0b19, stub 27.2 (same boot).
+# Extension lines below belong to the most recently listed physical device.
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+Enforcing
+1
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+1.0.0b19
+	deviceName        = Apple M4 (G16G B0)
+	driverInfo                                           = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+	rayQuery = true
+	deviceName        = llvmpipe (LLVM 23.1.6, 128 bits)
+	driverInfo                                           = Mesa 26.3.0-devel (git-d1c183b2c3) (LLVM 23.1.6)
+	VK_EXT_mesh_shader                                 : extension revision 1
+	VK_KHR_acceleration_structure                      : extension revision 13
+	VK_KHR_ray_query                                   : extension revision 1
+	VK_KHR_ray_tracing_pipeline                        : extension revision 1
+	meshShader                             = true
+	rayQuery = true
+device: Apple M4 (G16G B0) (Mesa 26.3.0-devel (git-d1c183b2c3), Borealis)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":200,"runs":3,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":508.5,"p5":506.9,"p95":509.3,"n":3,"samples":[506.8,508.5,509.4]},"mrays_s":{"unit":"Mray/s","better":"higher","median":515.5,"p5":514.7,"p95":517.1,"n":3,"samples":[517.3,515.5,514.6]},"latency_us":{"unit":"us","better":"lower","median":496.2,"p5":489.9,"p95":581.2,"n":1477},"record_cpu_us":{"unit":"us","better":"lower","median":4.625,"p5":4.458,"p95":4.809,"n":1477},"submit_cpu_us":{"unit":"us","better":"lower","median":31.35,"p5":29.98,"p95":33.06,"n":1477},"gpu_us":{"unit":"us","better":"lower","median":253,"p5":250.6,"p95":255.8,"n":1465},"gpu_gap_us":{"unit":"us","better":"lower","median":253.5,"p5":242.5,"p95":334.5,"n":1464},"us_per_submit_timed":{"unit":"us","better":"lower","median":512.4,"p5":512,"p95":512.5,"n":3,"samples":[512.5,512.4,511.9]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":1036.31,"p5":1024.70,"p95":1045.93,"n":1465}},"counts":{"submits":1477,"submits_timed":1465},"info":{"api":"vulkan","device":"Apple M4 (G16G B0)","driver":"Mesa 26.3.0-devel (git-d1c183b2c3), Borealis","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":8.932},"elapsed_s":1.934}
+rt_bench_rc=0
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+Enforcing
+released j713

@@ -1,0 +1,108 @@
+diff --git a/evidence/j313/20261209-board-rows.log b/evidence/j313/20261209-board-rows.log
+new file mode 100644
+index 00000000..edc46450
+--- /dev/null
+++ b/evidence/j313/20261209-board-rows.log
+@@ -0,0 +1,101 @@
+# J313 (MacBook Air M1, T8103) hardware validation log — 2026-12-09
+# Hostname, username, MAC/BT addresses, SSIDs, IPs, and UUIDs redacted.
+# Boot chain: aura 1.0.0b17-gf52d8324 (Stage 1) -> aura 1.0.0b19-gb226aae1 (Stage 2)
+# Kernel: linux-image-7.3.0-7-aurora (7.3.0-7, #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 13:05:22 +0000 aarch64)
+
+=== sensors-aop ===
+/sys/bus/iio/devices/iio:device0: name=aop-sensors-als
+  in_colortemp_input = 5933.094726
+  in_illuminance_input = 44.678543
+  in_intensity_blue_raw = 75
+  in_intensity_clear_raw = 273
+  in_intensity_green_raw = 125
+  in_intensity_red_raw = 89
+dmesg:
+  apple_aop 24ac00000.aop: RTKit: syslog message: ALSCT720.cpp:85: CT720 device found.
+  apple_aop 24ac00000.aop: RTKit: syslog message: SPU_init.cpp:548: ===( AOP IS READY )===
+
+=== nvram ===
+/proc/mtd:
+  mtd0: 00004000 00004000 "aura_stage1.log"
+  mtd1: 00100000 00001000 "nvram"
+  mtd2: 00700000 00001000 "firmware"
+  mtd3: 00004000 00004000 "aura_stage2.log"
+  mtd4: 00060000 00004000 "adt"
+/dev/mtd1 read 4096B: header magic 3356564e ("NVV3"), valid Apple v3 NVRAM partition header (read-only verification).
+
+=== sep ===
+/dev/sep-bio, /dev/sep-bio-rearm, /dev/sep-key, /dev/sep-pnon present.
+dmesg:
+  apple_sep 242400000.sep: SEP platform profile: T8103/J313
+  apple_sep 242400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 22 live records, max revision 54840, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+  apple_sep 242400000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+  apple_sep 242400000.sep: ready in 3534 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+  apple_sep 242400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+/dev/hwrng read: len=32 unique_bytes=30 nonzero=True
+
+=== touchid-internal ===
+dmesg:
+  apple-mesa spi1.0: sep sensor: CS timing 20 ns programmed in hardware
+  apple-mesa spi1.0: sep sensor: bound, 8000000 Hz, mode 1 (CPOL=0 CPHA=1)
+  apple_sep 242400000.sep: sbio: communication initialization accepted
+  apple_sep 242400000.sep: sbio: master catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+  apple_sep 242400000.sep: sbio: restore master catacomb state Some(1) outcome Restored
+  apple_sep 242400000.sep: sbio: owner catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+  apple_sep 242400000.sep: sbio: restore owner catacomb state Some(1) outcome Restored
+fprintd-list:
+  found 1 devices
+  Device at /net/reactivated/Fprint/Device/0
+  User <redacted> has no fingers enrolled for Apple secure enclave fingerprint sensor.
+(Interactive physical finger enrolment/unlock not exercised remotely.)
+
+=== mics ===
+arecord -l:
+  card 0: AppleJ313HPAI [MacBook Air J313 HPAI], device 0: hpai [High-Quality Microphone]
+  card 0: AppleJ313HPAI [MacBook Air J313 HPAI], device 1: lpai [Low-Power Microphone]
+arecord -D hw:0,0 -f FLOAT_LE -r 48000 -c 3 -d 1:
+  hw:0,0 ch0: samples=48000 nonzero=47997 rms=0.000160
+  hw:0,0 ch1: samples=48000 nonzero=47998 rms=0.000163
+  hw:0,0 ch2: samples=48000 nonzero=47998 rms=0.000178
+
+=== camera ===
+/dev/video0: apple-isp
+ffprobe -f v4l2 /dev/video0: width=1280 height=720 pix_fmt=nv12
+ffmpeg -f v4l2 -i /dev/video0 -frames:v 3 -f rawvideo -pix_fmt rgb24:
+  cam rgb bytes=8294400 min=0 max=195 mean=9.34 (non-black 1280x720 frames)
+
+=== video-enc ===
+/dev/video11: apple-ave
+ffmpeg -f lavfi -i testsrc2=size=640x480:rate=30:duration=1 -pix_fmt nv12 -c:v h264_v4l2m2m -b:v 2M:
+  output size: 258805 bytes
+  ffprobe: codec_name=h264 width=640 height=480 nb_read_frames=30
+(HEVC and MCTF pre-filter not separately exercised.)
+
+=== usb ===
+dmesg:
+  thunderbolt-apple-acio 381ac0000.cio: RTKit: Initializing (protocol version 12)
+  thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_init.c:1024: Entering Connected
+  thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=1 entered CL0!
+  thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=0 entered CL0!
+  thunderbolt 0-1: new host found, vendor=0x1d6b device=0x4
+(USB4 host-to-host link trained to Gen2/3 CL0; plain USB-C mass-storage data transfer not separately exercised.)
+
+=== s2idle ===
+rtcwake -d /dev/rtc1 -m freeze -s 4:
+  [   39.946052] PM: suspend entry (s2idle)
+  [   40.310698] PM: suspend exit
+  post-s2idle gateway ping: 3/3 received, 0% loss; SSH intact.
+
+=== deep-sleep ===
+/sys/power/state: freeze mem
+/sys/power/mem_sleep: s2idle [deep]
+rtcwake -d /dev/rtc1 -m mem -s 4:
+  [   43.406784] PM: suspend entry (deep)
+  [   43.877338] apple-sleep 23b700000.sleep-controller: T8103: wake status 00000000 00400000 00000000 00000000 00000000, clusters 0 0, mux timeouts 0
+  [   43.877352] apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+  [   43.877354] apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+  [   44.410687] PM: suspend exit
+  post-deep-sleep SSH and Wi-Fi intact.
+
+=== reboot ===
+Clean warm reboot back to stock linux-image-7.3.0-7-aurora verified (power-off and watchdog reset not separately exercised).
+diff --git a/status/j313.yml b/status/j313.yml

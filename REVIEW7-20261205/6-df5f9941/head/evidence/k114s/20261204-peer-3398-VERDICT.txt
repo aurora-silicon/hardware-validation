@@ -1,0 +1,9 @@
+VERDICT #3398 T6050 apple,k114s: NOT DECIDED
+BOOT+LOG  PASS         7.3.0-pr3398-74d032c2 fw 27.2, no new kernel-line class
+SINK      PASS         external DP lit on head: DP-2
+DPMS      NOT DECIDED  DP-2: no Hyprland or KDE Plasma session answered: nothing can switch DPMS (base too); eDP-1: no Hyprland or KDE Plasma session answered: nothing can switch DPMS (base too)
+REPLUG    NOT DECIDED  display back after the unplug, but no idle-off line in the 10 s disconnect
+DP AUDIO  NOT DECIDED  no apple_dcp ALSA card played 2 s of silence: [[8, 1, 'aplay: set_params:1393: Sample format non available\nAvailable formats:\n- S24_LE\n- S32_LE'], [9, 1, 'aplay: set_params:1393: Sample format non available\nAvailable formats:\n- S24_LE'], [10, 1, 'aplay: set_params:1393: Sample format non available\nAvailable formats:\n- S24_LE\n- S32_LE']]
+SUSPEND   NOT DECIDED  no deep sleep offered: mem_sleep '[s2idle]'
+info base: 7.3.0-main-cacc5d31 fw 27.2 desktop None externals ['DP-2'] controller power {'2b2e00000': 1, '302e00000': 1, '392e00000': 0, '306e00000': 1}
+info head: 7.3.0-pr3398-74d032c2 fw 27.2 desktop None externals ['DP-2'] controller power {'2b2e00000': 1, '392e00000': 0, '306e00000': 1, '302e00000': 1}

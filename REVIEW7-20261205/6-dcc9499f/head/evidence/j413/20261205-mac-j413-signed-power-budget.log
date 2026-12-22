@@ -1,0 +1,39 @@
+J413 MacBook Air M2, 2026-12-05 AEDT.
+Saved Fedora 45 Nightly, Linux 1675a62307d2, Aura 1.0.0b19, stub/system 27.2.
+Before update, aurora-power-budget 0.1.13-9.fc45 was enabled and inactive.
+The saved boot journal confirmed systemd deleted its start job to break
+the multi-user.target ordering cycle. Desktop and apple-clpc were Balanced.
+
+One-package update from Fedora Aurora testing-f45-20261204.2 to signed
+aurora-power-budget-0.1.13-10.fc45.noarch, SHA256
+fa2d0ddf00579f67237709bec06726d1b9e2a26c1a72f48d8c64f8795ec713c5.
+Trusted RPM signature, digest and dependency-only test passed. Service
+ordering fix: https://github.com/aurora-silicon/aurora-platform/pull/39.
+Saved kernel, grub default and Stage 2 digest verified before and after
+a guarded normal reboot. No DNF offline plan was activated.
+
+Post-reboot fixture results:
+power-profiles-daemon-0.30-4.fc45.aurora1.aarch64
+aurora-power-budget-0.1.13-10.fc45.noarch
+aurora-platform-core-44-57.fc45.noarch
+Id=aurora-power-budget.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+Result=success
+
+Id=power-profiles-daemon.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+Result=success
+Desktop power-saver --> apple-clpc low-power, cluster caps kHz: policy0=2004000 policy4=1968000
+Desktop performance --> apple-clpc performance, cluster caps kHz: policy0=2424000 policy4=3204000
+Desktop balanced --> apple-clpc balanced, cluster caps kHz: policy0=2424000 policy4=3204000
+Restored the balanced desktop and kernel profile. GPU cap DT inputs still absent.
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.
+
+Previous GPU-only power measurements:
+https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-rows.log
+GPU-cap follow-up: https://github.com/aurora-silicon/linux/issues/4383#issuecomment-7434862266

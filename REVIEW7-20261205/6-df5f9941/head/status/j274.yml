@@ -1,0 +1,11 @@
+# Status for j274. Edit with tools/hv set; history: git log -p status/j274.yml
+features:
+  stub-272:
+    aura: 1.0.0b19-ga45692f2
+    by: sithglan
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/333
+    kernel: 9177b2d474f8796f237c7429a0770ff55ca6e1cd
+    note: 'Debian test boot passed on the 27.2 (26B123) stub, with 0 failed units.
+      The same tester recorded macOS 27.2.1 on this J274 in Aura PR #564.'
+    state: working

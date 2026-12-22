@@ -1,0 +1,11 @@
+# J473 stock fixture inventory
+Linux 1675a62307d2, Aura Stage 2 1.0.0b19, 27.2 stub. Read-only checks on saved Fedora.
+
+DRM connector state from sysfs:
+card1-DP-1: disconnected enabled=disabled
+card1-DP-2: disconnected enabled=disabled
+card1-HDMI-A-1: connected enabled=enabled
+
+ALSA: Headphone Jack=off. HDMI and USB-C DisplayPort card drivers enumerated.
+USB4: the existing J616s host-to-host XDomain is present. A dock with a downstream PCIe device and a tunnelled DP sink is needed for those rows.
+Wi-Fi: no 6 GHz BSS in the cached scan. The subsequent approved AP scan saw 2437 and 5745 MHz.

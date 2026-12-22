@@ -1,0 +1,46 @@
+2026-12-05T15:11:44+11:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+stage2_sha256=14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1
+power=1
+battery=100
+camera-driver=apple-isp
+
+User Controls
+
+           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=1 value=1 (50 Hz) flags=has-min-max
+
+Camera Controls
+
+     exposure_dynamic_framerate 0x009a0903 (bool)   : default=1 value=1 flags=has-min-max
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+
+TRY_FMT 12 megapixel request (no stream reconfiguration)
+Format Video Capture:
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	Field             : None
+	Bytes per Line    : 1920
+	Size Image        : 3110400
+	Colorspace        : Rec. 709
+	Transfer Function : Rec. 709
+	YCbCr/HSV Encoding: Rec. 709
+	Quantization      : Limited Range
+	Flags             : 
+
+1080p capture to /dev/null (no frames retained)
+capture_rc=0
+
+DEEP SLEEP
+mem_sleep_before=[s2idle]
+select_deep_rc=1 (EINVAL; s2idle was unchanged)
+mem_sleep_after=[s2idle]
+

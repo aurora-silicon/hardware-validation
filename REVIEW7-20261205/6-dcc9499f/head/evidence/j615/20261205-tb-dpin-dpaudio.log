@@ -1,0 +1,312 @@
+# J615 (M3 Air 15, T8122) TB dock display + DP audio, kernel 7.3.0-m3gaps2 (main c95c5914 + linux#4319 02a8edcf + linux#4384; PR-changed files identical at #4319 head 643090ef), aura 1.0.0b19, 27.2 stub, default cmdline, 2026-12-05
+## saved default (nightly 1675a623)
+TAG=base kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=2c3f9e5c-7979-4003-a761-1a074592bfe3 selinux=Enforcing uptime=8531.44
+TUNNEL_ACTIVATED=0
+TUNNEL_TORN_DOWN_NOT_ACTIVE=2
+CONNS card1-DP-1=disconnected card1-DP-2=disconnected 
+NO DP SINK
+## trial
+TAG=trial kernel=7.3.0-m3gaps2 boot_id=1dc752fe-152e-41cb-8e43-db71c19566cc selinux=Enforcing uptime=265.42
+stage2=1.0.0b19 trial=aura/triotry.bin
+## thunderbolt devices
+TBDEV 0-0 vendor=Apple Inc. name=iOS gen=4 rx= lanes=
+TBDEV 0-1 vendor=Intel name=TBT5 gen=4 rx=20.0 Gb/s lanes=2
+## kernel tunnel lines this boot
+K [    0.496090] m3-mba kernel: apple-t8122-display: enabled /soc/dcp@31ac00000 with its Type-C routes, DARTs, mailbox, 2 display crossbar(s), display DART /soc/iommu@319304000 kept out of the display subsystem, CPU power floor and PMP DISPEXT request; started by the display driver
+K [    2.017112] m3-mba kernel: apple-dcp 31ac00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+K [    2.037009] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 1: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    2.037195] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 3: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    2.039009] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    2.039186] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    2.039357] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    2.049104] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+K [    4.800545] m3-mba kernel: apple-dcp 31ac00000.dcp: dcp_dptx_disconnect(port=0)
+K [    4.800642] m3-mba kernel: apple-dcp 31ac00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+K [    4.800796] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpin0 to dispext1,0
+K [    4.801210] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801263] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801314] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801364] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801414] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801465] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801692] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.801877] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.812016] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.944977] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+TUNNEL_ACTIVATED=0
+TUNNEL_TORN_DOWN_NOT_ACTIVE=0
+## connectors
+CONNS card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+== /sys/kernel/debug/dri/0001:03:00.0/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/129/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/1/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=93
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+== /sys/kernel/debug/dri/2/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/display-subsystem/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=93
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+## monitors as GNOME sees them
+Monitors:
+├──Monitor DP-1 (Microstep 32")
+│  ├──Vendor: MSI
+│  ├──Product: MPG 325CQRXF
+│  ├──Current mode
+│  │   └──2560x1440@280.001+vrr
+│  └──Preferences
+│      └──Backlight: None
+└──Monitor eDP-1 (Built-in display)
+   ├──Vendor: APP
+   ├──Product: Apple Panel
+   ├──Current mode
+   │   └──2880x1864@60.000
+   └──Preferences
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  5
+           ├──max ⇒  500
+           └──value ⇒  250
+
+Logical monitors:
+├──Logical monitor #1
+│  ├──Position: (0, 0)
+│  ├──Scale: 1.3333333730697632
+│  ├──Transform: normal
+│  ├──Primary: yes
+│  └──Monitors: (1)
+│      └──eDP-1 (Built-in display)
+└──Logical monitor #2
+   ├──Position: (2160, 0)
+   ├──Scale: 1.0
+   ├──Transform: normal
+   ├──Primary: no
+   └──Monitors: (1)
+       └──DP-1 (Microstep 32")
+## watch 20 s
+01:58:18.070 STATE card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+## kernel errors this boot
+Dec 05 01:53:54 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+Dec 05 01:53:58 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+Dec 05 01:54:00 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 01:54:00 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 05 01:54:00 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+OOPS=0
+failed_units=
+DONE
+## DP audio
+## cards
+ 0 [AppleJ615      ]: macaudio - MacBook Air J615
+                      MacBook Air J615
+ 1 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                      MacBook Air J615 High-Power Audio Interface
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+card1-DP-1 connected
+card1-DP-2 disconnected
+card2-DP-3 disconnected
+card2-DP-4 connected
+card2-DP-5 disconnected
+## sinks
+55	sgv2.voicing.j615	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+62	sgv2.spatial.j615	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+101	alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+## sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink
+	Description: DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo)
+		hdmi.product.name = "MPG 325CQRXF"
+		alsa.card_name = "Apple USB-C DisplayPort"
+		alsa.long_card_name = "Apple USB-C DisplayPort audio"
+PLAY start 01:58:51.231533860
+PLAY end 01:58:57.346174294 rc=0
+closed
+state: RUNNING
+owner_pid   : 2990
+DONE
+## buildbox line-in levels (dBFS; tone L 1 kHz / R 1.5 kHz at -20 dBFS)
+dpa-trial.wav ch0: 1k=-50.6 1.5k=-110.5 other=-75.5 | ch1: 1k=-105.6 1.5k=-50.6 other=-75.5
+floor-d1.wav ch0: 1k=-101.6 1.5k=-117.4 other=-87.7 | ch1: 1k=-101.7 1.5k=-117.6 other=-87.7

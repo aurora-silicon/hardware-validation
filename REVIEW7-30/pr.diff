@@ -1,0 +1,527 @@
+diff --git a/Boards/README.md b/Boards/README.md
+index 386ae44e..d5423444 100644
+--- a/Boards/README.md
++++ b/Boards/README.md
+@@ -54,7 +54,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
+ | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [10/69 working](../Series/M4.md) |
+ | [`j575c`](j575c.md) | Mac Studio M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores |  | [0/54 working](../Series/M4.md) |
+ | [`k114s`](k114s.md) | MacBook Pro 14" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1986 120 Hz | [51/74 working](../Series/M5.md) |
+-| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [21/64 working](../Series/M5.md) |
++| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [25/64 working](../Series/M5.md) |
+ | [`j815`](j815.md) | MacBook Air 15" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/64 working](../Series/M5.md) |
+ | [`j704`](j704.md) | MacBook Pro 14" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 14.2" 3024x1964 120 Hz | [23/70 working](../Series/M5.md) |
+ | [`j714s`](j714s.md) | MacBook Pro 14" M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1964 120 Hz | [1/73 working](../Series/M5.md) |
+@@ -68,7 +68,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
+ | [`k116s`](k116s.md) | MacBook Pro 16" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 16.3" 3472x2266 120 Hz | [0/74 working](../Series/M5.md) |
+ | [`k116c`](k116c.md) | MacBook Pro 16" M5 Max (OLED) | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores | 16.3" 3472x2266 120 Hz | [0/74 working](../Series/M5.md) |
+ | [`j804`](j804.md) | MacBook Pro 14" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 14.2" 3024x1964 120 Hz | [1/72 working](../Series/M6.md) |
+-| [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [27/55 working](../Series/M6.md) |
++| [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [29/55 working](../Series/M6.md) |
+ | [`j833ct`](j833ct.md) | iMac 24" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M6.md) |
+ | [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [47/52 working](../Series/A18-Pro.md) |
+ | [`j273a`](j273a.md) | Developer Transition Kit (A12Z, 2020) | T8027 |  |  | [❓](../Series/DTK.md) |
+diff --git a/Boards/j813.md b/Boards/j813.md
+index 916b46ad..f94a9ff2 100644
+--- a/Boards/j813.md
++++ b/Boards/j813.md
+@@ -83,11 +83,11 @@ Chip: [M5](../Chips.md#m5) (SoC T8142) · GPU: [G17G](../GPUs.md#g17g) AGX3C, 8/
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | APPLE SSD AP0512Z: 128 MiB direct+fsync write 1.8 GB/s, SHA-256 verified, 2T discard. |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | /dev/accel/accel0 bound (device-level check only, no inference run). |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | avd bound on /dev/video15 (device-level check only). |
+-| AV1 hardware decode (M3 / A18 Pro and later) | ⬜ |  |  |  |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple-ave bound on /dev/video12 (device-level check only). |
+-| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple-jpeg bound on /dev/video10-11 (device-level check only). |
+-| ProRes encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) |  | 2026-12-09 | avd (/dev/video15) via GStreamer v4l2codecs decodes 30/30 640x480 frames: H.264 v4l2slh264dec (43.65 dB PSNR), HEVC v4l2slh265dec (40.45 dB PSNR), VP9 v4l2slvp9dec (44.95 dB PSNR). |
++| AV1 hardware decode (M3 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) |  | 2026-12-09 | avd (/dev/video15) via GStreamer v4l2slav1dec decodes 15/15 640x480 AV1 frames (46.51 dB PSNR). |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) |  | 2026-12-09 | apple-ave (/dev/video12) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps): H.264 h264_v4l2m2m (259505 B, 48.47 dB PSNR) and HEVC hevc_v4l2m2m (261561 B, 50.32 dB PSNR). |
++| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) |  | 2026-12-09 | Both apple-jpeg engines (/dev/video10, /dev/video11) encode 1920x1080 NV12 -> 110068 B valid JFIF JPEG (SOI/EOI, ffprobe mjpeg 1920x1080 yuvj420p); no hardware JPEG decode node wired. |
++| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) |  | 2026-12-09 | apple-prores (/dev/video13) encodes 1920x1080 NV16 -> 302263 B icpf ProRes frame; apple-prores-decode (/dev/video14) decodes back to 4177920 B NV16 with MSE=0.000. |
+ | Hardware scaler / colour converter (M2M) | ⬜ |  |  |  |
+ | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |  |  |  |
+diff --git a/Boards/j873g.md b/Boards/j873g.md
+index 306d8403..46978d3a 100644
+--- a/Boards/j873g.md
++++ b/Boards/j873g.md
+@@ -64,9 +64,9 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | 63108936100b | 2026-12-09 | SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | APPLE SSD AP0256Z: 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified, 2T discard. |
+ | Neural Engine | [✅](https://github.com/aurora-silicon/linux/pull/5211) | 48ed848bfb37 | 2026-12-09 | T8152 H18G ANE driver + DART merged in linux#5211 with live J873g inference verification. |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | avd bound on /dev/video10 (device probe check only on this boot). |
+-| AV1 hardware decode (M3 / A18 Pro and later) | ⬜ |  |  |  |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |  | 2026-12-09 | avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes 30/30 640x480 frames: H.264 S264 (43.65 dB PSNR), HEVC S265 (40.45 dB PSNR), VP9 VP9F (44.95 dB PSNR). |
++| AV1 hardware decode (M3 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |  | 2026-12-09 | avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes 15/15 640x480 AV1 (AV1F -> NV12, 44.06 dB PSNR). |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |  | 2026-12-09 | apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower quality than H.264); MCTF untested. |
+ | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) | 024e3c75e959 | 2026-12-09 | Both T8152 engines (3a5000000/3a5060000.jpeg, HWREV 0x120008) encode 1920x1080 NV12 -> 42373 B baseline JPEG (54.21 dB Y-PSNR vs source); encode queues only, no hardware JPEG decode. |
+ | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) | 024e3c75e959 | 2026-12-09 | apple-prores (3a1000000.prores, id 0x40028, prores-t8152-init.bin): 1080p NV16 -> 351153 B icpf encode (/dev/video12) and hardware decode (/dev/video13, Y-PSNR 75.05 dB, UV-PSNR 99.90 dB). |
+ | Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/linux/pull/5276) | 400ed084982c | 2026-12-09 | T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF conversions verified on J873g. |
+@@ -74,7 +74,7 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |  |  |  |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |  |  |  |
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |  |  |  |
+-| HDMI-CEC (/dev/cec0) | ⬜ |  |  |  |
++| HDMI-CEC (/dev/cec0) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |  | 2026-12-09 | T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested. |
+ | Wired Ethernet (1 / 2.5 / 10 GbE) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | RTL8127A (r8169) end0 link UP at 1000Mb/s Full duplex with active SSH traffic. |
+ | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ |  |  |  |
+ | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/5219) | 698b04c2fca6 | 2026-12-09 | apple-aes (ctr/cbc/ecb-aes-apple-sio) + SIO DART merged in linux#5219; selftests passed live on J873g. |
+diff --git a/Features.md b/Features.md
+index efc82915..4b48796c 100644
+--- a/Features.md
++++ b/Features.md
+@@ -58,11 +58,11 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 2/11 | 2/12 | 2/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 4/11 | 2/12 | 4/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
+ | Neural Engine | `ane` | 2/11 | 2/12 | 3/12 | 3/12 | 3/14 | 1/3 | 1/1 |  |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 2/11 | 2/12 | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
+-| AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 4/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 1/11 | 2/12 | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 2/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
++| AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 4/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 1/11 | 2/12 | 3/12 | 3/12 | 5/14 | 0/3 | 1/1 |  |
+ | JPEG encode + decode (hardware) | `jpeg` | 3/11 | 2/12 | 3/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
+-| ProRes encode + decode (hardware) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `prores` | 2/6 | 2/12 | 3/12 | 3/12 | 3/14 | 1/3 | 1/1 |  |
++| ProRes encode + decode (hardware) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `prores` | 2/6 | 2/12 | 3/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
+ | Hardware scaler / colour converter (M2M) | `scaler` | 2/11 | 2/12 | 4/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
+ | USB-C data, USB4/Thunderbolt | `usb` | 2/11 | 1/12 | 2/12 | 2/12 | 3/14 | 1/3 | 1/1 |  |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) (only j316s, j313, j293, j314s, j314c, j316c, j274, j375c, j375d, j456, j457, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `usb4-pcie` | 0/11 | 2/12 | 2/12 | 3/12 | 1/14 | 0/3 |  |  |
+diff --git a/Platform/Mac-mini.md b/Platform/Mac-mini.md
+index de9f6070..65112a09 100644
+--- a/Platform/Mac-mini.md
++++ b/Platform/Mac-mini.md
+@@ -43,9 +43,9 @@
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-nvram-roundtrip.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5211) |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+-| AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |
++| AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |
+ | JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) |
+ | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) |
+ | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276) |
+@@ -55,7 +55,7 @@
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log) | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt 5 (80 Gb/s, 120 Gb/s Bandwidth Boost) | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ➖ |
+ | USB-A ports | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | ➖ | ➖ | ➖ | ➖ |
+-| HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
++| HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) |
+ | Wired Ethernet (1 / 2.5 / 10 GbE) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+ | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5219) |
+@@ -64,7 +64,7 @@
+ | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19569390) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
+ 
+-117 of 353 applicable cells working (3 not applicable).
++119 of 353 applicable cells working (3 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -85,7 +85,7 @@
+ - ⚠️ **j873g** Audio over HDMI / DisplayPort (incl. multichannel): ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort, card 2 DisplayPort_1); audible sink playback not separately verified. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Deep sleep (SoC off) + wake: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled across all drivers. (https://github.com/aurora-silicon/linux/pull/5218)
+ - ⚠️ **j873g** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+-- ⚠️ **j873g** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video10 (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+-- ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
++- ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower quality than H.264); MCTF untested. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log)
+ - ⚠️ **j873g** JPEG encode + decode (hardware): Both T8152 engines (3a5000000/3a5060000.jpeg, HWREV 0x120008) encode 1920x1080 NV12 -> 42373 B baseline JPEG (54.21 dB Y-PSNR vs source); encode queues only, no hardware JPEG decode. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log)
++- ⚠️ **j873g** HDMI-CEC (/dev/cec0): T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log)
+ 
+diff --git a/Platform/MacBook-Air.md b/Platform/MacBook-Air.md
+index 00ad2fb8..3dac477d 100644
+--- a/Platform/MacBook-Air.md
++++ b/Platform/MacBook-Air.md
+@@ -51,11 +51,11 @@
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-night-r2.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-nvram.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4052) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](evidence/j713/20261210-m4-272-ane-computed-rule-696ced27.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+-| AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4954#pullrequestreview-6213836503) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+-| JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-jpeg-enc-dec.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+-| ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-prores-parity-f5f6446c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ |
++| AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4954#pullrequestreview-6213836503) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ |
++| JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-jpeg-enc-dec.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ |
++| ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-prores-parity-f5f6446c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ |
+ | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4183) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ |
+ | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/5327) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt) | ⬜ | ⬜ | ⬜ |
+@@ -71,7 +71,7 @@
+ | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19569391) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19569385) | [✅](https://browser.geekbench.com/v6/cpu/19569387) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006228) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7009471) | [✅](https://browser.geekbench.com/v6/compute/7008674) | ⬜ | ⬜ | ⬜ |
+ 
+-225 of 525 applicable cells working (0 not applicable).
++229 of 525 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -122,9 +122,6 @@
+ - ⚠️ **j813** Keyboard, trackpad, Force Touch: Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ⚠️ **j813** Neural Engine: /dev/accel/accel0 bound (device-level check only, no inference run). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video15 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video12 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** JPEG encode + decode (hardware): apple-jpeg bound on /dev/video10-11 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** ProRes encode + decode (hardware): apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** JPEG encode + decode (hardware): Both apple-jpeg engines (/dev/video10, /dev/video11) encode 1920x1080 NV12 -> 110068 B valid JFIF JPEG (SOI/EOI, ffprobe mjpeg 1920x1080 yuvj420p); no hardware JPEG decode node wired. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log)
+ - ⚠️ **j813** USB-C data, USB4/Thunderbolt: Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ 
+diff --git a/README.md b/README.md
+index eab1a95e..9ebe617b 100644
+--- a/README.md
++++ b/README.md
+@@ -20,21 +20,21 @@ Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (ev
+ | [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 12% | 82 | 12 | 1 | 571 | 2 |
+ | [M3](Series/M3.md) | 12 | `██░░░░░░░░` 23% | 170 | 64 | 18 | 484 | 0 |
+ | [M4](Series/M4.md) | 12 | `██░░░░░░░░` 21% | 154 | 21 | 3 | 552 | 1 |
+-| [M5](Series/M5.md) | 14 | `██░░░░░░░░` 17% | 161 | 53 | 6 | 738 | 0 |
+-| [M6](Series/M6.md) | 3 | `██░░░░░░░░` 15% | 28 | 9 | 0 | 149 | 0 |
++| [M5](Series/M5.md) | 14 | `██░░░░░░░░` 17% | 165 | 50 | 6 | 737 | 0 |
++| [M6](Series/M6.md) | 3 | `██░░░░░░░░` 16% | 30 | 9 | 0 | 147 | 0 |
+ | [A18 Pro](Series/A18-Pro.md) | 1 | `█████████░` 90% | 47 | 4 | 0 | 1 | 0 |
+ | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 0 | 0 |
+-| **All** | 66 | `██░░░░░░░░` 20% | 766 | 188 | 30 | 2930 | 5 |
++| **All** | 66 | `██░░░░░░░░` 20% | 772 | 185 | 30 | 2927 | 5 |
+ 
+ ## Platform tracker
+ 
+ | Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
+ |---|---|---|---|---|---|---|---|
+-| [MacBook Air](Platform/MacBook-Air.md) | 9 | `████░░░░░░` 43% | 225 | 52 | 0 | 248 | 0 |
++| [MacBook Air](Platform/MacBook-Air.md) | 9 | `████░░░░░░` 44% | 229 | 49 | 0 | 247 | 0 |
+ | [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 15% | 312 | 107 | 29 | 1695 | 2 |
+ | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `█████████░` 90% | 47 | 4 | 0 | 1 | 0 |
+ | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 371 | 0 |
+-| [Mac mini](Platform/Mac-mini.md) | 7 | `███░░░░░░░` 33% | 117 | 19 | 1 | 216 | 3 |
++| [Mac mini](Platform/Mac-mini.md) | 7 | `███░░░░░░░` 34% | 119 | 19 | 1 | 214 | 3 |
+ | [Mac Studio](Platform/Mac-Studio.md) | 8 | `██░░░░░░░░` 16% | 65 | 6 | 0 | 348 | 0 |
+ | [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 51 | 0 |
+ | [Other](Platform/Other.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 0 | 0 |
+diff --git a/Series/M5.md b/Series/M5.md
+index af4b52fa..307c6ebd 100644
+--- a/Series/M5.md
++++ b/Series/M5.md
+@@ -57,11 +57,11 @@
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3099) | ⬜ | ⬜ | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/fio-summary.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Neural Engine | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane-usability.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-ane.log) | ⬜ | ⬜ | ⬜ |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
+-| AV1 hardware decode (M3 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-mctf-t6050-26b8125.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3837) | [✅](https://github.com/aurora-silicon/linux/pull/2882) | ⬜ | ⬜ | ⬜ |
+-| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4463) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode-extra.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [⚠️](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
+-| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-venc-prores-parity-f5f6446c.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) | ⬜ | ⬜ | ⬜ |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
++| AV1 hardware decode (M3 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-mctf-t6050-26b8125.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3837) | [✅](https://github.com/aurora-silicon/linux/pull/2882) | ⬜ | ⬜ | ⬜ |
++| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4463) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode-extra.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [⚠️](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
++| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-venc-prores-parity-f5f6446c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) | ⬜ | ⬜ | ⬜ |
+ | Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4376) | [✅](https://github.com/aurora-silicon/linux/pull/4732#issuecomment-7454667600) | ⬜ | ⬜ | ⬜ |
+ | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/typec-three-ports.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4267) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | [✅](https://github.com/aurora-silicon/linux/pull/4488#issuecomment-7437382158) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+@@ -83,7 +83,7 @@
+ | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19569423) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | [✅](https://browser.geekbench.com/v6/cpu/19567436) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/5) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | [✅](https://browser.geekbench.com/v6/compute/7007710) | ⬜ | ⬜ | ⬜ |
+ 
+-161 of 958 applicable cells working (0 not applicable).
++165 of 958 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -115,10 +115,7 @@
+ - ⚠️ **j813** Keyboard, trackpad, Force Touch: Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ⚠️ **j813** Neural Engine: /dev/accel/accel0 bound (device-level check only, no inference run). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video15 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video12 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** JPEG encode + decode (hardware): apple-jpeg bound on /dev/video10-11 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+-- ⚠️ **j813** ProRes encode + decode (hardware): apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** JPEG encode + decode (hardware): Both apple-jpeg engines (/dev/video10, /dev/video11) encode 1920x1080 NV12 -> 110068 B valid JFIF JPEG (SOI/EOI, ffprobe mjpeg 1920x1080 yuvj420p); no hardware JPEG decode node wired. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log)
+ - ⚠️ **j813** USB-C data, USB4/Thunderbolt: Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ❌ **j704** Boot to desktop (default cmdline): the installer's protocol: linux entry logs 'ctxr-execmem: kernel image [...] does not fit window' and 'unusable window: keeping the secondary CPUs offline' (ESP captures j704boot.log / j704kern.log), while this boot through protocol: efi logs execmem-confine enforcing and brings up CPUs 0-9 (https://github.com/aurora-silicon/alarm-aurora/issues/551)
+ - ⚠️ **j704** Variable refresh rate on the internal ProMotion panel (adaptive sync): panel reported VRR capable; kscreen-doctor on KWin 6.8.2 has no vrrPolicy and DCP mode_set logs VRR=NO, so it cannot be enabled from the desktop (https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt)
+diff --git a/Series/M6.md b/Series/M6.md
+index ef749e25..92acaae1 100644
+--- a/Series/M6.md
++++ b/Series/M6.md
+@@ -57,9 +57,9 @@
+ | Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5211) | ⬜ |
+-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+-| AV1 hardware decode (M3 / A18 Pro and later) | ⬜ | ⬜ | ⬜ |
+-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
++| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) | ⬜ |
++| AV1 hardware decode (M3 / A18 Pro and later) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) | ⬜ |
++| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) | ⬜ |
+ | JPEG encode + decode (hardware) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) | ⬜ |
+ | ProRes encode + decode (hardware) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) | ⬜ |
+ | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276) | ⬜ |
+@@ -67,7 +67,7 @@
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ |
+-| HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ➖ |
++| HDMI-CEC (/dev/cec0) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log) | ➖ |
+ | SDXC card reader | ⬜ | ➖ | ➖ |
+ | Wired Ethernet (1 / 2.5 / 10 GbE) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | ⬜ | ⬜ |
+@@ -80,7 +80,7 @@
+ | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ |
+ 
+-28 of 186 applicable cells working (0 not applicable).
++30 of 186 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -90,7 +90,7 @@
+ - ⚠️ **j873g** Audio over HDMI / DisplayPort (incl. multichannel): ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort, card 2 DisplayPort_1); audible sink playback not separately verified. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Deep sleep (SoC off) + wake: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled across all drivers. (https://github.com/aurora-silicon/linux/pull/5218)
+ - ⚠️ **j873g** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+-- ⚠️ **j873g** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video10 (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+-- ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
++- ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower quality than H.264); MCTF untested. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log)
+ - ⚠️ **j873g** JPEG encode + decode (hardware): Both T8152 engines (3a5000000/3a5060000.jpeg, HWREV 0x120008) encode 1920x1080 NV12 -> 42373 B baseline JPEG (54.21 dB Y-PSNR vs source); encode queues only, no hardware JPEG decode. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log)
++- ⚠️ **j873g** HDMI-CEC (/dev/cec0): T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log)
+ 
+diff --git a/data/hardware.json b/data/hardware.json
+index b971aa8e..7dddae1f 100644
+--- a/data/hardware.json
++++ b/data/hardware.json
+@@ -2541,7 +2541,7 @@
+    "chip_name": "M5",
+    "gpu_gen": "G17G",
+    "validation": {
+-    "working": 21,
++    "working": 25,
+     "applicable": 64,
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md"
+    }
+@@ -3270,7 +3270,7 @@
+    "chip_name": "M6",
+    "gpu_gen": "G18G",
+    "validation": {
+-    "working": 27,
++    "working": 29,
+     "applicable": 55,
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md"
+    }
+diff --git a/evidence/j813/20261209-wave4-codecs.log b/evidence/j813/20261209-wave4-codecs.log
+new file mode 100644
+index 00000000..2e5f7cf4
+--- /dev/null
++++ b/evidence/j813/20261209-wave4-codecs.log
+@@ -0,0 +1,26 @@
++# Hardware verification evidence for J813 (MacBook Air 13" M5, T8142) - wave 4
++# Date: 2026-12-09
++# Kernel: 7.3.0-aurora-j813-mlvnr+ (stock)
++
++## video (AVD stateless decode: H.264 / HEVC / VP9)
++- avd (/dev/video15), GStreamer v4l2codecs (640x480@30 testsrc2, 30 frames each, NV12 -> I420):
++  - H.264 (v4l2slh264dec): 13824000 B (30 frames), PSNR y:43.55 u:43.36 v:44.41 average:43.65 dB (min 42.79, max 45.69) PASS
++  - HEVC (v4l2slh265dec): 13824000 B (30 frames), PSNR y:40.42 u:40.78 v:40.28 average:40.45 dB (min 39.06, max 45.95) PASS
++  - VP9 (v4l2slvp9dec): 13824000 B (30 frames), PSNR y:45.33 u:44.19 v:44.36 average:44.95 dB (min 43.56, max 55.59) PASS
++
++## av1 (AVD stateless AV1 decode)
++- avd (/dev/video15), GStreamer v4l2slav1dec (libaom-av1 640x480@30, 15 frames, NV12 -> I420):
++  - AV1 (v4l2slav1dec): 6912000 B (15 frames), PSNR y:46.89 u:45.70 v:45.97 average:46.51 dB (min 45.58, max 48.53) PASS
++
++## video-enc (apple-ave H.264 / HEVC encode)
++- apple-ave (/dev/video12), ffmpeg V4L2 M2M encode (640x480@30 NV12, 2 Mbps, 30 frames):
++  - h264_v4l2m2m: 259505 B MP4, ffprobe verified h264 640x480 30 frames; PSNR y:49.07 u:47.41 v:47.52 average:48.47 dB PASS
++  - hevc_v4l2m2m: 261561 B MP4, ffprobe verified hevc 640x480 30 frames; PSNR y:51.38 u:48.71 v:48.79 average:50.32 dB PASS
++
++## prores (apple-prores encode + apple-prores-decode round-trip)
++- /dev/video13 (apple-prores): 1920x1080 NV16 -> 302263 B ProRes frame (valid icpf header) PASS
++- /dev/video14 (apple-prores-decode): 302263 B PRES -> 4177920 B NV16, MSE=0.000 vs source PASS
++
++## jpeg (apple-jpeg hardware encode)
++- /dev/video10 and /dev/video11 (apple-jpeg): both engines encode 1920x1080 NV12 -> 110068 B valid JFIF JPEG (SOI=1, EOI=1; ffprobe verified mjpeg 1920x1080 yuvj420p) PASS
++- Encode queues only (NV12/NV16/NV24/GREY -> JPEG); no hardware JPEG decode node wired on this board
+diff --git a/evidence/j873g/20261209-wave4-codecs-cec.log b/evidence/j873g/20261209-wave4-codecs-cec.log
+new file mode 100644
+index 00000000..a7af47d9
+--- /dev/null
++++ b/evidence/j873g/20261209-wave4-codecs-cec.log
+@@ -0,0 +1,26 @@
++# Hardware verification evidence for J873g (Mac mini M6, T8152) - wave 4
++# Date: 2026-12-09
++# Kernel (stock): 7.3.0-aurora-j873-ave+ (video, av1, video-enc)
++# Kernel (aurora/main, linux#5336): 78bbe7994e1e (hdmi-cec)
++# Aura: 1.0.0b19-g4d795572
++
++## video (AVD stateless decode: H.264 / HEVC / VP9)
++- avd 485400000.video-codec (/dev/video10): Kopsia host backend, decoder 0x40030 (polled completion)
++- ffmpeg 9.0.2-6+v4l2req2 (-hwaccel v4l2request, 640x480@30 testsrc2, 30 frames each):
++  - H.264 (S264 -> NV12): Using V4L2 media driver avd (7.3.0) for S264; PSNR y:43.55 u:43.36 v:44.41 average:43.65 dB (min 42.79, max 45.69) PASS
++  - HEVC (S265 -> NV12): Using V4L2 media driver avd (7.3.0) for S265; PSNR y:40.42 u:40.78 v:40.28 average:40.45 dB (min 39.06, max 45.95) PASS
++  - VP9 (VP9F -> NV12): Using V4L2 media driver avd (7.3.0) for VP9F; PSNR y:45.33 u:44.19 v:44.36 average:44.95 dB (min 43.56, max 55.59) PASS
++
++## av1 (AVD stateless AV1 decode)
++- avd 485400000.video-codec (/dev/video10), ffmpeg -hwaccel v4l2request (SVT-AV1 640x480@30, 15 frames):
++  - AV1 (AV1F -> NV12): Using V4L2 media driver avd (7.3.0) for AV1F; PSNR y:44.33 u:43.30 v:43.84 average:44.06 dB (min 42.18, max 50.86) PASS
++
++## video-enc (apple-ave H.264 / HEVC encode)
++- apple-ave 283064000.video-codec (/dev/video11): firmware build 26B123 (TEXT 0x14c000 CRC 90325b61, DATA 0x12c000)
++- ffmpeg V4L2 M2M encode (640x480@30 NV12, 2 Mbps, 30 frames):
++  - h264_v4l2m2m: 243639 B MP4, ffprobe verified h264 640x480 30 frames; PSNR y:50.73 u:48.02 v:48.06 average:49.64 dB PASS
++  - hevc_v4l2m2m: 255741 B MP4, ffprobe verified hevc 640x480 30 frames; PSNR y:24.19 u:29.57 v:23.78 average:24.65 dB (lower quality than H.264 / T8142 HEVC; MCTF not separately exercised)
++
++## hdmi-cec (aurora/main 78bbe7994e1e, linux#5336)
++- apple-dcp 32ae00000.display: T8152 iBoot dcpav-cec-interface-ep bound, /dev/cec0 registered
++- Open + GetEdidAttrs succeed cleanly; attached 1920x1200 base-EDID sink behind PS190 has no CEA-861 CEC physical address (0xffff), so live bus TX/RX with a CEC-capable sink is untested
+diff --git a/status/j813.yml b/status/j813.yml
+index 20a36b67..a34eaf68 100644
+--- a/status/j813.yml
++++ b/status/j813.yml
+@@ -8,6 +8,12 @@ features:
+     kernel: e89765077333
+     note: /dev/accel/accel0 bound (device-level check only, no inference run).
+     state: partial
++  av1:
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
++    note: avd (/dev/video15) via GStreamer v4l2slav1dec decodes 15/15 640x480 AV1
++      frames (46.51 dB PSNR).
++    state: working
+   battery:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+@@ -121,12 +127,11 @@ features:
+       events bound (haptic Force Click not separately exercised).
+     state: partial
+   jpeg:
+-    aura: 1.0.0b18-100-g99488019
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+-    kernel: e89765077333
+-    note: apple-jpeg bound on /dev/video10-11 (device-level check only).
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
++    note: Both apple-jpeg engines (/dev/video10, /dev/video11) encode 1920x1080 NV12
++      -> 110068 B valid JFIF JPEG (SOI/EOI, ffprobe mjpeg 1920x1080 yuvj420p); no
++      hardware JPEG decode node wired.
+     state: partial
+   kbd-backlight:
+     aura: 1.0.0b18-100-g99488019
+@@ -191,14 +196,12 @@ features:
+       -> balanced with exact readback.
+     state: working
+   prores:
+-    aura: 1.0.0b18-100-g99488019
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+-    kernel: e89765077333
+-    note: apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level
+-      check only).
+-    state: partial
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
++    note: apple-prores (/dev/video13) encodes 1920x1080 NV16 -> 302263 B icpf ProRes
++      frame; apple-prores-decode (/dev/video14) decodes back to 4177920 B NV16 with
++      MSE=0.000.
++    state: working
+   s2idle:
+     aura: 1.0.0b19
+     by: itspollo
+@@ -267,21 +270,19 @@ features:
+     note: tps6598x dual Type-C ports bound (port0/port1 + partners), source-psy online=1.
+     state: working
+   video:
+-    aura: 1.0.0b18-100-g99488019
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+-    kernel: e89765077333
+-    note: avd bound on /dev/video15 (device-level check only).
+-    state: partial
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
++    note: 'avd (/dev/video15) via GStreamer v4l2codecs decodes 30/30 640x480 frames:
++      H.264 v4l2slh264dec (43.65 dB PSNR), HEVC v4l2slh265dec (40.45 dB PSNR), VP9
++      v4l2slvp9dec (44.95 dB PSNR).'
++    state: working
+   video-enc:
+-    aura: 1.0.0b18-100-g99488019
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+-    kernel: e89765077333
+-    note: apple-ave bound on /dev/video12 (device-level check only).
+-    state: partial
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
++    note: 'apple-ave (/dev/video12) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
++      H.264 h264_v4l2m2m (259505 B, 48.47 dB PSNR) and HEVC hevc_v4l2m2m (261561 B,
++      50.32 dB PSNR).'
++    state: working
+   wifi:
+     aura: 1.0.0b19
+     by: itspollo
+diff --git a/status/j873g.yml b/status/j873g.yml
+index a2b9bd83..472940c3 100644
+--- a/status/j873g.yml
++++ b/status/j873g.yml
+@@ -9,6 +9,12 @@ features:
+     note: T8152 H18G ANE driver + DART merged in linux#5211 with live J873g inference
+       verification.
+     state: working
++  av1:
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
++    note: avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes
++      15/15 640x480 AV1 (AV1F -> NV12, 44.06 dB PSNR).
++    state: working
+   bluetooth:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan
+@@ -107,6 +113,13 @@ features:
+       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
+       shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
+     state: working
++  hdmi-cec:
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
++    note: T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers
++      /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID
++      sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested.
++    state: partial
+   hdmi-out:
+     aura: 1.0.0b20-g3e3cc568
+     by: sithglan
+@@ -272,21 +285,18 @@ features:
+       negotiation on port0-partner (usb_pd=yes).
+     state: working
+   video:
+-    aura: 1.0.0b19-g4d795572
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+-    kernel: 63108936100b
+-    note: avd bound on /dev/video10 (device probe check only on this boot).
+-    state: partial
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
++    note: 'avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes
++      30/30 640x480 frames: H.264 S264 (43.65 dB PSNR), HEVC S265 (40.45 dB PSNR),
++      VP9 VP9F (44.95 dB PSNR).'
++    state: working
+   video-enc:
+-    aura: 1.0.0b19-g4d795572
+-    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+-    kernel: 63108936100b
+-    note: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check
+-      only on this boot).
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
++    note: 'apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30
++      (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower
++      quality than H.264); MCTF untested.'
+     state: partial
+   wifi:
+     aura: 1.0.0b19-g4d795572

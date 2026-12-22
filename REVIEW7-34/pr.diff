@@ -1,0 +1,93 @@
+diff --git a/evidence/j704/20261209-ane-h17-84734bd09c79.log b/evidence/j704/20261209-ane-h17-84734bd09c79.log
+new file mode 100644
+index 00000000..0e626355
+--- /dev/null
++++ b/evidence/j704/20261209-ane-h17-84734bd09c79.log
+@@ -0,0 +1,53 @@
++# J704 (MacBook Pro 14-inch, M5, T8142) H17 ANE live execution validation — 2026-12-09
++# Hostname, username, home paths, and partition UUIDs redacted.
++
++RESULT ane working
++
++=== identity ===
++board: j704 (apple,j704 apple,t8142 apple,arm-platform)
++date: 2026-12-09
++uname -r: 7.3.0-1-57-ARCH
++kernel_package: linux-aurora 7.3.0.aurora1-57
++kernel_commit: 84734bd09c79f298a478c7483a1ba611621d6964
++aura_package: aura 1.0.0b20-3
++stage2_version: 1.0.0b20-gfaaeed17
++os_fw_version: 27.2
++system_fw_version: 27.2
++firmware_build: 26B123
++cmdline: BOOT_IMAGE=/vmlinuz-linux-aurora root=UUID=<redacted> rw rootflags=subvol=root rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0
++boot_mode: default unmodified stock kernel and DTB
++
++=== device & ioctl capabilities ===
++dt_compatible: apple,t8142-ane
++platform_device: 420000000.ane
++driver: ane_t6021
++accel_node: /dev/accel/accel0
++DRM_IOCTL_VERSION: name=ane version=3.2.0 desc="Apple Neural Engine (H16 and later)"
++DRM_IOCTL_ANE_GET_CAPS: abi_version=3 chip_family=17 flags=0 size=32 section_size=16 bind_size=0 exec_io_size=16
++
++=== live execution smoke (unprivileged userspace) ===
++workload: binary_add_1x512x1x1 (hwx_subtype=9, tasks=1, surfaces=3, surface_bytes=32768, has_scratch=0)
++ioctl_path: ABI 3 (DRM_IOCTL_ANE_H16_LOAD + DRM_IOCTL_ANE_H16_EXEC, zero-copy mmap)
++calls: 20
++accuracy: 512/512 active fp16 lanes bit-exact (16384/16384 total surface fp16 elements exact, padding lanes zero, max_ulp=0)
++golden_sha256_ref: e1be0f09de4b0802cc3dcbe9e1bfbd06a8a7b18063d4238bea9f128682057de8
++output_sha256:     e1be0f09de4b0802cc3dcbe9e1bfbd06a8a7b18063d4238bea9f128682057de8
++input_a_sha256:    8574c69f90bc0c09633f79ad67205da012e956d52143a36325c6007f7ad7942b
++input_b_sha256:    6d53b5851c54498d5639d3b284339397b294fcb2bddc4c62c84df89cb03e8f79
++latency_ms: min=0.0793 median=0.1318 mean=0.1437 max=0.2680 (p10=0.084 p25=0.107 p50_upper=0.133 p75=0.187 p90=0.220 p99=0.268)
++
++=== driver stats, runtime PM & system health ===
++ane_stats_before: jobs=21 busy_ns=3142714
++ane_stats_after:  jobs=41 busy_ns=5904240
++ane_stats_delta:  jobs=+20 busy_ns=+2761526
++wedged_before: 0
++wedged_after:  0
++runtime_status_before:    suspended
++runtime_status_immediate: active
++runtime_status_after_3s:  suspended
++kernel_ane_errors:   0
++kernel_ane_warnings: 0
++systemctl_failed:    0
++
++=== userspace tooling note ===
++omarchy-ane-smoke (omarchy-ane-tools 0.5.14-1): unavailable: t8142: no omarchy-ane driver for this chip
+diff --git a/status/j704.yml b/status/j704.yml
+index 8e9686f5..f4d373c7 100644
+--- a/status/j704.yml
++++ b/status/j704.yml
+@@ -1,16 +1,19 @@
+ # Status for j704. Edit with tools/hv set; history: git log -p status/j704.yml
+ features:
+   ane:
+-    aura: 1.0.0b19
+-    by: wyr1028
+-    date: '2026-12-05'
+-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane-usability.txt
+-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+-    note: 'kernel side ready: accel0, ane_t6021 bound, apple,t8142-ane DT okay, ANE
+-      firmware regions and three DARTs built; the userspace tools have no driver for
+-      this chip (omarchy-ane-smoke: no omarchy-ane driver for this chip, generation
+-      and firmware_version null, 0 jobs)'
+-    state: partial
++    aura: 1.0.0b20
++    by: tony-nexartis
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261209-ane-h17-84734bd09c79.log
++    kernel: 84734bd09c79f298a478c7483a1ba611621d6964
++    note: 'Stub 27.2 (26B123), stock linux-aurora 7.3.0.aurora1-57 / aura 1.0.0b20-3:
++      H17 ANE (/dev/accel/accel0, DRM 3.2.0, ABI 3, chip_family=17) executed 20 calls
++      of binary_add_1x512x1x1 (hwx_subtype=9) with 512/512 active fp16 lanes bit-exact
++      (max 0 ulp, min 0.079 ms / median 0.132 ms / mean 0.144 ms / max 0.268 ms),
++      ane_stats jobs +20, wedged=0, clean return to runtime_status=suspended, and
++      0 ANE kernel errors; omarchy-ane-smoke (omarchy-ane-tools 0.5.14-1) still lacks
++      an H17/ABI-3 driver for t8142'
++    state: working
+   av1:
+     aura: 1.0.0b19
+     by: wyr1028

@@ -1,0 +1,81 @@
+# J615 (M3 Air 15, T8122) power-profiles row, 2026-12-04, saved default boot 7.3.0-aurora-edge (933f8226), aura 1.0.0b18, 27.2 stub, default cmdline.
+# tuned-ppd 2.28 (PPD D-Bus API), aurora-power-budget 0.1.13-6. AC, battery Full; both USB-C ports PD source to lab tethers (system W includes that; SoC W = SMC heatpipe power).
+# Same boot, profiles B -> PS -> P -> B; per profile idle 10 s, 1T / 8T counting load 20 s (work units), GPU glmark2 terrain 20 s, 8T+GPU. 0.5 s samples.
+# P = policy0 (CPUs 0,5-7, max 4056 MHz), E = policy1 (CPUs 1-4, max 2748 MHz). 'cap' = lowest scaling_max seen (profile, budget daemon and thermal QoS).
+
+## summary (analyze.py)
+profile:load              work  fps P cur avg/max P cap min E cur avg E cap min  SoC W  sys W  GPU eff
+balanced:idle#1                        733/1356        4056      1241      2748   1.94  17.89    S3:18
+balanced:1T#1           150744        3770/3780        4056      1395      2004   7.79  25.54    S3:37
+balanced:8T#1           631815        2767/3636        1884      2743      2556  16.46  38.01    S3:35
+balanced:gpu#1                  599   3997/4056        4056      2748      2748   9.52  27.42    S8:38
+balanced:cpugpu#1       559612  580   2556/3636        2172      2748      2748  19.92  42.33    S8:37
+power-saver:idle#1                    1304/2424        2424      1897      2748   3.21  19.42    S3:18
+power-saver:1T#1         97787        2424/2424        2424      1556      2748   4.92  21.59 S3:37,S8:1
+power-saver:8T#1        371361        1092/1092        1092      2748      2748   7.49  25.10 S3:34,S5:1
+power-saver:gpu#1               550   2424/2424        2424      2728      2748   8.98  27.00    S8:38
+power-saver:cpugpu#1    335678  561   1092/1092        1092      2748      2748  13.12  32.08    S8:35
+performance:idle#1                    1680/4056        4056      1826      2748   4.41  19.50    S3:18
+performance:1T#1        146913        3671/3780        2988      1986      2004   9.21  27.54    S3:38
+performance:8T#1        614027        2679/3540        1356      2743      2556  15.93  35.71 S3:35,S2:1
+performance:gpu#1               597   3883/4056        4056      2748      2748   9.78  28.29    S8:38
+performance:cpugpu#1    535624  616   2398/3636        1596      2748      2748  19.57  41.05 S8:27,S3:3
+balanced:idle#2                        696/696         4056      1524      2748   2.02  18.56    S3:18
+balanced:1T#2           155058        3751/3780        3288      1433      2004   7.78  25.87    S3:37
+balanced:8T#2           633936        2673/3288        2424      2748      2748  15.75  35.90    S3:35
+balanced:gpu#2                  604   3940/4056        4056      2748      2748   9.21  27.44    S8:38
+balanced:cpugpu#2       542112  616   2398/3540        1356      2748      2748  19.72  40.48 S8:32,S2:2
+
+## profile state + budget daemon status (pp.log)
+== 2026-12-04T11:00:19+00:00 7.3.0-aurora-edge boot 09c606e5-3c27-4143-b94a-22d65647d5a4 stage2 1.0.0b18
+policy0 cpus=0 5 6 7 hwmax=4056000 | policy1 cpus=1 2 3 4 hwmax=2748000
+TYPEC port0 [source] sink
+TYPEC port1 [source] sink
+TYPEC port2 [sink]
+BAT Full 
+== PROFILE balanced ppd=s "balanced" tuned= balanced gov=schedutil/schedutil boost=1 max0=4056000 max1=2748000 min0=696000 min1=744000 gcool=0
+== PROFILE power-saver ppd=s "power-saver" tuned= powersave gov=schedutil/schedutil boost=1 max0=2424000 max1=2748000 min0=696000 min1=744000 gcool=0
+{"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 185, "caps_khz": {"policy0": 2424000, "policy1": 2748000}}
+power-saver:idle BUDGET {"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 588, "caps_khz": {"policy0": 2424000, "policy1": 2748000}}
+power-saver:1T BUDGET {"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 1055, "caps_khz": {"policy0": 2424000, "policy1": 2748000}}
+power-saver:8T BUDGET {"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 2472, "caps_khz": {"policy0": 1092000, "policy1": 2748000}}
+power-saver:gpu BUDGET {"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 469, "caps_khz": {"policy0": 2424000, "policy1": 2748000}}
+power-saver:cpugpu BUDGET {"profile": "power-saver", "capping": true, "budget_mw": 2503, "estimated_mw": 2466, "caps_khz": {"policy0": 1092000, "policy1": 2748000}}
+== PROFILE performance ppd=s "performance" tuned= aurora-performance gov=schedutil/schedutil boost=1 max0=4056000 max1=2748000 min0=4056000 min1=2748000 gcool=0
+performance:idle BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+performance:1T BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+performance:8T BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+performance:gpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+performance:cpugpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+== PROFILE balanced ppd=s "balanced" tuned= balanced gov=schedutil/schedutil boost=1 max0=4056000 max1=2748000 min0=696000 min1=744000 gcool=0
+balanced:idle BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+balanced:1T BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+balanced:8T BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+balanced:gpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+balanced:cpugpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
+
+## scripts: pp.sh, cpuload.py, analyze.py (kits/test/20261204-m3rows2 on the lab store)
+
+## performance floor check (fresh edge boot, same build): not reproduced
+11:59:43 after start: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+11:59:51 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+11:59:59 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:07 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:15 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:23 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:31 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:39 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:48 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:56 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:01:04 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+== tuned.log during the run
+
+12:01:24 ps tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000
+12:01:44 ps-after-load tuned= powersave min0=696000 max0=1092000 min1=744000 max1=2748000
+12:02:01 perf+2s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:03 perf+4s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:05 perf+6s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:07 perf+8s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:09 perf+10s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:11 perf+12s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:16 bal tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000

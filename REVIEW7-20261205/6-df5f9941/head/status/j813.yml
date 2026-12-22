@@ -1,0 +1,9 @@
+# Status for j813. Edit with tools/hv set; history: git log -p status/j813.yml
+features:
+  stub-272:
+    by: sithglan
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/193
+    note: Live OS stub and system firmware both 27.2 (26B123). Debian minimal booted
+      from internal NVMe with 0 failed units on kernel 7.3.0-1-aurora.
+    state: working

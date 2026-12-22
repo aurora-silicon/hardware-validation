@@ -1,0 +1,61 @@
+# j615 rows 2, 2026-12-05 ~13:36-13:45 AEDT (lane BOARD-SYNC, j615 lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19. Read-only/user-level; no module load (Oops count stayed 1 = the boot nouveau oops, linux#4326).
+
+########## reboot: clean reboot of the default kernel, from the journal (boot list; the reboot was another lane's switch to a one-shot)
+  -4 2c3f9e5c79794003a7611a074592bfe3 Fri 2026-12-04 23:28:20 UTC Sat 2026-12-05 01:52:39 UTC
+  -3 1dc752fe152e41cb8e43db71c19566cc Sat 2026-12-05 01:53:52 UTC Sat 2026-12-05 02:03:18 UTC
+  -2 2cf0400312fb4c9387977a109460f20b Sat 2026-12-05 02:03:39 UTC Sat 2026-12-05 02:10:31 UTC
+  -1 8658704fe5c7446a88fb3b11438d07e6 Sat 2026-12-05 02:11:43 UTC Sat 2026-12-05 02:15:53 UTC
+   0 e93d814c016b4ef09e520a79407a8a96 Sat 2026-12-05 02:16:15 UTC Sat 2026-12-05 02:39:17 UTC
+2026-12-05T02:03:39+00:00 m3-mba kernel: Linux version 7.3.0-1675a62307d2-47318133913.1-aurora-edge (aurora@github) (cla
+2026-12-05T02:10:31+00:00 m3-mba systemd[1]: Reached target reboot.target - System Reboot.
+2026-12-05T02:10:31+00:00 m3-mba systemd-shutdown[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+2026-12-05T02:10:31+00:00 m3-mba systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-05T02:10:31+00:00 m3-mba systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-05T02:10:31+00:00 m3-mba systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+2026-12-05T02:10:31+00:00 m3-mba systemd-journald[845]: Journal stopped
+2026-12-05T02:11:43+00:00 m3-mba kernel: Booting Linux on physical CPU 0x0000010100 [0x612f0430]
+2026-12-05T02:11:43+00:00 m3-mba kernel: Linux version 7.3.0-m3gaps2 (ryan@RyanPC-Arch) (clang version 22.1.6,
+=> 1675a623 shut down cleanly (reboot.target, filesystems synced, hardware watchdog armed through shutdown) and the Mac booted again 72 s later; boot 0 (current, 1675a623) is the way back from the one-shot.
+
+########## prores (kits/test/20261202-prores-all run-prores.sh, as root)
+ENC_DEV=/dev/video14 DEC_DEV=/dev/video15
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 255.0
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 255.8
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 322.3
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 189.5
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 61.4
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 144.2
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 180.0
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 2641.2
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 1894.1
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 1418.9
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 990.0
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 697.1
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 451.5
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 288.4
+FFMPEG_DEC	MISSING_prores_v4l2m2m
+FFMPEG_ENC	MISSING_prores_v4l2m2m
+GST_DEC_PLUGIN=MISSING
+GST_ENC_PLUGIN=MISSING
+DONE_PRORES_ROW
+packages: ffmpeg-free-9.0.2-4.fc45.aarch64 gstreamer1-plugins-good-1.28.9-1.fc45.aarch64 
+ffmpeg-free.aarch64             9.0.2-4.fc45.aurora2  aurora
+gstreamer1-plugins-good.aarch64 1.28.9-1.fc45.aurora1 aurora
+=> V4L2 hardware decode (6 profiles, 1080p + 4K, 63.3-63.5 dB vs ffmpeg) and encode (all profiles decode cleanly) match the J413/J473 results byte for byte (same md5s); this Mac has Fedora's stock ffmpeg/GStreamer, so prores_v4l2m2m and v4l2prores* are missing here (Aurora builds pending).
+
+########## crypto-aes attempt (afalg-aes.py + afalg-verify.py): NOT a hardware-engine receipt
+ecb(aes) -> ecb-aes-apple-sio refcnt idle 1, while an AF_ALG tfm is open [1]
+cbc(aes) -> cbc-aes-apple-sio refcnt idle 1, while an AF_ALG tfm is open [1]
+ctr(aes) -> ctr-aes-apple-sio refcnt idle 1, while an AF_ALG tfm is open [1]
+72 cases written to /var/lib/aurora-test/bsync/aes (verify with afalg-verify.py on another host); hw wall 0.01 s
+name         : cbc(aes)	driver       : cbc-aes-lib	priority     : 110
+name         : ctr(aes)	driver       : ctr-aes-lib	priority     : 110
+name         : ecb(aes)	driver       : ecb-aes-lib	priority     : 110
+name         : cbc(aes)	driver       : cbc-aes-apple-sio	priority     : 150
+name         : ctr(aes)	driver       : ctr-aes-apple-sio	priority     : 150
+name         : ecb(aes)	driver       : ecb-aes-apple-sio	priority     : 150
+name         : cbc(aes)	driver       : cbc-aes-ce	priority     : 300
+name         : ctr(aes)	driver       : ctr-aes-ce	priority     : 300
+name         : ecb(aes)	driver       : ecb-aes-ce	priority     : 300
+apple-sio (AF_ALG on the Mac) vs OpenSSL OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026): 72 bit-exact, 0 mismatches
+=> AF_ALG binds by driver name fail (ENOENT for every driver, apple-sio and lib alike), and the generic names resolve to the CPU ecb/cbc/ctr-aes-ce (priority 300) above apple-sio (150): the apple-sio refcnt never moved. The 72/72 bit-exact result is for the CPU path, not the AES engine.

@@ -1,0 +1,135 @@
+# J615 (MacBook Air 13" M3) quick checks, 2026-12-04, saved default boot: 7.3.0-aurora-edge (933f8226), aura 1.0.0b18, firmware 27.2.
+# Scripts hvchk.sh / hvchk2.sh (MAC-ROWS).
+
+HOST Apple MacBook Air (15-inch, M3, 2024) kernel=7.3.0-aurora-edge stage2=1.0.0b18 boot=9113aa61-2cf8-4f2a-9875-3a2a85140c1d date=2026-12-04T02:49:38Z
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               Apple
+BIOS Vendor ID:                          Apple Inc.
+Model name:                              Apple M3
+BIOS Model name:                         Apple M3 T8122 CPU @ 4.0GHz
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      83%
+CPU max MHz:                             2748.0000
+CPU min MHz:                             744.0000
+Model name:                              Apple M3
+BIOS Model name:                         Apple M3 T8122 CPU @ 4.0GHz
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      60%
+CPU max MHz:                             4056.0000
+CPU min MHz:                             696.0000
+NUMA node0 CPU(s):                       0-7
+policy0 cpus=0 5 6 7 max=4056000 min=696000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2748000 min=744000 gov=schedutil
+RESULT cpu-info working online 0-7 (8 CPUs), 2 clusters
+### cpufreq
+policy0 cpu0 idle=2172000 busy=4056000 max=4056000 after=696000
+policy1 cpu1 idle=1044000 busy=2748000 max=2748000 after=744000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### smc
+macsmc_battery: temp=27600; 
+cat: '/sys/class/hwmon/hwmon2/*_label': No such file or directory
+macsmc_ac: =18814767; 
+macsmc_hwmon: AC Input Current=928; Charger Input Voltage=20270; Battery Voltage=12991; Total System Power=18849390; AC Input Power=18814767; Heatpipe Power=1900631; WiFi/BT Module Temp=33412; SoC die Tg0D=-2849; SoC die Tg0P=-2849; SoC die Tg0X=-2849; SoC die Tg0b=-2849; SoC die Tg0j=-2849; SoC die Tg0v=-2849; SoC die Te05=40568; SoC die Te0P=46370; SoC die Tp05=41943; E-cluster Temperature 1=40568; SoC die Tp
+cat: '/sys/class/hwmon/hwmon4/*_label': No such file or directory
+macsmc_soc_die: =46370; 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=apple-pmu-rtc 2e4714000.spmi:pmic@e:rtc wakealarm=yes
+rtc1=macsmc-rtc macsmc-rtc wakealarm=
+RESULT smc working SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (rtcwake rows on this board) present
+### battery
+status=Full
+capacity=100
+cycle_count=611
+voltage_now=12992000
+current_now=0
+energy_full=57741000
+energy_full_design=65664000
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+RESULT battery working capacity/status/cycles read, charge limit settable (80 set and restored to 100)
+### power-profiles
+v s "balanced"
+active: s "balanced"
+"power-saver" "balanced" "performance" 
+RESULT power-profiles partial power-profiles D-Bus service answers (s "balanced"); macOS-like per-profile budgets not verified here
+### ane
+ls: cannot access '/dev/accel/': No such file or directory
+[    3.771946] ane_t6021 310000000.ane: H16 private surfaces require a coherent client
+[    3.771946] ane_t6021 310000000.ane: H16 stage program refused before RUN, error -95
+[    3.820652] ane_t6021 310000000.ane: H16 pre-RUN rollback complete; no CPU release
+RESULT ane untested no accel node
+### video
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=afe1f8b90959 MATCH
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5=c8edf2aa3279 MATCH
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 sw_md5=fca3b51896a9 MATCH
+av1: rc=0 frames=60 hw_md5=d018837932c7 sw_md5=d018837932c7 MATCH
+### video-enc
+h264 enc rc=0 bytes=669595 h264,640,360,60 psnr=
+h265 enc rc=0 bytes=790653 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+video10 out='NV12' 'NV16'  cap='JPEG' 
+video12 out='NV12' 'NV16'  cap='JPEG' 
+### prores
+video0=apple-isp video10=apple-jpeg video11=avd video12=apple-jpeg video13=apple-ave 
+no prores node
+### scaler
+scaler rc=1 bytes= expect=5184000 psnr=
+### usb
+port0 dr=[device] pr=[sink]
+port0-partner dr= pr=
+port1 dr=host [device] pr=[source] sink
+port1-partner dr= pr=
+port2 dr=host [device] pr=[source] sink
+port2-partner dr= pr=
+0-0 0-1 0-1.0 domain0 
+### sensors-aop
+aop-sensors-als-temp: in_temp_input=25375 in_temp_sampling_frequency=1 
+aop-sensors-als: in_illuminance_input=0.230684 
+aop-sensors-las: in_angl_raw=92 in_angl_raw=92 in_angl_scale=0.017453293 
+aop-sensors-devmotion6: in_rot_quaternion_raw=1073733376 -143784 -4275842 -572  
+### kbd-backlight
+max=255 set max->255 set 0->0 restored 128
+RESULT kbd-backlight working brightness max/0 taken and restored (visual not checked)
+### camera
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+capture rc=0 bytes=31104000 uniq_bytes_sample=6
+no privacy LED class device
+### crypto-aes
+### mics
+default source=sgv2.mic.j615
+mic rms -52.3 dBFS over 151552 samples (room ambience)
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+[    8.860570] apple_sep 29e400000.sep: Touch ID: unlock preflight gate passed for user 1000
+[    8.933917] apple_sep 29e400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+DONE
+/var/tmp/hvm/hvchk2.sh: line 4: s-h264.yuv: No such file or directory
+h264 sw(avdec_h264) rc=1 md5= hw_md5=afe1f8b90959
+/var/tmp/hvm/hvchk2.sh: line 4: s-hevc.yuv: No such file or directory
+hevc sw(avdec_h265) rc=1 md5= hw_md5=c8edf2aa3279
+vp9 sw(avdec_vp9) rc=0 md5=fca3b51896a9 hw_md5=fca3b51896a9
+av1 sw(dav1ddec) rc=0 md5=128599b6f2bb hw_md5=d018837932c7
+h264 enc decoded frames=60 psnr=55.37 dB over 60 frames
+[vist#0:0/hevc @ 0xaaab4c2ffdc0] Decoding requested, but no decoder found for: hevc
+Error opening output file e.h265.nv12.
+Error opening output files: Invalid argument
+stat: cannot statx 'e.h265.nv12': No such file or directory
+/var/tmp/hvm/hvchk2.sh: line 7: /345600 : arithmetic syntax error: operand expected (error token is "/345600 ")
+jpeg enc psnr=
+video10 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video12 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+stat: cannot statx 'sc.raw': No such file or directory
+scaler  rc=1  bytes= psnr_vs_lanczos=
+DONE2

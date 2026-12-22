@@ -1,0 +1,31 @@
+J616s M4 Pro, saved production Edge 1675a62307d2, aura 1.0.0b19, Fedora 45, system Mesa 26.3.0-30 (d4ad4a4dce).
+GPUBench ae90a40 standard and RT plans, AC, offscreen Vulkan, default cmdline. 209/209 completed.
+Native comparison: same J616s, GPUBench ae90a40, macOS 27.0 26A428. Join by workload, parameters, mode, depth, run controls and primary metric.
+Reference: https://github.com/aurora-silicon/gpubench/pull/16
+Shipping kernel includes https://github.com/aurora-silicon/linux/pull/3833.
+The comparison spans different shipping kernels and does not isolate individual changes.
+No GPU fault lines recorded. Running and saved boot match, no pending one-shot, SELinux Enforcing, zero failed units after cleanup.
+
+All: 185 matched, 91 at or above Metal, 1.119x geometric mean
+Standard Vulkan: 108 matched, 55 at or above Metal, 1.059x geometric mean
+Ray tracing: 77 matched, 36 at or above Metal, 1.210x geometric mean
+November 23 Linux on common subset: 185 matched, 69 at or above Metal, 0.736x geometric mean
+December 5 Linux on common subset: 185 matched, 91 at or above Metal, 1.119x geometric mean
+query {"kind": "timestamp"} depth 16: Linux 11.31, Metal 0.3096 us, ratio 0.027x
+rt.rays {"alpha": true, "instances": 256, "kind": "coherent", "mesh-tris": 20000, "meshes": 10, "preset": "medium", "rays": 262144, "seed": 1234, "tmax": 400, "water-tris": 32768} depth 16: Linux 2216, Metal 1873 Mray/s, ratio 1.184x
+rt.rays {"alpha": true, "instances": 256, "kind": "incoherent", "mesh-tris": 20000, "meshes": 10, "preset": "medium", "rays": 262144, "seed": 1234, "tmax": 400, "water-tris": 32768} depth 16: Linux 1296, Metal 555.1 Mray/s, ratio 2.335x
+
+j616s on ae90a40: 185 matched rows, 91 at or above Metal, geomean 1.119×.
+
+| Workload | Parameters | Mode | Depth | Metric | Linux | Metal | Linux/Metal |
+|---|---|---|---:|---|---:|---:|---:|
+| query | {"kind": "timestamp"} | queue | 16 | overhead_us (us) | 11.311 | 0.3096 | 0.0274× |
+| render.light | {"kind": "tri"} | queue | 64 | us_per_submit (us) | 32.934 | 15.111 | 0.4588× |
+| render.light | {"kind": "tri"} | queue | 32 | us_per_submit (us) | 31.734 | 15.076 | 0.4751× |
+| render.light | {"kind": "tri"} | queue | 16 | us_per_submit (us) | 31.831 | 15.529 | 0.4879× |
+| compute.light | {} | queue | 32 | us_per_submit (us) | 16.363 | 8.3834 | 0.5123× |
+| render.light | {"kind": "tri"} | queue | 8 | us_per_submit (us) | 30.208 | 17.076 | 0.5653× |
+| compute.light | {} | queue | 64 | us_per_submit (us) | 13.8 | 8.3342 | 0.6039× |
+| compute.light | {} | queue | 16 | us_per_submit (us) | 15.895 | 9.7809 | 0.6153× |
+| sync.signal | {"kind": "queue", "sema": "binary", "work": "compute.light"} | queues | 2 | us_per_hop (us) | 19.425 | 12.038 | 0.6197× |
+| compute.light | {} | queue | 8 | us_per_submit (us) | 16.983 | 10.726 | 0.6316× |

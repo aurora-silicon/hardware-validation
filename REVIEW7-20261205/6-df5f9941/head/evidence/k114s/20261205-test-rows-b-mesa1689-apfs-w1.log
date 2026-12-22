@@ -1,0 +1,5 @@
+# K114s (MacBook Pro 14" M5 Pro OLED, T6050, G17S B1, Fedora 44, 16K pages, boot_id=f99596e0)
+mesa#1689 (6dee06e63a4f, libgallium d9a9e399): headless GL 4.6 A/B PASS (FAIL->PASS) on Apple M5 Pro (G17S B1): baseline git-d1c183b2c3 case1_swtnl_ssbo_xfb_blend FAIL (prims=0, xfb0=0) -> trial mesa#1689 PASS (prims=1, exact SSBO/XFB match, blended pixel 32,64,96,191); case2_simple_vs_layer_clip_xfb PASS (clip0=-1.00, layer=3, clipped px 0,255,0,255); 0 GPU faults, 0 failed units (merged)
+apfs#68 (ed9cf3b6a46d, apfuse 1b5b76b1): 8/8 aarch64 Rust test suites PASS (216 passed, 0 failed) + live RO NVMe /dev/nvme0n1p2 APFS container info PASS (merged)
+apfs#51 (9a69845b0b7d, mount.apfs 8b9b2fc2): initcpio/hooks/apfs syntax+rootdelay OK; aarch64 mount.apfs --passphrase-fd hardening (unopened fd EBADF, 1024B overlong EINVAL no truncation, short pass read clean) PASS (merged)
+apfs#67 (ae4bd982cc16, apfuse 50a9a00a): 8/8 aarch64 Rust test suites PASS (213 passed, 0 failed incl. xart_map_rejects_snapshots_and_cloned_extents) + live RO NVMe info/space/xart-map + 16 MiB 4K format/create/write/cat/verify/walk PASS (merged)

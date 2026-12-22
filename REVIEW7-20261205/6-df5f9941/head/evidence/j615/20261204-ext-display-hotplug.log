@@ -1,0 +1,13 @@
+# J615 USB-C DP alt mode hot-plug, Plugable UD-ULTC4K + Acer, hands-on RyanTheTide 2026-12-04, 7.3.0-aurora-edge default
+11:13:32 card1-DP-1=disconnected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=0
+11:13:36 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=1
+11:13:37 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=3
+11:13:38 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=7
+11:13:38 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=8
+11:13:39 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=9
+11:14:54 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=3
+11:14:55 card1-DP-1=disconnected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=0
+11:15:02 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=2
+11:15:03 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=7
+11:15:04 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=8
+11:15:04 card1-DP-1=connected card1-DP-2=disconnected | atc0_usb=on atc0_usb_aon=on atc0_cio_usb=off-0 atc0_cio_pcie=off-0 atc0_cio=off-0 atc0_pcie=off-0 atc0_common=on | usbdev=9

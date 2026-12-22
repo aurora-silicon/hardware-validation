@@ -1,0 +1,10 @@
+J413 signed exact Linux #4421 repeat using per-board DTBs and saved command line.
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+source=4e9479400a703544c96f2cbdad4f5cac02e8541f running cmdline matches the saved boot apart from BOOT_IMAGE
+kernel=7.3.0-aurora-ci boost=1 expected_boost=1 page_size=16384
+fleet_inventory {"display": [{"connector": "DP-1", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "DP-2", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "eDP-1", "driver": "apple-drm", "enabled": true, "modes": ["2560x1664"], "status": "connected"}], "eld": {}, "pcm": {"AppleJ413/c": 2, "AppleJ413/p": 2, "AppleJ413HPAI/c": 2, "DisplayPort/p": 1, "USBC/p": 1}, "protection": "active", "render": ["aurora"]}
+input_events 7
+link wld0 UP BROADCAST,MULTICAST,UP,LOWER_UP
+fleet_vkmark {"score": 2442, "status": "pass"}
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+Headless VkMark completed under the regular test user on Apple M2 G14G B0. Saved Linux, Stage 2 hash, boot_success=1, empty next entry and zero failed units verified. Both aliases released.

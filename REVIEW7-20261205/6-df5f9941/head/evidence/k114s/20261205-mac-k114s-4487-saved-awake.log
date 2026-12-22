@@ -1,0 +1,9 @@
+K114S saved awake control for Linux #4487, stub 27.2. EG02 left attached. No WLAN resets, reconfiguration, sleep or reboot.
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 mode=awake
+before elapsed_s=0 associated=1 frequency_mhz=5745.0 neighbor_before=STALE replies=3/3 rx_packets=24432 tx_packets=941 rx_dropped=42 tx_dropped=0 tx_errors=0
+after elapsed_s=0 associated=1 frequency_mhz=5745.0 neighbor_before=REACHABLE replies=3/3 rx_packets=25415 tx_packets=951 rx_dropped=43 tx_dropped=0 tx_errors=0
+after elapsed_s=8 associated=1 frequency_mhz=5745.0 neighbor_before=REACHABLE replies=3/3 rx_packets=25787 tx_packets=958 rx_dropped=50 tx_dropped=0 tx_errors=0
+after elapsed_s=20 associated=1 frequency_mhz=5745.0 neighbor_before=STALE replies=3/3 rx_packets=26392 tx_packets=963 rx_dropped=51 tx_dropped=0 tx_errors=0
+after elapsed_s=35 associated=1 frequency_mhz=5745.0 neighbor_before=REACHABLE replies=3/3 rx_packets=27235 tx_packets=971 rx_dropped=57 tx_dropped=0 tx_errors=0
+after elapsed_s=60 associated=1 frequency_mhz=5745.0 neighbor_before=STALE replies=3/3 rx_packets=28629 tx_packets=1061 rx_dropped=59 tx_dropped=0 tx_errors=0
+same_boot=yes suspend_success_delta=0 suspend_fail_delta=0

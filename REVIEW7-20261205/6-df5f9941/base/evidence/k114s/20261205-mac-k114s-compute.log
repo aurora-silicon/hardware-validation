@@ -1,0 +1,79 @@
+K114s, MacBook Pro 14-inch M5 Pro (G17S B1), default Fedora 44 install
+2026-12-05 15:09–15:15 AEDT
+Kernel 1675a62307d2 (7.3.0-1675a62307d2-47318133913.1-aurora-edge)
+Aura 1.0.0b19, committed Stage 2 hash 14e04d71 (short), stub/system firmware 27.2
+Mesa 36623c0a4a (26.3.0-34.fc44.aurora), system Borealis Vulkan ICD
+No boot, graphics package or driver configuration changes.
+
+=== Vulkan physical and logical device query ===
+Device vendor=0x10005 name=Apple M5 Pro (G17S B1)
+VK_KHR_cooperative_matrix advertised=True
+VK_NV_cooperative_matrix2 advertised=True
+VK_KHR_ray_query advertised=False
+VK_KHR_ray_tracing_pipeline advertised=False
+VK_KHR_acceleration_structure advertised=True
+VK_EXT_mesh_shader advertised=True
+Matrix M=8 N=8 K=8 A=1 B=1 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=0 B=0 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=1000141000 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=1000141000 C=1000141000 Result=1000141000 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=1000141000 B=0 C=1 Result=1 scope=3 saturating=0
+Matrix M=16 N=16 K=16 A=0 B=1000141000 C=1 Result=1 scope=3 saturating=0
+Matrix M=8 N=8 K=8 A=0 B=0 C=1 Result=1 scope=3 saturating=0
+Matrix M=8 N=8 K=8 A=1000141000 B=1000141000 C=1 Result=1 scope=3 saturating=0
+Matrix M=8 N=8 K=8 A=1000141000 B=1000141000 C=1000141000 Result=1000141000 scope=3 saturating=0
+vkCreateDevice with VK_KHR_cooperative_matrix: VkResult=0
+
+Vulkan component IDs in the tuples: 0 = FP16, 1 = FP32, 1000141000 = BF16.
+Device and feature queries ran as the desktop user.
+
+=== Vulkan CTS, one run per case ===
+CTS sha256=d3ef839af652df22ee79e3c9746ff43175feb4776ceb40cce94bbbe339ec3c7f
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.float16_float32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.sint8_sint32.buffer.rowmajor.linear'..
+  NotSupported (cooperative matrix combination not supported at vktComputeCooperativeMatrixTests.cpp:1211)
+  Passed:        0/1 (0.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 1/1 (100.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.uint8_uint32.buffer.rowmajor.linear'..
+  NotSupported (cooperative matrix combination not supported at vktComputeCooperativeMatrixTests.cpp:1211)
+  Passed:        0/1 (0.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 1/1 (100.0%)
+  Warnings:      0/1 (0.0%)
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.mesh_shader.ext.api.draw.draw_count_1.no_indirect_args.no_count_limit.no_count_offset.no_task_shader'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+gpu_faults=0
+
+=== Ray query workload ===
+gpubench-rt-vk --test rt.rays --param preset=medium --param kind=coherent
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"skip","reason":"device lacks VK_KHR_acceleration_structure/ray_query"}
+
+=== Installed OpenCL runtime ===
+mesa-aurora-vulkan-drivers-26.3.0-34.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-34.fc44.aurora.aarch64
+package mesa-aurora-libOpenCL is not installed
+package ocl-icd is not installed
+Vulkan Geekbench result https://browser.geekbench.com/v6/compute/7003205
+OpenCL benchmark gated by absent ICD on this existing installation.
+
+=== Integrated AES and AOP sensors ===
+crypto@50500c000 apple,t6050-aes apple,aes disabled
+No Apple crypto engine registered in /proc/crypto. Arm AES instructions and software providers are present.
+IIO device names: aop-sensors-als, aop-sensors-als-temp, aop-sensors-devmotion6.
+
+Saved kernel restored/unchanged, next_entry empty, SELinux Enforcing, zero failed units.

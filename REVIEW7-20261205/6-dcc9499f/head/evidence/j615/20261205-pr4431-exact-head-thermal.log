@@ -1,0 +1,495 @@
+# J615 (MacBook Air 15" M3, T8122, 27.2 stub) linux#4431 exact head db4bdeab5216 one-shot, lane MAC-J615, 2026-12-05
+# kernel 7.3.0-mj4431 = aurora-silicon/linux db4bdeab521688526aef7132e09a27cdee5624f4 (fleet config, LLVM 22, rustc 1.97.1), default cmdline; aura 1.0.0b19 live Stage 2 4222d999 with only t8122-j615.dtb from this head; Balanced profile; TB5 eGPU dock attached; restored to nightly 1675a623 after
+
+######## trial-info.txt
+tag=trial host=m3-mba kernel=7.3.0-mj4431 boot_id=200a2b25 up=242s date=2026-12-05 07:52:18
+stage1=1.0.0b13-g3d517e63 stage2=1.0.0b19 trial=aura/triotry.bin uboot=2026.07-g5c0d5fe1a222 model=Apple MacBook Air (15-inch, M3, 2024)
+FEAT stage2=1.0.0b19
+FEAT trial=aura/triotry.bin
+esp: m1n1/boot.bin=ac4bd9b3 aura/stage2.bin=4222d999  aura-try=spent aura/triotry.bin 
+grub: saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_success=1 next_entry= 
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+--- display
+card1-DP-1 disconnected disabled dpms=On mode=
+card1-DP-2 disconnected disabled dpms=On mode=
+card1-eDP-1 connected enabled dpms=On mode=2880x1864
+FEAT conn.eDP-1=connected/enabled/2880x1864
+card2-DP-3 disconnected disabled dpms=On mode=
+card2-DP-4 connected disabled dpms=Off mode=2560x1440
+FEAT conn.DP-4=connected/disabled/2560x1440
+card2-DP-5 disconnected disabled dpms=On mode=
+card2-DVI-D-1 disconnected disabled dpms=On mode=
+card2-HDMI-A-1 connected disabled dpms=Off mode=1920x1080
+FEAT conn.HDMI-A-1=connected/disabled/1920x1080
+FEAT connectors_connected=3
+card0 driver=aurora-g16
+card1 driver=apple-drm
+card2 driver=nouveau
+FEAT drm_drivers=apple-drm,aurora-g16,nouveau,
+dcp: 28ec00000.dcp=apple-dcp 31ac00000.dcp=apple-dcp 
+FEAT dcp_bound=2/2
+backlight: apple-panel-bl:500/500 
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+handoff_problems: none
+FEAT handoff_errors=0
+gdm=active sessions=4 shell=2 greeter_or_user=root,user,
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+--- input
+  "Apple USB-C DisplayPort HDMI/DP"
+  "Apple MTP keyboard"
+  "Apple MTP multi-touch Force Click"
+  "Apple MTP multi-touch"
+  "MS MSI Gaming Controller"
+  "Apple SMC power/lid events"
+  "MacBook Air J615 Headphone Jack"
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+  libinput: Apple MTP keyboard -> keyboard 
+  libinput: Apple MTP multi-touch Force Click -> keyboard 
+  libinput: Apple MTP multi-touch -> pointer gesture
+  libinput: Apple SMC power/lid events -> keyboard switch
+  libinput: MacBook Air J615 Headphone Jack -> keyboard 
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+--- net
+  wld0             UP             10.1.1.120/24 2404:e80:4f74:2:74f6:47ff:fee9:def0/64 fe80::74f6:47ff:fee9:def0/64 
+wifi: wld0:wifi:connected:lab-wifi
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+wifi ping gw=10.1.1.1: 3 received
+FEAT wifi_ping=ok
+  Connected to d2:21:f9:43:59:ed (on wld0) 	freq: 5745.0 	signal: -48 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+FEAT bt=1
+--- usb / usb-c
+typec: port0([device],[sink]) port1([host] device,source [sink]) port1-partner(,) port2(host [device],source [sink]) 
+FEAT typec_ports=3
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=6
+FEAT tb_domains=1
+  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 001 Device 002: ID 1d5c:5801 Fresco Logic USB2.0 Hub
+  Bus 001 Device 003: ID 1a40:0101 Terminus Technology Inc. Hub
+  Bus 001 Device 004: ID 8086:1234 Intel Corp. Prototype Reader/Writer
+  Bus 001 Device 005: ID 1462:3fa4 Micro Star International MSI Gaming Controller
+  Bus 001 Device 006: ID 1d5c:7112 Fresco Logic 
+  Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+  Bus 002 Device 002: ID 8087:5787 Intel Corp. USB3 HUB
+--- gpu
+by-path card0 card1 card2 renderD128 renderD129 
+FEAT gpu_render_driver=aurora-g16,nouveau,
+vulkan: n/a
+FEAT vulkan_device=
+gpu_kernel_errors: none
+FEAT gpu_kernel_errors=0
+--- ane
+FEAT ane_accel=accel0,
+ane_t6021 ane_fw_pages ane_h16_preload ane_h16_program ane_h16_load ane_h16_hwx 
+  Dec 05 07:48:22 m3-mba kernel: [drm] Initialized ane 3.2.0 for 310000000.ane on minor 0
+  Dec 05 07:48:22 m3-mba kernel: ane_t6021 310000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+  Dec 05 07:48:22 m3-mba kernel: ane_t6021 310000000.ane: H16 stage 5 program window 10019300000..101192fffff
+  Dec 05 07:48:22 m3-mba kernel: ane_t6021 310000000.ane: H16 stage program complete; held until reboot
+  Dec 05 07:48:24 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: powered down
+  Dec 05 07:48:24 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: idle: parked until the next request
+FEAT ane_kernel_errors=0
+--- camera/audio (listed only, nothing played or captured)
+FEAT video_nodes=8
+FEAT sound_cards=3
+   0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                        MacBook Air J615 High-Power Audio Interface
+   1 [AppleJ615      ]: macaudio - MacBook Air J615
+                        MacBook Air J615
+   8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                        Apple USB-C DisplayPort audio
+  default_sink=sgv2.voicing.j615
+--- power
+mem_sleep=s2idle [deep] suspend success=0 fail=0
+  rtc0 macsmc-rtc wakeup=
+  rtc1 apple-pmu-rtc wakeup=enabled
+FEAT hwmon=16
+FEAT cpus_online=0-7
+--- aura logs (phram rings)
+aura_stage1: 107 lines; aura 1.0.0b13-g3d517e63
+aura_stage2: 227 lines; 
+  stage2: [  5.564503] pcie: Error getting node /arm-io/apcie0
+  stage2: [  5.564675] pcie: Error getting node /arm-io/apcie-ge0
+  stage2: [  5.564846] pcie: Error getting node /arm-io/apcie-ge1
+--- kernel
+FEAT kerr_count=4
+FEAT oops=0
+FEAT dart_faults=0
+avc=0
+  kerr: Dec 05 07:48:19 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+  kerr: Dec 05 07:48:24 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 07:48:24 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 07:48:24 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+ROW-DONE
+
+######## trial-gpu.txt
+gpu smoke as user (wayland-0)
+      GL_RENDERER:    Apple M3 (G15G C0)
+      GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3)
+  [build] duration=4:use-vbo=true: FPS: 6864 FrameTime: 0.146 ms
+  [shading] duration=4:shading=phong: FPS: 5497 FrameTime: 0.182 ms
+  [texture] duration=4: FPS: 5780 FrameTime: 0.173 ms
+                                    glmark2 Score: 6046 
+GPU-SMOKE PASS glmark2=6046 renderer=Apple M3 (G15G C0)
+
+######## trial-sleep.txt
+start 07:52:34 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=200a2b25
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 07:52:55 2026
+rtcwake_rc=0 wall=23s success_delta=1 fail_delta=0 last_hw_sleep=
+after: cpus=0-7 connected=3 wifi=wifi:connected
+  k: Dec 05 07:52:35 m3-mba kernel: PM: suspend entry (s2idle)
+  k: Dec 05 07:52:57 m3-mba kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  k: Dec 05 07:52:57 m3-mba kernel: apple-pmp-report 2d03c0000.pmp_report: memory floor release (suspend) after 2913 ms held, valid floor 0 published
+  k: Dec 05 07:52:57 m3-mba kernel: PM: suspend devices took 2.480 seconds
+  k: Dec 05 07:52:57 m3-mba kernel: pcie-apple 730000000.pcie: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 tunnel link restored after suspend
+  k: Dec 05 07:52:57 m3-mba kernel: PM: resume devices took 0.749 seconds
+  k: Dec 05 07:52:57 m3-mba kernel: PM: suspend exit
+SLEEP PASS
+DONE
+
+######## trial-health.txt
+0
+Linux m3-mba 7.3.0-mj4431 #1 SMP PREEMPT_DYNAMIC Sat Dec  5 17:56:50 AEDT 2026 aarch64 GNU/Linux
+1.0.0b19
+######## row-thermal.txt
+== 2026-12-05T07:53:33+00:00 7.3.0-mj4431 profile 
+## cooling devices
+cooling_device0 type=cpufreq-cpu0 max=19 cur=0
+cooling_device1 type=cpufreq-cpu1 max=6 cur=0
+cooling_device2 type=aurora-g16g max=7 cur=0
+cooling_device3 type=PCIe_Port_Link_Speed_0000:00:00.0 max=1 cur=0
+cooling_device4 type=PCIe_Port_Link_Speed_0001:02:00.0 max=3 cur=3
+GPU_CDEV=/sys/class/thermal/cooling_device2
+## zones
+thermal_zone0 type=macsmc-battery policy=power_allocator temp=26200 sust=0 cdevs=
+thermal_zone1 type=cpu-e0-thermal policy=power_allocator temp=49255 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone2 type=cpu-e1-thermal policy=power_allocator temp=55291 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone3 type=cpu-p0-thermal policy=power_allocator temp=71504 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone4 type=cpu-p1-thermal policy=power_allocator temp=56591 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone5 type=cpu-p2-thermal policy=power_allocator temp=53003 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone6 type=cpu-p3-thermal policy=power_allocator temp=51477 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone7 type=macsmc_soc_die policy=power_allocator temp=71504 sust=0 cdevs=
+[  260.684201] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(261171906770) mc=0 sensor=Some(ETIMEDOUT) governor=0 power=0 backstop=8 limit=S1
+[  262.335900] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(262824019164) mc=40557 sensor=None governor=0 power=0 backstop=8 limit=S1
+[  272.238710] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(272726736919) mc=67368 sensor=None governor=0 power=0 backstop=7 limit=S1
+[  273.313710] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(273801727772) mc=67656 sensor=None governor=0 power=0 backstop=6 limit=S2
+[  274.388709] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(274876716060) mc=67919 sensor=None governor=0 power=0 backstop=5 limit=S3
+[  274.922091] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(275410093807) mc=68125 sensor=None governor=0 power=0 backstop=4 limit=S4
+[  275.997087] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(276485079369) mc=68432 sensor=None governor=0 power=0 backstop=3 limit=S5
+[  277.072087] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(277560069448) mc=68515 sensor=None governor=0 power=0 backstop=2 limit=S6
+[  278.147087] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(278635059386) mc=68816 sensor=None governor=0 power=0 backstop=1 limit=S7
+[  279.222087] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(279710049049) mc=69019 sensor=None governor=0 power=0 backstop=0 limit=S8
+S 1796457213 tmax=71 gcdev=0 gpu=S2/S2 sys=18538534 f0=4056000 f1=1476000 cpu-e0-thermal=49 cpu-e1-thermal=55 cpu-p0-thermal=71 cpu-p1-thermal=56 cpu-p2-thermal=53 cpu-p3-thermal=51 macsmc_soc_die=71 
+S 1796457214 tmax=71 gcdev=0 gpu=S2/S2 sys=19242496 f0=4056000 f1=1476000 cpu-e0-thermal=49 cpu-e1-thermal=55 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=52 cpu-p3-thermal=51 macsmc_soc_die=71 
+S 1796457215 tmax=71 gcdev=0 gpu=S2/S2 sys=19244428 f0=4056000 f1=2004000 cpu-e0-thermal=48 cpu-e1-thermal=53 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457216 tmax=71 gcdev=0 gpu=S2/S2 sys=18516754 f0=4056000 f1=2004000 cpu-e0-thermal=48 cpu-e1-thermal=53 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457217 tmax=72 gcdev=0 gpu=S2/S2 sys=18445497 f0=4056000 f1=1476000 cpu-e0-thermal=48 cpu-e1-thermal=53 cpu-p0-thermal=72 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=72 
+S 1796457218 tmax=71 gcdev=0 gpu=S2/S2 sys=18350906 f0=4056000 f1=2004000 cpu-e0-thermal=48 cpu-e1-thermal=53 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457219 tmax=71 gcdev=0 gpu=S2/S2 sys=18334203 f0=4056000 f1=1476000 cpu-e0-thermal=48 cpu-e1-thermal=53 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457220 tmax=71 gcdev=0 gpu=S2/S2 sys=18331171 f0=4056000 f1=1476000 cpu-e0-thermal=48 cpu-e1-thermal=54 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457221 tmax=71 gcdev=0 gpu=S2/S2 sys=18500465 f0=4056000 f1=2004000 cpu-e0-thermal=48 cpu-e1-thermal=54 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457222 tmax=71 gcdev=0 gpu=S2/S2 sys=18285057 f0=4056000 f1=1476000 cpu-e0-thermal=48 cpu-e1-thermal=54 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457223 tmax=71 gcdev=0 gpu=S8/S8 sys=18343576 f0=4056000 f1=2748000 cpu-e0-thermal=49 cpu-e1-thermal=54 cpu-p0-thermal=71 cpu-p1-thermal=55 cpu-p2-thermal=51 cpu-p3-thermal=50 macsmc_soc_die=71 
+S 1796457224 tmax=80 gcdev=5 gpu=S8/S3 sys=18450653 f0=2988000 f1=2748000 cpu-e0-thermal=59 cpu-e1-thermal=69 cpu-p0-thermal=80 cpu-p1-thermal=78 cpu-p2-thermal=75 cpu-p3-thermal=76 macsmc_soc_die=80 
+S 1796457225 tmax=81 gcdev=6 gpu=S8/S2 sys=26610092 f0=2616000 f1=2748000 cpu-e0-thermal=67 cpu-e1-thermal=72 cpu-p0-thermal=80 cpu-p1-thermal=80 cpu-p2-thermal=81 cpu-p3-thermal=81 macsmc_soc_die=81 
+S 1796457226 tmax=79 gcdev=6 gpu=S8/S2 sys=33166011 f0=2616000 f1=2748000 cpu-e0-thermal=68 cpu-e1-thermal=73 cpu-p0-thermal=79 cpu-p1-thermal=79 cpu-p2-thermal=79 cpu-p3-thermal=78 macsmc_soc_die=79 
+S 1796457227 tmax=80 gcdev=6 gpu=S8/S2 sys=33126480 f0=2616000 f1=2748000 cpu-e0-thermal=69 cpu-e1-thermal=74 cpu-p0-thermal=80 cpu-p1-thermal=80 cpu-p2-thermal=80 cpu-p3-thermal=80 macsmc_soc_die=80 
+S 1796457228 tmax=82 gcdev=6 gpu=S8/S2 sys=33270160 f0=2616000 f1=2748000 cpu-e0-thermal=71 cpu-e1-thermal=76 cpu-p0-thermal=82 cpu-p1-thermal=82 cpu-p2-thermal=81 cpu-p3-thermal=82 macsmc_soc_die=82 
+S 1796457229 tmax=83 gcdev=6 gpu=S8/S2 sys=33347377 f0=2424000 f1=2748000 cpu-e0-thermal=72 cpu-e1-thermal=77 cpu-p0-thermal=82 cpu-p1-thermal=83 cpu-p2-thermal=82 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457230 tmax=83 gcdev=6 gpu=S8/S2 sys=33181209 f0=2424000 f1=2748000 cpu-e0-thermal=73 cpu-e1-thermal=77 cpu-p0-thermal=82 cpu-p1-thermal=81 cpu-p2-thermal=82 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457231 tmax=82 gcdev=6 gpu=S8/S2 sys=31779361 f0=2424000 f1=2748000 cpu-e0-thermal=72 cpu-e1-thermal=78 cpu-p0-thermal=81 cpu-p1-thermal=80 cpu-p2-thermal=82 cpu-p3-thermal=82 macsmc_soc_die=82 
+S 1796457232 tmax=83 gcdev=6 gpu=S8/S2 sys=31670101 f0=2424000 f1=2748000 cpu-e0-thermal=73 cpu-e1-thermal=78 cpu-p0-thermal=81 cpu-p1-thermal=81 cpu-p2-thermal=83 cpu-p3-thermal=82 macsmc_soc_die=83 
+S 1796457233 tmax=83 gcdev=6 gpu=S8/S2 sys=31877593 f0=2424000 f1=2748000 cpu-e0-thermal=74 cpu-e1-thermal=79 cpu-p0-thermal=83 cpu-p1-thermal=82 cpu-p2-thermal=82 cpu-p3-thermal=82 macsmc_soc_die=83 
+S 1796457234 tmax=83 gcdev=6 gpu=S8/S2 sys=31789451 f0=2424000 f1=2748000 cpu-e0-thermal=74 cpu-e1-thermal=79 cpu-p0-thermal=82 cpu-p1-thermal=82 cpu-p2-thermal=83 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457235 tmax=83 gcdev=6 gpu=S8/S2 sys=31556303 f0=2424000 f1=2748000 cpu-e0-thermal=75 cpu-e1-thermal=79 cpu-p0-thermal=83 cpu-p1-thermal=83 cpu-p2-thermal=83 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457236 tmax=84 gcdev=6 gpu=S8/S2 sys=31651124 f0=2424000 f1=2748000 cpu-e0-thermal=75 cpu-e1-thermal=80 cpu-p0-thermal=83 cpu-p1-thermal=83 cpu-p2-thermal=84 cpu-p3-thermal=84 macsmc_soc_die=84 
+S 1796457238 tmax=84 gcdev=6 gpu=S8/S2 sys=32075870 f0=2172000 f1=2748000 cpu-e0-thermal=76 cpu-e1-thermal=80 cpu-p0-thermal=84 cpu-p1-thermal=84 cpu-p2-thermal=84 cpu-p3-thermal=84 macsmc_soc_die=84 
+S 1796457239 tmax=82 gcdev=6 gpu=S8/S2 sys=31314088 f0=2424000 f1=2748000 cpu-e0-thermal=75 cpu-e1-thermal=80 cpu-p0-thermal=82 cpu-p1-thermal=81 cpu-p2-thermal=82 cpu-p3-thermal=82 macsmc_soc_die=82 
+S 1796457240 tmax=86 gcdev=7 gpu=S8/S2 sys=30274515 f0=2172000 f1=2748000 cpu-e0-thermal=76 cpu-e1-thermal=81 cpu-p0-thermal=85 cpu-p1-thermal=85 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=86 
+S 1796457241 tmax=84 gcdev=7 gpu=S8/S1 sys=32035030 f0=2424000 f1=2748000 cpu-e0-thermal=76 cpu-e1-thermal=81 cpu-p0-thermal=84 cpu-p1-thermal=84 cpu-p2-thermal=83 cpu-p3-thermal=84 macsmc_soc_die=84 
+S 1796457242 tmax=87 gcdev=7 gpu=S8/S1 sys=30531467 f0=2424000 f1=2748000 cpu-e0-thermal=76 cpu-e1-thermal=82 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457243 tmax=86 gcdev=7 gpu=S8/S1 sys=30254287 f0=2424000 f1=2748000 cpu-e0-thermal=77 cpu-e1-thermal=82 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457244 tmax=87 gcdev=7 gpu=S8/S1 sys=31382928 f0=2424000 f1=2748000 cpu-e0-thermal=77 cpu-e1-thermal=82 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457245 tmax=87 gcdev=7 gpu=S8/S1 sys=30790784 f0=2424000 f1=2748000 cpu-e0-thermal=77 cpu-e1-thermal=82 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457246 tmax=87 gcdev=7 gpu=S8/S1 sys=30856380 f0=2424000 f1=2748000 cpu-e0-thermal=77 cpu-e1-thermal=82 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457247 tmax=87 gcdev=7 gpu=S8/S1 sys=30480525 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=82 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457248 tmax=87 gcdev=7 gpu=S8/S1 sys=30576894 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=82 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457249 tmax=88 gcdev=7 gpu=S8/S1 sys=30682939 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457250 tmax=87 gcdev=7 gpu=S8/S1 sys=30415229 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457251 tmax=88 gcdev=7 gpu=S8/S1 sys=30435466 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457252 tmax=88 gcdev=7 gpu=S8/S1 sys=30416721 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457253 tmax=88 gcdev=7 gpu=S8/S1 sys=30275707 f0=2172000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457255 tmax=86 gcdev=7 gpu=S8/S1 sys=29839183 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=86 cpu-p1-thermal=85 cpu-p2-thermal=85 cpu-p3-thermal=85 macsmc_soc_die=86 
+S 1796457256 tmax=87 gcdev=7 gpu=S8/S1 sys=29228729 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457257 tmax=86 gcdev=7 gpu=S8/S1 sys=30434820 f0=2172000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=85 cpu-p3-thermal=85 macsmc_soc_die=86 
+S 1796457258 tmax=87 gcdev=7 gpu=S8/S1 sys=29996419 f0=2424000 f1=2748000 cpu-e0-thermal=78 cpu-e1-thermal=83 cpu-p0-thermal=84 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457259 tmax=88 gcdev=7 gpu=S8/S1 sys=29033489 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457260 tmax=86 gcdev=7 gpu=S8/S1 sys=30555667 f0=2172000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457261 tmax=88 gcdev=7 gpu=S8/S1 sys=30181772 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457262 tmax=89 gcdev=7 gpu=S8/S1 sys=29404048 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=84 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457263 tmax=87 gcdev=7 gpu=S8/S1 sys=30944581 f0=2172000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457264 tmax=85 gcdev=7 gpu=S8/S1 sys=30353160 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=85 cpu-p1-thermal=85 cpu-p2-thermal=85 cpu-p3-thermal=85 macsmc_soc_die=85 
+S 1796457265 tmax=87 gcdev=7 gpu=S8/S1 sys=29280799 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457266 tmax=89 gcdev=7 gpu=S8/S1 sys=30487409 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457267 tmax=87 gcdev=7 gpu=S8/S1 sys=30186063 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457268 tmax=86 gcdev=7 gpu=S8/S1 sys=29040498 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=85 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=86 
+S 1796457269 tmax=88 gcdev=7 gpu=S8/S1 sys=29223218 f0=2424000 f1=2748000 cpu-e0-thermal=79 cpu-e1-thermal=84 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457270 tmax=89 gcdev=7 gpu=S8/S1 sys=30477725 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457271 tmax=88 gcdev=7 gpu=S8/S1 sys=30241123 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457273 tmax=86 gcdev=7 gpu=S8/S1 sys=28942361 f0=2424000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=85 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457274 tmax=88 gcdev=7 gpu=S8/S1 sys=29011541 f0=2424000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457275 tmax=90 gcdev=7 gpu=S8/S1 sys=30529453 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457276 tmax=87 gcdev=7 gpu=S8/S1 sys=30277715 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457277 tmax=86 gcdev=7 gpu=S8/S1 sys=28867280 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457278 tmax=87 gcdev=7 gpu=S8/S1 sys=28950567 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457279 tmax=87 gcdev=7 gpu=S8/S1 sys=28909553 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457280 tmax=87 gcdev=7 gpu=S8/S1 sys=28917993 f0=2424000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457281 tmax=90 gcdev=7 gpu=S8/S1 sys=28921306 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457282 tmax=89 gcdev=7 gpu=S8/S1 sys=29991222 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457283 tmax=87 gcdev=7 gpu=S8/S1 sys=30543792 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457284 tmax=87 gcdev=7 gpu=S8/S1 sys=28995834 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457285 tmax=87 gcdev=7 gpu=S8/S1 sys=28955791 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457286 tmax=87 gcdev=7 gpu=S8/S1 sys=29001358 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457287 tmax=87 gcdev=7 gpu=S8/S1 sys=28917860 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457288 tmax=87 gcdev=7 gpu=S8/S1 sys=28902845 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457289 tmax=87 gcdev=7 gpu=S8/S1 sys=28909864 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457291 tmax=87 gcdev=7 gpu=S8/S1 sys=28920274 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457292 tmax=87 gcdev=7 gpu=S8/S1 sys=28961849 f0=2172000 f1=2748000 cpu-e0-thermal=80 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457293 tmax=87 gcdev=7 gpu=S8/S1 sys=28878667 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=85 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457294 tmax=87 gcdev=7 gpu=S8/S1 sys=29086809 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=87 
+S 1796457295 tmax=87 gcdev=7 gpu=S8/S1 sys=29152187 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457296 tmax=87 gcdev=7 gpu=S8/S1 sys=29027677 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=85 macsmc_soc_die=87 
+S 1796457297 tmax=87 gcdev=7 gpu=S8/S1 sys=28962076 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457298 tmax=87 gcdev=7 gpu=S8/S1 sys=28900802 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457299 tmax=87 gcdev=7 gpu=S8/S1 sys=28915699 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=87 
+S 1796457300 tmax=88 gcdev=7 gpu=S8/S1 sys=28944335 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457301 tmax=88 gcdev=7 gpu=S8/S1 sys=29130695 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457302 tmax=88 gcdev=7 gpu=S8/S1 sys=29210914 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457303 tmax=88 gcdev=7 gpu=S8/S1 sys=28962167 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457304 tmax=88 gcdev=7 gpu=S8/S1 sys=28869272 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457305 tmax=88 gcdev=7 gpu=S8/S1 sys=29257764 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457306 tmax=88 gcdev=7 gpu=S8/S1 sys=29318685 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457307 tmax=88 gcdev=7 gpu=S8/S1 sys=29170272 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457308 tmax=88 gcdev=7 gpu=S8/S1 sys=29186538 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=86 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457309 tmax=89 gcdev=7 gpu=S8/S1 sys=29123798 f0=2172000 f1=2748000 cpu-e0-thermal=81 cpu-e1-thermal=86 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457311 tmax=88 gcdev=7 gpu=S8/S1 sys=29321372 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457312 tmax=89 gcdev=7 gpu=S8/S1 sys=29324865 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457313 tmax=88 gcdev=7 gpu=S8/S1 sys=29203943 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457314 tmax=89 gcdev=7 gpu=S8/S1 sys=29019540 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457315 tmax=89 gcdev=7 gpu=S8/S1 sys=29298801 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457316 tmax=88 gcdev=7 gpu=S8/S1 sys=29169166 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457317 tmax=89 gcdev=7 gpu=S8/S1 sys=29290212 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457318 tmax=89 gcdev=7 gpu=S8/S1 sys=29241781 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457319 tmax=89 gcdev=7 gpu=S8/S1 sys=29191137 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457320 tmax=89 gcdev=7 gpu=S8/S1 sys=29159000 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457321 tmax=89 gcdev=7 gpu=S8/S1 sys=29189519 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457322 tmax=89 gcdev=7 gpu=S8/S1 sys=29150928 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=88 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457323 tmax=89 gcdev=7 gpu=S8/S1 sys=29260520 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457324 tmax=89 gcdev=7 gpu=S8/S1 sys=29171018 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457325 tmax=89 gcdev=7 gpu=S8/S1 sys=29190429 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457326 tmax=90 gcdev=7 gpu=S8/S1 sys=29191864 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=90 
+S 1796457328 tmax=89 gcdev=7 gpu=S8/S1 sys=29107011 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457329 tmax=90 gcdev=7 gpu=S8/S1 sys=29349237 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=88 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457330 tmax=89 gcdev=7 gpu=S8/S1 sys=29330247 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=88 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457331 tmax=89 gcdev=7 gpu=S8/S1 sys=29185688 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=87 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457332 tmax=89 gcdev=7 gpu=S8/S1 sys=29188180 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457333 tmax=89 gcdev=7 gpu=S8/S1 sys=29119277 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457334 tmax=89 gcdev=7 gpu=S8/S1 sys=29036714 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457335 tmax=89 gcdev=7 gpu=S8/S1 sys=29049705 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457336 tmax=89 gcdev=7 gpu=S8/S1 sys=28993989 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457337 tmax=90 gcdev=7 gpu=S8/S1 sys=29077779 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=87 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457338 tmax=89 gcdev=7 gpu=S8/S1 sys=29096117 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=86 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457339 tmax=89 gcdev=7 gpu=S8/S1 sys=29061809 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457340 tmax=90 gcdev=7 gpu=S8/S1 sys=29218763 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457341 tmax=90 gcdev=7 gpu=S8/S1 sys=29341794 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457342 tmax=90 gcdev=7 gpu=S8/S1 sys=29392564 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457343 tmax=90 gcdev=7 gpu=S8/S1 sys=29400617 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457344 tmax=90 gcdev=7 gpu=S8/S1 sys=29442619 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457345 tmax=89 gcdev=7 gpu=S8/S1 sys=29201141 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457346 tmax=87 gcdev=7 gpu=S8/S1 sys=27178153 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=87 cpu-p0-thermal=85 cpu-p1-thermal=85 cpu-p2-thermal=85 cpu-p3-thermal=84 macsmc_soc_die=87 
+S 1796457347 tmax=88 gcdev=7 gpu=S8/S1 sys=27432144 f0=2172000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=87 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457349 tmax=89 gcdev=7 gpu=S8/S1 sys=29082466 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457350 tmax=89 gcdev=7 gpu=S8/S1 sys=28999244 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457351 tmax=90 gcdev=7 gpu=S8/S1 sys=29063545 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=86 macsmc_soc_die=90 
+S 1796457352 tmax=90 gcdev=7 gpu=S8/S1 sys=29189443 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457353 tmax=88 gcdev=7 gpu=S8/S1 sys=29328435 f0=1884000 f1=2748000 cpu-e0-thermal=82 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457354 tmax=88 gcdev=7 gpu=S8/S1 sys=28024856 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457355 tmax=89 gcdev=7 gpu=S8/S1 sys=27146469 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457356 tmax=90 gcdev=7 gpu=S8/S1 sys=29107252 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457357 tmax=90 gcdev=7 gpu=S8/S1 sys=29045055 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457358 tmax=90 gcdev=7 gpu=S8/S1 sys=29206678 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457359 tmax=89 gcdev=7 gpu=S8/S1 sys=29167655 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457360 tmax=88 gcdev=7 gpu=S8/S1 sys=27157016 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=85 cpu-p2-thermal=85 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457361 tmax=88 gcdev=7 gpu=S8/S1 sys=27161516 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=85 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457362 tmax=89 gcdev=7 gpu=S8/S1 sys=29016546 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457363 tmax=90 gcdev=7 gpu=S8/S1 sys=29281974 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457364 tmax=90 gcdev=7 gpu=S8/S1 sys=29287731 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457365 tmax=88 gcdev=7 gpu=S8/S1 sys=28259515 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457366 tmax=89 gcdev=7 gpu=S8/S1 sys=27999229 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457367 tmax=90 gcdev=7 gpu=S8/S1 sys=29310514 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457369 tmax=88 gcdev=7 gpu=S8/S1 sys=28356922 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457370 tmax=89 gcdev=7 gpu=S8/S1 sys=27820102 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457371 tmax=90 gcdev=7 gpu=S8/S1 sys=29072988 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457372 tmax=89 gcdev=7 gpu=S8/S1 sys=29108671 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457373 tmax=88 gcdev=7 gpu=S8/S1 sys=28424753 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=85 cpu-p2-thermal=84 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457374 tmax=89 gcdev=7 gpu=S8/S1 sys=27251331 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457375 tmax=90 gcdev=7 gpu=S8/S1 sys=27948684 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457376 tmax=89 gcdev=7 gpu=S8/S1 sys=29153905 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=89 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457377 tmax=88 gcdev=7 gpu=S8/S1 sys=29286132 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457378 tmax=89 gcdev=7 gpu=S8/S1 sys=27521299 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457379 tmax=90 gcdev=7 gpu=S8/S1 sys=27587848 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457380 tmax=90 gcdev=7 gpu=S8/S1 sys=28892618 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457381 tmax=89 gcdev=7 gpu=S8/S1 sys=28480327 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457382 tmax=88 gcdev=7 gpu=S8/S1 sys=27194591 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=85 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457383 tmax=89 gcdev=7 gpu=S8/S1 sys=27782438 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457384 tmax=90 gcdev=7 gpu=S8/S1 sys=29250232 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457385 tmax=89 gcdev=7 gpu=S8/S1 sys=28776346 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457386 tmax=89 gcdev=7 gpu=S8/S1 sys=27751344 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457387 tmax=90 gcdev=7 gpu=S8/S1 sys=29353420 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457389 tmax=89 gcdev=7 gpu=S8/S1 sys=28869724 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457390 tmax=88 gcdev=7 gpu=S8/S1 sys=27395271 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457391 tmax=89 gcdev=7 gpu=S8/S1 sys=27790782 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=88 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457392 tmax=90 gcdev=7 gpu=S8/S1 sys=29174594 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457393 tmax=89 gcdev=7 gpu=S8/S1 sys=29062011 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457394 tmax=88 gcdev=7 gpu=S8/S1 sys=28616224 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457395 tmax=89 gcdev=7 gpu=S8/S1 sys=27087924 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457396 tmax=90 gcdev=7 gpu=S8/S1 sys=27748289 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457397 tmax=89 gcdev=7 gpu=S8/S1 sys=29276878 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457398 tmax=88 gcdev=7 gpu=S8/S1 sys=28844163 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457399 tmax=89 gcdev=7 gpu=S8/S1 sys=27203466 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457400 tmax=90 gcdev=7 gpu=S8/S1 sys=27648885 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457401 tmax=89 gcdev=7 gpu=S8/S1 sys=29313489 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457402 tmax=88 gcdev=7 gpu=S8/S1 sys=27037574 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457403 tmax=89 gcdev=7 gpu=S8/S1 sys=27382759 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457404 tmax=90 gcdev=7 gpu=S8/S1 sys=29010042 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457405 tmax=89 gcdev=7 gpu=S8/S1 sys=28779573 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457406 tmax=88 gcdev=7 gpu=S8/S1 sys=27120283 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457407 tmax=88 gcdev=7 gpu=S8/S1 sys=27226249 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457409 tmax=90 gcdev=7 gpu=S8/S1 sys=28340669 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=87 macsmc_soc_die=90 
+S 1796457410 tmax=89 gcdev=7 gpu=S8/S1 sys=29061437 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457411 tmax=88 gcdev=7 gpu=S8/S1 sys=27267927 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=84 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457412 tmax=88 gcdev=7 gpu=S8/S1 sys=27264095 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=85 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457413 tmax=90 gcdev=7 gpu=S8/S1 sys=27145341 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457414 tmax=90 gcdev=7 gpu=S8/S1 sys=28130395 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457415 tmax=90 gcdev=7 gpu=S8/S1 sys=29053365 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457416 tmax=89 gcdev=7 gpu=S8/S1 sys=29111394 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457417 tmax=88 gcdev=7 gpu=S8/S1 sys=28103708 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457418 tmax=89 gcdev=7 gpu=S8/S1 sys=27130285 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457419 tmax=90 gcdev=7 gpu=S8/S1 sys=27339544 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457420 tmax=89 gcdev=7 gpu=S8/S1 sys=29183935 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457421 tmax=88 gcdev=7 gpu=S8/S1 sys=27193716 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457422 tmax=88 gcdev=7 gpu=S8/S1 sys=27336565 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457423 tmax=90 gcdev=7 gpu=S8/S1 sys=28302650 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457424 tmax=89 gcdev=7 gpu=S8/S1 sys=28244327 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457425 tmax=88 gcdev=7 gpu=S8/S1 sys=27035839 f0=1884000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457426 tmax=88 gcdev=7 gpu=S8/S1 sys=27090862 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=85 cpu-p3-thermal=83 macsmc_soc_die=88 
+S 1796457428 tmax=88 gcdev=7 gpu=S8/S1 sys=27163314 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=88 
+S 1796457429 tmax=90 gcdev=7 gpu=S8/S1 sys=29183582 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457430 tmax=89 gcdev=7 gpu=S8/S1 sys=28370046 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457431 tmax=90 gcdev=7 gpu=S8/S1 sys=27259592 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=90 cpu-p2-thermal=89 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457432 tmax=89 gcdev=7 gpu=S8/S1 sys=29162107 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457433 tmax=88 gcdev=7 gpu=S8/S1 sys=29337972 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457434 tmax=90 gcdev=7 gpu=S8/S1 sys=27703216 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457435 tmax=90 gcdev=7 gpu=S8/S1 sys=28200876 f0=1884000 f1=2748000 cpu-e0-thermal=85 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457436 tmax=89 gcdev=7 gpu=S8/S1 sys=29496726 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457437 tmax=89 gcdev=7 gpu=S8/S1 sys=28721736 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457438 tmax=90 gcdev=7 gpu=S8/S1 sys=27578506 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457439 tmax=89 gcdev=7 gpu=S8/S1 sys=28631973 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457440 tmax=89 gcdev=7 gpu=S8/S1 sys=27276151 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=85 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457441 tmax=89 gcdev=7 gpu=S8/S1 sys=27289295 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457442 tmax=88 gcdev=7 gpu=S8/S1 sys=27309843 f0=2172000 f1=2748000 cpu-e0-thermal=83 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457443 tmax=89 gcdev=7 gpu=S8/S1 sys=27933601 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=87 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457444 tmax=90 gcdev=7 gpu=S8/S1 sys=29315773 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457445 tmax=89 gcdev=7 gpu=S8/S1 sys=28727910 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457446 tmax=89 gcdev=7 gpu=S8/S1 sys=27499608 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457448 tmax=88 gcdev=7 gpu=S8/S1 sys=27505477 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=86 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457449 tmax=90 gcdev=7 gpu=S8/S1 sys=27916023 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=89 cpu-p2-thermal=87 cpu-p3-thermal=89 macsmc_soc_die=90 
+S 1796457450 tmax=91 gcdev=7 gpu=S8/S1 sys=29273187 f0=1884000 f1=2748000 cpu-e0-thermal=85 cpu-e1-thermal=89 cpu-p0-thermal=91 cpu-p1-thermal=91 cpu-p2-thermal=88 cpu-p3-thermal=90 macsmc_soc_die=91 
+S 1796457451 tmax=89 gcdev=7 gpu=S8/S1 sys=28832082 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=86 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457452 tmax=89 gcdev=7 gpu=S8/S1 sys=27381465 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=87 macsmc_soc_die=89 
+S 1796457453 tmax=90 gcdev=7 gpu=S8/S1 sys=27376470 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457454 tmax=89 gcdev=7 gpu=S8/S1 sys=29003719 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=88 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457455 tmax=89 gcdev=7 gpu=S8/S1 sys=29103555 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=87 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457456 tmax=88 gcdev=7 gpu=S8/S1 sys=27367979 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=86 cpu-p1-thermal=86 cpu-p2-thermal=87 cpu-p3-thermal=85 macsmc_soc_die=88 
+S 1796457457 tmax=88 gcdev=7 gpu=S8/S1 sys=27435771 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=88 cpu-p0-thermal=87 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=88 
+S 1796457458 tmax=90 gcdev=7 gpu=S8/S1 sys=27486869 f0=1884000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=90 cpu-p2-thermal=90 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457459 tmax=89 gcdev=7 gpu=S8/S1 sys=28971998 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=88 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+S 1796457460 tmax=89 gcdev=7 gpu=S8/S1 sys=29101463 f0=2172000 f1=2748000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=89 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457461 tmax=91 gcdev=7 gpu=S8/S1 sys=29313993 f0=1884000 f1=2748000 cpu-e0-thermal=85 cpu-e1-thermal=89 cpu-p0-thermal=90 cpu-p1-thermal=91 cpu-p2-thermal=90 cpu-p3-thermal=91 macsmc_soc_die=91 
+S 1796457462 tmax=89 gcdev=7 gpu=S8/S1 sys=28944200 f0=1884000 f1=2748000 cpu-e0-thermal=85 cpu-e1-thermal=89 cpu-p0-thermal=89 cpu-p1-thermal=89 cpu-p2-thermal=88 cpu-p3-thermal=88 macsmc_soc_die=89 
+[terrain] duration=240: FPS: 340 FrameTime: 2.942 ms
+S 1796457463 tmax=89 gcdev=5 gpu=S2/S1 sys=27380722 f0=3720000 f1=2004000 cpu-e0-thermal=84 cpu-e1-thermal=89 cpu-p0-thermal=86 cpu-p1-thermal=87 cpu-p2-thermal=87 cpu-p3-thermal=86 macsmc_soc_die=89 
+S 1796457464 tmax=89 gcdev=7 gpu=S2/S1 sys=24663249 f0=4056000 f1=2004000 cpu-e0-thermal=75 cpu-e1-thermal=89 cpu-p0-thermal=79 cpu-p1-thermal=78 cpu-p2-thermal=86 cpu-p3-thermal=79 macsmc_soc_die=89 
+S 1796457465 tmax=90 gcdev=7 gpu=S2/S1 sys=17974538 f0=4056000 f1=1476000 cpu-e0-thermal=68 cpu-e1-thermal=74 cpu-p0-thermal=72 cpu-p1-thermal=73 cpu-p2-thermal=76 cpu-p3-thermal=90 macsmc_soc_die=90 
+S 1796457466 tmax=89 gcdev=7 gpu=S2/S1 sys=17815830 f0=4056000 f1=1476000 cpu-e0-thermal=67 cpu-e1-thermal=72 cpu-p0-thermal=70 cpu-p1-thermal=71 cpu-p2-thermal=74 cpu-p3-thermal=89 macsmc_soc_die=89 
+S 1796457467 tmax=88 gcdev=7 gpu=S2/S1 sys=18638761 f0=4056000 f1=2004000 cpu-e0-thermal=66 cpu-e1-thermal=72 cpu-p0-thermal=71 cpu-p1-thermal=73 cpu-p2-thermal=74 cpu-p3-thermal=88 macsmc_soc_die=88 
+S 1796457468 tmax=86 gcdev=7 gpu=S2/S1 sys=17806219 f0=4056000 f1=1044000 cpu-e0-thermal=64 cpu-e1-thermal=69 cpu-p0-thermal=68 cpu-p1-thermal=69 cpu-p2-thermal=72 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457469 tmax=86 gcdev=7 gpu=S2/S1 sys=17714073 f0=4056000 f1=1044000 cpu-e0-thermal=64 cpu-e1-thermal=68 cpu-p0-thermal=67 cpu-p1-thermal=68 cpu-p2-thermal=71 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796457470 tmax=85 gcdev=7 gpu=S2/S1 sys=17533966 f0=4056000 f1=2004000 cpu-e0-thermal=63 cpu-e1-thermal=68 cpu-p0-thermal=67 cpu-p1-thermal=68 cpu-p2-thermal=70 cpu-p3-thermal=85 macsmc_soc_die=85 
+S 1796457471 tmax=84 gcdev=7 gpu=S2/S1 sys=17500999 f0=4056000 f1=2004000 cpu-e0-thermal=62 cpu-e1-thermal=67 cpu-p0-thermal=66 cpu-p1-thermal=67 cpu-p2-thermal=70 cpu-p3-thermal=84 macsmc_soc_die=84 
+S 1796457472 tmax=83 gcdev=7 gpu=S2/S1 sys=17455955 f0=4056000 f1=1476000 cpu-e0-thermal=61 cpu-e1-thermal=66 cpu-p0-thermal=65 cpu-p1-thermal=66 cpu-p2-thermal=69 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457473 tmax=83 gcdev=7 gpu=S2/S1 sys=17455621 f0=4056000 f1=744000 cpu-e0-thermal=61 cpu-e1-thermal=66 cpu-p0-thermal=65 cpu-p1-thermal=66 cpu-p2-thermal=69 cpu-p3-thermal=83 macsmc_soc_die=83 
+S 1796457474 tmax=82 gcdev=7 gpu=S2/S1 sys=17422540 f0=4056000 f1=2004000 cpu-e0-thermal=60 cpu-e1-thermal=65 cpu-p0-thermal=64 cpu-p1-thermal=65 cpu-p2-thermal=68 cpu-p3-thermal=82 macsmc_soc_die=82 
+S 1796457475 tmax=82 gcdev=7 gpu=S2/S1 sys=17462905 f0=4056000 f1=1044000 cpu-e0-thermal=60 cpu-e1-thermal=65 cpu-p0-thermal=64 cpu-p1-thermal=65 cpu-p2-thermal=68 cpu-p3-thermal=82 macsmc_soc_die=82 
+S 1796457476 tmax=81 gcdev=7 gpu=S2/S1 sys=17427873 f0=4056000 f1=2004000 cpu-e0-thermal=60 cpu-e1-thermal=65 cpu-p0-thermal=64 cpu-p1-thermal=64 cpu-p2-thermal=67 cpu-p3-thermal=81 macsmc_soc_die=81 
+S 1796457478 tmax=81 gcdev=7 gpu=S2/S1 sys=17514917 f0=4056000 f1=1044000 cpu-e0-thermal=60 cpu-e1-thermal=66 cpu-p0-thermal=65 cpu-p1-thermal=66 cpu-p2-thermal=68 cpu-p3-thermal=81 macsmc_soc_die=81 
+S 1796457479 tmax=76 gcdev=0 gpu=S2/S2 sys=18463130 f0=4056000 f1=2004000 cpu-e0-thermal=60 cpu-e1-thermal=66 cpu-p0-thermal=76 cpu-p1-thermal=66 cpu-p2-thermal=65 cpu-p3-thermal=66 macsmc_soc_die=76 
+S 1796457480 tmax=79 gcdev=0 gpu=S2/S2 sys=17711147 f0=4056000 f1=1044000 cpu-e0-thermal=60 cpu-e1-thermal=65 cpu-p0-thermal=79 cpu-p1-thermal=66 cpu-p2-thermal=63 cpu-p3-thermal=62 macsmc_soc_die=79 
+S 1796457481 tmax=77 gcdev=0 gpu=S2/S2 sys=17424016 f0=4056000 f1=1044000 cpu-e0-thermal=60 cpu-e1-thermal=65 cpu-p0-thermal=77 cpu-p1-thermal=67 cpu-p2-thermal=63 cpu-p3-thermal=62 macsmc_soc_die=77 
+S 1796457482 tmax=79 gcdev=0 gpu=S2/S2 sys=17588684 f0=4056000 f1=1044000 cpu-e0-thermal=59 cpu-e1-thermal=64 cpu-p0-thermal=65 cpu-p1-thermal=79 cpu-p2-thermal=63 cpu-p3-thermal=62 macsmc_soc_die=79 
+S 1796457483 tmax=78 gcdev=0 gpu=S2/S2 sys=17558622 f0=4056000 f1=2004000 cpu-e0-thermal=59 cpu-e1-thermal=64 cpu-p0-thermal=65 cpu-p1-thermal=78 cpu-p2-thermal=63 cpu-p3-thermal=62 macsmc_soc_die=78 
+S 1796457484 tmax=76 gcdev=0 gpu=S2/S2 sys=17448194 f0=4056000 f1=2004000 cpu-e0-thermal=58 cpu-e1-thermal=63 cpu-p0-thermal=62 cpu-p1-thermal=65 cpu-p2-thermal=64 cpu-p3-thermal=76 macsmc_soc_die=76 
+S 1796457485 tmax=79 gcdev=0 gpu=S2/S2 sys=17509687 f0=4056000 f1=2004000 cpu-e0-thermal=58 cpu-e1-thermal=63 cpu-p0-thermal=61 cpu-p1-thermal=62 cpu-p2-thermal=65 cpu-p3-thermal=79 macsmc_soc_die=79 
+S 1796457486 tmax=79 gcdev=0 gpu=S2/S2 sys=17603996 f0=4056000 f1=2004000 cpu-e0-thermal=57 cpu-e1-thermal=62 cpu-p0-thermal=61 cpu-p1-thermal=62 cpu-p2-thermal=65 cpu-p3-thermal=79 macsmc_soc_die=79 
+S 1796457487 tmax=78 gcdev=0 gpu=S2/S2 sys=17467327 f0=4056000 f1=2268000 cpu-e0-thermal=57 cpu-e1-thermal=63 cpu-p0-thermal=61 cpu-p1-thermal=62 cpu-p2-thermal=65 cpu-p3-thermal=78 macsmc_soc_die=78 
+S 1796457488 tmax=79 gcdev=0 gpu=S2/S2 sys=17404937 f0=4056000 f1=1044000 cpu-e0-thermal=58 cpu-e1-thermal=65 cpu-p0-thermal=63 cpu-p1-thermal=62 cpu-p2-thermal=65 cpu-p3-thermal=79 macsmc_soc_die=79 
+S 1796457489 tmax=78 gcdev=0 gpu=S2/S2 sys=18338684 f0=4056000 f1=2004000 cpu-e0-thermal=57 cpu-e1-thermal=62 cpu-p0-thermal=61 cpu-p1-thermal=61 cpu-p2-thermal=64 cpu-p3-thermal=78 macsmc_soc_die=78 
+S 1796457490 tmax=72 gcdev=0 gpu=S2/S2 sys=17597696 f0=4056000 f1=1044000 cpu-e0-thermal=57 cpu-e1-thermal=62 cpu-p0-thermal=62 cpu-p1-thermal=62 cpu-p2-thermal=72 cpu-p3-thermal=66 macsmc_soc_die=72 
+S 1796457491 tmax=76 gcdev=0 gpu=S2/S2 sys=17596418 f0=4056000 f1=1044000 cpu-e0-thermal=57 cpu-e1-thermal=62 cpu-p0-thermal=61 cpu-p1-thermal=61 cpu-p2-thermal=76 cpu-p3-thermal=63 macsmc_soc_die=76 
+S 1796457492 tmax=76 gcdev=0 gpu=S2/S2 sys=17561342 f0=4056000 f1=2268000 cpu-e0-thermal=57 cpu-e1-thermal=62 cpu-p0-thermal=60 cpu-p1-thermal=61 cpu-p2-thermal=76 cpu-p3-thermal=63 macsmc_soc_die=76 
+S 1796457493 tmax=75 gcdev=0 gpu=S2/S2 sys=17385128 f0=4056000 f1=1476000 cpu-e0-thermal=57 cpu-e1-thermal=61 cpu-p0-thermal=60 cpu-p1-thermal=61 cpu-p2-thermal=75 cpu-p3-thermal=63 macsmc_soc_die=75 
+## after
+cooling_device0 type=cpufreq-cpu0 cur=0
+cooling_device1 type=cpufreq-cpu1 cur=0
+cooling_device2 type=aurora-g16g cur=0
+cooling_device3 type=PCIe_Port_Link_Speed_0000:00:00.0 cur=0
+cooling_device4 type=PCIe_Port_Link_Speed_0001:02:00.0 cur=3
+Dec 05 07:48:32 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16517399400) mc=56121 sensor=None governor=0 power=0 backstop=2 limit=S6
+Dec 05 07:48:33 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17592484541) mc=50229 sensor=None governor=0 power=0 backstop=1 limit=S7
+Dec 05 07:48:35 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(18742519415) mc=48307 sensor=None governor=0 power=0 backstop=0 limit=S8
+Dec 05 07:52:57 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(261171906770) mc=0 sensor=Some(ETIMEDOUT) governor=0 power=0 backstop=8 limit=S1
+Dec 05 07:52:57 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(262824019164) mc=40557 sensor=None governor=0 power=0 backstop=8 limit=S1
+Dec 05 07:53:07 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(272726736919) mc=67368 sensor=None governor=0 power=0 backstop=7 limit=S1
+Dec 05 07:53:08 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(273801727772) mc=67656 sensor=None governor=0 power=0 backstop=6 limit=S2
+Dec 05 07:53:09 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(274876716060) mc=67919 sensor=None governor=0 power=0 backstop=5 limit=S3
+Dec 05 07:53:09 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(275410093807) mc=68125 sensor=None governor=0 power=0 backstop=4 limit=S4
+Dec 05 07:53:10 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(276485079369) mc=68432 sensor=None governor=0 power=0 backstop=3 limit=S5
+Dec 05 07:53:11 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(277560069448) mc=68515 sensor=None governor=0 power=0 backstop=2 limit=S6
+Dec 05 07:53:12 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(278635059386) mc=68816 sensor=None governor=0 power=0 backstop=1 limit=S7
+Dec 05 07:53:13 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(279710049049) mc=69019 sensor=None governor=0 power=0 backstop=0 limit=S8
+Dec 05 07:53:43 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(309308620964) mc=71820 sensor=None governor=5 power=0 backstop=5 limit=S3
+Dec 05 07:53:44 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(310316144961) mc=80942 sensor=None governor=6 power=0 backstop=6 limit=S2
+Dec 05 07:54:00 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(325874074931) mc=84097 sensor=None governor=7 power=0 backstop=7 limit=S1
+Dec 05 07:57:43 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(549247763338) mc=89479 sensor=None governor=5 power=0 backstop=7 limit=S1
+Dec 05 07:57:44 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(549884254526) mc=89260 sensor=None governor=7 power=0 backstop=7 limit=S1
+Dec 05 07:57:58 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(564652128850) mc=76628 sensor=None governor=0 power=0 backstop=6 limit=S2
+Dec 05 07:58:00 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(565728482023) mc=79271 sensor=None governor=0 power=0 backstop=5 limit=S3
+Dec 05 07:58:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(566810452163) mc=77473 sensor=None governor=0 power=0 backstop=4 limit=S4
+Dec 05 07:58:02 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(567885485305) mc=79101 sensor=None governor=0 power=0 backstop=3 limit=S5
+Dec 05 07:58:03 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(568968824618) mc=78893 sensor=None governor=0 power=0 backstop=2 limit=S6
+Dec 05 07:58:04 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(570093830456) mc=78577 sensor=None governor=0 power=0 backstop=1 limit=S7
+Dec 05 07:58:04 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(570635459919) mc=76317 sensor=None governor=0 power=0 backstop=0 limit=S8
+DONE
+
+######## restore
+2026-12-05 18:46:56 j615 STAGED mj-trial (saved state unchanged)
+2026-12-05 18:49:23 j615 ON THE TRIAL aura/triotry.bin kernel 7.3.0-mj4431
+2026-12-05 18:59:41 FINAL: 7.3.0-1675a62307d2-47318133913.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 4222d99981e1f0de 
+2026-12-05 18:59:41 RELEASED

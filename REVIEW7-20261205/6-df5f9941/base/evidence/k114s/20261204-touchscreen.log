@@ -1,0 +1,8 @@
+# K114s OLED touchscreen (Apple MTP touch screen), hands-on RyanTheTide 2026-12-04 ~23:3x AEDT, kernel 7.3.0-k114sstack9 (lab default), raw evdev capture
+device /dev/input/event4
+t=32s pos_events=1 slots_seen=[] x=96..96 y=0..0
+t=39s pos_events=34 slots_seen=[] x=41..2998 y=25..1967
+t=45s pos_events=182 slots_seen=[] x=41..2998 y=25..1967
+t=57s pos_events=503 slots_seen=[0, 1] x=41..2998 y=25..1967
+t=62s pos_events=534 slots_seen=[0, 1] x=41..2998 y=25..1967
+Ryan: taps incl. corners, one-finger drag, two-finger pinch; 2 MT slots seen, full X/Y range.

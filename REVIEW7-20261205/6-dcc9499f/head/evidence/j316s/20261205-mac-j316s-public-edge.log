@@ -1,0 +1,111 @@
+=== PRE-FLIGHT on m1pro ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+4
+Enforcing
+0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  974M  634M  274M  70% /boot
+/dev/nvme0n1p4  499M  261M  239M  53% /boot/efi
+=== COPYING ARTIFACTS TO m1pro:/var/lib/aurora-test/trial-7.3.0-4315aae31d3e ===
+=== INSTALLING KERNEL + MODULES + RESTORECON + BOOT.BIN.TRIAL ===
+SELINUX_CHECK: system_u:object_r:modules_object_t:s0 /usr/lib/modules/7.3.0-4315aae31d3e-47344369726.1-aurora-edge/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko
+dracut[W]: If you need to use bluetooth, please include it explicitly.
+dracut[W]: If you need to use bluetooth, please include it explicitly.
+built boot.bin.trial len=4440689 head=3899392 dtb=136218 tail=405079 dtb_sha=d0ec83fc065de79e
+STAGE_AND_ARM_OK tag=mac-j316s-trial-7.3.0-4315aae31d3e-4 stg=/var/lib/aurora-test/trial-7.3.0-4315aae31d3e
+=== REBOOTING INTO ONE-SHOT 4315aae31d3e (2026-12-05T17:28:45+11:00) ===
+7.3.0-4315aae31d3e-47344369726.1-aurora-edge
+=== PUBLIC EDGE 4315aae31d3e VERIFICATION (2026-12-05T17:29:28+11:00) ===
+UNAME=7.3.0-4315aae31d3e-47344369726.1-aurora-edge
+STAGE2=1.0.0b19
+TRIAL_CHOSEN=m1n1/boot.bin.trial
+PMP_WAKEUP_PATH=
+CMDLINE=BOOT_IMAGE=/vmlinuz-7.3.0-4315aae31d3e-47344369726.1-aurora-edge root=UUID=64d42efb-4b9b-4426-8b76-836f46daed1c ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 apple_sep.os_uuid_hi=7265483755695588390 apple_sep.os_uuid_lo=10049364132477201692
+TAINT=4
+SELINUX=Enforcing
+FAILED_UNITS=0
+DMESG_ERR_COUNT=0
+--- GPU (Vulkan + OpenCL + glmark2 offscreen) ---
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+	apiVersion         = 1.4.363
+	deviceName         = Apple M1 Pro (G13S C0)
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	apiVersion         = 1.4.363
+	deviceName         = llvmpipe (LLVM 23.1.6, 128 bits)
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3) (LLVM 23.1.6)
+Error: Failed to find a suitable connector
+Error: main: Could not initialize canvas
+--- MEDIA (V4L2 + GStreamer H.264 AVE->AVD roundtrip) ---
+  video0: apple-isp
+  video10: apple-ave
+  video11: avd
+  video12: apple-prores
+  video13: apple-prores-decode
+  video14: apple-jpeg
+  video15: apple-jpeg
+  video16: apple-scaler
+GST_AVE_AVD_ROUNDTRIP=PASS
+--- WIFI / BT / NFC / ANE / AES / SMC / CPUFREQ / AOP ---
+wld0:wifi:connected
+lo:loopback:connected (externally)
+br-4620c22064b4:bridge:connected (externally)
+docker0:bridge:connected (externally)
+libva-v4l2request: detected 1 Request API decoder
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 2.592/36.641/70.691/34.049 ms
+Controller [bt-mac-redacted] (public)
+	Powered: yes
+	PowerState: on
+crw-rw----+ 1 root accel 261, 0 Dec  5 17:29 /dev/accel/accel0
+name         : ctr(aes)
+driver       : ctr-aes-apple-sio
+selftest     : passed
+name         : cbc(aes)
+driver       : cbc-aes-apple-sio
+selftest     : passed
+name         : ecb(aes)
+driver       : ecb-aes-apple-sio
+selftest     : passed
+name         : rfc4106(gcm(aes))
+100
+Full
+  policy0: cur=2064000 max=2064000
+  policy2: cur=2904000 max=3228000
+  policy6: cur=3228000 max=3228000
+iio:device0 iio:device1 iio:device2 iio:device3 iio:device4 iio:device5 trigger0 trigger1 
+--- NAMED-PMU S2IDLE (10s) ---
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 06:29:40 2026
+S2IDLE_RTC=rtc1 RC=0 ELAPSED=11s
+rtt min/avg/max/mdev = 2.500/2.500/2.500/0.000 ms
+[    1.043171] apple-dcp 38bc00000.dcp: panel ADT: no known colour gamut, EDID primaries default to Display P3
+[    1.056142] apple-dcp 38bc00000.dcp: RTKit: syslog message: ableCompensator.cpp:903: IOMFB setup_table: Could not find table 'display-backlight-compensation-v1' in registry. Using default table.
+[    1.056488] apple-dcp 38bc00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:1532: IOMFB: videoClock is zero, defaulting to 521065000
+[    1.413946] pci 0000:01:00.0: ASPM: default states L1
+[    1.442972] pci 0000:02:00.0: ASPM: default states L1
+[    2.629760] ane 285c04000.ane: DART containment armed: 0
+[    9.180431] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   15.601614] PM: suspend entry (s2idle)
+[   15.912125] PM: suspend devices took 0.238 seconds
+[   16.290960] PM: suspend exit
+=== CLEANUP TRIAL & RETURN TO SAVED EDGE 1675a62307d2 ===
+/boot/efi/m1n1/boot.bin: OK
+/boot/grub2/custom.cfg: OK
+=== WAIT FOR SAVED EDGE 1675a62307d2 RETURN ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+=== POST-RESTORE VERIFY ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+4
+Enforcing
+0
+saved_entry=aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+menu_auto_hide=1
+boot_success=0
+boot_indeterminate=0
+boot_once=false
+next_entry=
+e8c40edf428a2af74e158cd961721ec2e35de34e474875fb10507a928d7c6123  /boot/efi/m1n1/boot.bin
+b6c48ceeb9243ea63655341bd3146b47230cd35e2c56c85e337628671b941959  /boot/grub2/custom.cfg
+ls: cannot access '/boot/efi/aura-try': No such file or directory
+ls: cannot access '/boot/efi/m1n1/boot.bin.trial': No such file or directory

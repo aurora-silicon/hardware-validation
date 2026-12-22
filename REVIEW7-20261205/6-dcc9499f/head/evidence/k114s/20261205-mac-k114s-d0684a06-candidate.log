@@ -1,0 +1,37 @@
+K114S MacBook Pro 14-inch M5 Pro, guarded prepublication Edge test by FLEET-CADENCE.
+Linux d0684a0604a0fc9a3cea3e0ee367b476d4196b11, Namespace run 47473492479.
+Aura 1.0.0b19-g231d59c1, installed stub 27.2, default kernel command line.
+The shared kit passed its published checksums. Decompressed kernel matched the staged image.
+Kernel image SHA256 59d0cec46202ebab9e0f3b91df2ba09059149e9a7247fb799628ca44e03e2540.
+K114S matching DTB SHA256 26c6121dcfd36ec997710aa86f035dc0bc653fa06e547bb0b524c4d698c9ab5a.
+The packaged kernel config has CONFIG_HID_APPLE_MTP_KIWI=m.
+2026-12-05 18:07:28 k114s back after 49 s boot_id=30536d06
+2026-12-05 18:08:09 k114s ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-d0684a0604a0-47473492479.2-aurora-edge
+FEAT stage2=1.0.0b19-g231d59c1
+FEAT trial=m1n1/edgetry.bin
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT conn.DP-2=connected/enabled/1920x1080
+FEAT conn.eDP-1=connected/enabled/3024x1986
+FEAT connectors_connected=2
+FEAT dcp_bound=5/5
+FEAT handoff_errors=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";"Apple MTP touch screen";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=apple_centauri_t6050
+FEAT wifi_ping=ok
+FEAT usb_hosts=4
+FEAT usb_devices_nonroot=9
+FEAT gpu_render_driver=aurora,
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT oops=0
+FEAT dart_faults=0
+Touchscreen enumeration was observed. The manual event receipt is 20261204-touchscreen.log.
+GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+GPU-SMOKE n/a (no glmark2/vkcube on this Mac)
+Wi-Fi association and reachability were checked. The EHT/320 MHz/MLO capability probe was outside the cadence row.

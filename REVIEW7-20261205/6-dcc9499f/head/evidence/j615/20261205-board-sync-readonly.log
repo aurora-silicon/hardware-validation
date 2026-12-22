@@ -1,0 +1,35 @@
+# j615 read-only checks, 2026-12-05 ~12:05 AEDT (lane BOARD-SYNC; Mac locked by another lane, so read-only: no profile switch, no module load). MAC/BT addresses masked.
+HOST Apple MacBook Air (15-inch, M3, 2024) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=27.2
+### power-profiles
+packages: tuned-ppd-2.28.0-1.fc45.noarch aurora-power-budget-0.1.13-6.fc45.noarch aurora-platform-core-44-57.fc45.noarch 
+services: tuned-ppd=active power-profiles-daemon=inactive aurora-power-budget=active tuned= balanced
+ppd ActiveProfile: s "balanced"
+platform-profile: none registered
+DT performance-controller node: absent; apple-clpc bound: 1
+policy0 cpus=0 5 6 7 max=4056000 hwmax=4056000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2748000 hwmax=2748000 gov=schedutil
+
+power-budget: Started aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+power-budget: clusters: policy0 696000-4056000 kHz x4, ceiling 2424000, policy1 744000-2748000 kHz x4, ceiling 2748000; power-saver CPU budget 2503 mW (energy-model units)
+pending upgrades (dnf cacheonly): 230
+### thunderbolt / tunnelled display
+TB 0-0: Apple Inc. / iOS
+TB 0-1: Intel / TBT5
+card1-DP-1 disconnected
+card1-DP-2 disconnected
+card1-eDP-1 connected
+apple-display-crossbar 70304c000.mux: Switched dpin0 to disconnected state
+apple-display-crossbar 70304c000.mux: Switched dpin1 to disconnected state
+apple-display-crossbar b0304c000.mux: Switched dpin0 to disconnected state
+apple-display-crossbar b0304c000.mux: Switched dpin1 to disconnected state
+### touchid lid plumbing
+packages: libfprint-1.94.100-1.fc45.aurora13.aarch64 fprintd-1.94.5-99.fc45.aurora4.aarch64 
+libfprint string: The lid covers the %s sensor; it appears once the lid opens
+libfprint string: Lid closed during probe; %s stays hidden
+libfprint string: Lid closed; removing %s
+fprintd drop-in: # DeviceAllow=), and fprintd's own unit names USB, SPI, hidraw and
+fprintd drop-in: DeviceAllow=/dev/sep-bio rw
+fprintd drop-in: DeviceAllow=char-input r
+fprintd drop-in: DeviceAllow=/dev/sep-bio rw
+SW_LID device: Apple SMC power/lid events (input10)
+fprintd: inactive

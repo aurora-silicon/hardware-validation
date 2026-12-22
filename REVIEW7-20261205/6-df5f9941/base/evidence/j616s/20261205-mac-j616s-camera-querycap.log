@@ -1,0 +1,8 @@
+2026-12-05 20:50 AEDT, J616s MacBook Pro 16-inch M4 Pro
+Saved Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub 26.6.2.
+V4L2 QUERYCAP returned driver apple-isp, card FaceTime HD Camera, and Video Capture/Streaming.
+The live ISP device tree lacked apple,center-stage and apple,camera-indicator.
+1080p NV12 30/30 frames reached a GStreamer fakesink. No frames retained.
+4032x3024 NV12 TRY_FMT returned 1920x1080. No Center Stage or Desk View controls were exposed.
+Signed aurora-camera-denoise 0.1.0-9.fc45 provided the ANE and AVE packages for denoise. The effects library was absent.
+Capture introduced no scoped ISP/DART errors. The running and saved kernels matched, boot_success=1, next_entry empty, Enforcing, zero failed units.

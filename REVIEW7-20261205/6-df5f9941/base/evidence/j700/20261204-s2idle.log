@@ -1,0 +1,9 @@
+# J700 (MacBook Neo) s2idle check, 2026-12-04, saved default: linux e7015fb2d11e (fleet94), aura 1.0.0b18. rtcwake -d rtc0 (apple-pmu-rtc, alarm IRQ on SPMI) -m freeze -s 20.
+s2idle rc=0 wall=25s success_delta=1 fail_delta=0 last_hw_sleep=
+post: eDP=connected/On wifi=connected ping=fail input=2
+ neo kernel: PM: suspend entry (s2idle)
+ neo kernel: PM: suspend exit
+-
+ping ok (try 1)
+connected
+# deep not run: the Neo has no remote reset (policy: no deep sleep on a Mac nobody can recover).

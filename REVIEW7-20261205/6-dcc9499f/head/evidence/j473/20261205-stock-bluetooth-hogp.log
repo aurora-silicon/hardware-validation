@@ -1,0 +1,21 @@
+# J473 stock Bluetooth HID verification
+Both Macs: kernel 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, 27.2 stub.
+J713 advertised a silent BLE HOGP keyboard fixture. J473 used its normal BlueZ and HID/evdev path.
+[    7.462] paired in 6.46 s
+[    7.478] connected, services resolved True
+[    9.044] HID input /dev/input/event4 aurora
+[   13.037] KEY_F24 press 1
+[   14.013] KEY_F24 press 2
+[   15.036] KEY_F24 press 3
+[   16.011] KEY_F24 press 4
+[   17.035] KEY_F24 press 5
+[   19.332] bond removed
+RESULT pair=OK hid_dev=aurora keys_rx=5 discover_s=0.97 rssi=0 pair_s=6.46 bonded=True hid_s=1.57
+
+Both saved-state fingerprints were unchanged. No remaining fixture bonds or advertisements. J473 retained its original two inactive bonds.
+	Powered: yes
+	Discoverable: no
+	Pairable: no
+	ActiveInstances: 0x00 (0)
+paired=2 connected=0
+boot_success=1

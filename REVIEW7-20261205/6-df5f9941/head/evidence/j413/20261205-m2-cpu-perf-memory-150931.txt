@@ -1,0 +1,52 @@
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+AC verified
+16384
+0.56 0.34 0.18 1/587 69803
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 1 78337
+RESULT scale 1 78039
+RESULT add 1 72308
+RESULT triad 1 72234
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 1 78212
+RESULT scale 1 77834
+RESULT add 1 71879
+RESULT triad 1 72287
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 1 78191
+RESULT scale 1 77942
+RESULT add 1 71714
+RESULT triad 1 72262
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 8 59952
+RESULT scale 8 59827
+RESULT add 8 60894
+RESULT triad 8 61138
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 8 59919
+RESULT scale 8 59766
+RESULT add 8 60860
+RESULT triad 8 60894
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT copy 8 60381
+RESULT scale 8 59694
+RESULT add 8 60875
+RESULT triad 8 60752
+dependent_add policy=policy0 cpus=0
+cpu=0 freq_summary n=20 min=2.3477 p10=2.3869 median=2.4066 p90=2.4128 max=2.4130 sink=1
+dependent_add policy=policy0 cpus=0 1 2 3
+cpu=0 freq_summary n=20 min=2.3385 p10=2.4077 median=2.4107 p90=2.4121 max=2.4129 sink=1
+cpu=1 freq_summary n=20 min=2.3425 p10=2.4089 median=2.4119 p90=2.4134 max=2.4136 sink=1
+cpu=2 freq_summary n=20 min=2.3410 p10=2.4087 median=2.4115 p90=2.4138 max=2.4139 sink=1
+cpu=3 freq_summary n=20 min=2.3413 p10=2.4058 median=2.4113 p90=2.4139 max=2.4140 sink=1
+dependent_add policy=policy4 cpus=4
+cpu=4 freq_summary n=20 min=2.9859 p10=3.1019 median=3.1411 p90=3.1445 max=3.1448 sink=1
+dependent_add policy=policy4 cpus=4 5 6 7
+cpu=4 freq_summary n=20 min=2.4216 p10=3.1303 median=3.1402 p90=3.1434 max=3.1435 sink=1
+cpu=5 freq_summary n=20 min=2.4246 p10=3.1366 median=3.1418 p90=3.1450 max=3.1451 sink=1
+cpu=6 freq_summary n=20 min=2.4296 p10=3.1355 median=3.1423 p90=3.1446 max=3.1446 sink=1
+cpu=7 freq_summary n=20 min=2.4321 p10=3.1344 median=3.1420 p90=3.1448 max=3.1451 sink=1
+cpu-x executable absent
+clpc_dt=/sys/firmware/devicetree/base/performance-controller compatible=apple,t8112-clpc apple,clpc 
+apple,low-power-frequency-max-mhz=       1960
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0

@@ -1,0 +1,9 @@
+2026-12-05 21:42–21:43 AEDT, J616s MacBook Pro 16-inch M4 Pro
+Exact Linux #4449 DT source 9538204b442472482580cedd0889662f47579f94 with the matched parent 43600d85f38649ddb648d8b4163da0f4d629f173 kernel, Aura 1.0.0b19, and stub 26.6.2.
+The standard Aura composer used the saved DTB order established by the full hashes of both prior slots. The new plain/tether DTB bytes were validated. Stock Aura, compressed U-Boot and the configuration trailer were byte-identical. The guarded BLS command line matched saved.
+Platform smoke: internal eDP, all 3 DCPs, Wi-Fi ping and glmark2 23019 passed.
+Live ISP bound to internal DCP surface 3. The only connected eDP was DPMS On with an active CRTC.
+Ordinary NV12 1080p capture completed twice, 180 requested frames in each arm. The second arm ran with ordinary Wayland rendering on the Apple M4 Pro GPU. Captured frames went to /dev/null.
+Both software-indicator observations failed. The driver reported the indicator had not presented within 1000 ms and withdrew it at 21:42:06 and 21:43:35 AEDT. The scoped DRM state captures found no active indicator framebuffer before, during or after either capture.
+Visible panel and physical LED observations remain untested. The failure concerns the software presentation path.
+Restored the original signed 1675a62307d2/b19, saved entry and full Stage 2 checksum. Boot success, no pending one-shot or trial files, Enforcing, zero failed units, root rw and USB4 peer verified. Trial kernel, initramfs, config, System.map, BLS and modules removed.

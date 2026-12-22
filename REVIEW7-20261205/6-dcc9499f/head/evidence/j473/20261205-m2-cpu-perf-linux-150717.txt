@@ -1,0 +1,148 @@
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+2026-12-05T04:07:17+00:00
+page_size=16384
+loadavg=0.48 0.23 0.14 1/751 64185
+/sys/devices/system/cpu/cpufreq/boost=0
+/sys/devices/system/cpu/cpufreq/policy0/affected_cpus=0 1 2 3
+/sys/devices/system/cpu/cpufreq/policy4/affected_cpus=4 5 6 7
+/sys/devices/system/cpu/cpufreq/policy0/scaling_driver=apple-cpufreq
+/sys/devices/system/cpu/cpufreq/policy4/scaling_driver=apple-cpufreq
+/sys/devices/system/cpu/cpufreq/policy0/scaling_governor=schedutil
+/sys/devices/system/cpu/cpufreq/policy4/scaling_governor=schedutil
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_min_freq=600000
+/sys/devices/system/cpu/cpufreq/policy4/cpuinfo_min_freq=660000
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq=2424000
+/sys/devices/system/cpu/cpufreq/policy4/cpuinfo_max_freq=3204000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=2424000
+/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=3204000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies=600000 912000 1284000 1752000 2004000 2256000 2424000 
+/sys/devices/system/cpu/cpufreq/policy4/scaling_available_frequencies=660000 924000 1188000 1452000 1704000 1968000 2208000 2400000 2568000 2724000 2868000 2988000 3096000 3204000 
+/sys/devices/system/cpu/cpu0/cpu_capacity=522
+/sys/devices/system/cpu/cpu1/cpu_capacity=522
+/sys/devices/system/cpu/cpu2/cpu_capacity=522
+/sys/devices/system/cpu/cpu3/cpu_capacity=522
+/sys/devices/system/cpu/cpu4/cpu_capacity=1024
+/sys/devices/system/cpu/cpu5/cpu_capacity=1024
+/sys/devices/system/cpu/cpu6/cpu_capacity=1024
+/sys/devices/system/cpu/cpu7/cpu_capacity=1024
+/sys/class/thermal/thermal_zone0/type=macsmc_soc_die
+/sys/class/thermal/thermal_zone0/temp=33389
+/sys/class/platform-profile/platform-profile-0/name=apple-clpc
+/sys/class/platform-profile/platform-profile-0/profile=balanced
+/proc/sys/kernel/sched_energy_aware=1
+/sys/firmware/devicetree/base/cpus/cpu@0/compatible=apple,blizzard 
+/sys/firmware/devicetree/base/cpus/cpu@10100/compatible=apple,avalanche 
+/sys/firmware/devicetree/base/cpus/cpu@10101/compatible=apple,avalanche 
+/sys/firmware/devicetree/base/cpus/cpu@10102/compatible=apple,avalanche 
+/sys/firmware/devicetree/base/cpus/cpu@10103/compatible=apple,avalanche 
+/sys/firmware/devicetree/base/cpus/cpu@1/compatible=apple,blizzard 
+/sys/firmware/devicetree/base/cpus/cpu@2/compatible=apple,blizzard 
+/sys/firmware/devicetree/base/cpus/cpu@3/compatible=apple,blizzard 
+/sys/firmware/devicetree/base/cpus/l2-cache-0/compatible=cache 
+/sys/firmware/devicetree/base/cpus/l2-cache-1/compatible=cache 
+/sys/kernel/debug/energy_model/cpu0/cpus=0-3
+/sys/kernel/debug/energy_model/cpu4/cpus=4-7
+s "balanced"
+socket_wakeup_us n=200 median=71.77 p95=92.08 max=682.46
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+idle-before policy0=600000/600000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-one policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy0-all policy0=2424000/2424000 policy4=660000/660000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-one policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+policy4-all policy0=600000/600000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+all policy0=2424000/2424000 policy4=3204000/3204000
+idle-after policy0=600000/600000 policy4=1704000/1704000
+idle-after policy0=600000/600000 policy4=1188000/1188000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+idle-after policy0=600000/600000 policy4=660000/660000
+placement busy_s=0.0005 sleep_s=0.01 {'policy0': 30}
+placement busy_s=0.008 sleep_s=0.002 {'policy0': 1, 'policy4': 29}
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+released j473

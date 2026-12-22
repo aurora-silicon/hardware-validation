@@ -1,0 +1,64 @@
+J616s / T6040, public Edge kernel 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba, Aura 1.0.0b19, 26.6.2 stub. Guarded one-shot with the saved command line. The trial used the two J616s DTBs shipped with this kernel.
+Release workflow 47344369726. Published checksums passed for the Image, modules, DTB archive, signer certificate, config and System.map.
+
+Boot and hardware smoke
+FEAT stage2=1.0.0b19
+FEAT failed_units=[]
+FEAT connectors_connected=1
+FEAT dcp_bound=3/3
+FEAT handoff_errors=0
+FEAT wifi_state=connected
+FEAT wifi_ping=ok
+FEAT typec_ports=4
+FEAT ane_accel=accel0,
+GPU-SMOKE PASS glmark2=22997 renderer=Apple M4 Pro (G16S B1)
+Saved nightly baseline, same Mesa -39 userland: glmark2 23042. Guarded Edge: 22997. Zero trial priority-err kernel journal entries.
+
+ANE inference and internal HDR
+host EXECUTE latency over 5 runs: p50 0.252 ms, p90 0.255 ms
+top-1 16/16
+inference_rc=0
+HDR color=bt2100 brightness=184/184
+output_edr: 1
+pass=1 fill=srgb 128 black_lux=204.101 measured_lux=205.822
+pass=1 fill=srgb 255 black_lux=204.184 measured_lux=211.208
+pass=1 fill=pq 594 black_lux=204.626 measured_lux=210.985
+pass=1 fill=pq 800 black_lux=203.746 measured_lux=242.386
+pass=1 fill=pq 1000 black_lux=203.635 measured_lux=251.997
+pass=2 fill=srgb 128 black_lux=203.809 measured_lux=205.374
+pass=2 fill=srgb 255 black_lux=203.805 measured_lux=210.366
+pass=2 fill=pq 594 black_lux=203.839 measured_lux=210.553
+pass=2 fill=pq 800 black_lux=203.666 measured_lux=242.642
+pass=2 fill=pq 1000 black_lux=204.018 measured_lux=249.781
+output_edr: 1
+
+VRR firmware requests and DCP swap pacing
+adaptive sync minimum 0x780000 (VRR_ENABLED 0)
+adaptive sync minimum 0x180000 (VRR_ENABLED 1)
+90 Hz request, VRR setting, intervals, median ms, mean fixed-grid distance ms
+false	34	12.475	2.805
+true	34	12.471	2.806
+
+Short suspend and wake with Apple PMU RTC
+same_boot=yes success_delta=1 fail_delta=0
+USB4_peer=present
+eDP status=connected
+eDP enabled=enabled
+Enforcing
+failed_units=0
+
+Camera, JPEG and power profile replay
+camera: 30 NV12 frames at 1920x1080
+	Width/Height      : 1920/1080
+mjpeg,640,360,16
+jpeg_decoder=absent
+aurora-power-budget-0.1.13-10.fc45.noarch
+desktop=balanced apple-clpc=balanced
+desktop=power-saver apple-clpc=low-power
+desktop=performance apple-clpc=performance
+Enforcing
+failed_units=0
+restored_profile=performance
+
+Saved return
+Nightly 1675a62307d2 returned with its original saved entry and unchanged Stage 2. GRUB next entry empty, trial marker cleared, Enforcing, zero failed units, USB4 peer present. Trial kernel files unstaged.

@@ -1,0 +1,8 @@
+# K114s (MacBook Pro 14" M5 Pro OLED, T6050, G17S B1, AGX3C)
+# Zero-reboot VK_ICD_FILENAMES gpubench-vk --verify vs aurora-wip f59ed1f1a056
+host: kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=ee97477d selinux=Enforcing failed=0 faults=0
+mesa#1648 (8e8a61601aaf, ABBA 20/20 valid): compute.edge d4 -1.47%, render.heavy d1 -0.57% (merged)
+mesa#1682 (f311930621b7, 10/10 valid): compute.edge d4 -9.42% (144.43 -> 130.82 us)
+mesa#1685 (0e00f2559e2c, 10/10 valid): compute.edge d4 -3.99%, render.mdi d1 -0.80%
+mesa#1686 (4d18860e0049, 10/10 valid): compute.edge d4 -3.03%, render.light d1 -0.42%
+mesa#1679 (26e52046957c, 10/10 valid): compute.edge d4 -2.53%, render.heavy 0.00%

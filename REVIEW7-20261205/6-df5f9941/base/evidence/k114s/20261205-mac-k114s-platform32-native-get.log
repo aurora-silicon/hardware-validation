@@ -1,0 +1,13 @@
+Saved K114S with the native HDMI connector disconnected. Exact aurora-platform #32 script. Queries reached the native Apple DCP adapter through a GET-only wrapper.
+The wrapper intercepted two logical-address configuration attempts and would reject any monitor or bus transmit invocation. No adapter-wide settings or units were installed.
+platform=23c7f73695e31dff2fa8735c67212d152b3e50bb script_sha256=3ebf5c1dad15a5138c5b22282c9fcad31902313a948a95cc39fa3d087831e1d8
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19
+cec0: PA=f.f.f.f LA=unclaimed (no active sink)
+wake: exit=0, bounded, silent
+aurora-cec: cec0 has no active HDMI sink
+input: exit=1
+configuration attempts intercepted=2
+boot_success=1
+CEC adapter state unchanged; native GET queries only.
+The wrapper tests the disconnected command paths on this native adapter. The independent connected-sink row is pending.
+Native capabilities: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-cec-radio.log

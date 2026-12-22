@@ -1,0 +1,153 @@
+# J713 (MacBook Air 13" M4) quick checks, 2026-12-04, saved default boot: linux e7015fb2d11e (7.3.0-aurora-fleet94), aura 1.0.0b18, firmware 27.2.
+# Script: hvchk.sh / hvchk2.sh (MAC-ROWS). Media: synthetic ffmpeg testsrc2 640x360 clips. Reference decodes on an x86 ffmpeg 8.1.2 build.
+
+HOST Apple MacBook Air (13-inch, M4, 2025) kernel=7.3.0-aurora-fleet94 stage2=1.0.0b18 boot=3ae14b7a-23fd-4309-a3f2-11ae3ad0e5ce date=2026-12-04T02:40:01Z
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Vendor ID:                               Apple
+BIOS Vendor ID:                          Apple Inc.
+Model name:                              Apple M4
+BIOS Model name:                         Apple M4 T8132 CPU @ 4.4GHz
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      86%
+CPU max MHz:                             2892.0000
+CPU min MHz:                             900.0000
+Model name:                              Apple M4
+BIOS Model name:                         Apple M4 T8132 CPU @ 4.4GHz
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      64%
+CPU max MHz:                             4464.0000
+CPU min MHz:                             912.0000
+NUMA node0 CPU(s):                       0-9
+policy0 cpus=0 7 8 9 max=4464000 min=912000 gov=schedutil
+policy1 cpus=1 2 3 4 5 6 max=2892000 min=900000 gov=schedutil
+RESULT cpu-info working online 0-9 (10 CPUs), 2 clusters
+### cpufreq
+policy0 cpu0 idle=2868000 busy=4464000 max=4464000 after=912000
+policy1 cpu1 idle=900000 busy=2892000 max=2892000 after=1860000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### smc
+macsmc_hwmon: AC Input Current=358; Display Supply Current=3; Battery Voltage=13126; Charger Input Voltage=20135; AC Input Power=7214227; 3.8 V Rail Power=2739514; Total System Power=6748791; SoC die Tp05=43210; SoC die Tp09=43363; SoC die Tp0D=43428; SoC die Tp0V=43747; SoC die Tp0Y=43272; SoC die Tp0b=43679; SoC die Tp0e=43357; SoC die Tp1B=44797; SoC die Tp1F=44677; SoC die Tp1R=45013; Battery Hotspot=28599;
+cat: '/sys/class/hwmon/hwmon3/*_label': No such file or directory
+macsmc_soc_die: =45013; 
+macsmc_battery: temp=28500; 
+cat: '/sys/class/hwmon/hwmon5/*_label': No such file or directory
+macsmc_ac: =5509355; 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 388714000.spmi:pmic@0:rtc wakealarm=yes
+RESULT smc working SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (rtcwake rows on this board) present
+### battery
+status=Full
+capacity=100
+cycle_count=113
+voltage_now=13130000
+current_now=0
+energy_full=49726800
+energy_full_design=52770600
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+RESULT battery working capacity/status/cycles read, charge limit settable (80 set and restored to 100)
+### power-profiles
+v s "balanced"
+active: s "balanced"
+"power-saver" "balanced" "performance" 
+RESULT power-profiles partial power-profiles D-Bus service answers (s "balanced"); macOS-like per-profile budgets not verified here
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  3 16:40 accel0
+RESULT ane partial accel0 node bound; no inference run in this check
+### video
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=afe1f8b90959 MATCH
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5=c8edf2aa3279 MATCH
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 sw_md5=fca3b51896a9 MATCH
+av1: rc=0 frames=60 hw_md5=d018837932c7 sw_md5=d018837932c7 MATCH
+### video-enc
+h264 enc rc=0 bytes=667317 h264,640,360,60 psnr=
+h265 enc rc=0 bytes=790291 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+video10 out='NV12' 'NV16'  cap='JPEG' 
+video12 out='NV12' 'NV16'  cap='JPEG' 
+### prores
+video0=apple-isp video10=apple-jpeg video11=avd video12=apple-jpeg video13=apple-scaler video14=apple-ave 
+no prores node
+### scaler
+scaler rc=0 bytes=20736000 expect=5184000 psnr=
+### usb
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+port0 dr=[device] pr=[sink]
+port0-partner dr= pr=
+port1 dr=host [device] pr=source [sink]
+port1-partner dr= pr=
+port2 dr=[host] device pr=[source] sink
+port2-partner dr= pr=
+
+### sensors-aop
+aop-sensors-als: in_illuminance_input=8.566344 
+aop-sensors-las: in_angl_raw=93 in_angl_raw=93 in_angl_scale=0.017453293 
+aop-sensors-als-temp: in_temp_input=25921 in_temp_sampling_frequency=1 
+aop-sensors-devmotion6: in_rot_quaternion_raw=1073725248 -5911648 833121 4586  
+aop-sensors-accel: in_accel_x_raw=80 in_accel_y_raw=746 in_accel_z_raw=-65327 
+aop-sensors-gyro: in_anglvel_x_raw=0 in_anglvel_y_raw=-4000 in_anglvel_z_raw=-12000 in_anglvel_sampling_frequency=50 in_anglvel_scale=0.000000266 in_anglvel_x_raw=0 in_anglvel_y_raw=-4000 in_anglvel_z_raw=-12000 
+### kbd-backlight
+max=255 set max->255 set 0->0 restored 84
+RESULT kbd-backlight working brightness max/0 taken and restored (visual not checked)
+### camera
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+capture rc=0 bytes=31104000 uniq_bytes_sample=12
+no privacy LED class device
+### crypto-aes
+### mics
+default source=sgv2.mic.j713
+mic rms -47.7 dBFS over 151552 samples (room ambience)
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+DONE
+/var/tmp/hvm/hvchk2.sh: line 4: s-h264.yuv: No such file or directory
+h264 sw(avdec_h264) rc=1 md5= hw_md5=afe1f8b90959
+/var/tmp/hvm/hvchk2.sh: line 4: s-hevc.yuv: No such file or directory
+hevc sw(avdec_h265) rc=1 md5= hw_md5=c8edf2aa3279
+vp9 sw(avdec_vp9) rc=0 md5=fca3b51896a9 hw_md5=fca3b51896a9
+av1 sw(dav1ddec) rc=0 md5=128599b6f2bb hw_md5=d018837932c7
+h264 enc decoded frames=60 psnr=55.29 dB over 60 frames
+[vist#0:0/hevc @ 0xaaab2cb17dc0] Decoding requested, but no decoder found for: hevc
+Error opening output file e.h265.nv12.
+Error opening output files: Invalid argument
+stat: cannot statx 'e.h265.nv12': No such file or directory
+/var/tmp/hvm/hvchk2.sh: line 7: /345600 : arithmetic syntax error: operand expected (error token is "/345600 ")
+jpeg enc psnr=
+video10 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video12 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video13 apple-scaler out:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ] cap:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ]
+scaler /dev/video13 rc=0 Width/Height:640/360 bytes=345600 psnr_vs_lanczos=
+DONE2
+jpeg enc 640,360,yuvj420p 
+
+## reference comparisons (x86 ffmpeg 8.1.2)
+decode md5 hardware == ffmpeg software: h264 afe1f8b90959, hevc c8edf2aa3279, av1 d018837932c7 (all equal); vp9 == avdec_vp9 on the Mac (fca3b51896a9)
+h264 encode (v4l2h264enc): 60 frames, PSNR 55.29 dB vs source
+hevc encode (v4l2h265enc): decodes to 62 frames for 60 inputs (duplicate pts after B-frames); aligned (skip 2) PSNR 43.19 dB
+jpeg encode (v4l2jpegenc, apple-jpeg): 640x360 yuvj420p, PSNR 39.49 dB; both apple-jpeg nodes are encoders (NV12/NV16 -> JPEG), no hardware decode node
+scaler (apple-scaler /dev/video13, v4l2-ctl 640x360 -> 320x180 NV12): returned 640x360 (convert only; scaling is linux#4165)
+camera frame: 1920x1080 NV12, luma min 0 max 255 mean 75.6 stdev 40.9
+apple-aes: module loads, no T8132 AES node in the DT, nothing registered in /proc/crypto (linux#4106)
+geekbench 6.5.0 LinuxARMPreview: CPU run completed, upload refused (browser.geekbench.com answers HTTP 403 to our network; 'unknown error (internal code 35)'); GPU Vulkan 'not available' when run from a systemd unit
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): scaler (ORCH5: linux#4102 closed)
+node=/dev/video13 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+v4l2-ctl rc=0 	Width/Height : 320/180 	 Bytes per Line : 384 	 Size Image : 103680  bytes=103680
+gst v4l2convert rc=0 bytes=6220800 expect=5184000
+v4l2-ctl 640x360 -> 320x180 NV12: driver returns 320x180 with a 384-byte stride; cropped 320x180 vs ffmpeg lanczos PSNR 40.17 dB (hardware downscale works)
+gst v4l2convert: 60 frames, 103680 B each = the same 384-stride 320x180 buffers (filesink writes the padded stride)

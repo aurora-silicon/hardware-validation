@@ -1,0 +1,4 @@
+Date: 2026-12-05 (22:18 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, G16G B0, F45, 7.3.0-1675a62307d2, boot_id=7c58cab7, SELinux=Enforcing, failed=0, zero reboot)
+PR: aurora-silicon/mesa#1705 (305c0b1b15241df1e5cb85745dafeac3662015d7, libvulkan_asahi.so sha256:551cbe8964de1ca9)
+Result: PASS — vulkaninfo Apple M4 (G16G B0) Borealis 1.4.363; render.light d1 9,381 (133.19 us), d4 17,387 (71.90 us); compute.edge d4 2,489 (4,130.61 Mpix/s, CRC 27c79e6d valid:true); 10/10 short-lived VK clients; DMESG_FAULT_DELTA=0.

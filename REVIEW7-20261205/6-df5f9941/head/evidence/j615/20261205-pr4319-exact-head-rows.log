@@ -1,0 +1,1015 @@
+# J615 (MacBook Air 15" M3, T8122, 27.2 stub) linux#4319 exact head 4a7f43f2c807 one-shot, lane MAC-J615, 2026-12-05
+# kernel 7.3.0-mj4319 = aurora-silicon/linux 4a7f43f2c807d7e7f6591471c914f776f4c920f8 (fleet config, clean tree), default cmdline
+# boot: aura-try of the live Stage 2 (aura 1.0.0b19, 4222d999) with only the kernel own t8122-j615.dtb swapped (candidate 290f66f5); restored to nightly 1675a623 after
+# setup: TB5 eGPU dock EG02 (Barlow Ridge "TBT5", GTX 1080) on J615, MSI MPG 325CQRXF on the dock DP passthrough; MSI 3.5 mm jack -> buildbox line-in hw:0,1 (S16_LE 48 kHz). No built-in speakers used.
+# tools: r4303.sh (TB devices, tunnel lines, connectors, GNOME gdctl), dpa.sh (stereo tone L 1 kHz / R 1.5 kHz at -20 dBFS into the apple_dcp DP sink at 100 %, 8 s), ana2.py (per-channel tone level dBFS, Hann FFT), b18row.sh info/gpu/sleep
+# internal panel/monitor EDID serial lines removed
+
+######## SUMMARY
+17:30:22 r4303 base: TUNNEL_ACTIVATED=0 TUNNEL_TORN_DOWN_NOT_ACTIVE=2 OOPS=1  CONNS card1-DP-1=disconnected card1-DP-2=disconnected  mode=
+17:30:28 floor base: base-floor.wav ch0: 1k=-105.2 1.5k=-117.8 other=-86.4 | ch1: 1k=-105.3 1.5k=-117.3 other=-86.4
+17:30:45 dpa base: ## sink=  NO DP SINK | base-tone.wav ch0: 1k=-101.4 1.5k=-114.9 other=-86.8 | ch1: 1k=-101.5 1.5k=-115.1 other=-86.9
+17:31:20 j615 STAGED mj-trial (saved state unchanged)
+17:31:25 j615 trial 290f66f5 kern=7.3.0-mj4319: reboot
+17:33:07 j615 back after 102 s boot_id=e5185c40
+17:33:48 j615 ON THE TRIAL aura/triotry.bin kernel 7.3.0-mj4319
+17:33:48 trial rc=0
+17:34:40 r4303 trial: TUNNEL_ACTIVATED=0 TUNNEL_TORN_DOWN_NOT_ACTIVE=0 OOPS=0  CONNS card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080]  mode=2560x1440@280.001+vrr
+17:34:46 floor trial: trial-floor.wav ch0: 1k=-110.4 1.5k=-116.6 other=-85.6 | ch1: 1k=-110.4 1.5k=-116.7 other=-85.6
+17:35:04 dpa trial: ## sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink Description: DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo) PLAY end 06:34:58.679853524 rc=0 | trial-tone.wav ch0: 1k=-48.7 1.5k=-114.7 other=-82.5 | ch1: 1k=-108.4 1.5k=-48.7 other=-82.5
+17:36:53 trial info: stage2=1.0.0b19 failed_units=[] connectors_connected=4 dcp_bound=2/2 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=3 kerr_count=5 oops=0 
+17:37:05 trial gpu: GPU-SMOKE PASS glmark2=5328 renderer=Apple M3 (G15G C0)
+17:37:52 trial s2idle: rtcwake_rc=1 wall=4s success_delta=0 fail_delta=1 last_hw_sleep= SLEEP FAIL 
+17:38:28 r4303 trialpost: TUNNEL_ACTIVATED=0 TUNNEL_TORN_DOWN_NOT_ACTIVE=0 OOPS=0  CONNS card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080]  mode=2560x1440@280.001+vrr
+17:38:36 floor trialpost: trialpost-floor.wav ch0: 1k=-104.3 1.5k=-114.3 other=-84.5 | ch1: 1k=-104.3 1.5k=-114.6 other=-84.5
+17:38:53 dpa trialpost: ## sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink Description: DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo) PLAY end 06:38:48.204888832 rc=0 | trialpost-tone.wav ch0: 1k=-48.8 1.5k=-112.6 other=-81.9 | ch1: 1k=-105.9 1.5k=-48.8 other=-81.9
+17:38:54 trial health: OOPS_ANY=0 Linux m3-mba 7.3.0-mj4319 #2 SMP PREEMPT_DYNAMIC Sat Dec  5 16:34:58 AEDT 2026 aarch64 GNU/Linux 1.0.0b19 failed=0 
+17:39:37 j615 back after 42 s boot_id=b6e60c30
+17:40:19 FINAL: 7.3.0-1675a62307d2-47318133913.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 4222d99981e1f0de 
+17:40:19 RELEASED
+
+######## r4303-base.txt
+TAG=base kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=ce4d6dd8-5841-4503-8b9f-24e330bc85aa selinux=Enforcing uptime=35.38
+/var/lib/aurora-test/macj615-4319/r4303.sh: line 8: /proc/device-tree/chosen/aurora,trial: No such file or directory
+stage2=1.0.0b19 trial=
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge root=UUID=<redacted> ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+## thunderbolt devices
+TBDEV 0-0 vendor=Apple Inc. name=iOS gen=4 rx= lanes=
+TBDEV 0-1 vendor=Intel name=TBT5 gen=4 rx=20.0 Gb/s lanes=2
+## kernel tunnel lines this boot
+K [    0.452175] m3-mba kernel: apple-t8122-display: enabled /soc/dcp@31ac00000 with its Type-C routes, DARTs, mailbox, 2 display crossbar(s) with ATC common power kept on, display DART /soc/iommu@319304000 kept out of the display subsystem, CPU power floor and PMP DISPEXT request; started by the display driver
+K [    0.893058] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpphy to disconnected state
+K [    0.893255] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpin0 to disconnected state
+K [    0.893397] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpin1 to disconnected state
+K [    0.893562] m3-mba kernel: apple-display-crossbar b0304c000.mux: Switched dpphy to disconnected state
+K [    0.893704] m3-mba kernel: apple-display-crossbar b0304c000.mux: Switched dpin0 to disconnected state
+K [    0.893835] m3-mba kernel: apple-display-crossbar b0304c000.mux: Switched dpin1 to disconnected state
+K [    1.952824] m3-mba kernel: apple-dcp 31ac00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+K [    1.972008] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 1: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.972184] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 3: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.974007] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974187] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974363] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.984285] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+K [    8.198368] m3-mba kernel:  hid_magicmouse hid_apple_mtp_kiwi hid_apple_mtp_haptic hid_apple i2c_dp855 aurora sn201202x thunderbolt_apple tps6598x_core macsmc_reboot gpio_macsmc macsmc_hwmon apple_admac pwm_apple spi_apple_qspi apple_aes clk_apple_nco apple_dbgview spi_apple apple_soc_cpufreq ghash_ce gf128mul appledrm macsmc_power atc_t6050_dp mux_apple_display_crossbar apple_pmp drm_kunit_helpers snd_pcm_dmaengine apple_sio drm_dma_helper dcp_fabric_core snd_seq snd_seq_device snd_pcm snd_timer dwc3_apple phy_apple_t6040_usb2 snd soundcore dwc3 cec gpio_shared_proxy phy_apple_atc udc_core of_kunit_helpers ulpi typec pinctrl_apple_gpio thunderbolt i2c_pasemi_platform i2c_pasemi_core kunit xhci_plat_hcd aop dockchannel_hid apple_dockchannel apple_rtkit_helper vfat fat nvme_apple apple_sart nvme_core nvme_keyring nvme_auth fuse i2c_dev
+K [   16.377023] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not active, tearing down
+K [   28.433035] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:6 <-> 1:19 (DP): not active, tearing down
+TUNNEL_ACTIVATED=0
+TUNNEL_TORN_DOWN_NOT_ACTIVE=2
+## connectors
+CONNS card1-DP-1=disconnected card1-DP-2=disconnected 
+== /sys/kernel/debug/dri/1/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=91
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=(null)
+	fb=0
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=0
+	self_refresh_active=0
+	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=(null)
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+== /sys/kernel/debug/dri/display-subsystem/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=91
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=(null)
+	fb=0
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=0
+	self_refresh_active=0
+	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=(null)
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+## monitors as GNOME sees them
+Monitors:
+└──Monitor eDP-1 (Built-in display)
+   ├──Vendor: APP
+   ├──Product: Apple Panel
+   ├──Current mode
+   │   └──2880x1864@60.000
+   └──Preferences
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  5
+           ├──max ⇒  500
+           └──value ⇒  500
+
+Logical monitors:
+└──Logical monitor #1
+   ├──Position: (0, 0)
+   ├──Scale: 2.0
+   ├──Transform: normal
+   ├──Primary: yes
+   └──Monitors: (1)
+       └──eDP-1 (Built-in display)
+## watch 15 s
+06:30:07.919 STATE card1-DP-1=disconnected card1-DP-2=disconnected 
+## kernel errors this boot
+Dec 05 06:29:34 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+Dec 05 06:29:40 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:29:40 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:29:40 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:29:40 m3-mba kernel: Unable to handle kernel paging request at virtual address ffffff0000000000
+Dec 05 06:29:40 m3-mba kernel: Mem abort info:
+Dec 05 06:29:40 m3-mba kernel:   ESR = 0x0000000096000145
+Dec 05 06:29:40 m3-mba kernel:   EC = 0x25: DABT (current EL), IL = 32 bits
+Dec 05 06:29:40 m3-mba kernel:   SET = 0, FnV = 0
+Dec 05 06:29:40 m3-mba kernel:   EA = 0, S1PTW = 0
+Dec 05 06:29:40 m3-mba kernel:   FSC = 0x05: level 1 translation fault
+Dec 05 06:29:40 m3-mba kernel: Data abort info:
+Dec 05 06:29:40 m3-mba kernel:   ISV = 0, ISS = 0x00000145, ISS2 = 0x00000000
+Dec 05 06:29:40 m3-mba kernel:   CM = 1, WnR = 1, TnD = 0, TagAccess = 0
+Dec 05 06:29:40 m3-mba kernel:   GCS = 0, Overlay = 0, DirtyBit = 0
+Dec 05 06:29:40 m3-mba kernel: swapper pgtable: 16k pages, 48-bit VAs, pgdp=000001013331c000
+Dec 05 06:29:40 m3-mba kernel: [ffffff0000000000] pgd=10000101351d4003, p4d=10000101351d4003, pud=0000000000000000
+Dec 05 06:29:40 m3-mba kernel: Internal error: Oops: 0000000096000145 [#1]  SMP
+Dec 05 06:29:40 m3-mba kernel: Code: 9ac32042 d1000443 8a230000 d503201f (d50b7a20) 
+OOPS=1
+failed_units=
+DONE
+
+######## dpa-base.txt
+## cards
+ 0 [AppleJ615      ]: macaudio - MacBook Air J615
+                      MacBook Air J615
+ 1 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                      MacBook Air J615 High-Power Audio Interface
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+card1-DP-1 disconnected
+card1-DP-2 disconnected
+## sinks
+49	sgv2.voicing.j615	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+53	sgv2.spatial.j615	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+## sink=
+	Description: MacBook Air Speakers
+	Description: MacBook Air Speakers (Spatial Audio)
+NO DP SINK
+
+######## levels-base-floor.txt
+base-floor.wav ch0: 1k=-105.2 1.5k=-117.8 other=-86.4 | ch1: 1k=-105.3 1.5k=-117.3 other=-86.4
+
+######## levels-base-tone.txt
+base-tone.wav ch0: 1k=-101.4 1.5k=-114.9 other=-86.8 | ch1: 1k=-101.5 1.5k=-115.1 other=-86.9
+
+######## r4303-trial.txt
+TAG=trial kernel=7.3.0-mj4319 boot_id=e5185c40-b67a-4ab5-9a96-827a4cc1a05c selinux=Enforcing uptime=82.52
+stage2=1.0.0b19 trial=aura/triotry.bin
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-mj4319 root=UUID=<redacted> ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+## thunderbolt devices
+TBDEV 0-0 vendor=Apple Inc. name=iOS gen=4 rx= lanes=
+TBDEV 0-1 vendor=Intel name=TBT5 gen=4 rx=20.0 Gb/s lanes=2
+## kernel tunnel lines this boot
+K [    0.482461] m3-mba kernel: apple-t8122-display: enabled /soc/dcp@31ac00000 with its Type-C routes, DARTs, mailbox, 2 display crossbar(s), display DART /soc/iommu@319304000 kept out of the display subsystem, CPU power floor and PMP DISPEXT request; started by the display driver
+K [    1.952746] m3-mba kernel: apple-dcp 31ac00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+K [    1.972013] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 1: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.972242] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 3: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.974004] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974237] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974463] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.983118] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+K [    4.671556] m3-mba kernel: apple-dcp 31ac00000.dcp: dcp_dptx_disconnect(port=0)
+K [    4.671666] m3-mba kernel: apple-dcp 31ac00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+K [    4.671834] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpin0 to dispext1,0
+K [    4.672288] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672341] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672393] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672444] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672495] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672547] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672599] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672652] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672716] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.673006] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+TUNNEL_ACTIVATED=0
+TUNNEL_TORN_DOWN_NOT_ACTIVE=0
+## connectors
+CONNS card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+== /sys/kernel/debug/dri/0001:03:00.0/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/129/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/1/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=91
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+== /sys/kernel/debug/dri/2/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/display-subsystem/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=91
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+## monitors as GNOME sees them
+Monitors:
+├──Monitor DP-1 (Microstep 32")
+│  ├──Vendor: MSI
+│  ├──Product: MPG 325CQRXF
+│  ├──Current mode
+│  │   └──2560x1440@280.001+vrr
+│  └──Preferences
+│      └──Backlight: None
+└──Monitor eDP-1 (Built-in display)
+   ├──Vendor: APP
+   ├──Product: Apple Panel
+   ├──Current mode
+   │   └──2880x1864@60.000
+   └──Preferences
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  5
+           ├──max ⇒  500
+           └──value ⇒  500
+
+Logical monitors:
+├──Logical monitor #1
+│  ├──Position: (0, 0)
+│  ├──Scale: 1.3333333730697632
+│  ├──Transform: normal
+│  ├──Primary: yes
+│  └──Monitors: (1)
+│      └──eDP-1 (Built-in display)
+└──Logical monitor #2
+   ├──Position: (2160, 0)
+   ├──Scale: 1.0
+   ├──Transform: normal
+   ├──Primary: no
+   └──Monitors: (1)
+       └──DP-1 (Microstep 32")
+## watch 30 s
+06:34:10.216 STATE card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+## kernel errors this boot
+Dec 05 06:32:49 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+Dec 05 06:32:52 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+Dec 05 06:32:55 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+OOPS=0
+failed_units=
+DONE
+
+######## levels-trial-floor.txt
+trial-floor.wav ch0: 1k=-110.4 1.5k=-116.6 other=-85.6 | ch1: 1k=-110.4 1.5k=-116.7 other=-85.6
+
+######## dpa-trial.txt
+## cards
+ 0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                      MacBook Air J615 High-Power Audio Interface
+ 1 [AppleJ615      ]: macaudio - MacBook Air J615
+                      MacBook Air J615
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+card1-DP-1 connected
+card1-DP-2 disconnected
+card2-DP-3 disconnected
+card2-DP-4 connected
+card2-DP-5 disconnected
+## sinks
+55	sgv2.voicing.j615	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+59	sgv2.spatial.j615	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+101	alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+## sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink
+	Description: DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo)
+		hdmi.product.name = "MPG 325CQRXF"
+		alsa.card_name = "Apple USB-C DisplayPort"
+		alsa.long_card_name = "Apple USB-C DisplayPort audio"
+PLAY start 06:34:50.567926280
+PLAY end 06:34:58.679853524 rc=0
+closed
+state: RUNNING
+owner_pid   : 2940
+DONE
+
+######## levels-trial-tone.txt
+trial-tone.wav ch0: 1k=-48.7 1.5k=-114.7 other=-82.5 | ch1: 1k=-108.4 1.5k=-48.7 other=-82.5
+
+######## trial-info.txt
+tag=trial host=m3-mba kernel=7.3.0-mj4319 boot_id=e5185c40 up=243s date=2026-12-05 06:36:50
+stage1=1.0.0b13-g3d517e63 stage2=1.0.0b19 trial=aura/triotry.bin uboot=2026.07-g5c0d5fe1a222 model=Apple MacBook Air (15-inch, M3, 2024)
+FEAT stage2=1.0.0b19
+FEAT trial=aura/triotry.bin
+esp: m1n1/boot.bin=ac4bd9b3 aura/stage2.bin=4222d999  aura-try=spent aura/triotry.bin 
+grub: saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_success=1 next_entry= 
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+--- display
+card1-DP-1 connected enabled dpms=On mode=2560x1440
+FEAT conn.DP-1=connected/enabled/2560x1440
+card1-DP-2 disconnected disabled dpms=On mode=
+card1-eDP-1 connected enabled dpms=On mode=2880x1864
+FEAT conn.eDP-1=connected/enabled/2880x1864
+card2-DP-3 disconnected disabled dpms=On mode=
+card2-DP-4 connected enabled dpms=On mode=2560x1440
+FEAT conn.DP-4=connected/enabled/2560x1440
+card2-DP-5 disconnected disabled dpms=On mode=
+card2-DVI-D-1 disconnected disabled dpms=On mode=
+card2-HDMI-A-1 connected enabled dpms=On mode=1920x1080
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=4
+card0 driver=aurora-g16
+card1 driver=apple-drm
+card2 driver=nouveau
+FEAT drm_drivers=apple-drm,aurora-g16,nouveau,
+dcp: 28ec00000.dcp=apple-dcp 31ac00000.dcp=apple-dcp 
+FEAT dcp_bound=2/2
+backlight: apple-panel-bl:500/500 
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+handoff_problems: none
+FEAT handoff_errors=0
+gdm=active sessions=4 shell=2 greeter_or_user=root,user,
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+--- input
+  "Apple USB-C DisplayPort HDMI/DP"
+  "Apple MTP keyboard"
+  "Apple MTP multi-touch Force Click"
+  "Apple MTP multi-touch"
+  "MS MSI Gaming Controller"
+  "Apple SMC power/lid events"
+  "MacBook Air J615 Headphone Jack"
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+  libinput: Apple MTP keyboard -> keyboard 
+  libinput: Apple MTP multi-touch Force Click -> keyboard 
+  libinput: Apple MTP multi-touch -> pointer gesture
+  libinput: Apple SMC power/lid events -> keyboard switch
+  libinput: MacBook Air J615 Headphone Jack -> keyboard 
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+--- net
+  wld0             UP             10.1.1.120/24 <ipv6>/64 fe80::<ll>/64 
+wifi: wld0:wifi:connected:lab-wifi
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+wifi ping gw=10.1.1.1: 3 received
+FEAT wifi_ping=ok
+  Connected to <bssid> (on wld0) 	freq: 5745.0 	signal: -44 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+FEAT bt=1
+--- usb / usb-c
+typec: port0(host [device],source [sink]) port1([host] device,source [sink]) port1-partner(,) port2([device],[sink]) 
+FEAT typec_ports=3
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=6
+FEAT tb_domains=1
+  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 001 Device 002: ID 1d5c:5801 Fresco Logic USB2.0 Hub
+  Bus 001 Device 003: ID 1a40:0101 Terminus Technology Inc. Hub
+  Bus 001 Device 004: ID 8086:1234 Intel Corp. Prototype Reader/Writer
+  Bus 001 Device 005: ID 1462:3fa4 Micro Star International MSI Gaming Controller
+  Bus 001 Device 006: ID 1d5c:7112 Fresco Logic 
+  Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+  Bus 002 Device 002: ID 8087:5787 Intel Corp. USB3 HUB
+--- gpu
+by-path card0 card1 card2 renderD128 renderD129 
+FEAT gpu_render_driver=aurora-g16,nouveau,
+vulkan: 	deviceName = Apple M3 (G15G C0);	driverName = Borealis;	driverInfo = Mesa 26.3.0-devel (git-36623c0a4a), Borealis, derived from Honeykrisp;
+FEAT vulkan_device=Apple M3 (G15G C0)
+gpu_kernel_errors: none
+FEAT gpu_kernel_errors=0
+--- ane
+FEAT ane_accel=accel0,
+ane_t6021 ane_fw_pages ane_h16_preload ane_h16_program ane_h16_load ane_h16_hwx 
+  Dec 05 06:32:52 m3-mba kernel: [drm] Initialized ane 3.2.0 for 310000000.ane on minor 0
+  Dec 05 06:32:52 m3-mba kernel: ane_t6021 310000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+  Dec 05 06:32:52 m3-mba kernel: ane_t6021 310000000.ane: H16 stage 5 program window 10019300000..101192fffff
+  Dec 05 06:32:52 m3-mba kernel: ane_t6021 310000000.ane: H16 stage program complete; held until reboot
+  Dec 05 06:32:54 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: powered down
+  Dec 05 06:32:54 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: idle: parked until the next request
+FEAT ane_kernel_errors=0
+--- camera/audio (listed only, nothing played or captured)
+FEAT video_nodes=8
+FEAT sound_cards=3
+   0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                        MacBook Air J615 High-Power Audio Interface
+   1 [AppleJ615      ]: macaudio - MacBook Air J615
+                        MacBook Air J615
+   8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                        Apple USB-C DisplayPort audio
+  default_sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink
+--- power
+mem_sleep=s2idle [deep] suspend success=0 fail=0
+  rtc0 macsmc-rtc wakeup=
+  rtc1 apple-pmu-rtc wakeup=enabled
+FEAT hwmon=16
+FEAT cpus_online=0-7
+--- aura logs (phram rings)
+aura_stage1: 107 lines; aura 1.0.0b13-g3d517e63
+aura_stage2: 228 lines; 
+  stage2: [  5.579364] pcie: Error getting node /arm-io/apcie0
+  stage2: [  5.579535] pcie: Error getting node /arm-io/apcie-ge0
+  stage2: [  5.579706] pcie: Error getting node /arm-io/apcie-ge1
+--- kernel
+FEAT kerr_count=5
+FEAT oops=0
+FEAT dart_faults=0
+avc=0
+  kerr: Dec 05 06:32:49 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+  kerr: Dec 05 06:32:52 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+  kerr: Dec 05 06:32:55 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 06:32:55 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 06:32:55 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+ROW-DONE
+
+######## trial-gpu.txt
+gpu smoke as user (wayland-0)
+      GL_RENDERER:    Apple M3 (G15G C0)
+      GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.0-devel (git-36623c0a4a)
+  [build] duration=4:use-vbo=true: FPS: 7643 FrameTime: 0.131 ms
+  [shading] duration=4:shading=phong: FPS: 3935 FrameTime: 0.254 ms
+  [texture] duration=4: FPS: 4411 FrameTime: 0.227 ms
+                                    glmark2 Score: 5328 
+GPU-SMOKE PASS glmark2=5328 renderer=Apple M3 (G15G C0)
+
+######## trial-sleep.txt
+start 06:37:06 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=e5185c40
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 06:37:26 2026
+rtcwake: write error
+rtcwake_rc=1 wall=4s success_delta=0 fail_delta=1 last_hw_sleep=
+after: cpus=0-7 connected=4 wifi=wifi:connected
+  k: Dec 05 06:37:06 m3-mba kernel: PM: suspend entry (s2idle)
+  k: Dec 05 06:37:10 m3-mba kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  k: Dec 05 06:37:10 m3-mba kernel: apple-pmp-report 2d03c0000.pmp_report: memory floor release (suspend) after 2856 ms held, valid floor 0 published
+  k: Dec 05 06:37:10 m3-mba kernel: PM: suspend devices took 2.457 seconds
+  k: Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: dpm_run_callback(): apple_nhi_suspend_noirq [thunderbolt_apple] returns -16
+  k: Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: failed to suspend noirq: error -16
+  k: Dec 05 06:37:10 m3-mba kernel: pcie-apple 730000000.pcie: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 tunnel link restored after suspend
+  k: Dec 05 06:37:10 m3-mba kernel: PM: noirq suspend of devices failed
+  k: Dec 05 06:37:10 m3-mba kernel: PM: resume devices took 1.438 seconds
+  k: Dec 05 06:37:10 m3-mba kernel: PM: suspend exit
+SLEEP FAIL
+DONE
+
+######## r4303-trialpost.txt
+TAG=trialpost kernel=7.3.0-mj4319 boot_id=e5185c40-b67a-4ab5-9a96-827a4cc1a05c selinux=Enforcing uptime=320.50
+stage2=1.0.0b19 trial=aura/triotry.bin
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-mj4319 root=UUID=<redacted> ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+## thunderbolt devices
+TBDEV 0-0 vendor=Apple Inc. name=iOS gen=4 rx= lanes=
+TBDEV 0-1 vendor=Intel name=TBT5 gen=4 rx=20.0 Gb/s lanes=2
+## kernel tunnel lines this boot
+K [    0.482461] m3-mba kernel: apple-t8122-display: enabled /soc/dcp@31ac00000 with its Type-C routes, DARTs, mailbox, 2 display crossbar(s), display DART /soc/iommu@319304000 kept out of the display subsystem, CPU power floor and PMP DISPEXT request; started by the display driver
+K [    1.952746] m3-mba kernel: apple-dcp 31ac00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+K [    1.972013] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 1: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.972242] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2a iface 3: dcpdptx-port-epic (AppleDCPDPTXRemotePort)
+K [    1.974004] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974237] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.974463] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+K [    1.983118] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+K [    4.671556] m3-mba kernel: apple-dcp 31ac00000.dcp: dcp_dptx_disconnect(port=0)
+K [    4.671666] m3-mba kernel: apple-dcp 31ac00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+K [    4.671834] m3-mba kernel: apple-display-crossbar 70304c000.mux: Switched dpin0 to dispext1,0
+K [    4.672288] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672341] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672393] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672444] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672495] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672547] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672599] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672652] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.672716] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [    4.673006] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+K [  262.994733] m3-mba kernel: apple-display-crossbar 70304c000.mux: dpin0: crossbar link down (dispext=2 atc=0x1)
+K [  262.994810] m3-mba kernel: apple-display-crossbar 70304c000.mux: dpin0: crossbar link down (dispext=2 atc=0x1)
+K [  262.994889] m3-mba kernel: apple-dcp 31ac00000.dcp: dcp_dptx_disconnect(port=0)
+K [  262.995357] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: refusing system sleep: a DP tunnel to an external display cannot be kept (the PCIe-C link is not kept)
+K [  262.996790] m3-mba kernel: apple-display-crossbar 70304c000.mux: dpin0: crossbar link up (dispext=2 atc=0x1)
+K [  262.996971] m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: 0:5 <-> 1:19 (DP): not enough bandwidth available
+TUNNEL_ACTIVATED=0
+TUNNEL_TORN_DOWN_NOT_ACTIVE=0
+## connectors
+CONNS card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+== /sys/kernel/debug/dri/0001:03:00.0/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/129/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/1/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=94
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+== /sys/kernel/debug/dri/2/state
+plane[58]: base-0
+	crtc=head-0
+	fb=110
+plane[62]: ovly-0
+	crtc=(null)
+	fb=0
+plane[65]: curs-0
+	crtc=(null)
+	fb=0
+plane[71]: base-1
+	crtc=head-1
+	fb=110
+plane[75]: ovly-1
+	crtc=(null)
+	fb=0
+plane[78]: curs-1
+	crtc=(null)
+	fb=0
+plane[84]: base-2
+	crtc=(null)
+	fb=0
+plane[88]: ovly-2
+	crtc=(null)
+	fb=0
+plane[91]: curs-2
+	crtc=(null)
+	fb=0
+plane[97]: base-3
+	crtc=(null)
+	fb=0
+plane[101]: ovly-3
+	crtc=(null)
+	fb=0
+plane[104]: curs-3
+	crtc=(null)
+	fb=0
+crtc[69]: head-0
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 60 241690 2560 2608 2640 2720 1440 1467 1475 1481 0x48 0x9
+== /sys/kernel/debug/dri/display-subsystem/state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=94
+plane[41]: plane-1
+	crtc=(null)
+	fb=0
+plane[47]: plane-2
+	crtc=(null)
+	fb=0
+plane[58]: plane-3
+	crtc=crtc-1
+	fb=95
+plane[64]: plane-4
+	crtc=(null)
+	fb=0
+plane[70]: plane-5
+	crtc=(null)
+	fb=0
+crtc[53]: crtc-0
+	active=1
+	self_refresh_active=0
+	mode: "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5
+crtc[76]: crtc-1
+	active=1
+	self_refresh_active=0
+	mode: "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+connector[55]: eDP-1
+	crtc=crtc-0
+	colorspace=Default
+connector[77]: DP-1
+	crtc=crtc-1
+	colorspace=Default
+connector[84]: DP-2
+	crtc=(null)
+	colorspace=Default
+## monitors as GNOME sees them
+Monitors:
+├──Monitor DP-1 (Microstep 32")
+│  ├──Vendor: MSI
+│  ├──Product: MPG 325CQRXF
+│  ├──Current mode
+│  │   └──2560x1440@280.001+vrr
+│  └──Preferences
+│      └──Backlight: None
+└──Monitor eDP-1 (Built-in display)
+   ├──Vendor: APP
+   ├──Product: Apple Panel
+   ├──Current mode
+   │   └──2880x1864@60.000
+   └──Preferences
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  5
+           ├──max ⇒  500
+           └──value ⇒  500
+
+Logical monitors:
+├──Logical monitor #1
+│  ├──Position: (0, 0)
+│  ├──Scale: 1.3333333730697632
+│  ├──Transform: normal
+│  ├──Primary: yes
+│  └──Monitors: (1)
+│      └──eDP-1 (Built-in display)
+└──Logical monitor #2
+   ├──Position: (2160, 0)
+   ├──Scale: 1.0
+   ├──Transform: normal
+   ├──Primary: no
+   └──Monitors: (1)
+       └──DP-1 (Microstep 32")
+## watch 20 s
+06:38:08.106 STATE card1-DP-1=connected[MSI:MPG 325CQRXF 2560x1440] card1-DP-2=disconnected card2-DP-3=disconnected card2-DP-4=connected[MSI:MPG 325CQRXF 2560x1440] card2-DP-5=disconnected card2-HDMI-A-1=connected[EGA:HD60 S 1920x1080] 
+## kernel errors this boot
+Dec 05 06:32:49 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+Dec 05 06:32:52 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+Dec 05 06:32:55 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: dpm_run_callback(): apple_nhi_suspend_noirq [thunderbolt_apple] returns -16
+Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: failed to suspend noirq: error -16
+Dec 05 06:37:10 m3-mba kernel: PM: noirq suspend of devices failed
+Dec 05 06:37:10 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+OOPS=0
+failed_units=
+DONE
+
+######## levels-trialpost-floor.txt
+trialpost-floor.wav ch0: 1k=-104.3 1.5k=-114.3 other=-84.5 | ch1: 1k=-104.3 1.5k=-114.6 other=-84.5
+
+######## dpa-trialpost.txt
+## cards
+ 0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                      MacBook Air J615 High-Power Audio Interface
+ 1 [AppleJ615      ]: macaudio - MacBook Air J615
+                      MacBook Air J615
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+card1-DP-1 connected
+card1-DP-2 disconnected
+card2-DP-3 disconnected
+card2-DP-4 connected
+card2-DP-5 disconnected
+## sinks
+55	sgv2.voicing.j615	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+59	sgv2.spatial.j615	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+101	alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+## sink=alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink
+	Description: DisplayPort USB-C DisplayPort Output [MPG 325CQRXF] (Stereo)
+		hdmi.product.name = "MPG 325CQRXF"
+		alsa.card_name = "Apple USB-C DisplayPort"
+		alsa.long_card_name = "Apple USB-C DisplayPort audio"
+PLAY start 06:38:40.085815610
+PLAY end 06:38:48.204888832 rc=0
+closed
+state: RUNNING
+owner_pid   : 2940
+DONE
+
+######## levels-trialpost-tone.txt
+trialpost-tone.wav ch0: 1k=-48.8 1.5k=-112.6 other=-81.9 | ch1: 1k=-105.9 1.5k=-48.8 other=-81.9
+
+######## trial-kerr.txt
+Dec 05 06:32:49 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+Dec 05 06:32:52 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+Dec 05 06:32:55 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:32:55 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: dpm_run_callback(): apple_nhi_suspend_noirq [thunderbolt_apple] returns -16
+Dec 05 06:37:10 m3-mba kernel: thunderbolt-apple-nhi 701f00000.nhi: PM: failed to suspend noirq: error -16
+Dec 05 06:37:10 m3-mba kernel: PM: noirq suspend of devices failed
+Dec 05 06:37:10 m3-mba kernel: apple-dcp 31ac00000.dcp: DCP requested undeclared provider clock index 0
+
+######## trial-health.txt
+OOPS_ANY=0
+Linux m3-mba 7.3.0-mj4319 #2 SMP PREEMPT_DYNAMIC Sat Dec  5 16:34:58 AEDT 2026 aarch64 GNU/Linux
+1.0.0b19
+failed=0
+
+######## restore (saved default, verified before lock release)
+17:39:37 j615 back after 42 s boot_id=b6e60c30
+17:40:19 FINAL: 7.3.0-1675a62307d2-47318133913.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 4222d99981e1f0de 

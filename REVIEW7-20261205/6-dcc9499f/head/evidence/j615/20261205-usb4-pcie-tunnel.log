@@ -1,0 +1,15 @@
+# J615 USB4/Thunderbolt PCIe tunnelling, EG02 TB5 eGPU dock (GTX 1080 inside), 2026-12-04/05
+Hands-on attach by RyanTheTide 12-04 22:3x; re-read live 12-05 on the default nightly kernel:
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+thunderbolt: 0-0 0-1 domain0 
+0001:01:00.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+0001:02:00.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+0001:02:01.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+0001:02:02.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+0001:02:03.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+0001:03:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80] (rev a1)
+0001:03:00.1 Audio device [0403]: NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0] (rev a1)
+TBT5
+20.0 Gb/s
+2
+Result: TB5 dock bridges + GP104 enumerate over the USB4 tunnel (2x20 Gb/s) and nouveau binds. The nouveau probe oops on this kernel is the GPU driver (linux#4326, fixed by #3519+#4015, merged), not the tunnel; with those fixes the GTX 1080 ran 3/3 3337 MHz soaks on J615 (linux#4310).

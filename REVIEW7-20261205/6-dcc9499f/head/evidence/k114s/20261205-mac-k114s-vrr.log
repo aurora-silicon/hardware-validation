@@ -1,0 +1,11 @@
+K114s default Linux 1675a62307d2, Aura 1.0.0b19, stub 27.2
+Panel's only kernel timing: 3024x1986 at 120 Hz; it matched the active timing before the run.
+Stock KMS fliptime used VRR_ENABLED=1 and the same 120 Hz timing, then changed only the framebuffer.
+24 Hz submissions: 115 analyzed flip events, 0 errors, phase concentration on 120 Hz grid 0.827, median 41.67 ms, bins 37.50ms=5, 41.67ms=104, 45.83ms=5.
+48 Hz submissions: 115 analyzed flip events, 0 errors, phase concentration on 120 Hz grid 0.009, median 20.83 ms, bins 16.67ms=3, 20.83ms=109, 25.00ms=2.
+100 Hz submissions: 115 analyzed flip events, 0 errors, phase concentration on 120 Hz grid 0.183, median 8.34 ms, bins 8.33ms=69, 12.50ms=45.
+At 48 Hz, most flips completed 20.83 ms apart, halfway between the 16.67 ms and 25.00 ms intervals on a fixed 120 Hz grid.
+This tests DRM flip delivery cadence. Physical OLED scan floor and real fixed-rate timing transitions remain open.
+Restored: seat0 GDM greeter active, eDP enabled, no new DCP crashes, SELinux Enforcing, no failed units, saved default unchanged and next_entry empty.
+Tracking: https://github.com/aurora-silicon/linux/issues/3107
+Fixed-rate PR: https://github.com/aurora-silicon/linux/pull/4059

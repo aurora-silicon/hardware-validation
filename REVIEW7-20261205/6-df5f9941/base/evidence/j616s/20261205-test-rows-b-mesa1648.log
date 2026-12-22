@@ -1,0 +1,4 @@
+# J616s (MacBook Pro 16" M4 Pro, T6040, G16S B1, AGX3B)
+# Zero-reboot VK_ICD_FILENAMES gpubench-vk --verify full ABBA vs aurora-wip f59ed1f1a056
+host: kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=4ebf5621 selinux=Enforcing failed=0 faults=0
+mesa#1648 (8e8a61601aaf, ABBA 40/40 valid): compute.edge d4 -5.83%, render.heavy d1/d4 -0.17%/+0.15%

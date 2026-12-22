@@ -1,0 +1,75 @@
+J413 stock AC GPU power row for Linux #4383, 2026-12-05 AEDT.
+
+Same saved Linux boot, AC online checked for each GPU rail sample, signed Fedora Testing power-budget 0.1.13-10. Offscreen Borealis Vulkan render.heavy fill at 2160p, queue depth 4, five seconds warm-up, 24 seconds measured per arm, benchmark verification enabled. SMC GPU PP1b sampled at one-second intervals within each run.
+
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.
+
+Benchmark SHA256: b9e26b03543c8ec3c42f23dadb25f50dba680db4c9d2f32f032b7903431ae56f
+
+Apple M2 (G14G B0)
+power-profiles-daemon-0.30-4.fc45.aurora1.aarch64
+aurora-power-budget-0.1.13-10.fc45.noarch
+phase=balanced-a ppd=balanced clpc=balanced cpu_max_khz=2424000,3204000
+sample 1 gpu_uw=7850281 system_uw=13245616 brightness=20
+sample 2 gpu_uw=7755718 system_uw=13199562 brightness=21
+sample 3 gpu_uw=7910884 system_uw=13322504 brightness=22
+sample 4 gpu_uw=7853826 system_uw=13586610 brightness=19
+sample 5 gpu_uw=7731993 system_uw=13634360 brightness=18
+sample 6 gpu_uw=7651923 system_uw=13440296 brightness=16
+sample 7 gpu_uw=7922139 system_uw=13464129 brightness=16
+sample 8 gpu_uw=7824655 system_uw=13568788 brightness=16
+sample 9 gpu_uw=7733029 system_uw=13527093 brightness=15
+sample 10 gpu_uw=7978880 system_uw=13588394 brightness=15
+sample 11 gpu_uw=8039694 system_uw=13527652 brightness=15
+sample 12 gpu_uw=7921512 system_uw=13581250 brightness=15
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1973.8465,"p5":1973.8465,"p95":1973.8465,"n":1,"samples":[1973.8465]},"latency_us":{"unit":"us","better":"lower","median":7858.674,"p5":7784.59,"p95":7944.8044,"n":12159},"submit_cpu_us":{"unit":"us","better":"lower","median":38.833,"p5":37.292,"p95":43.8372,"n":12159},"record_cpu_us":{"unit":"us","better":"lower","median":24.833,"p5":23.875,"p95":35.5001,"n":12159},"gpix_s":{"unit":"Gpix/s","better":"higher","median":67.2344,"p5":67.2344,"p95":67.2344,"n":1,"samples":[67.2344]}},"counts":{"submits":12159},"check":{"crc":"241dbae8","expected":"241dbae8","valid":true},"status":"ok","primary":"us_per_submit"}
+phase=power-saver ppd=power-saver clpc=low-power cpu_max_khz=2004000,1968000
+sample 1 gpu_uw=7588511 system_uw=13627115 brightness=34
+sample 2 gpu_uw=7613714 system_uw=13694603 brightness=34
+sample 3 gpu_uw=7778118 system_uw=13649255 brightness=34
+sample 4 gpu_uw=7997363 system_uw=13729766 brightness=34
+sample 5 gpu_uw=8030230 system_uw=13802282 brightness=34
+sample 6 gpu_uw=8121897 system_uw=13791162 brightness=34
+sample 7 gpu_uw=7658429 system_uw=13662371 brightness=34
+sample 8 gpu_uw=7593064 system_uw=13700087 brightness=34
+sample 9 gpu_uw=8198419 system_uw=13740394 brightness=34
+sample 10 gpu_uw=7807194 system_uw=13643146 brightness=34
+sample 11 gpu_uw=7649277 system_uw=13686402 brightness=34
+sample 12 gpu_uw=7791993 system_uw=13659034 brightness=34
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1994.1836,"p5":1994.1836,"p95":1994.1836,"n":1,"samples":[1994.1836]},"latency_us":{"unit":"us","better":"lower","median":7901.758,"p5":7841.2447,"p95":7998.9328,"n":12035},"submit_cpu_us":{"unit":"us","better":"lower","median":38.542,"p5":34.126,"p95":48.25,"n":12035},"record_cpu_us":{"unit":"us","better":"lower","median":25.292,"p5":24.25,"p95":36.417,"n":12035},"gpix_s":{"unit":"Gpix/s","better":"higher","median":66.5487,"p5":66.5487,"p95":66.5487,"n":1,"samples":[66.5487]}},"counts":{"submits":12035},"check":{"crc":"3c589465","expected":"3c589465","valid":true},"status":"ok","primary":"us_per_submit"}
+phase=balanced-b ppd=balanced clpc=balanced cpu_max_khz=2424000,3204000
+sample 1 gpu_uw=7919625 system_uw=13667810 brightness=34
+sample 2 gpu_uw=7953253 system_uw=13611664 brightness=34
+sample 3 gpu_uw=7994174 system_uw=13655454 brightness=34
+sample 4 gpu_uw=7881042 system_uw=13736798 brightness=34
+sample 5 gpu_uw=8035794 system_uw=13779373 brightness=34
+sample 6 gpu_uw=7872444 system_uw=13653183 brightness=34
+sample 7 gpu_uw=7999759 system_uw=13703888 brightness=34
+sample 8 gpu_uw=8009487 system_uw=13812708 brightness=34
+sample 9 gpu_uw=7883997 system_uw=13754378 brightness=34
+sample 10 gpu_uw=7998295 system_uw=13761249 brightness=34
+sample 11 gpu_uw=7823707 system_uw=13687793 brightness=34
+sample 12 gpu_uw=8276772 system_uw=13734560 brightness=34
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1986.0973,"p5":1986.0973,"p95":1986.0973,"n":1,"samples":[1986.0973]},"latency_us":{"unit":"us","better":"lower","median":7871.674,"p5":7819.3472,"p95":7981.3642,"n":12084},"submit_cpu_us":{"unit":"us","better":"lower","median":38.75,"p5":33.959,"p95":50.209,"n":12084},"record_cpu_us":{"unit":"us","better":"lower","median":24.833,"p5":23.833,"p95":36.792,"n":12084},"gpix_s":{"unit":"Gpix/s","better":"higher","median":66.8197,"p5":66.8197,"p95":66.8197,"n":1,"samples":[66.8197]}},"counts":{"submits":12084},"check":{"crc":"ea3ca89f","expected":"86b96fa0","valid":true},"status":"ok","primary":"us_per_submit"}
+Original Balanced profile and CPU ceilings restored.
+
+Mode                      clpc         GPU PP1b median/range W           Fill Gpix/s
+
+Balanced before           balanced     7.852 (7.652–8.040)              67.234
+
+Power Saver               low-power    7.785 (7.589–8.198)              66.549
+
+Balanced after            balanced     7.974 (7.824–8.277)              66.820
+
+
+
+All arms reported status ok and check.valid=true. The final control returned different CRC and expected fields despite its valid result. The arm with Power Saver and the final control had equal observed brightness (34); the initial control drifted from 15–22. Total system watts are raw context only. This short offscreen comparison shows overlapping GPU rail ranges and nearly unchanged throughput, with actual CPU profile ceilings lowered in Power Saver. It does not measure mixed-load or the native AC policy.
+
+
+
+After returning to the original Balanced profile and CPU ceilings:
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.
+
+Native battery control: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-native-gpu-lpm.log

@@ -1,0 +1,4 @@
+Date: 2026-12-05 (22:10 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, Fedora 45 ARM64, 7.3.0-1675a62307d2-47318133913.1-aurora-edge, boot_id=7c58cab7, SELinux=Enforcing, failed=0, 16K pages + PR_AURORA_SET_EXEC_PAGE_SIZE=4096)
+PR: aurora-silicon/fex#78 rebased (cdd31fe2e0a9cc5ef0fc71d2959081f3df718f64)
+Result: PASS — DirectSyscallPassthrough 667/667 assertions; live x86-64 guest perf_event_open (sw_cpu_clock fd=3 val=565417, REGS_USER -> EINVAL, undersize -> E2BIG size=144, PERF_GUEST_PASS) + bpf coexistence (fd=3 BPF_GUEST_PASS_FD). Cleaned /var/lib/aurora-test/fex78r, no reboot.

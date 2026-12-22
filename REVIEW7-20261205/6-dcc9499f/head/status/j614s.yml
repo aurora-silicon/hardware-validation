@@ -1,0 +1,13 @@
+# Status for j614s. Edit with tools/hv set; history: git log -p status/j614s.yml
+features:
+  deep-sleep:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    issue: https://github.com/aurora-silicon/linux/pull/4158
+    note: 'node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries
+      the rest of the J616s wiring'
+    state: broken
+  gpu:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    state: untested

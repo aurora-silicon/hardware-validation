@@ -1,0 +1,11 @@
+Date: 2026-12-05 (21:48-22:04 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, G16G B0, Aura 1.0.0b19, sysfw 27.2, Fedora 45)
+Kernel: 7.3.0-trb-b5 (k-batch5 c1c4d8a2646e atop main bcbb6346cc04, guarded one-shot with k-batch5 t8132-j713.dtb)
+Boot IDs: 375e1fae (pass1), cc99af33 (pass2); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=c7775c20, 7c58cab7), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU faults):
+- linux#4437 (0394ebc43a25): /sys/bus/event_source/devices/apple_t8132_pmu (type=10); perf_event_open cpu0 hw_cycles=26820194 hw_inst=198565653 raw0x02=26389368 (e=0), cpu4 hw_cycles=48601682 hw_inst=198555006 raw0x02=48160675 (e=0) -> PASS (merged).
+- linux#4402 (00edb8df84b1): gpubench-vk on G16G B0: render.light d1 9,700 submits (128.80 us/submit), d4 17,678 submits (70.74 us/submit); render.heavy d4 100.06 Gpix/s; compute.edge d4 4,122.32 Mpix/s CRC 27c79e6d == 27c79e6d valid=true; 10/10 short-lived VK clients; POST_SIGKILL_CLOSED_VM_VERIFY=PASS -> PASS.
+- linux#4393/#4394/#4395 (T8132 s2idle stack) & linux#4412 (backlight floor): 2x consecutive rtcwake -d rtc1 -m freeze -s 12 -> S2IDLE_SUCCESS: 0 -> 2 fail=0; apple-panel-bl restored 178/500; post-wake gpubench-vk render.light 9,736 submits (128.34 us/submit, status: ok) -> PASS.
+- linux#1959 (85245b60cc77): /sys/bus/hid/drivers/hid-apple-mtp-haptic/0019:05AC:035B.0004/click_strength 0,0 -> 128,128 -> 0,0, invalid 999,999 rejected -> PASS.
+- linux#3674 (70d4871b96fd): SEP sep-{bio,bio-rearm,key,pnon} up, 1 enrolled Touch ID identity restored, unlock preflight passed -> PASS.
+- linux#4406 (9377c08daf3f): spmi_nvmem0, spmi_nvmem1, mtd0..3 bound cleanly -> PASS.

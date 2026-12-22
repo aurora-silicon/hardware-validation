@@ -1,0 +1,11 @@
+# Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
+features:
+  stub-272:
+    aura: 1.0.0b19-ga45692f2
+    by: sithglan
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/aurora-installer/pull/332
+    kernel: 9177b2d474f8796f237c7429a0770ff55ca6e1cd
+    note: 'Debian test boot passed on the 27.2 (26B123) stub. The same tester recorded
+      updating this J313 to macOS 27.2.1 in installer PR #204.'
+    state: working

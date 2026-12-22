@@ -1,0 +1,37 @@
+J713 M4 Air, Fedora 45 Testing signed Mesa 26.3.0-39 (d1c183b2), Edge 1675a62307d2, Aura 1.0.0b19, stub 27.2.
+The six staged Aurora RPMs matched signed repodata and passed rpmkeys signature checks. DNF installed Mesa and runtime dependencies through the normal package path, with no kernel or boot package transaction.
+Geekbench 6.7.1, AC, installed packages, stock ICD discovery and stock memlock. Eight of eight workloads completed with uploads on each API.
+Before and after boot snapshots match: running kernel equals saved default, next entry empty, Enforcing, zero failed units. Zero new AVCs and no GPU fault or timeout matches.
+
+mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+OpenCL-ICD-Loader-3.1-1.20260519gitb7bd280.fc45.aarch64
+clang-libs-23.1.6-1.fc45.aarch64
+clinfo-3.1.26.09.26-1.fc45.aarch64
+Platform #0: rusticl
+ `-- Device #0: Apple M4 (G16G B0)
+
+Vulkan
+  Device Name                   Apple M4 (G16G B0)
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7003575
+
+OpenCL
+  Device Name                   Apple M4 (G16G B0)
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7003578

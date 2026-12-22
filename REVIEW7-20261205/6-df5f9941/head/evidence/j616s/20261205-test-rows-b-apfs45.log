@@ -1,0 +1,2 @@
+# J616s (MacBook Pro 16" M4 Pro, T6040, 16K pages, 7.3.0-1675a62307d2-47318133913.1-aurora-edge, boot_id=49869655)
+apfs#45 (b2505aa2646c, apfs.ko 2391c23b): insmod + mount -i -t apfs -o rw,experiment 64 MiB 4K & 16K images (120 creates + sync + 60 overwrites/xattrs + 60 unlinks + sync + umount) + apfuse verify (0 hash mismatches, 304 records) + space --check-allocation (1 chunks at checkpoint 5) + rmmod apfs clean, 0 kernel errors, 0 failed units (merged)

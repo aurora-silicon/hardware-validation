@@ -1,0 +1,15 @@
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+boot_success=1 saved_selector=matches next_entry=empty SELinux=Enforcing gdm=active failed_units=0
+/sys/block/nvme0n1/queue/fua=0
+/sys/module/nvme_apple/parameters/flush_interval=1000
+/sys/block/nvme0n1/queue/write_cache=write back
+driver=nvme-apple
+2026-12-05T22:23:31+11:00
+
+Read-only policy capture. No suspend, restart or reset was executed.
+The T6050 profile already sets BROKEN_FUA, and the saved driver bypasses deferred flushes for controllers using IOQ registers. The global 1000 ms parameter remains visible.
+Public 12-06 Nightly and dated Edge Linux releases have 9/9 matching asset digests at 43600d85f386. The #2989 follow-up starts at cc22dab9ed31.
+Existing saved throughput, TRIM and hash receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
+https://github.com/aurora-silicon/linux/pull/2989

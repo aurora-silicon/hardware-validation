@@ -1,0 +1,141 @@
+# j615 signed Fedora 45 Testing userspace update + rows, 2026-12-05 (lane MAC-J615 FEED). Default boot unchanged: 7.3.0-1675a62307d2 + aura 1.0.0b19, no reboot.
+# Channel: aurorasilicon.org/fedora-aurora/45/testing (asset_base testing-f45-20261204.1). Gate: dry run allowlist (mesa-aurora-*, ocl-icd, opencl-filesystem, clang/llvm/spirv libs), per-RPM rpmkeys -K, mesa RPMs = Aurora key D6C974933C41AACE00AE3C4591B639B8C6A77AC1 + SHA-256 of the signed manifest, install from verified local RPMs with all repos disabled.
+
+### before
+mesa-aurora-dri-drivers-26.3.0-32.fc45.aurora.aarch64
+mesa-aurora-filesystem-26.3.0-32.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-32.fc45.aurora.aarch64
+
+### dry run transaction
+Package                                 Arch    Version                 Repository      Size
+Upgrading:
+ llvm-filesystem                        aarch64 0:23.1.6-1.fc45         updates      0.0   B
+   replacing llvm-filesystem            aarch64 0:23.1.5-2.fc45         <unknown>    0.0   B
+ llvm-libs                              aarch64 0:23.1.6-1.fc45         updates    140.0 MiB
+   replacing llvm-libs                  aarch64 0:23.1.5-2.fc45         <unknown>  140.0 MiB
+ mesa-aurora-dri-drivers                aarch64 1:26.3.0-39.fc45.aurora aurora      50.8 MiB
+   replacing mesa-aurora-dri-drivers    aarch64 1:26.3.0-32.fc45.aurora <unknown>   28.8 MiB
+ mesa-aurora-filesystem                 aarch64 1:26.3.0-39.fc45.aurora aurora       0.0   B
+   replacing mesa-aurora-filesystem     aarch64 1:26.3.0-32.fc45.aurora <unknown>    0.0   B
+ mesa-aurora-vulkan-drivers             aarch64 1:26.3.0-39.fc45.aurora aurora     100.8 MiB
+   replacing mesa-aurora-vulkan-drivers aarch64 1:26.3.0-32.fc45.aurora <unknown>   22.8 MiB
+Installing:
+ mesa-aurora-libOpenCL                  aarch64 1:26.3.0-39.fc45.aurora aurora      26.1 MiB
+Installing dependencies:
+ clang-libs                             aarch64 0:23.1.6-1.fc45         updates    105.8 MiB
+ clang-resource-filesystem              aarch64 0:23.1.6-1.fc45         updates     15.3 KiB
+ ocl-icd                                aarch64 0:2.3.5-1.fc45          fedora     284.2 KiB
+ opencl-filesystem                      noarch  0:1.0-25.fc45           fedora       0.0   B
+ spirv-llvm-translator                  aarch64 0:23.1.0-1.fc45         fedora       3.6 MiB
+
+Transaction Summary:
+ Installing:         6 packages
+ Upgrading:          5 packages
+ Replacing:          5 packages
+
+Total size of inbound packages is 101 MiB. Need to download 101 MiB.
+After this operation, 236 MiB extra will be used (install 427 MiB, remove 192 MiB).
+
+### per-RPM signature/manifest check (key = signer fingerprint)
+clang-libs 23.1.6-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=0e2ea23bef950a72
+clang-resource-filesystem 23.1.6-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=17d3f8a77a820b56
+llvm-filesystem 23.1.6-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=51f7c190889bcbad
+llvm-libs 23.1.6-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=0f7169d12a13ae65
+mesa-aurora-dri-drivers 26.3.0-39.fc45.aurora key=d6c974933c41aace00ae3c4591b639b8c6a77ac1 sha256=c0a1b93a89cc0d88
+mesa-aurora-filesystem 26.3.0-39.fc45.aurora key=d6c974933c41aace00ae3c4591b639b8c6a77ac1 sha256=bb772d8f9baff2be
+mesa-aurora-libOpenCL 26.3.0-39.fc45.aurora key=d6c974933c41aace00ae3c4591b639b8c6a77ac1 sha256=7db0ac8a208b3c1f
+mesa-aurora-vulkan-drivers 26.3.0-39.fc45.aurora key=d6c974933c41aace00ae3c4591b639b8c6a77ac1 sha256=c1382f69e18c0316
+ocl-icd 2.3.5-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=49bf3ba3fd185292
+opencl-filesystem 1.0-25.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=f39c98ce9a2e864b
+spirv-llvm-translator 23.1.0-1.fc45 key=4f50a6114cd5c6976a7f1179655a4b02f577861e sha256=dde3b6564d0a1d05
+
+### after
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-filesystem-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+ocl-icd-2.3.5-1.fc45.aarch64
+opencl-filesystem-1.0-25.fc45.noarch
+next_entry=empty
+rpm -V mesa-aurora*: clean
+boot-chain packages: unchanged
+stage2 boot.bin: unchanged
+default kernel: unchanged (/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge)
+next_entry=empty
+Enforcing
+failed_units=0
+
+### rows (fresh processes, installed system ICDs, no env overrides)
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+ocl-icd-2.3.5-1.fc45.aarch64
+installed libvulkan_asahi sha256=b18e9dbe57a7aa15 kit rel39=b18e9dbe57a7aa15
+VKINFO 	deviceName = Apple M3 (G15G C0) | 	driverInfo = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+EXT VK_KHR_acceleration_structure yes
+EXT VK_KHR_ray_query yes
+EXT VK_KHR_ray_tracing_pipeline yes
+EXT VK_EXT_mesh_shader no
+FEAT	accelerationStructure = true
+FEAT	rayQuery = true
+FEAT	rayTracingPipeline = true
+RTRAYS coherent rc=0 "status":"ok" 
+RTRAYS incoherent rc=0 "status":"ok" 
+RQLANE rq-comp-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-comp-tri-candidate rc=0 TOTAL bad=0 
+RQLANE rq-comp-aabb-opaque rc=0 TOTAL bad=0 
+RQLANE rq-vert-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-vert-tri-candidate rc=0 TOTAL bad=0 
+RQLANE rq-vert-aabb-opaque rc=0 TOTAL bad=0 
+RQLANE rq-frag-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-frag-tri-candidate rc=0 TOTAL bad=0 
+RQLANE rq-frag-aabb-opaque rc=0 TOTAL bad=0 
+CTS 01 rc=0 dEQP-VK.ray_query.builtin.flow.*:  Passed: 24/24 (100.0%)  Failed: 0/24 (0.0%)  Not supported: 0/24 (0.0%)  Warnings: 0/24 (0.0%) 
+CTS 02 rc=0 dEQP-VK.ray_query.watertightness.*:  Passed: 36/36 (100.0%)  Failed: 0/36 (0.0%)  Not supported: 0/36 (0.0%)  Warnings: 0/36 (0.0%) 
+CTS 03 rc=0 dEQP-VK.ray_query.misc.*:  Passed: 52/52 (100.0%)  Failed: 0/52 (0.0%)  Not supported: 0/52 (0.0%)  Warnings: 0/52 (0.0%) 
+CTS 04 rc=0 dEQP-VK.ray_query.acceleration_structures.*comp*triangles*:  Passed: 3180/4774 (66.6%)  Failed: 0/4774 (0.0%)  Not supported: 1594/4774 (33.4%)  Warnings: 0/4774 (0.0%) 
+CTS 05 rc=0 dEQP-VK.ray_query.acceleration_structures.*comp*aabbs*:  Passed: 3178/4768 (66.7%)  Failed: 0/4768 (0.0%)  Not supported: 1590/4768 (33.3%)  Warnings: 0/4768 (0.0%) 
+CTS 06 rc=0 dEQP-VK.ray_tracing_pipeline.watertightness.*:  Passed: 90/90 (100.0%)  Failed: 0/90 (0.0%)  Not supported: 0/90 (0.0%)  Warnings: 0/90 (0.0%) 
+CTS 07 rc=0 dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.*:  Passed: 30/30 (100.0%)  Failed: 0/30 (0.0%)  Not supported: 0/30 (0.0%)  Warnings: 0/30 (0.0%) 
+CTS 08 rc=0 dEQP-VK.mesh_shader.ext.smoke.*:  Passed: 0/67 (0.0%)  Failed: 0/67 (0.0%)  Not supported: 67/67 (100.0%)  Warnings: 0/67 (0.0%) 
+KERNEL 0 new GPU fault/error lines
+--- /etc/OpenCL/vendors:
+total 4
+-rw-r--r--. 1 root root 22 Dec  4 00:00 rusticl.icd
+libRusticlOpenCL.so.1
+rpm -V libOpenCL clean
+bundled(mesa-libclc) = 22.1.8.3
+clinfo not installed (not added: outside allowlist)
+gb6_opencl_rc=0
+  Platform Name                 rusticl
+  Device Name                   Apple M3 (G15G C0)
+  https://browser.geekbench.com/v6/compute/7003804
+gb6 scratch/refusal lines: 0
+gb6_vulkan_rc=0
+  Device Name                   Apple M3 (G15G C0)
+  https://browser.geekbench.com/v6/compute/7003807
+KERNEL new GPU fault/error lines over rows: 0
+AVC denials since rows start: 0
+Enforcing
+failed_units=0
+next_entry=
+next_entry=empty
+
+### rt.rays medians (gpubench-rt-vk preset=medium)
+coherent: mrays_s=316.8 mrays_s_gpu=659.5
+incoherent: mrays_s=306 mrays_s_gpu=544.8
+
+### Rusticl two-kernel smoke (opencl-smoke.py, 262144 values per kernel verified)
+# cwd=/root (unreadable by the user) -> clBuildProgram -11: './opencl-c-base.h': Permission denied (clang include lookup hits the unreadable cwd); cwd=home or /tmp:
+== cwd=/home/user
+device=Apple M3 (G15G C0)
+driver_version=26.3.0-devel (git-d1c183b2c3)
+floating PASS values=262144 runs=4 gpu_us_median=30.892
+exchange PASS values=262144 runs=4 gpu_us_median=25.393
+rc=0
+== cwd=/tmp
+device=Apple M3 (G15G C0)
+driver_version=26.3.0-devel (git-d1c183b2c3)
+floating PASS values=262144 runs=4 gpu_us_median=17.060
+exchange PASS values=262144 runs=4 gpu_us_median=28.143
+rc=0

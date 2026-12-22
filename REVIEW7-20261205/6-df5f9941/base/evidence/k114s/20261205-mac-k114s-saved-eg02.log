@@ -1,0 +1,68 @@
+K114S saved default. EG02 enclosure with GTX 1080, already attached on entry.
+Read-only router and PCI configuration observations. No modeset, playback, reboot or writes to PCI config.
+2026-12-05T20:46:08+11:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura-stage2=1.0.0b19
+aura-1.0.0~b17-2.fc44.aarch64
+Enforcing
+boot_success=1
+next_entry=
+active
+[0-1]
+device_name=TBT5
+vendor_name=Intel
+generation=4
+rx_speed=40.0 Gb/s
+tx_speed=40.0 Gb/s
+rx_lanes=2
+tx_lanes=2
+authorized=1
+-[0000:00]-+-00.0-[01]--+-00.0  Apple Inc. Device [106b:1900]
+           |            +-00.1  Apple Inc. Device [106b:1902]
+           |            \-00.2  Apple Inc. Device [106b:1903]
+           \-01.0-[02]----00.0  Genesys Logic, Inc GL9755 SD Host Controller [17a0:9755]
+-[0003:00]---00.0-[01-06]----00.0-[02-06]--+-00.0-[03]--+-00.0  NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80]
+                                           |            \-00.1  NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0]
+                                           +-01.0-[04]--
+                                           +-02.0-[05]--
+                                           \-03.0-[06]--
+0003:03:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80] (rev a1)
+0003:03:00.1 Audio device [0403]: NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0] (rev a1)
+		LnkCap:	Port #0, Speed 8GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <512ns, L1 <4us
+		LnkSta:	Speed 2.5GT/s (downgraded), Width x4 (downgraded)
+pci-path=/sys/devices/platform/soc@200000000/381ac0000.acio/1c70000000.pcie/pci0003:00/0003:00:00.0/0003:01:00.0/0003:02:00.0/0003:03:00.0
+config sample 01 gpu=1b8010de audio=10f010de
+config sample 02 gpu=1b8010de audio=10f010de
+config sample 03 gpu=1b8010de audio=10f010de
+config sample 04 gpu=1b8010de audio=10f010de
+config sample 05 gpu=1b8010de audio=10f010de
+config sample 06 gpu=1b8010de audio=10f010de
+config sample 07 gpu=1b8010de audio=10f010de
+config sample 08 gpu=1b8010de audio=10f010de
+config sample 09 gpu=1b8010de audio=10f010de
+config sample 10 gpu=1b8010de audio=10f010de
+config sample 11 gpu=1b8010de audio=10f010de
+config sample 12 gpu=1b8010de audio=10f010de
+config sample 13 gpu=1b8010de audio=10f010de
+config sample 14 gpu=1b8010de audio=10f010de
+config sample 15 gpu=1b8010de audio=10f010de
+config sample 16 gpu=1b8010de audio=10f010de
+config sample 17 gpu=1b8010de audio=10f010de
+config sample 18 gpu=1b8010de audio=10f010de
+config sample 19 gpu=1b8010de audio=10f010de
+config sample 20 gpu=1b8010de audio=10f010de
+Dec 05 20:37:31 k114s kernel: thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ining_gen4_ts4_1_f.c:21: Gen4 training completed!
+Dec 05 20:37:31 k114s kernel: thunderbolt 0-1: Intel TBT5
+Dec 05 20:37:38 k114s kernel: nouveau 0003:03:00.0: probe with driver nouveau failed with error -22
+0003:03:00.0 VGA compatible controller: NVIDIA Corporation GP104 [GeForce GTX 1080] (rev a1)
+	Subsystem: NVIDIA Corporation Device 119e
+	Kernel modules: nouveau
+0003:03:00.1 Audio device: NVIDIA Corporation GP104 High Definition Audio Controller (rev a1)
+	Subsystem: NVIDIA Corporation Device 119e
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+
+Observed: USB4 Gen4 on an authorized Intel TBT5 router, 40 Gb/s per lane and two lanes in each direction (80 Gb/s symmetric negotiated, not measured throughput).
+All 20 vendor/device config reads per endpoint succeeded through the Apple tunnel. The audio function bound snd_hda_intel. Nouveau probe failed with -22. No graphics or audio workload was attempted.
+Exact kernel source drivers/thunderbolt/apple.c sets apple_cio_t6050_hw.no_asym = true following a documented link drop during an asymmetric transition. 120 Gb/s remains unavailable on this source.
+Saved boot selector verified successful with empty next entry. Lease released.

@@ -1,0 +1,8 @@
+# J713 (MacBook Air 13" M4, T8132, G16G B0, AGX3B)
+# Zero-reboot VK_ICD_FILENAMES gpubench-vk --verify vs aurora-wip f59ed1f1a056
+host: kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=49ec47be selinux=Enforcing faults=0
+mesa#1648 (8e8a61601aaf, 10/10 valid): compute.edge d4 -0.71%, compute.small_dispatches d1 -0.73%
+mesa#1682 (f311930621b7, 10/10 valid): compute.edge d4 -0.10%, render.heavy d4 -0.07%
+mesa#1685 (0e00f2559e2c, 10/10 valid): compute.edge d1/d4 -0.30%/-0.30%, render.mdi d4 -0.19%
+mesa#1686 (4d18860e0049, 10/10 valid): compute.small_dispatches d1 -1.21%, compute.edge d4 -0.71%
+mesa#1679 (26e52046957c, 10/10 valid): compute.small_dispatches d1 -0.25%, render.mdi d1 -0.65%

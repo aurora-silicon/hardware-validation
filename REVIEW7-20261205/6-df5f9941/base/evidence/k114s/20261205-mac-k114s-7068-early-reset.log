@@ -1,0 +1,26 @@
+K114S combined hosted trial, 2026-12-05 20:35 AEDT
+Source 7068a364af2b5df4ab5ca9ba77bb83d384ee043a. Hosted run 47497718762, artifact 15925663051. Archive SHA256 5f0e85e3a2eb2887d5b0400537dc3d2331c8d9b165e673c128d5c21b812fe28d. All inner checksums verified. Kernel 7.3.0+. K114S DTB SHA256 5abbeb4ae918d9452ecc966e8f9fd3b2ee8196b3d99a40b6c68afc65493a1f3c, Aura 1.0.0b19, default command line.
+
+Candidate boot log selection, time since boot
+[    0.907347] k114s kernel: Linux version 7.3.0+ (aurora@cloud-build) (clang version 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881), LLD 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881)) #1 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 18:38:25 +1100
+[    2.480013] k114s kernel: apple-sio-aes-crypto 50500c000.crypto: AES engine rev 5 ready (readiness 0x01023f80, 42-bit DMA, ECB/CBC/CTR, priority 150)
+[    7.117140] k114s systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[    7.135694] k114s systemd-journald[1088]: Time spent on flushing to /var/log/journal/[machine-id] is 15.683ms for 1746 entries.
+
+Journal ended at 7.135694 seconds. Candidate never reached SSH in the harness; next reachable boot ran the saved 1675a62307d2 kernel. No pstore file or panic signature recovered. AES probe succeeded, no dm-crypt data path test ran. AOP and camera captures did not run.
+
+Saved handback and temporary file cleanup
+=== saved status
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+saved_entry=[machine-id]-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+menu_auto_hide=1
+boot_indeterminate=0
+boot_success=0
+next_entry=
+absent /boot/loader/entries/fleet-edge-trial.conf
+absent /boot/vmlinuz-7.3.0+
+absent /lib/modules/7.3.0+
+absent /boot/efi/aura-try
+absent /boot/efi/m1n1/mac-k114s-7068.bin
+absent /var/lib/aurora-fleet-deadman/armed
+absent /var/lib/aurora-test/mac-k114s-7068

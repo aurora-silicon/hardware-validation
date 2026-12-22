@@ -1,0 +1,18 @@
+K114S stock Fedora 44, exact Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2.
+2026-12-05T17:47:23+11:00
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_success=1
+next_entry=
+aura=1.0.0b19
+stub=27.2
+live AES DT node crypto@50500c000: disabled
+generic ecb(aes): ENOENT
+explicit ecb-aes-apple-sio: ENOENT
+generic cbc(aes): ENOENT
+explicit cbc-aes-apple-sio: ENOENT
+generic ctr(aes): ENOENT
+explicit ctr-aes-apple-sio: ENOENT
+registered_aes_drivers=aes-lib,cbc-aes-ce,cbc-aes-lib,cbcmac-aes-lib,ccm-aes-ce,cmac-aes-lib,ctr-aes-ce,ctr-aes-lib,cts-cbc-aes-ce,cts-cbc-aes-neon,ecb-aes-ce,ecb-aes-lib,essiv-cbc-aes-sha256-ce,essiv-cbc-aes-sha256-neon,gcm-aes-ce,rfc4106-gcm-aes-ce,xcbc-aes-lib,xctr-aes-ce,xctr-aes-lib,xts-aes-ce,xts-aes-lib
+Enforcing
+saved_aes_control_passed
+Status is based on the disabled live AES node and the driver inventory. The AF_ALG interface returned ENOENT for generic names as well. Candidate acceptance needs explicit Apple SIO selection in a kernel crypto consumer.

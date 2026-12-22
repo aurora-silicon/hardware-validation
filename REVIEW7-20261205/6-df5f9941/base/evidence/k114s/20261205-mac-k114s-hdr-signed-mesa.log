@@ -1,0 +1,35 @@
+K114S saved Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2. HDR repeat after normal signed Fedora 44 Mesa 26.3.0-39 update.
+mesa-aurora-dri-drivers-26.3.0-39.fc44.aurora.aarch64
+test_session_class=user restored_config_before_measurement=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541
+preserved_eDP_mode=3024x1986@120.000+vrr
+preserved_DP_mode=1920x1080@180.002
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 1
+srgb 0 lux=128.927246
+pq 700 lux=134.696517
+pq 594 lux=131.301193
+srgb 0 lux=129.017028
+pq 594 lux=131.287658
+pq 700 lux=134.887207
+srgb 0 lux=129.016784
+fill ['srgb', '0']
+fill ['pq', '700']
+fill ['pq', '594']
+fill ['srgb', '0']
+fill ['pq', '594']
+fill ['pq', '700']
+fill ['srgb', '0']
+eotf: SDR (0)
+output_pq: 0
+output_hdr: 0
+output_edr: 0
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+Enforcing
+0
+restored_gdm_sha=04022d30d148bf53461bc0fc6f8c5df8fbfcf590c06b684ce975e1e057894541 seat0_class=greeter
+hdr_desktop_ssh_rc=0
+Both stimulus orders give the same optical response: PQ 700 above PQ 594 above black, with EDR enabled. The normal greeter and SDR were restored.

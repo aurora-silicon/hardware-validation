@@ -1,0 +1,98 @@
+# J713 saved-default hardware capture, 2026-12-05
+# Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura Stage 2 1.0.0b19, stub 27.2.
+# Camera frames discarded. Journal hostnames redacted. No apple,camera-indicator* properties returned between camera and ProRes sections.
+=== Battery admission ===
+ac=1 capacity=100%
+=== Boot provenance ===
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+saved_default=/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=empty SELinux=Enforcing failed_units=0
+aura-1.0.0~b13.1-1.fc44.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-30.fc45.aurora.aarch64
+package mesa-aurora-libOpenCL is not installed
+aurora-power-budget-0.1.13-6.fc45.noarch
+asahi,m1n1-stage2-version 1.0.0b19
+asahi,os-fw-version 27.2
+asahi,system-fw-version 27.2
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge root=UUID=[redacted] ro rootflags=[redacted] rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+=== Connected display fixtures ===
+card1-DP-1 disconnected
+card1-DP-2 disconnected
+card1-DP-3 disconnected
+card1-DP-4 disconnected
+card1-eDP-1 connected
+=== Built-in camera ===
+apple-isp (no bus info):
+	/dev/media1
+
+avd (platform:3a1080000.video-decode):
+	/dev/video12
+	/dev/media0
+
+Apple JPEG encoder (platform:3a5000000.jpeg):
+	/dev/video10
+
+Apple JPEG encoder (platform:3a5060000.jpeg):
+	/dev/video11
+
+Apple AVE video encoder (platform:421100000.video-encode):
+	/dev/video14
+
+FaceTime HD Camera (platform:48c000000.isp):
+	/dev/video0
+
+Apple scaler/CSC (platform:505000000.scaler):
+	/dev/video13
+
+User Controls
+
+                           gain 0x00980913 (int)    : min=0 max=65535 step=1 default=256 value=256 flags=read-only, volatile, has-min-max
+           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=1 value=1 (50 Hz) flags=has-min-max
+				1: 50 Hz
+				2: 60 Hz
+
+Camera Controls
+
+         exposure_time_absolute 0x009a0902 (int)    : min=0 max=10000 step=1 default=0 value=0 flags=read-only, volatile, has-min-max
+     exposure_dynamic_framerate 0x009a0903 (bool)   : default=1 value=1 flags=has-min-max
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+Format Video Capture:
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	Field             : None
+	Bytes per Line    : 1920
+	Size Image        : 3110400
+	Colorspace        : Rec. 709
+	Transfer Function : Rec. 709
+	YCbCr/HSV Encoding: Rec. 709
+	Quantization      : Limited Range
+	Flags             :
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<camera_stream_rc=0
+
+=== ProRes default install ===
+/proc/device-tree/soc/video-codec@281000000 okay
+/lib/modules/7.3.0-1675a62307d2-47318133913.1-aurora-edge/kernel/drivers/media/platform/apple/prores/apple-prores.ko
+prores_init=absent
+Dec 05 00:52:18 kernel: platform 281000000.video-codec: Adding to iommu group 13
+Dec 05 00:52:22 kernel: apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and no built-in rows, engine not used
+Dec 05 00:52:39 kernel: apple-pmgr-pwrstate 380700000.power-management:power-controller@228: sync_state() pending due to 281000000.video-codec
+=== NVRAM MTD admission (no variable contents) ===
+mtd3 flags=0xc00
+=== 6 GHz scan (frequency only) ===
+scan_rc=0
+      1 *:2437 MHz

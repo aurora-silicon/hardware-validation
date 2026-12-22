@@ -1,0 +1,733 @@
+# J615 (MacBook Air 15" M3, T8122, 27.2 stub) linux#4374 exact head adfd6e216e18 one-shot, lane MAC-J615, 2026-12-05
+# kernel 7.3.0-mj4374 = aurora-silicon/linux adfd6e216e181c66040f8481a5b4cc551ff63005 (fleet config aurora_defconfig+asahi.config, LLVM 22, rustc 1.97.1), default cmdline
+# boot: aura-try of the live Stage 2 (aura 1.0.0b19, 4222d999) with only the kernel's own t8122-j615.dtb swapped; restored to nightly 1675a623 after
+# aurora-power-budget 0.1.13-10; TB5 eGPU dock (GTX 1080) + MSI + HDMI attached
+
+######## trial-info.txt
+tag=trial host=m3-mba kernel=7.3.0-mj4374 boot_id=bad66586 up=242s date=2026-12-05 05:46:45
+stage1=1.0.0b13-g3d517e63 stage2=1.0.0b19 trial=aura/triotry.bin uboot=2026.07-g5c0d5fe1a222 model=Apple MacBook Air (15-inch, M3, 2024)
+FEAT stage2=1.0.0b19
+FEAT trial=aura/triotry.bin
+esp: m1n1/boot.bin=ac4bd9b3 aura/stage2.bin=4222d999  aura-try=spent aura/triotry.bin 
+grub: saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_success=1 next_entry= 
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+--- display
+card1-DP-1 disconnected disabled dpms=On mode=
+card1-DP-2 disconnected disabled dpms=On mode=
+card1-eDP-1 connected enabled dpms=On mode=2880x1864
+FEAT conn.eDP-1=connected/enabled/2880x1864
+card2-DP-3 disconnected disabled dpms=On mode=
+card2-DP-4 connected enabled dpms=On mode=2560x1440
+FEAT conn.DP-4=connected/enabled/2560x1440
+card2-DP-5 disconnected disabled dpms=On mode=
+card2-DVI-D-1 disconnected disabled dpms=On mode=
+card2-HDMI-A-1 connected enabled dpms=On mode=1920x1080
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=3
+card0 driver=aurora-g16
+card1 driver=apple-drm
+card2 driver=nouveau
+FEAT drm_drivers=apple-drm,aurora-g16,nouveau,
+dcp: 28ec00000.dcp=apple-dcp 31ac00000.dcp=apple-dcp 
+FEAT dcp_bound=2/2
+backlight: apple-panel-bl:500/500 
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+handoff_problems: none
+FEAT handoff_errors=0
+gdm=active sessions=4 shell=2 greeter_or_user=root,user,
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+--- input
+  "Apple USB-C DisplayPort HDMI/DP"
+  "Apple MTP keyboard"
+  "Apple MTP multi-touch Force Click"
+  "Apple MTP multi-touch"
+  "MS MSI Gaming Controller"
+  "Apple SMC power/lid events"
+  "MacBook Air J615 Headphone Jack"
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+  libinput: Apple MTP keyboard -> keyboard 
+  libinput: Apple MTP multi-touch Force Click -> keyboard 
+  libinput: Apple MTP multi-touch -> pointer gesture
+  libinput: Apple SMC power/lid events -> keyboard switch
+  libinput: MacBook Air J615 Headphone Jack -> keyboard 
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+--- net
+  wld0             UP             10.1.1.120/24 2404:e80:4f74:2:74f6:47ff:fee9:def0/64 fe80::74f6:47ff:fee9:def0/64 
+wifi: wld0:wifi:connected:lab-wifi
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+wifi ping gw=10.1.1.1: 3 received
+FEAT wifi_ping=ok
+  Connected to d2:21:f9:43:59:ed (on wld0) 	freq: 5745.0 	signal: -42 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+FEAT bt=1
+--- usb / usb-c
+typec: port0([host] device,source [sink]) port0-partner(,) port1([device],[sink]) port2(host [device],source [sink]) 
+FEAT typec_ports=3
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=6
+FEAT tb_domains=1
+  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 001 Device 002: ID 1d5c:5801 Fresco Logic USB2.0 Hub
+  Bus 001 Device 003: ID 1a40:0101 Terminus Technology Inc. Hub
+  Bus 001 Device 004: ID 8086:1234 Intel Corp. Prototype Reader/Writer
+  Bus 001 Device 005: ID 1462:3fa4 Micro Star International MSI Gaming Controller
+  Bus 001 Device 006: ID 1d5c:7112 Fresco Logic 
+  Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+  Bus 002 Device 002: ID 8087:5787 Intel Corp. USB3 HUB
+--- gpu
+by-path card0 card1 card2 renderD128 renderD129 
+FEAT gpu_render_driver=aurora-g16,nouveau,
+vulkan: 	deviceName = Apple M3 (G15G C0);	driverName = Borealis;	driverInfo = Mesa 26.3.0-devel (git-36623c0a4a), Borealis, derived from Honeykrisp;
+FEAT vulkan_device=Apple M3 (G15G C0)
+gpu_kernel_errors: none
+FEAT gpu_kernel_errors=0
+--- ane
+FEAT ane_accel=accel0,
+ane_t6021 ane_fw_pages ane_h16_preload ane_h16_program ane_h16_load ane_h16_hwx 
+  Dec 05 05:42:48 m3-mba kernel: [drm] Initialized ane 3.2.0 for 310000000.ane on minor 0
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: H16 stage 5 program window 10019300000..101192fffff
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: H16 stage program complete; held until reboot
+  Dec 05 05:42:51 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: powered down
+  Dec 05 05:42:51 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: idle: parked until the next request
+FEAT ane_kernel_errors=0
+--- camera/audio (listed only, nothing played or captured)
+FEAT video_nodes=8
+FEAT sound_cards=3
+   0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                        MacBook Air J615 High-Power Audio Interface
+   1 [AppleJ615      ]: macaudio - MacBook Air J615
+                        MacBook Air J615
+   8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                        Apple USB-C DisplayPort audio
+  default_sink=sgv2.voicing.j615
+--- power
+mem_sleep=s2idle [deep] suspend success=0 fail=0
+  rtc0 macsmc-rtc wakeup=
+  rtc1 apple-pmu-rtc wakeup=enabled
+FEAT hwmon=16
+FEAT cpus_online=0-7
+--- aura logs (phram rings)
+aura_stage1: 107 lines; aura 1.0.0b13-g3d517e63
+aura_stage2: 229 lines; 
+  stage2: [  4.966227] pcie: Error getting node /arm-io/apcie0
+  stage2: [  4.966398] pcie: Error getting node /arm-io/apcie-ge0
+  stage2: [  4.966570] pcie: Error getting node /arm-io/apcie-ge1
+--- kernel
+FEAT kerr_count=4
+FEAT oops=0
+FEAT dart_faults=0
+avc=0
+  kerr: Dec 05 05:42:45 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+  kerr: Dec 05 05:42:51 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 05:42:51 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 05:42:51 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+ROW-DONE
+
+######## trial-gpu.txt
+gpu smoke as user (wayland-0)
+      GL_RENDERER:    Apple M3 (G15G C0)
+      GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.0-devel (git-36623c0a4a)
+  [build] duration=4:use-vbo=true: FPS: 5824 FrameTime: 0.172 ms
+  [shading] duration=4:shading=phong: FPS: 4681 FrameTime: 0.214 ms
+  [texture] duration=4: FPS: 5009 FrameTime: 0.200 ms
+                                    glmark2 Score: 5170 
+GPU-SMOKE PASS glmark2=5170 renderer=Apple M3 (G15G C0)
+
+######## trial-sleep.txt
+start 05:47:01 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=bad66586
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 05:47:22 2026
+rtcwake_rc=0 wall=23s success_delta=1 fail_delta=0 last_hw_sleep=
+after: cpus=0-7 connected=3 wifi=wifi:connected
+  k: Dec 05 05:47:01 m3-mba kernel: PM: suspend entry (s2idle)
+  k: Dec 05 05:47:24 m3-mba kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  k: Dec 05 05:47:24 m3-mba kernel: apple-pmp-report 2d03c0000.pmp_report: memory floor release (suspend) after 2431 ms held, valid floor 0 published
+  k: Dec 05 05:47:24 m3-mba kernel: PM: suspend devices took 2.358 seconds
+  k: Dec 05 05:47:24 m3-mba kernel: pcie-apple 730000000.pcie: port /usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 tunnel link restored after suspend
+  k: Dec 05 05:47:24 m3-mba kernel: PM: resume devices took 0.850 seconds
+  k: Dec 05 05:47:24 m3-mba kernel: PM: suspend exit
+SLEEP PASS
+DONE
+
+######## trial-post-info.txt
+tag=trial-post host=m3-mba kernel=7.3.0-mj4374 boot_id=bad66586 up=304s date=2026-12-05 05:47:47
+stage1=1.0.0b13-g3d517e63 stage2=1.0.0b19 trial=aura/triotry.bin uboot=2026.07-g5c0d5fe1a222 model=Apple MacBook Air (15-inch, M3, 2024)
+FEAT stage2=1.0.0b19
+FEAT trial=aura/triotry.bin
+esp: m1n1/boot.bin=ac4bd9b3 aura/stage2.bin=4222d999  aura-try=spent aura/triotry.bin 
+grub: saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_success=1 next_entry= 
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+--- display
+card1-DP-1 disconnected disabled dpms=On mode=
+card1-DP-2 disconnected disabled dpms=On mode=
+card1-eDP-1 connected enabled dpms=On mode=2880x1864
+FEAT conn.eDP-1=connected/enabled/2880x1864
+card2-DP-3 disconnected disabled dpms=On mode=
+card2-DP-4 connected enabled dpms=On mode=2560x1440
+FEAT conn.DP-4=connected/enabled/2560x1440
+card2-DP-5 disconnected disabled dpms=On mode=
+card2-DVI-D-1 disconnected disabled dpms=On mode=
+card2-HDMI-A-1 connected enabled dpms=On mode=1920x1080
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=3
+card0 driver=aurora-g16
+card1 driver=apple-drm
+card2 driver=nouveau
+FEAT drm_drivers=apple-drm,aurora-g16,nouveau,
+dcp: 28ec00000.dcp=apple-dcp 31ac00000.dcp=apple-dcp 
+FEAT dcp_bound=2/2
+backlight: apple-panel-bl:500/500 
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+handoff_problems: none
+FEAT handoff_errors=0
+gdm=active sessions=4 shell=2 greeter_or_user=root,user,
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+--- input
+  "Apple USB-C DisplayPort HDMI/DP"
+  "Apple MTP keyboard"
+  "Apple MTP multi-touch Force Click"
+  "Apple MTP multi-touch"
+  "MS MSI Gaming Controller"
+  "Apple SMC power/lid events"
+  "MacBook Air J615 Headphone Jack"
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+  libinput: Apple MTP keyboard -> keyboard 
+  libinput: Apple MTP multi-touch Force Click -> keyboard 
+  libinput: Apple MTP multi-touch -> pointer gesture
+  libinput: Apple SMC power/lid events -> keyboard switch
+  libinput: MacBook Air J615 Headphone Jack -> keyboard 
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+--- net
+  wld0             UP             10.1.1.120/24 2404:e80:4f74:2:74f6:47ff:fee9:def0/64 fe80::74f6:47ff:fee9:def0/64 
+wifi: wld0:wifi:connected:lab-wifi
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+wifi ping gw=10.1.1.1: 3 received
+FEAT wifi_ping=ok
+  Connected to d2:21:f9:43:59:ed (on wld0) 	freq: 5745.0 	signal: -42 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+FEAT bt=1
+--- usb / usb-c
+typec: port0([host] device,source [sink]) port0-partner(,) port1([device],[sink]) port2(host [device],source [sink]) 
+FEAT typec_ports=3
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=6
+FEAT tb_domains=1
+  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 001 Device 002: ID 1d5c:5801 Fresco Logic USB2.0 Hub
+  Bus 001 Device 003: ID 1a40:0101 Terminus Technology Inc. Hub
+  Bus 001 Device 004: ID 8086:1234 Intel Corp. Prototype Reader/Writer
+  Bus 001 Device 005: ID 1462:3fa4 Micro Star International MSI Gaming Controller
+  Bus 001 Device 006: ID 1d5c:7112 Fresco Logic 
+  Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+  Bus 002 Device 003: ID 8087:5787 Intel Corp. USB3 HUB
+--- gpu
+by-path card0 card1 card2 renderD128 renderD129 
+FEAT gpu_render_driver=aurora-g16,nouveau,
+vulkan: 	deviceName = Apple M3 (G15G C0);	driverName = Borealis;	driverInfo = Mesa 26.3.0-devel (git-36623c0a4a), Borealis, derived from Honeykrisp;
+FEAT vulkan_device=Apple M3 (G15G C0)
+gpu_kernel_errors: none
+FEAT gpu_kernel_errors=0
+--- ane
+FEAT ane_accel=accel0,
+ane_t6021 ane_fw_pages ane_h16_preload ane_h16_program ane_h16_load ane_h16_hwx 
+  Dec 05 05:42:48 m3-mba kernel: [drm] Initialized ane 3.2.0 for 310000000.ane on minor 0
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: H16 stage 5 program window 10019300000..101192fffff
+  Dec 05 05:42:48 m3-mba kernel: ane_t6021 310000000.ane: H16 stage program complete; held until reboot
+  Dec 05 05:42:51 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: powered down
+  Dec 05 05:42:51 m3-mba kernel: ane_t6021 310000000.ane: H16 ANE: idle: parked until the next request
+FEAT ane_kernel_errors=0
+--- camera/audio (listed only, nothing played or captured)
+FEAT video_nodes=8
+FEAT sound_cards=3
+   0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                        MacBook Air J615 High-Power Audio Interface
+   1 [AppleJ615      ]: macaudio - MacBook Air J615
+                        MacBook Air J615
+   8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                        Apple USB-C DisplayPort audio
+  default_sink=sgv2.voicing.j615
+--- power
+mem_sleep=s2idle [deep] suspend success=1 fail=0
+  rtc0 macsmc-rtc wakeup=
+  rtc1 apple-pmu-rtc wakeup=enabled
+FEAT hwmon=16
+FEAT cpus_online=0-7
+--- aura logs (phram rings)
+aura_stage1: 107 lines; aura 1.0.0b13-g3d517e63
+aura_stage2: 229 lines; 
+  stage2: [  4.966227] pcie: Error getting node /arm-io/apcie0
+  stage2: [  4.966398] pcie: Error getting node /arm-io/apcie-ge0
+  stage2: [  4.966570] pcie: Error getting node /arm-io/apcie-ge1
+--- kernel
+FEAT kerr_count=4
+FEAT oops=0
+FEAT dart_faults=0
+avc=0
+  kerr: Dec 05 05:42:45 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+  kerr: Dec 05 05:42:51 m3-mba kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 05:42:51 m3-mba kernel: snd_hda_intel 0001:03:00.1: of_irq_parse_pci: failed with rc=-22
+  kerr: Dec 05 05:42:51 m3-mba kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+ROW-DONE
+
+######## trial-health.txt
+0
+Linux m3-mba 7.3.0-mj4374 #1 SMP PREEMPT_DYNAMIC Sat Dec  5 16:15:07 AEDT 2026 aarch64 GNU/Linux
+1.0.0b19
+######## row-pmu.txt
+== pmu 2026-12-05T05:47:51+00:00 7.3.0-mj4374 boot bad66586 stage2 1.0.0b19
+apple_t8122_pmu
+breakpoint
+kprobe
+software
+tracepoint
+uprobe
+PMUDEV apple_t8122_pmu cpus=0-7
+[    0.000000] CPU features: detected: Apple IMPDEF PMUv3 Traps
+[    0.052406] kvm [1]: GICv3 sysreg trapping enabled ([C], reduced performance)
+[    0.111024] hw perfevents: enabled with apple_t8122_pmu PMU driver, 10 (0,000003ff) counters available
+[    0.112074] apple-pmu-rtc 2e4714000.spmi:pmic@e:rtc: registered as rtc1
+[    1.981996] apple-dcp 28ec00000.dcp: RTKit: syslog message: ableCompensator.cpp:727: initial_guess: 2D temperature from SMC not set, using PMU temperature as initial guess: 29.849990844
+[    1.985471] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+[    2.028133] cpu cpu0: EM: created perf domain
+[    2.044172] cpu cpu1: EM: created perf domain
+[    2.301312] aurora-g16 292400000.gpu: M4 original ADT performance source PA=0x10004530000 bytes=0x70000 sha256=58fb2bc66840069bd8d199e298c9b8ed2877357c1f0f2648ca7e1af1bc0812c4 states=14
+[    8.222925] nouveau 0001:03:00.0: pmu: firmware unavailable
+PMU cpu0 cycles=221694184 instructions=1769760256 ipc=7.98
+PMU cpu1 cycles=470718911 instructions=1770378698 ipc=3.76
+PMU cpu2 cycles=467963549 instructions=1770383513 ipc=3.78
+PMU cpu3 cycles=470968454 instructions=1770362724 ipc=3.76
+PMU cpu4 cycles=469375008 instructions=1770475520 ipc=3.77
+PMU cpu5 cycles=218881733 instructions=1769727539 ipc=8.09
+PMU cpu6 cycles=218761405 instructions=1769707595 ipc=8.09
+PMU cpu7 cycles=253323237 instructions=1769822776 ipc=6.99
+DONE pmu
+
+######## row-crypto.txt
+== crypto 2026-12-05T05:47:53+00:00 7.3.0-mj4374 boot bad66586 stage2 1.0.0b19
+name         : ctr(aes)	driver       : ctr-aes-apple-sio	priority     : 150	refcnt       : 1	selftest     : passed
+name         : cbc(aes)	driver       : cbc-aes-apple-sio	priority     : 150	refcnt       : 1	selftest     : passed
+name         : ecb(aes)	driver       : ecb-aes-apple-sio	priority     : 150	refcnt       : 1	selftest     : passed
+CRYPT cbc-aes-apple-sio table=capi:cbc-aes-apple-sio-plain64 write_s=2.2725 roundtrip=MATCH cipher_sha=0142bbac1745aec6 sio_irq_delta=0
+CRYPT cbc-aes-ce table=capi:cbc-aes-ce-plain64 write_s=0.028168 roundtrip=MATCH cipher_sha=0142bbac1745aec6 sio_irq_delta=0
+CRYPT ctr-aes-apple-sio table=capi:ctr-aes-apple-sio-plain64 write_s=1.31037 roundtrip=MATCH cipher_sha=9d86b7f05899a7f6 sio_irq_delta=0
+CRYPT ctr-aes-ce table=capi:ctr-aes-ce-plain64 write_s=0.0128067 roundtrip=MATCH cipher_sha=9d86b7f05899a7f6 sio_irq_delta=0
+driver       : ctr-aes-apple-sio	refcnt       : 1
+driver       : cbc-aes-apple-sio	refcnt       : 1
+driver       : ecb-aes-apple-sio	refcnt       : 1
+[    5.391482] apple-scaler 31d000000.scaler: MSR hardware-version 16, id 0x10d0041, stale status 0x0
+[    5.409500] KTAP version 1
+[    6.270116] KTAP version 1
+[    6.935551] apple_sep: xART guard level 1: 9 session records exist, 0 created by Linux; the other 9 are protected
+[    6.935558] apple_sep 29e400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 11 live records, max revision 566, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    6.937855] KTAP version 1
+[    7.130071] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/4 wl0: Aug 26 2026 05:28:02 version 23.10.1042.0.41.51.242 FWID 01-7dd10c90
+[    8.218824] nouveau 0001:03:00.0: bios: version 86.04.60.00.73
+[    8.666930] nouveau 0001:03:00.0: drm: TMDS table version 2.0
+[  262.004341] nvme-apple 30dcc0000.nvme: RTKit: Initializing (protocol version 12)
+DONE crypto
+
+######## row-usbdev.txt
+== usbdev 2026-12-05T05:48:00+00:00 7.3.0-mj4374 boot bad66586 stage2 1.0.0b19
+TYPEC port0 data=[host] device power=source [sink] partner=1
+TYPEC port1 data=[device] power=[sink] partner=0
+TYPEC port2 data=host [device] power=source [sink] partner=0
+DONE usbdev
+
+######## row-pp.txt
+== 2026-12-05T05:48:00+00:00 7.3.0-mj4374 boot bad66586-b1a4-4f4a-af86-e07d79c7dc7e stage2 1.0.0b19
+clpc node: apple,low-power-frequency-max-mhz=000007a8
+ apple,low-power-gpu-cap= apple,low-power-mw=00001388
+ apple,low-power-smc-notice= apple,power-key-id=5048504300
+ apple,smc=00000001
+ compatible=6170706c652c74383132322d636c706300617070
+ name=706572666f726d616e63652d636f6e74726f6c6c
+ phandle=000000b6
+ 
+platform-profile: /sys/class/platform-profile/platform-profile-0 name=apple-clpc choices=low-power balanced performance
+TYPEC port0 source [sink]
+TYPEC port1 [sink]
+TYPEC port2 source [sink]
+BAT Full 
+== PROFILE balanced pp=balanced tuned= balanced max0=4056000 max1=2748000
+{"profile": "balanced", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "balanced"}}
+
+S 1796449740.902 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=17807451 heat=5686427 phpc=7285 gpu=S2/S2 tmax=62876 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449742.244 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=18505130 heat=6102517 phpc=5974 gpu=S2/S2 tmax=68735 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449743.616 balanced:idle p0cur=4056000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=0 heat=5974675 phpc=8658 gpu=S2/S2 tmax=70755 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449745.079 balanced:idle p0cur=4056000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=18698152 heat=6326352 phpc=6326 gpu=S2/S2 tmax=68837 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449746.444 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2556000 p1max=2748000 sys=0 heat=6231055 phpc=5942 gpu=S2/S2 tmax=71267 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449747.782 balanced:idle p0cur=3780000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=18502225 heat=5942538 phpc=6230 gpu=S2/S2 tmax=67764 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449749.262 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=18348117 heat=6102517 phpc=6070 gpu=S2/S2 tmax=67764 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:idle CLPC host_gpu busy: 266 permille (none)
+balanced:idle CLPC host_gpu: active 0 request_ns 366025017535 sequence 248
+balanced:idle CLPC samples: 3 update errors: 0
+balanced:idle CLPC profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:idle CLPC power key PHPC target 5000 mW gpu cap 0 mW
+balanced:idle CLPC smc power mode: high power off, low power off (0 records sent)
+S 1796449800.993 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2556000 p1max=2748000 sys=18032735 heat=5910399 phpc=5910 gpu=S2/S2 tmax=65074 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449802.374 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=18276159 heat=14262103 phpc=14971 gpu=S8/S8 tmax=70999 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449803.723 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=14971022 phpc=16314 gpu=S8/S8 tmax=72307 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449805.100 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=30526527 heat=14293251 phpc=14293 gpu=S8/S8 tmax=75111 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449806.474 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=16042898 phpc=14772 gpu=S8/S8 tmax=76916 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449807.875 balanced:gpu p0cur=3780000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=30791448 heat=14772125 phpc=15412 gpu=S8/S8 tmax=78097 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449809.232 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=31377115 heat=14198134 phpc=14198 gpu=S8/S8 tmax=79178 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449810.598 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=17181505 phpc=14927 gpu=S8/S8 tmax=79990 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449811.999 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=31142877 heat=14463324 phpc=14463 gpu=S8/S8 tmax=80785 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449813.387 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=30939380 heat=14491086 phpc=15377 gpu=S8/S8 tmax=80094 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449814.740 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=15377959 phpc=16961 gpu=S8/S8 tmax=84843 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449816.126 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=31147214 heat=14651064 phpc=14651 gpu=S8/S8 tmax=85185 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449817.510 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=17906702 phpc=15662 gpu=S8/S8 tmax=88313 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796449818.905 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=32175132 heat=15662999 phpc=16929 gpu=S8/S8 tmax=86555 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:gpu [terrain] duration=20: FPS: 924 FrameTime: 1.083 ms
+balanced:gpu CLPC host_gpu busy: 1000 permille (reported)
+balanced:gpu CLPC host_gpu: active 0 request_ns 439554129727 sequence 272
+balanced:gpu CLPC samples: 3 update errors: 0
+balanced:gpu CLPC profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:gpu CLPC power key PHPC target 5000 mW gpu cap 0 mW
+balanced:gpu CLPC smc power mode: high power off, low power off (0 records sent)
+== PROFILE power-saver pp=low-power tuned= powersave max0=2172000 max1=2004000
+{"profile": "power-saver", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "low-power"}, "reason": "kernel apple-clpc holds power-saver"}
+
+S 1796449829.209 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=8508413 heat=2901033 phpc=2804 gpu=S2/S2 tmax=56245 clpc="power 2804 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796449830.654 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=1044000 p1max=2004000 sys=0 heat=2804067 phpc=3126 gpu=S2/S2 tmax=54807 clpc="power 3126 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796449832.172 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=1476000 p1max=2004000 sys=7968685 heat=2836498 phpc=2804 gpu=S2/S2 tmax=53625 clpc="power 2804 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796449833.893 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=1476000 p1max=2004000 sys=7948123 heat=2804067 phpc=3029 gpu=S2/S2 tmax=53370 clpc="power 3029 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796449835.323 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=1044000 p1max=2004000 sys=7800462 heat=2900864 phpc=2868 gpu=S2/S2 tmax=52311 clpc="power 2868 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796449836.902 power-saver:idle p0cur=2172000 p0max=2172000 p1cur=1044000 p1max=2004000 sys=8096723 heat=2868932 phpc=3127 gpu=S2/S2 tmax=51682 clpc="power 3127 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+power-saver:idle CLPC host_gpu busy: 189 permille (none)
+power-saver:idle CLPC host_gpu: active 0 request_ns 440319056060 sequence 296
+power-saver:idle CLPC samples: 177 update errors: 0
+power-saver:idle CLPC profile: low-power power 3159 mW (19 new of 174 readings) ceilings (kHz): cpu0 2172000 cpu1 2004000
+power-saver:idle CLPC power key PHPC target 5000 mW gpu cap 5000 mW
+power-saver:idle CLPC smc power mode: high power off, low power on (1 records sent)
+S 1796449839.219 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=8490045 heat=3159356 phpc=12574 gpu=S2/S2 tmax=52635 clpc="power 12574 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 4375 mW " pp=low-power
+S 1796449840.931 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=0 heat=12382263 phpc=12382 gpu=S8/S7 tmax=58692 clpc="power 12382 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 3750 mW " pp=low-power
+S 1796449842.364 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=20481815 heat=10983752 phpc=9296 gpu=S8/S4 tmax=59547 clpc="power 9296 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796449843.742 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=0 heat=9296408 phpc=8372 gpu=S8/S3 tmax=57682 clpc="power 8372 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1875 mW " pp=low-power
+S 1796449845.254 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=15345897 heat=7162118 phpc=5759 gpu=S8/S1 tmax=57472 clpc="power 5759 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449846.673 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=0 heat=5759764 phpc=5567 gpu=S8/S1 tmax=55788 clpc="power 5567 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449848.207 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=11690335 heat=5438136 phpc=5791 gpu=S8/S1 tmax=56420 clpc="power 5791 mW ceilings (kHz): cpu0 1884000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449849.615 power-saver:gpu p0cur=1884000 p0max=1884000 p1cur=2004000 p1max=2004000 sys=0 heat=5791621 phpc=5630 gpu=S8/S1 tmax=55041 clpc="power 5630 mW ceilings (kHz): cpu0 1596000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449851.182 power-saver:gpu p0cur=1596000 p0max=1596000 p1cur=2004000 p1max=2004000 sys=11439291 heat=4833428 phpc=5186 gpu=S8/S1 tmax=54088 clpc="power 5186 mW ceilings (kHz): cpu0 1356000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449852.625 power-saver:gpu p0cur=1356000 p0max=1356000 p1cur=2004000 p1max=2004000 sys=0 heat=5186294 phpc=4704 gpu=S8/S1 tmax=54807 clpc="power 4704 mW ceilings (kHz): cpu0 1356000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449854.189 power-saver:gpu p0cur=1356000 p0max=1356000 p1cur=2004000 p1max=2004000 sys=10403343 heat=4641048 phpc=4672 gpu=S8/S1 tmax=53370 clpc="power 4672 mW ceilings (kHz): cpu0 1356000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449855.622 power-saver:gpu p0cur=1356000 p0max=1356000 p1cur=2004000 p1max=2004000 sys=0 heat=4672959 phpc=4640 gpu=S8/S1 tmax=53370 clpc="power 4640 mW ceilings (kHz): cpu0 1356000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796449857.174 power-saver:gpu p0cur=1596000 p0max=1596000 p1cur=2004000 p1max=2004000 sys=10330636 heat=4383362 phpc=4383 gpu=S8/S1 tmax=54088 clpc="power 4929 mW ceilings (kHz): cpu0 1596000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+power-saver:gpu [terrain] duration=20: FPS: 439 FrameTime: 2.283 ms
+power-saver:gpu CLPC host_gpu busy: 1000 permille (reported)
+power-saver:gpu CLPC host_gpu: active 0 request_ns 477807021713 sequence 314
+power-saver:gpu CLPC samples: 371 update errors: 0
+power-saver:gpu CLPC profile: low-power power 5058 mW (39 new of 368 readings) ceilings (kHz): cpu0 1596000 cpu1 2004000
+power-saver:gpu CLPC power key PHPC target 5000 mW gpu cap 1250 mW
+power-saver:gpu CLPC smc power mode: high power off, low power on (1 records sent)
+S 1796449859.380 power-saver:cpugpu p0cur=1596000 p0max=1596000 p1cur=2004000 p1max=2004000 sys=10647137 heat=5058836 phpc=8083 gpu=S2/S1 tmax=59002 clpc="power 8083 mW ceilings (kHz): cpu0 1356000 cpu1 1476000 gpu cap 1250 mW " pp=low-power
+S 1796449862.100 power-saver:cpugpu p0cur=1356000 p0max=1356000 p1cur=1044000 p1max=1044000 sys=15569544 heat=7476881 phpc=7349 gpu=S8/S1 tmax=57558 clpc="power 6582 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449864.654 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13944371 heat=6582614 phpc=6583 gpu=S8/S1 tmax=56381 clpc="power 6583 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449866.767 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13079960 heat=6583382 phpc=6519 gpu=S8/S1 tmax=56063 clpc="power 6454 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449868.741 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=12963021 heat=6454867 phpc=6582 gpu=S8/S1 tmax=56214 clpc="power 6582 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449870.885 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=12849930 heat=6582614 phpc=6424 gpu=S8/S1 tmax=56101 clpc="power 6424 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449872.903 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13015018 heat=6394709 phpc=6423 gpu=S8/S1 tmax=56418 clpc="power 6423 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449875.360 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=12778831 heat=6486618 phpc=6329 gpu=S8/S1 tmax=56370 clpc="power 6329 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796449877.434 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=12830845 heat=6360334 phpc=6296 gpu=S8/S1 tmax=56148 clpc="power 6296 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+power-saver:cpugpu WORK threads=8 secs=20 units=221653 per_thread=[28119, 26921, 27350, 29267, 27735, 26419, 27658, 28184]
+power-saver:cpugpu [terrain] duration=20: FPS: 310 FrameTime: 3.232 ms
+power-saver:cpugpu CLPC host_gpu busy: 1000 permille (reported)
+power-saver:cpugpu CLPC host_gpu: active 0 request_ns 497978029025 sequence 364
+power-saver:cpugpu CLPC samples: 564 update errors: 0
+power-saver:cpugpu CLPC profile: low-power power 6296 mW (59 new of 561 readings) ceilings (kHz): cpu0 1092000 cpu1 1044000
+power-saver:cpugpu CLPC power key PHPC target 5000 mW gpu cap 1250 mW
+power-saver:cpugpu CLPC smc power mode: high power off, low power on (1 records sent)
+== PROFILE balanced pp=balanced tuned= balanced max0=4056000 max1=2748000
+{"profile": "balanced", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "balanced"}}
+
+COOL timeout 71761
+S 1796450128.066 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2556000 p1max=2748000 sys=12180048 heat=5877918 phpc=5877 gpu=S2/S2 tmax=71761 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450129.427 balanced:idle p0cur=3780000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=0 heat=6932754 phpc=6741 gpu=S2/S2 tmax=69961 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450130.879 balanced:idle p0cur=4056000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=12460125 heat=6741667 phpc=6838 gpu=S2/S2 tmax=66324 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450132.238 balanced:idle p0cur=3960000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=12183516 heat=5781847 phpc=6102 gpu=S2/S2 tmax=70336 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450133.657 balanced:idle p0cur=3780000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=12409234 heat=6102517 phpc=6133 gpu=S2/S2 tmax=70031 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450135.092 balanced:idle p0cur=3780000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=12107721 heat=5365926 phpc=5365 gpu=S2/S2 tmax=70031 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450136.466 balanced:idle p0cur=4056000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=0 heat=6134294 phpc=5974 gpu=S2/S2 tmax=71267 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:idle CLPC host_gpu busy: 109 permille (none)
+balanced:idle CLPC host_gpu: active 0 request_ns 744037017888 sequence 446
+balanced:idle CLPC samples: 565 update errors: 0
+balanced:idle CLPC profile: balanced power -1 mW (59 new of 561 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:idle CLPC power key PHPC target 5000 mW gpu cap 0 mW
+balanced:idle CLPC smc power mode: high power off, low power off (2 records sent)
+S 1796450342.446 balanced:gpu p0cur=3780000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=12320679 heat=5558499 phpc=15337 gpu=S2/S2 tmax=70325 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450343.789 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=15337889 phpc=14901 gpu=S8/S8 tmax=71443 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450345.167 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=24936275 heat=14457396 phpc=14457 gpu=S8/S8 tmax=76989 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450346.537 balanced:gpu p0cur=3780000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=16804119 phpc=16550 gpu=S8/S8 tmax=79316 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450347.948 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25100509 heat=14519679 phpc=14519 gpu=S8/S8 tmax=79478 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450349.320 balanced:gpu p0cur=3780000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=24992521 heat=16834098 phpc=15249 gpu=S8/S8 tmax=82226 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450350.673 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=15249829 phpc=16273 gpu=S8/S8 tmax=83285 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450352.063 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25141716 heat=14803237 phpc=14803 gpu=S8/S8 tmax=84438 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450353.443 balanced:gpu p0cur=3780000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=17782133 phpc=16287 gpu=S8/S8 tmax=86405 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450354.792 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25914819 heat=16287145 phpc=17017 gpu=S8/S8 tmax=80944 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450356.165 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25899631 heat=15155008 phpc=15155 gpu=S8/S8 tmax=83490 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450357.545 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=15276657 phpc=16608 gpu=S8/S8 tmax=84213 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450358.944 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25193233 heat=14809308 phpc=14809 gpu=S8/S8 tmax=83779 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450360.307 balanced:gpu p0cur=3720000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=25605276 heat=14814513 phpc=15409 gpu=S8/S8 tmax=85454 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796450361.662 balanced:gpu p0cur=3636000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=15409934 phpc=15347 gpu=S8/S8 tmax=85901 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:gpu [terrain] duration=20: FPS: 925 FrameTime: 1.082 ms
+balanced:gpu CLPC host_gpu busy: 1000 permille (reported)
+balanced:gpu CLPC host_gpu: active 0 request_ns 981011017883 sequence 502
+balanced:gpu CLPC samples: 565 update errors: 0
+balanced:gpu CLPC profile: balanced power -1 mW (59 new of 561 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:gpu CLPC power key PHPC target 5000 mW gpu cap 0 mW
+balanced:gpu CLPC smc power mode: high power off, low power off (2 records sent)
+== restored Current active profile: balanced pp=balanced max0=4056000 max1=2004000
+## g16 cooling decisions (CLPC share/ceiling)
+Dec 05 05:42:46 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(2654705564) mc=44682 sensor=None governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:42:56 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(12646904276) mc=67101 sensor=None governor=0 power=0 backstop=7 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:42:56 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(13159949199) mc=67101 sensor=None governor=0 power=0 backstop=6 clpc_cap=0mW(L0) limit=S2
+Dec 05 05:42:57 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(14238718486) mc=54864 sensor=None governor=0 power=0 backstop=5 clpc_cap=0mW(L0) limit=S3
+Dec 05 05:42:58 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(15321971157) mc=48307 sensor=None governor=0 power=0 backstop=4 clpc_cap=0mW(L0) limit=S4
+Dec 05 05:42:59 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16397064853) mc=47088 sensor=None governor=0 power=0 backstop=3 clpc_cap=0mW(L0) limit=S5
+Dec 05 05:43:00 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17196960968) mc=44682 sensor=None governor=0 power=0 backstop=2 clpc_cap=0mW(L0) limit=S6
+Dec 05 05:43:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(18196107476) mc=43948 sensor=None governor=0 power=0 backstop=1 clpc_cap=0mW(L0) limit=S7
+Dec 05 05:43:02 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(19181535477) mc=43463 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+Dec 05 05:47:24 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(261448591660) mc=0 sensor=Some(ETIMEDOUT) governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:24 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(262657164879) mc=39338 sensor=None governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:34 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(272948660630) mc=65900 sensor=None governor=0 power=0 backstop=7 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:35 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(274031996783) mc=66039 sensor=None governor=0 power=0 backstop=6 clpc_cap=0mW(L0) limit=S2
+Dec 05 05:47:36 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(275115342811) mc=66349 sensor=None governor=0 power=0 backstop=5 clpc_cap=0mW(L0) limit=S3
+Dec 05 05:47:37 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(276198678613) mc=66934 sensor=None governor=0 power=0 backstop=4 clpc_cap=0mW(L0) limit=S4
+Dec 05 05:47:38 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(277282036974) mc=67057 sensor=None governor=0 power=0 backstop=3 clpc_cap=0mW(L0) limit=S5
+Dec 05 05:47:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(278365365045) mc=67289 sensor=None governor=0 power=0 backstop=2 clpc_cap=0mW(L0) limit=S6
+Dec 05 05:47:40 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(279448707305) mc=67710 sensor=None governor=0 power=0 backstop=1 clpc_cap=0mW(L0) limit=S7
+Dec 05 05:47:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(280532042375) mc=68084 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+Dec 05 05:50:21 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(439572023399) mc=87839 sensor=None governor=0 power=0 backstop=0 clpc_cap=4375mW(L1) limit=S7
+Dec 05 05:50:22 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(440856919229) mc=76761 sensor=None governor=0 power=0 backstop=0 clpc_cap=5000mW(L0) limit=S8
+Dec 05 05:50:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(458400611126) mc=52635 sensor=None governor=0 power=0 backstop=0 clpc_cap=4375mW(L1) limit=S7
+Dec 05 05:50:40 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(459441409921) mc=57292 sensor=None governor=0 power=0 backstop=0 clpc_cap=3750mW(L2) limit=S6
+Dec 05 05:50:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(460483043568) mc=58692 sensor=None governor=0 power=0 backstop=0 clpc_cap=3125mW(L3) limit=S4
+Dec 05 05:50:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(461418759888) mc=59547 sensor=None governor=0 power=0 backstop=0 clpc_cap=2500mW(L4) limit=S3
+Dec 05 05:50:43 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(462455468153) mc=58253 sensor=None governor=0 power=0 backstop=0 clpc_cap=1875mW(L5) limit=S2
+Dec 05 05:50:45 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(463497766645) mc=57682 sensor=None governor=0 power=0 backstop=0 clpc_cap=1250mW(L6) limit=S1
+Dec 05 05:51:19 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(498043462246) mc=56042 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+## clpc/g16 kernel lines
+Dec 05 05:43:02 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(19181535477) mc=43463 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+Dec 05 05:47:24 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(261448591660) mc=0 sensor=Some(ETIMEDOUT) governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:24 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(262657164879) mc=39338 sensor=None governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:34 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(272948660630) mc=65900 sensor=None governor=0 power=0 backstop=7 clpc_cap=0mW(L0) limit=S1
+Dec 05 05:47:35 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(274031996783) mc=66039 sensor=None governor=0 power=0 backstop=6 clpc_cap=0mW(L0) limit=S2
+Dec 05 05:47:36 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(275115342811) mc=66349 sensor=None governor=0 power=0 backstop=5 clpc_cap=0mW(L0) limit=S3
+Dec 05 05:47:37 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(276198678613) mc=66934 sensor=None governor=0 power=0 backstop=4 clpc_cap=0mW(L0) limit=S4
+Dec 05 05:47:38 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(277282036974) mc=67057 sensor=None governor=0 power=0 backstop=3 clpc_cap=0mW(L0) limit=S5
+Dec 05 05:47:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(278365365045) mc=67289 sensor=None governor=0 power=0 backstop=2 clpc_cap=0mW(L0) limit=S6
+Dec 05 05:47:40 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(279448707305) mc=67710 sensor=None governor=0 power=0 backstop=1 clpc_cap=0mW(L0) limit=S7
+Dec 05 05:47:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(280532042375) mc=68084 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+Dec 05 05:50:21 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(439572023399) mc=87839 sensor=None governor=0 power=0 backstop=0 clpc_cap=4375mW(L1) limit=S7
+Dec 05 05:50:22 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(440856919229) mc=76761 sensor=None governor=0 power=0 backstop=0 clpc_cap=5000mW(L0) limit=S8
+Dec 05 05:50:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(458400611126) mc=52635 sensor=None governor=0 power=0 backstop=0 clpc_cap=4375mW(L1) limit=S7
+Dec 05 05:50:40 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(459441409921) mc=57292 sensor=None governor=0 power=0 backstop=0 clpc_cap=3750mW(L2) limit=S6
+Dec 05 05:50:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(460483043568) mc=58692 sensor=None governor=0 power=0 backstop=0 clpc_cap=3125mW(L3) limit=S4
+Dec 05 05:50:42 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(461418759888) mc=59547 sensor=None governor=0 power=0 backstop=0 clpc_cap=2500mW(L4) limit=S3
+Dec 05 05:50:43 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(462455468153) mc=58253 sensor=None governor=0 power=0 backstop=0 clpc_cap=1875mW(L5) limit=S2
+Dec 05 05:50:45 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(463497766645) mc=57682 sensor=None governor=0 power=0 backstop=0 clpc_cap=1250mW(L6) limit=S1
+Dec 05 05:51:19 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(498043462246) mc=56042 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+[    0.040133] raid6: using neon recovery algorithm
+[    0.445867] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[    4.387479] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[   11.093196] apple_sep 29e400000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+DONE /var/lib/aurora-test/macj615/pp-0548
+
+######## row-jpeg.txt
+tee: out/row.log: No such file or directory
+== before: 7.3.0-mj4374 taint=4 host=m3-mba
+nodes: video0=apple-isp video10=apple-jpeg video11=apple-jpeg video12=avd video13=apple-scaler video14=apple-ave video15=apple-prores video16=apple-prores-decode 
+cat: /sys/module/apple_jpeg/srcversion: No such file or directory
+== test module loaded: srcversion=
+nodes: video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=avd video13=apple-scaler video14=apple-ave video15=apple-prores video16=apple-prores-decode video17=apple-jpeg video18=apple-jpeg-dec 
+decoders: /dev/video11 /dev/video18  encoders: /dev/video10 /dev/video17
+== native decode, engine 0 (/dev/video11)
+420-1920x1080-opt: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.250 ms repeat 30: 811.49 fps (1.232 ms per decode) rc=0
+420-1920x1080-q50: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.032 ms repeat 30: 961.06 fps (1.041 ms per decode) rc=0
+420-1920x1080-q90: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.235 ms repeat 30: 801.38 fps (1.248 ms per decode) rc=0
+420-1920x1080-rst1: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.235 ms repeat 30: 800.34 fps (1.249 ms per decode) rc=0
+420-1920x1080-rst5b: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.242 ms repeat 30: 797.28 fps (1.254 ms per decode) rc=0
+420-33x17-q90: fmt NV12 coded 48x32 visible 33x17 bpl 48 size 2304 payload 2304 flags 0x4009 first 0.047 ms rc=0
+420-3840x2160-q90: fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 4.707 ms repeat 30: 211.41 fps (4.730 ms per decode) rc=0
+420-640x480-q90: fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.240 ms rc=0
+420-641x481-q90: fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.248 ms rc=0
+420-642x482-q90: fmt NV12 coded 656x496 visible 642x482 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.242 ms rc=0
+422-1920x1080-q90: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.520 ms repeat 30: 655.53 fps (1.525 ms per decode) rc=0
+422-1920x1080-rst2b: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.539 ms repeat 30: 643.79 fps (1.553 ms per decode) rc=0
+422-3840x2160-q50: fmt NV16 coded 3840x2160 visible 3840x2160 bpl 3840 size 16588800 payload 16588800 flags 0x4009 first 5.243 ms repeat 30: 189.56 fps (5.275 ms per decode) rc=0
+422-642x482-q90: fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.293 ms rc=0
+422-643x479-q90: fmt NV16 coded 656x480 visible 643x479 bpl 656 size 629760 payload 629760 flags 0x4009 first 0.290 ms rc=0
+444-1920x1080-q90: fmt NV24 coded 1920x1080 visible 1920x1080 bpl 1920 size 6220800 payload 6220800 flags 0x4009 first 2.131 ms repeat 30: 466.39 fps (2.144 ms per decode) rc=0
+444-3840x2160-q50: fmt NV24 coded 3840x2160 visible 3840x2160 bpl 3840 size 24883200 payload 24883200 flags 0x4009 first 7.826 ms repeat 30: 127.78 fps (7.826 ms per decode) rc=0
+444-642x482-q90: fmt NV24 coded 656x488 visible 642x482 bpl 656 size 960384 payload 960384 flags 0x4009 first 0.377 ms rc=0
+ff420-1920x1080: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.124 ms repeat 30: 885.48 fps (1.129 ms per decode) rc=0
+ff422-1920x1080: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+gray-1920x1080-q50: fmt NV12 coded 1920x1080 visible 1920x1080 bpl 1920 size 3110400 payload 3110400 flags 0x4009 first 0.841 ms repeat 30: 1186.04 fps (0.843 ms per decode) rc=0
+gray-642x482-q90: fmt NV12 coded 656x488 visible 642x482 bpl 656 size 480192 payload 480192 flags 0x4009 first 0.200 ms rc=0
+neg-411: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+neg-progressive: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+neg-truncated: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+== native decode, engine 1 (/dev/video18)
+420-1920x1080-opt: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.243 ms rc=0
+420-1920x1080-q50: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.039 ms rc=0
+420-1920x1080-q90: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.230 ms rc=0
+420-1920x1080-rst1: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.245 ms rc=0
+420-1920x1080-rst5b: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.252 ms rc=0
+420-33x17-q90: fmt NV12 coded 48x32 visible 33x17 bpl 48 size 2304 payload 2304 flags 0x4009 first 0.050 ms rc=0
+420-3840x2160-q90: fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 4.701 ms rc=0
+420-640x480-q90: fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.242 ms rc=0
+420-641x481-q90: fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.245 ms rc=0
+420-642x482-q90: fmt NV12 coded 656x496 visible 642x482 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.242 ms rc=0
+422-1920x1080-q90: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.516 ms rc=0
+422-1920x1080-rst2b: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.539 ms rc=0
+422-3840x2160-q50: fmt NV16 coded 3840x2160 visible 3840x2160 bpl 3840 size 16588800 payload 16588800 flags 0x4009 first 5.249 ms rc=0
+422-642x482-q90: fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.294 ms rc=0
+422-643x479-q90: fmt NV16 coded 656x480 visible 643x479 bpl 656 size 629760 payload 629760 flags 0x4009 first 0.284 ms rc=0
+444-1920x1080-q90: fmt NV24 coded 1920x1080 visible 1920x1080 bpl 1920 size 6220800 payload 6220800 flags 0x4009 first 2.120 ms rc=0
+444-3840x2160-q50: fmt NV24 coded 3840x2160 visible 3840x2160 bpl 3840 size 24883200 payload 24883200 flags 0x4009 first 7.842 ms rc=0
+444-642x482-q90: fmt NV24 coded 656x488 visible 642x482 bpl 656 size 960384 payload 960384 flags 0x4009 first 0.379 ms rc=0
+ff420-1920x1080: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.126 ms rc=0
+ff422-1920x1080: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+gray-1920x1080-q50: fmt NV12 coded 1920x1080 visible 1920x1080 bpl 1920 size 3110400 payload 3110400 flags 0x4009 first 0.841 ms rc=0
+gray-642x482-q90: fmt NV12 coded 656x488 visible 642x482 bpl 656 size 480192 payload 480192 flags 0x4009 first 0.221 ms rc=0
+neg-411: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+neg-progressive: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+neg-truncated: refused: OUTPUT buffer returned, flags 0x4041 (ERROR) rc=4
+== conversions (/dev/video11)
+420-1920x1080-q90 NV12: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.240 ms 
+420-1920x1080-q90 NV16: fmt NV16 coded 1920x1088 visible 1920x1080 bpl 1920 size 4177920 payload 4177920 flags 0x4009 first 1.244 ms 
+420-1920x1080-q90 NV24: fmt NV24 coded 1920x1088 visible 1920x1080 bpl 1920 size 6266880 payload 6266880 flags 0x4009 first 1.709 ms 
+422-1920x1080-q90 NV12: fmt NV12 coded 1920x1080 visible 1920x1080 bpl 1920 size 3110400 payload 3110400 flags 0x4009 first 1.513 ms 
+422-1920x1080-q90 NV16: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.538 ms 
+422-1920x1080-q90 NV24: fmt NV24 coded 1920x1080 visible 1920x1080 bpl 1920 size 6220800 payload 6220800 flags 0x4009 first 1.735 ms 
+444-1920x1080-q90 NV12: fmt NV12 coded 1920x1080 visible 1920x1080 bpl 1920 size 3110400 payload 3110400 flags 0x4009 first 2.130 ms 
+444-1920x1080-q90 NV16: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 2.131 ms 
+444-1920x1080-q90 NV24: fmt NV24 coded 1920x1080 visible 1920x1080 bpl 1920 size 6220800 payload 6220800 flags 0x4009 first 2.124 ms 
+gray-642x482-q90 NV12: fmt NV12 coded 656x488 visible 642x482 bpl 656 size 480192 payload 480192 flags 0x4009 first 0.198 ms 
+gray-642x482-q90 NV16: fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.215 ms 
+gray-642x482-q90 NV24: fmt NV24 coded 656x488 visible 642x482 bpl 656 size 960384 payload 960384 flags 0x4009 first 0.288 ms 
+422-643x479-q90 NV12: fmt NV12 coded 656x480 visible 643x479 bpl 656 size 472320 payload 472320 flags 0x4009 first 0.286 ms 
+422-643x479-q90 NV16: fmt NV16 coded 656x480 visible 643x479 bpl 656 size 629760 payload 629760 flags 0x4009 first 0.294 ms 
+422-643x479-q90 NV24: fmt NV24 coded 656x480 visible 643x479 bpl 656 size 944640 payload 944640 flags 0x4009 first 0.308 ms 
+444-642x482-q90 NV12: fmt NV12 coded 656x488 visible 642x482 bpl 656 size 480192 payload 480192 flags 0x4009 first 0.383 ms 
+444-642x482-q90 NV16: fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.367 ms 
+444-642x482-q90 NV24: fmt NV24 coded 656x488 visible 642x482 bpl 656 size 960384 payload 960384 flags 0x4009 first 0.377 ms 
+== hardware encode then hardware decode
+rt-1920x1080-nv12-q50: enc rc=0 bytes=129304 dec: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.042 ms 
+rt-1920x1080-nv12-q90: enc rc=0 bytes=693782 dec: fmt NV12 coded 1920x1088 visible 1920x1080 bpl 1920 size 3133440 payload 3133440 flags 0x4009 first 1.717 ms 
+rt-1280x720-nv12-q50: enc rc=0 bytes=64161 dec: fmt NV12 coded 1280x720 visible 1280x720 bpl 1280 size 1382400 payload 1382400 flags 0x4009 first 0.501 ms 
+rt-1280x720-nv12-q90: enc rc=0 bytes=318600 dec: fmt NV12 coded 1280x720 visible 1280x720 bpl 1280 size 1382400 payload 1382400 flags 0x4009 first 0.811 ms 
+rt-3840x2160-nv12-q50: enc rc=0 bytes=494015 dec: fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 3.965 ms 
+rt-3840x2160-nv12-q90: enc rc=0 bytes=2724457 dec: fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 6.605 ms 
+rt-1920x1080-nv16-q50: enc rc=0 bytes=155407 dec: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.351 ms 
+rt-1920x1080-nv16-q90: enc rc=0 bytes=809442 dec: fmt NV16 coded 1920x1080 visible 1920x1080 bpl 1920 size 4147200 payload 4147200 flags 0x4009 first 1.980 ms 
+== GStreamer
+  Rank                     primary + 1 (257)
+  Long-name                V4L2 JPEG Decoder
+420-640x480-q90: rc=0 bytes=460800
+420-1920x1080-q90: rc=0 bytes=3110400
+422-1920x1080-q90: rc=0 bytes=3110400
+444-1920x1080-q90: rc=0 bytes=3110400
+gray-1920x1080-q50: rc=0 bytes=3110400
+420-3840x2160-q90: rc=0 bytes=12441600
+sequence rc=0 frames: 000.yuv=460800 001.yuv=3110400 002.yuv=466576 003.yuv=12441600 004.yuv=466576 005.yuv=3110400 006.yuv=3110400 007.yuv=464640 
+420-1920x1080-q90 x300: frames=300 712.17 fps (incl. pipeline start)
+422-1920x1080-q90 x300: frames=300 622.27 fps (incl. pipeline start)
+444-1920x1080-q90 x300: frames=300 451.53 fps (incl. pipeline start)
+420-3840x2160-q90 x300: frames=300 209.98 fps (incl. pipeline start)
+== KUnit (test module against the swapped driver)
+RESULT: decode rows done; score on the buildbox with score.sh
+== restore
+after: taint=12292 stock signer=Build time autogenerated kernel key
+module taint: ''
+nodes: video0=apple-isp video10=apple-jpeg video11=apple-jpeg video12=avd video13=apple-scaler video14=apple-ave video15=apple-prores video16=apple-prores-decode 
+== kernel log since marker (jpeg/dart/error lines)
+[  998.143018] m3-mba unknown: JPEGDEC-ROW-1796450379
+[  998.172009] m3-mba kernel: apple_jpeg: loading out-of-tree module taints kernel.
+[  998.172071] m3-mba kernel: apple_jpeg: module verification failed: signature and/or required key missing - tainting kernel
+[  998.176051] m3-mba kernel: apple-jpeg 299000000.jpeg: JPEG encoder, HWREV 0xf0008
+[  998.176206] m3-mba kernel: apple-jpeg 299008000.jpeg: JPEG encoder, HWREV 0xf0008
+[ 1006.438006] m3-mba kernel: apple-jpeg 299000000.jpeg: JPEG encoder, HWREV 0xf0008
+[ 1006.438138] m3-mba kernel: apple-jpeg 299008000.jpeg: JPEG encoder, HWREV 0xf0008
+420-1920x1080-opt: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-q50: 1920x1080 420: Y psnr 70.72 max 1 gt4 0 Cb psnr 60.91 max 1 gt4 0 Cr psnr 73.16 max 1 gt4 0
+420-1920x1080-q90: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-rst1: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-rst5b: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-33x17-q90: 33x17 420: Y psnr 64.83 max 1 gt4 0 Cb psnr inf max 0 gt4 0 Cr psnr 63.96 max 1 gt4 0
+420-3840x2160-q90: 3840x2160 420: Y psnr 65.56 max 1 gt4 0 Cb psnr 65.92 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+420-640x480-q90: 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+420-641x481-q90: 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+420-642x482-q90: 642x482 420: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.80 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+422-1920x1080-q90: 1920x1080 422: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.84 max 1 gt4 0 Cr psnr 65.81 max 1 gt4 0
+422-1920x1080-rst2b: 1920x1080 422: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.84 max 1 gt4 0 Cr psnr 65.81 max 1 gt4 0
+422-3840x2160-q50: 3840x2160 422: Y psnr 71.00 max 1 gt4 0 Cb psnr 58.66 max 1 gt4 0 Cr psnr 69.35 max 1 gt4 0
+422-642x482-q90: 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+422-643x479-q90: 643x479 422: Y psnr 65.66 max 1 gt4 0 Cb psnr 65.79 max 1 gt4 0 Cr psnr 65.82 max 1 gt4 0
+444-1920x1080-q90: 1920x1080 444: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.77 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+444-3840x2160-q50: 3840x2160 444: Y psnr 71.00 max 1 gt4 0 Cb psnr 58.16 max 1 gt4 0 Cr psnr 66.04 max 1 gt4 0
+444-642x482-q90: 642x482 444: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.80 max 1 gt4 0 Cr psnr 65.70 max 1 gt4 0
+ff420-1920x1080: 1920x1080 420: Y psnr 66.37 max 1 gt4 0 Cb psnr 66.99 max 1 gt4 0 Cr psnr 66.99 max 1 gt4 0
+ff422-1920x1080: no output
+gray-1920x1080-q50: 1920x1080 gray: Y psnr 70.72 max 1 gt4 0 chroma range 128..128
+gray-642x482-q90: 642x482 gray: Y psnr 65.62 max 1 gt4 0 chroma range 128..128
+420-640x480-q90: Y psnr 65.65 max 1 Cb psnr 65.89 max 1 Cr psnr 65.73 max 1
+420-1920x1080-q90: Y psnr 65.57 max 1 Cb psnr 65.89 max 1 Cr psnr 65.78 max 1
+422-1920x1080-q90: Y psnr 65.57 max 1 Cb psnr 41.65 max 37 Cr psnr 38.69 max 45
+444-1920x1080-q90: Y psnr 65.57 max 1 Cb psnr 41.04 max 48 Cr psnr 37.94 max 46
+gray-1920x1080-q50: Y psnr 70.72 max 1 Cb psnr inf max 0 Cr psnr inf max 0
+420-3840x2160-q90: Y psnr 65.56 max 1 Cb psnr 65.92 max 1 Cr psnr 65.75 max 1
+420-1920x1080-opt: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-q50: 1920x1080 420: Y psnr 70.72 max 1 gt4 0 Cb psnr 60.91 max 1 gt4 0 Cr psnr 73.16 max 1 gt4 0
+420-1920x1080-q90: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-rst1: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-1920x1080-rst5b: 1920x1080 420: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+420-33x17-q90: 33x17 420: Y psnr 64.83 max 1 gt4 0 Cb psnr inf max 0 gt4 0 Cr psnr 63.96 max 1 gt4 0
+420-3840x2160-q90: 3840x2160 420: Y psnr 65.56 max 1 gt4 0 Cb psnr 65.92 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+420-640x480-q90: 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+420-641x481-q90: 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+420-642x482-q90: 642x482 420: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.80 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+422-1920x1080-q90: 1920x1080 422: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.84 max 1 gt4 0 Cr psnr 65.81 max 1 gt4 0
+422-1920x1080-rst2b: 1920x1080 422: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.84 max 1 gt4 0 Cr psnr 65.81 max 1 gt4 0
+422-3840x2160-q50: 3840x2160 422: Y psnr 71.00 max 1 gt4 0 Cb psnr 58.66 max 1 gt4 0 Cr psnr 69.35 max 1 gt4 0
+422-642x482-q90: 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+422-643x479-q90: 643x479 422: Y psnr 65.66 max 1 gt4 0 Cb psnr 65.79 max 1 gt4 0 Cr psnr 65.82 max 1 gt4 0
+444-1920x1080-q90: 1920x1080 444: Y psnr 65.57 max 1 gt4 0 Cb psnr 65.77 max 1 gt4 0 Cr psnr 65.78 max 1 gt4 0
+444-3840x2160-q50: 3840x2160 444: Y psnr 71.00 max 1 gt4 0 Cb psnr 58.16 max 1 gt4 0 Cr psnr 66.04 max 1 gt4 0
+444-642x482-q90: 642x482 444: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.80 max 1 gt4 0 Cr psnr 65.70 max 1 gt4 0
+ff420-1920x1080: 1920x1080 420: Y psnr 66.37 max 1 gt4 0 Cb psnr 66.99 max 1 gt4 0 Cr psnr 66.99 max 1 gt4 0
+ff422-1920x1080: no output
+gray-1920x1080-q50: 1920x1080 gray: Y psnr 70.72 max 1 gt4 0 chroma range 128..128
+gray-642x482-q90: 642x482 gray: Y psnr 65.62 max 1 gt4 0 chroma range 128..128
+rt-1280x720-nv12-q50: 1280x720 420: Y psnr 67.24 max 1 gt4 0 Cb psnr 60.05 max 1 gt4 0 Cr psnr 55.09 max 1 gt4 0
+rt-1280x720-nv12-q90: 1280x720 420: Y psnr 65.51 max 1 gt4 0 Cb psnr 65.63 max 1 gt4 0 Cr psnr 65.61 max 1 gt4 0
+rt-1920x1080-nv12-q50: 1920x1080 420: Y psnr 67.40 max 1 gt4 0 Cb psnr 59.51 max 1 gt4 0 Cr psnr 54.59 max 1 gt4 0
+rt-1920x1080-nv12-q90: 1920x1080 420: Y psnr 65.54 max 1 gt4 0 Cb psnr 65.67 max 1 gt4 0 Cr psnr 65.60 max 1 gt4 0
+rt-1920x1080-nv16-q50: 1920x1080 422: Y psnr 67.40 max 1 gt4 0 Cb psnr 60.29 max 1 gt4 0 Cr psnr 57.04 max 1 gt4 0
+rt-1920x1080-nv16-q90: 1920x1080 422: Y psnr 65.54 max 1 gt4 0 Cb psnr 65.68 max 1 gt4 0 Cr psnr 65.65 max 1 gt4 0
+rt-3840x2160-nv12-q50: 3840x2160 420: Y psnr 67.40 max 1 gt4 0 Cb psnr 59.79 max 1 gt4 0 Cr psnr 54.63 max 1 gt4 0
+rt-3840x2160-nv12-q90: 3840x2160 420: Y psnr 65.52 max 1 gt4 0 Cb psnr 65.66 max 1 gt4 0 Cr psnr 65.64 max 1 gt4 0
+trace: /Volumes/AuroraS500/traces/codec/20261205-j615-jpeg-decode
+
+######## restore (drive.log tail)
+2026-12-05 16:41:23 j615 STAGED mj-trial (saved state unchanged)
+2026-12-05 16:43:09 j615 back after 102 s boot_id=bad66586
+2026-12-05 16:43:50 j615 ON THE TRIAL aura/triotry.bin kernel 7.3.0-mj4374
+2026-12-05 17:00:58 j615 back after 40 s boot_id=01dc02de
+2026-12-05 17:01:39 FINAL: 7.3.0-1675a62307d2-47318133913.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 4222d99981e1f0de 
+2026-12-05 17:01:39 RELEASED

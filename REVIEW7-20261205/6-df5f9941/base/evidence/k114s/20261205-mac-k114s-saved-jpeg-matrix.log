@@ -1,0 +1,65 @@
+2026-12-05T19:29:50+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+
+engine=2281000000.jpeg node=/dev/video10 sysfs_name=apple-jpeg
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'JPEG' (JFIF JPEG, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+encoder_element=v4l2jpegenc device=/dev/video10
+decode_verified frame=video10-NV12-640x360-00.jpg geometry=mjpeg,640,360,yuvj420p sha256=6b4c2699b48438b57db1d4711bfe8f20bf0029baf19adcba62d8efd53a500582
+decode_verified frame=video10-NV12-640x360-01.jpg geometry=mjpeg,640,360,yuvj420p sha256=34911e39cca7aa6a1da5b1b249d5b46eea988a115f49d1449fc082da67623214
+decode_verified frame=video10-NV12-640x360-02.jpg geometry=mjpeg,640,360,yuvj420p sha256=d2d24432ac2125a01c9bd3afb4e6a7ccbb196b17fb879e5523cc4ca96b1d3127
+decode_verified frame=video10-NV12-640x360-03.jpg geometry=mjpeg,640,360,yuvj420p sha256=9e49461d253bdfff941eaffe87b53663e7ee94f4bdddb4bb775f0b61f2746794
+decode_verified frame=video10-NV16-640x360-00.jpg geometry=mjpeg,640,360,yuvj422p sha256=813476e59d1ba191a8db8169ac37c6df5bc857aa0ac45f918be89ba112e572da
+decode_verified frame=video10-NV16-640x360-01.jpg geometry=mjpeg,640,360,yuvj422p sha256=ef6cbfc6993b4d1d102ac74d30a5a2f4275a66eb813e41d60af6c43beb1a7dfb
+decode_verified frame=video10-NV16-640x360-02.jpg geometry=mjpeg,640,360,yuvj422p sha256=ccfe2729a9fd752d4f6cecb4d5941a3d20443bd11dc847628fa127a27885a559
+decode_verified frame=video10-NV16-640x360-03.jpg geometry=mjpeg,640,360,yuvj422p sha256=9f70c4b49dae93b4be5e79462bbce7bd620b150218c3ec7aa38340407f111e35
+decode_verified frame=video10-NV12-1920x1080-00.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=d7cc48748ddd3a1f0102afa8ff1b2a68534a4a238d11dbf7f2f046d2edb99256
+decode_verified frame=video10-NV12-1920x1080-01.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=bffb130945f68b0713a8bc911e4c74f397ba2e1299adec2f70ad0384eacbb17f
+decode_verified frame=video10-NV12-1920x1080-02.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=3c5343327da604c088616ee75edbd5e3610d32a17a90687f9d5424ab06829be4
+decode_verified frame=video10-NV12-1920x1080-03.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=4ea7bc7a1cbea1d44f355964445e9930d2fd5c3b855df94e50d3816d9ad3b869
+
+engine=2281060000.jpeg node=/dev/video11 sysfs_name=apple-jpeg
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'JPEG' (JFIF JPEG, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+encoder_element=v4l2video11jpegenc device=/dev/video11
+decode_verified frame=video11-NV12-640x360-00.jpg geometry=mjpeg,640,360,yuvj420p sha256=6b4c2699b48438b57db1d4711bfe8f20bf0029baf19adcba62d8efd53a500582
+decode_verified frame=video11-NV12-640x360-01.jpg geometry=mjpeg,640,360,yuvj420p sha256=34911e39cca7aa6a1da5b1b249d5b46eea988a115f49d1449fc082da67623214
+decode_verified frame=video11-NV12-640x360-02.jpg geometry=mjpeg,640,360,yuvj420p sha256=d2d24432ac2125a01c9bd3afb4e6a7ccbb196b17fb879e5523cc4ca96b1d3127
+decode_verified frame=video11-NV12-640x360-03.jpg geometry=mjpeg,640,360,yuvj420p sha256=9e49461d253bdfff941eaffe87b53663e7ee94f4bdddb4bb775f0b61f2746794
+decode_verified frame=video11-NV16-640x360-00.jpg geometry=mjpeg,640,360,yuvj422p sha256=813476e59d1ba191a8db8169ac37c6df5bc857aa0ac45f918be89ba112e572da
+decode_verified frame=video11-NV16-640x360-01.jpg geometry=mjpeg,640,360,yuvj422p sha256=ef6cbfc6993b4d1d102ac74d30a5a2f4275a66eb813e41d60af6c43beb1a7dfb
+decode_verified frame=video11-NV16-640x360-02.jpg geometry=mjpeg,640,360,yuvj422p sha256=ccfe2729a9fd752d4f6cecb4d5941a3d20443bd11dc847628fa127a27885a559
+decode_verified frame=video11-NV16-640x360-03.jpg geometry=mjpeg,640,360,yuvj422p sha256=9f70c4b49dae93b4be5e79462bbce7bd620b150218c3ec7aa38340407f111e35
+decode_verified frame=video11-NV12-1920x1080-00.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=d7cc48748ddd3a1f0102afa8ff1b2a68534a4a238d11dbf7f2f046d2edb99256
+decode_verified frame=video11-NV12-1920x1080-01.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=bffb130945f68b0713a8bc911e4c74f397ba2e1299adec2f70ad0384eacbb17f
+decode_verified frame=video11-NV12-1920x1080-02.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=3c5343327da604c088616ee75edbd5e3610d32a17a90687f9d5424ab06829be4
+decode_verified frame=video11-NV12-1920x1080-03.jpg geometry=mjpeg,1920,1080,yuvj420p sha256=4ea7bc7a1cbea1d44f355964445e9930d2fd5c3b855df94e50d3816d9ad3b869
+
+engines=2 verified_frames=24
+hardware_decoder_element=absent
+boot_success=1
+next_entry=
+Enforcing
+active
+failed_units=0
+
+Method: GStreamer synthetic SMPTE input. Element-to-device binding independently read from each encoder factory. FFprobe checked sampling and dimensions and software FFmpeg decoded each hardware-encoded output. Temporary frames were removed.

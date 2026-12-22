@@ -1,0 +1,412 @@
+# j616s hands-free hardware-validation sweep, 2026-12-05 (lane BOARD-SYNC), saved default boot: nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Scripts: hvsweep.sh (pass 1) + hvsweep2.sh (pass 2) (evidence/fleet/20261205-board-sync-scripts/) (silent: no audio playback, no reboot/sleep, brightness/kbd/charge-limit restored).
+# Lines 'RESULT' are the script's own verdicts; the board cells cite the named sections. Decode references = ffmpeg on x86 (md5 of yuv420p).
+
+########## PASS 1
+HOST Apple MacBook Pro (16-inch, M4 Pro) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=26.6.2 boot=53d86a98-ab74-45e3-8358-b035d8997e71 date=2026-12-04T22:25:52Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry=empty selinux=Enforcing
+RESULT boot working default kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge booted to a wayland active desktop session (0 failed units)
+### stub-272
+os-fw-version=26.6.2 stage2=1.0.0b19
+### display
+card2-DP-1 status=disconnected enabled=disabled modes=
+card2-DP-2 status=disconnected enabled=disabled modes=
+card2-DP-3 status=disconnected enabled=disabled modes=
+card2-eDP-1 status=connected enabled=enabled modes=3456x2234 3456x2234 3456x2234 
+card2-HDMI-A-1 status=disconnected enabled=disabled modes=
+card2-USB-1 status=disconnected enabled=disabled modes=
+apple-panel-bl max=600 was=359 set=300 actual=300 restored=359
+RESULT display working card2-eDP-1 connected 3456x2234, backlight write taken and restored (see lines)
+### notch
+chosen show-notch=present
+[    2.037284] apple-dcp 402e00000.dcp: Detected display with notch of 74 pixel (shown)
+card2-eDP-1 modes: 3456x2234 
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+       └──eDP-1 (Built-in display)
+### refresh
+       ├──3456x2234@120.000
+       ├──3456x2234@120.000+vrr
+       ├──3456x2234@60.000
+       ├──3456x2234@60.000+vrr
+       ├──3456x2234@59.940
+       ├──3456x2234@59.940+vrr
+       ├──3456x2234@50.000
+       ├──3456x2234@50.000+vrr
+       ├──3456x2234@48.000
+       ├──3456x2234@48.000+vrr
+       ├──3456x2234@47.952
+       └──3456x2234@47.952+vrr
+### ext-display
+card2-DP-1 status=disconnected enabled=disabled monitor= '' mode=[]
+card2-DP-2 status=disconnected enabled=disabled monitor= '' mode=[]
+card2-DP-3 status=disconnected enabled=disabled monitor= '' mode=[]
+card2-HDMI-A-1 status=disconnected enabled=disabled monitor= '' mode=[]
+card2-USB-1 status=disconnected enabled=disabled monitor= '' mode=[]
+### display-audio
+ 0 [AppleJ616HPAI  ]: aop_audio - MacBook Pro J616 HPAI
+                      MacBook Pro J616 High-Power Audio Interface
+ 1 [AppleJ616      ]: macaudio - MacBook Pro J616
+                      MacBook Pro J616
+ 2 [AppleJack      ]: macaudio - MacBook Pro J616 Jack
+                      MacBook Pro J616 Jack
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+49	sgv2.voicing.j616	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+53	sgv2.spatial.j616	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+### gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 Pro (G16S B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-vk’: Permission denied
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-gl’: Permission denied
+gpubench vk rc=126 gl rc=126
+### gpu-rt-mesh
+ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+	meshShaderQueries                      = true
+	meshShader                             = true
+	rayQuery = true
+	rayTracingPipeline                                    = true
+	taskShader                             = true
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-rt-vk’: Permission denied
+gpubench rt.rays rc=126
+new gpu fault lines: 0
+### gpu-neural
+VK_KHR_cooperative_matrix
+VK_NV_cooperative_matrix2
+### speakers
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+sgv2.voicing.j616
+### headphones
+	Name: sgv2.voicing.j616
+	Name: sgv2.spatial.j616
+numid=1,iface=CARD,name='Headphone Jack'   : values=off numid=34,iface=MIXER,name='Headphone Switch'   : values=off numid=44,iface=MIXER,name='Headphone Playback Mux' numid=1,iface=CARD,name='Headphone Jack'   : values=off numid=11,iface=MIXER,name='Headphone Switch'   : values=off numid=14,iface=MIXER,name='Headphone Playback Mux' numid=8,iface=MIXER,name='Jack ADC HPF Switch'   : values=on numid=5,iface=MIXER,name='Jack ADC PGA Capture Volume'   : values=24 numid=4,iface=MIXER,name='Jack ADC Preamp Capture Volume'   : values=2 numid=6,iface=MIXER,name='Jack ADC WNF Switch'   : values=on numid=3,iface=MIXER,name='Jack DAC Playback Volume'   : values=184,184 numid=15,iface=MIXER,name='Jack DACA Select' numid=16,iface=MIXER,name='Jack DACB Select' numid=9,iface=MIXER,name='Jack HPF Corner Frequency'   : values=1 numid=17,iface=MIXER,name='Jack SDOUT1 Select' numid=7,iface=MIXER,name='Jack WNF Corner Frequency'   : values=1 
+### mics
+default source=sgv2.mic.j616
+mic rms -39.4 dBFS over 151552 samples (room ambience)
+### camera
+node=/dev/video0
+led=
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'P010' (10-bit Y/UV 4:2:0)
+		Size: Discrete 1080x1080
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1920x1080
+		Size: Discrete 640x480
+capture rc=0 bytes=93312000 uniq_bytes_sample=38 led_during= led_after=
+### wifi
+iface=wld0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -48 dBm
+	rx bitrate: 400.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+	txpower 31.00 dBm
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.538/2.629/2.774/0.103 ms
+### wifi-6ghz
+6GHz channels enabled: 32 disabled: 27
+country AU: DFS-ETSI
+country 99: DFS-UNSET
+associated freq=5745
+scan-dump BSS on 6 GHz: 0
+### wifi7
+EHT lines: 0
+### thread
+no ieee802154 class device
+### bluetooth
+	Name: mbp
+	Powered: yes
+	Discovering: no
+devices seen in 8 s scan: 25
+### input
+Device:                  3a2e00000.dcp	Capabilities:            keyboard pointer 
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple MTP multi-touch Force Click	Capabilities:            keyboard 
+Device:                  Apple MTP multi-touch	Capabilities:            pointer gesture
+Device:                  Apple MTP keyboard	Capabilities:            keyboard 
+Device:                  MacBook Pro J616 Headphone Jack	Capabilities:            keyboard 
+Device:                  MacBook Pro J616 Jack Headphone Jack	Capabilities:            keyboard 
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+### sep
+[    9.652296] apple_sep 406600000.sep: sensor: data-ready interrupt configured
+[    9.667032] apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[    9.667113] apple_sep 406600000.sep: scrd: cold-match credential established true (3 live)
+[    9.745234] apple_sep 406600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+/sys/bus/platform/drivers/apple_sep
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+trusted key add: 335952525
+trusted key len=226
+### smc
+macsmc_battery: temp=20000; 
+macsmc_ac: 
+macsmc_hwmon: SMC IH0R=0; SMC IHCR=0; SMC IIDR=0; SMC IINC=0; SMC IMVC=1168; SMC IMVR=0; SMC IP0b=24; SMC IP1b=12; SMC IP1l=0; SMC IP2b=933; SMC I3F2=139; SMC IP3b=3; SMC IP4b=12; SMC IP5l=0; SMC IP7b=7; SMC IP7l=104; SMC IP9b=7; SMC IP9l=0; SMC IPBR=40; SMC IPMC=237; SMC IPSC=73; SMC I5SR=71; SMC IPal=0; SMC IPb
+fans: 0 0 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 509014000.spmi:pmic@e:rtc wakealarm=yes
+### battery
+status=Not charging
+capacity=96
+cycle_count=15
+voltage_now=12886000
+current_now=0
+energy_full=97937400
+energy_full_design=97800600
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+### magsafe + usb-pd
+macsmc-ac: type=Mains online=1 usb_type= 
+macsmc-battery: type=Battery online= usb_type= POWER_SUPPLY_VOLTAGE_MAX=13153000 POWER_SUPPLY_VOLTAGE_NOW=12886000 
+tps6598x-source-psy-1-08: type=USB online=0 usb_type=[C] PD 
+tps6598x-source-psy-1-0a: type=USB online=0 usb_type=[C] PD 
+tps6598x-source-psy-1-0c: type=USB online=1 usb_type=C [PD] 
+tps6598x-source-psy-2-0c: type=USB online=0 usb_type=C [PD] 
+port0 dr=[device] pr=[sink] opmode=default partner=no 
+port1 dr=[host] device pr=source [sink] opmode=usb_power_delivery partner=yes 0.0
+port2 dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes 0.0
+port3 dr=host [device] pr=source [sink] opmode=default partner=no 
+
+apple::kbd_backlight input5::capslock input5::compose input5::kana input5::numlock input5::scrolllock 
+### cpu-info
+CPU(s):                                  14
+On-line CPU(s) list:                     0-13
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+CPU(s) scaling MHz:                      85%
+CPU max MHz:                             2592.0000
+CPU min MHz:                             1020.0000
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+CPU(s) scaling MHz:                      28%
+CPU max MHz:                             4512.0000
+CPU min MHz:                             1260.0000
+policy0 cpus=0 5 6 7 8 max=4512000 min=1260000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2592000 min=1020000 gov=schedutil
+policy9 cpus=9 10 11 12 13 max=4512000 min=1260000 gov=schedutil
+RESULT cpu-info working online 0-13 (14 CPUs), 3 cpufreq clusters
+### cpufreq
+policy0 cpu0 idle=1260000 busy=4512000 max=4512000 after=2868000
+policy1 cpu1 idle=1788000 busy=2592000 max=2592000 after=1788000
+policy9 cpu9 idle=1260000 busy=4512000 max=4512000 after=1260000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### cpuidle
+driver=apple_idle governor=menu
+cpu0 WFI:+0x/0.0% WFI:+333x/99.6%
+cpu1 WFI:+0x/0.0% WFI:+767x/96.1%
+cpu2 WFI:+0x/0.0% WFI:+1018x/98.1%
+cpu3 WFI:+0x/0.0% WFI:+233x/94.7%
+cpu4 WFI:+0x/0.0% WFI:+158x/98.2%
+cpu5 WFI:+0x/0.0% WFI:+32x/133.1%
+cpu6 WFI:+0x/0.0% WFI:+13x/133.2%
+cpu7 WFI:+0x/0.0% WFI:+6x/133.2%
+cpu8 WFI:+0x/0.0% WFI:+28x/103.9%
+cpu9 WFI:+0x/0.0% WFI:+5x/97.8%
+cpu10 WFI:+1x/0.0% WFI:+2x/98.1%
+cpu11 WFI:+0x/0.0% WFI:+10x/125.4%
+cpu12 WFI:+0x/0.0% WFI:+31x/100.1%
+cpu13 WFI:+0x/0.0% WFI:+2x/133.2%
+### perf-pmu
+apple_t6040_pmu breakpoint kprobe software tracepoint uprobe 
+paranoid=2
+cpu0: cycles=2154981532 instructions=13020262720
+cpu1: cycles=1296392695 instructions=5003358876
+cpu9: cycles=2152965837 instructions=12696547858
+### sme
+sme sme2 smeb16f32 smebi32i32 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+sme_default_vector_length=64
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### sleep this boot
+mem_sleep=s2idle [deep]
+      1 PM: suspend entry (s2idle)
+      1 PM: suspend exit
+### reboot
+  -2 79ba91443c1f4ce99ab4acbb91fbe510 Fri 2026-12-04 23:39:35 AEDT Sat 2026-12-05 00:05:56 AEDT
+  -1 7d4410efbe1942bc8946f97324f00c7d Sat 2026-12-05 00:06:16 AEDT Sat 2026-12-05 00:11:35 AEDT
+   0 53d86a98ab7445e38358b035d8997e71 Sat 2026-12-05 00:11:54 AEDT Sat 2026-12-05 09:26:13 AEDT
+2026-12-05T00:11:35+11:00 mbp systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-05T00:11:35+11:00 mbp systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-05T00:11:35+11:00 mbp systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev boot kernel: Linux version 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+RuntimeWatchdogUSec=1min RebootWatchdogUSec=1min 
+### nvram
+/dev/mtd0 /dev/mtd0ro /dev/mtd1 /dev/mtd1ro /dev/mtd2 /dev/mtd2ro /dev/mtd3 /dev/mtd3ro /dev/mtd4 /dev/mtd4ro  /dev/mtd: by-name 
+dev:    size   erasesize  name
+mtd0: 00004000 00004000 "aura_stage1.log"
+mtd1: 00004000 00004000 "aura_stage2.log"
+mtd2: 00094000 00004000 "adt"
+mtd3: 00100000 00001000 "nvram"
+mtd4: 00700000 00001000 "firmware"
+asahi-nvram read: 46 variables
+
+### nvme
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 2386 MB/s, cold read 2041 MB/s, sha MATCH
+/: 19.3 GiB (20759027712 bytes) trimmed
+new nvme error lines: 0
+### ane
+crw-rw----+ 1 root accel 261, 0 Dec  5 00:12 accel0
+[    7.098806] ane_t6021 484000000.ane: H16 ANE: powered down
+[    7.098812] ane_t6021 484000000.ane: H16 ANE: idle: parked until the next request
+### media nodes
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg video12=apple-prores video13=apple-prores-decode video14=avd video15=apple-scaler video16=apple-ave 
+### video
+v4l2convert v4l2h264enc v4l2h265enc v4l2jpegenc v4l2slav1dec v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec v4l2video11jpegenc 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=17f77ba4037f DIFF
+/root/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/sw-hevc.yuv: No such file or directory
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5= DIFF
+### av1
+av1: rc=0 frames=60 hw_md5=d018837932c7 sw_md5=d018837932c7 MATCH
+### video-enc
+h264 enc rc=0 bytes=668091 h264,640,360,60 psnr=average:21.526917
+h265 enc rc=0 bytes=790291 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+### prores
+/dev/video12=apple-prores
+/dev/video13=apple-prores-decode
+/dev/video12 out: 'NV16' 'P216' 'NV24' 'P416'  cap: 'PRES' 
+/dev/video13 out: 'PRES' 'PRRW'  cap: 'NV16' 'P216' 'NV24' 'P416' 
+### scaler
+scaler rc=0 bytes=6220800 expect=5184000 psnr=average:8.815065
+apple-scaler
+### usb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+### usb4-pcie + tb5
+0-0 name=Apple Inc. iOS gen=4 rx=x tx=x auth=1
+0-1 name=Linux m2-mm gen= rx=20.0 Gb/sx2 tx=20.0 Gb/sx2 auth=
+   |- name:          TBT5
+   |- generation:    USB4
+   |- status:        disconnected
+-[0000:00]-+-00.0-[01]--+-00.0  Broadcom Inc. and subsidiaries BCM4388 802.11ax Dual Band Wireless LAN Controller
+           |            \-00.1  Broadcom Inc. and subsidiaries BCM4388 Bluetooth Controller
+           \-01.0-[02]----00.0  Genesys Logic, Inc GL9755 SD Host Controller
+### usb-a + ethernet + wol
+wld0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+thunderbolt0     UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+### hdmi-cec
+/dev/cec0
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 3a2e00000.dcp
+	Capabilities               : 0x0000035e
+### sdcard
+mmc0 02:00.0 SD Host controller: Genesys Logic, Inc GL9755 SD Host Controller (rev 02)
+### sensors-aop
+aop-sensors-als: in_illuminance_input=71.215148 
+aop-sensors-las: in_angl_raw=100 in_angl_raw=100 
+aop-sensors-als-temp: in_temp_input=21812 in_temp_sampling_frequency=1 
+aop-sensors-devmotion6: in_rot_quaternion_raw=1073730624 -4730778 1329170 5856  
+aop-sensors-accel: in_accel_x_raw=175 in_accel_y_raw=568 in_accel_z_raw=-64484 
+aop-sensors-gyro: in_anglvel_x_raw=28000 in_anglvel_y_raw=0 in_anglvel_z_raw=0 in_anglvel_x_raw=28000 in_anglvel_y_raw=0 in_anglvel_z_raw=0 
+### kbd-backlight
+apple::kbd_backlight max=255 set max->255 set 0->0 restored 127
+### crypto-aes
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+cbc-aes-apple-sio key=128: [Errno 2] No such file or directory
+cbc-aes-apple-sio key=256: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=128: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=256: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=128: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=256: [Errno 2] No such file or directory
+### touchscreen
+Device:                  Apple MTP multi-touch Force Click
+Device:                  Apple MTP multi-touch
+### new kernel warnings during sweep
+DONE
+
+########## PASS 2
+HOST Apple MacBook Pro (16-inch, M4 Pro) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 date=2026-12-04T22:36:30Z user=user
+### gpu
+user session=1 type=wayland
+render.light api=None renderer=None version= us_per_submit_median=117.3964
+render.light api=gl renderer=Apple M4 Pro (G16S B1) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d4ad4a4dce) us_per_submit_median=119.952
+gpubench render.light vk rc=0 gl rc=0
+### gpu-rt-mesh
+device: Apple M4 Pro (G16S B1) (Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp)
+rt.rays {'us_per_submit': 226.1, 'mrays_s': 1159.21, 'latency_us': 224, 'record_cpu_us': 2.208, 'submit_cpu_us': 14.42, 'gpu_us': 120.9, 'gpu_gap_us': 104, 'us_per_submit_timed': 225.3, 'mrays_s_gpu': 2168.72}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### video
+v4l2slav1dec v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+### av1
+av1: rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+### scaler
+scaler 640x360->320x180 NV12 rc=0 bytes=5184000 expect=5184000 psnr_vs_ffmpeg_bilinear=average:35.773743
+### crypto-aes (dm-crypt, apple driver vs CPU driver, bit-exact ciphertext)
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=887337f554fe vs cbc-aes-ce ct=887337f554fe BIT-EXACT; decrypt roundtrip hw=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=5fadfab5a4c2 vs cbc-aes-ce ct=5fadfab5a4c2 BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=b399f70e59e7 vs ctr-aes-ce ct=b399f70e59e7 BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=8d4e34806347 vs ctr-aes-ce ct=8d4e34806347 BIT-EXACT; decrypt roundtrip hw=OK
+driver       : ctr-aes-apple-sio
+driver       : cbc-aes-apple-sio
+apple driver refcnt/use: refcnt : 1 refcnt : 1 refcnt : 1 
+### prores
+dec=/dev/video13 enc=/dev/video12
+prores HW decode rc=0 bytes=471040 psnr_vs_ffmpeg_decode=average:64.021787
+EOS EVENT
+K
+prores HW encode bytes=0 icpf_at=-1
+<
+### sep
+Joined session keyring: 730173955
+trusted key add (session keyring): 239028074
+sealed blob bytes=226
+trusted source=
+### mics
+52	sgv2.mic.j616	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+internal source=sgv2.mic.j616
+internal mic rms -24.5 dBFS over 150733 samples (room ambience)
+### camera (gst)
+gst capture rc=0 bytes=62208000 distinct_bytes=36
+### type-c ports
+/var/lib/aurora-test/bsync-kit/hvsweep2.sh: line 126: /sys/devices/platform/509188000.spmi/spmi-1/1-08/of_node/connector/label: No such file or directory
+port0 dev=1-08 of=usb-pd label=? psy=tps6598x-source-psy-1-08  online=0  dr=[device] pr=[sink] opmode=default partner=no
+port1 dev=1-0c of=usb-pd label=USB-C Left Back psy=tps6598x-source-psy-1-0c  online=1  dr=[host] device pr=source [sink] opmode=usb_power_delivery partner=yes
+port2 dev=2-0c of=usb-pd label=USB-C Right psy=tps6598x-source-psy-2-0c  online=0  dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes
+port3 dev=1-0a of=usb-pd label=USB-C Left Front psy=tps6598x-source-psy-1-0a  online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+macsmc-ac: online=1; battery status=Not charging current_now=0
+### boot + sleep history
+boot -11 kernel=7.3.0-pascalcore end=unclean/none s2idle=0 deep=0 exits=0
+boot -10 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -9 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -8 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -7 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -6 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -5 kernel=7.3.0-mrp4265base end=unclean/none s2idle=5 deep=0 exits=5
+boot  -4 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -3 kernel=7.3.0-mrp4263 end=unclean/none s2idle=5 deep=0 exits=5
+boot  -2 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=1 deep=0 exits=1
+boot  -1 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot   0 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+DONE

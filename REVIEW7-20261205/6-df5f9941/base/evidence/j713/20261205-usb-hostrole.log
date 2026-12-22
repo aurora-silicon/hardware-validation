@@ -1,0 +1,237 @@
+# J713 USB host-role control, 2026-12-05 (fleet default 7.3.0-1675a623 + aura 1.0.0b19; and linux#4311 head 04236413 one-shot)
+# 0.5 s poll of Type-C roles / UDC / USB devices + kernel usb lines. Partner on tipd 1-0c = a J700 (Linux) Mac; transitions triggered by the partner's tipd replug.
+## fleet default (control)
+/var/tmp/h4311.sh: line 6: /proc/device-tree/chosen/aurora,trial: No such file or directory
+ROLES0 port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes | 
+UDC0 402280000.usb:not attached: 40a280000.usb:not attached: 
+USB0 
+XHCI0 module 
+22:28:38.158 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 402280000.usb:not attached: 40a280000.usb:not attached:  USB 
+22:29:26.934 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+22:29:30.021 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 04 22:29:30 kernel: dwc3-apple 402280000.usb: No USB3 device PHY: gadget at high speed
+K Dec 04 22:29:30 kernel: phy-apple-atc 402a90000.phy: USB device role: no SuperSpeed device mode, using USB2
+22:29:30.543 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 402280000.usb:not attached: 40a280000.usb:not attached:  USB 
+K Dec 04 22:47:44 kernel: sn201202x 1-0c: port replug for its partner requested (1 s disconnected): 0
+K Dec 04 22:47:45 kernel: sn201202x 1-0c: port replug for its partner failed: -16 (unlock result 0), locked again: -16 (try 2)
+22:48:23.417 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 04 22:48:25 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 04 22:48:25 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 04 22:48:25 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:48:25 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 04 22:48:25 kernel: usb usb1: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:48:25 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:48:25 kernel: hub 1-0:1.0: USB hub found
+K Dec 04 22:48:25 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 04 22:48:25 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 04 22:48:25 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:48:25 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 04 22:48:25 kernel: usb usb2: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:48:25 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:48:25 kernel: hub 2-0:1.0: USB hub found
+22:48:25.497 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+22:48:43.986 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 1-1=05ac:1881/Debug_USB/480M/xhci-hcd.9.auto usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 22:48:43 kernel: usb 1-1: new high-speed USB device number 2 using xhci-hcd
+K Dec 04 22:48:43 kernel: usb 1-1: New USB device found, idVendor=05ac, idProduct=1881, bcdDevice= 4.00
+K Dec 04 22:48:43 kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+K Dec 04 22:48:43 kernel: usb 1-1: Product: Debug USB
+K Dec 04 22:48:43 kernel: usb 1-1: Manufacturer: Apple Inc.
+K Dec 04 22:48:43 kernel: usbcore: registered new device driver apple-mfi-fastcharge
+22:51:30.367 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 22:51:30 kernel: usb 1-1: USB disconnect, device number 2
+22:51:30.889 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 04 22:51:30 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:51:30 kernel: usb usb2: USB disconnect, device number 1
+K Dec 04 22:51:30 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+K Dec 04 22:51:30 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:51:30 kernel: usb usb1: USB disconnect, device number 1
+K Dec 04 22:51:30 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 04 22:51:31 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 04 22:51:31 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 04 22:51:31 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:51:31 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 04 22:51:31 kernel: usb usb1: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:51:31 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:51:31 kernel: hub 1-0:1.0: USB hub found
+K Dec 04 22:51:31 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 04 22:51:31 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 04 22:51:31 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:51:31 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 04 22:51:31 kernel: usb usb2: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:51:31 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:51:31 kernel: hub 2-0:1.0: USB hub found
+22:51:31.941 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:51:32 kernel: usb usb2: USB disconnect, device number 1
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:51:32 kernel: usb usb1: USB disconnect, device number 1
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 04 22:51:32 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 04 22:51:32 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 04 22:51:32 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:51:32 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 04 22:51:32 kernel: usb usb1: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:51:32 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:51:32 kernel: hub 1-0:1.0: USB hub found
+K Dec 04 22:51:32 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 04 22:51:32 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 04 22:51:32 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:51:32 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 04 22:51:32 kernel: usb usb2: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:51:32 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:51:32 kernel: hub 2-0:1.0: USB hub found
+22:51:36.155 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 1-1=05ac:1881/Debug_USB/480M/xhci-hcd.9.auto usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 22:51:35 kernel: usb 1-1: new high-speed USB device number 2 using xhci-hcd
+K Dec 04 22:51:36 kernel: usb 1-1: New USB device found, idVendor=05ac, idProduct=1881, bcdDevice= 4.00
+K Dec 04 22:51:36 kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+K Dec 04 22:51:36 kernel: usb 1-1: Product: Debug USB
+K Dec 04 22:51:36 kernel: usb 1-1: Manufacturer: Apple Inc.
+22:55:17.736 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 22:55:17 kernel: usb 1-1: USB disconnect, device number 2
+22:55:18.252 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 04 22:55:18 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:55:18 kernel: usb usb2: USB disconnect, device number 1
+K Dec 04 22:55:18 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+K Dec 04 22:55:18 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 22:55:18 kernel: usb usb1: USB disconnect, device number 1
+K Dec 04 22:55:18 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 04 22:55:20 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 04 22:55:20 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 04 22:55:20 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:55:20 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 04 22:55:20 kernel: usb usb1: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:55:20 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:55:20 kernel: hub 1-0:1.0: USB hub found
+K Dec 04 22:55:20 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 04 22:55:20 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 04 22:55:20 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 22:55:20 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 04 22:55:20 kernel: usb usb2: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 22:55:20 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 04 22:55:20 kernel: hub 2-0:1.0: USB hub found
+22:55:20.336 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 23:02:52 kernel: usb 1-1: new high-speed USB device number 2 using xhci-hcd
+K Dec 04 23:02:52 kernel: usb 1-1: New USB device found, idVendor=05ac, idProduct=1881, bcdDevice= 4.00
+K Dec 04 23:02:52 kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+K Dec 04 23:02:52 kernel: usb 1-1: Product: Debug USB
+K Dec 04 23:02:52 kernel: usb 1-1: Manufacturer: Apple Inc.
+23:02:52.741 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 1-1=05ac:1881/Debug_USB/480M/xhci-hcd.9.auto usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 04 23:03:09 kernel: usb 1-1: USB disconnect, device number 2
+23:03:10.306 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+23:03:10.823 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 04 23:03:10 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 23:03:10 kernel: usb usb2: USB disconnect, device number 1
+K Dec 04 23:03:10 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+K Dec 04 23:03:10 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 04 23:03:10 kernel: usb usb1: USB disconnect, device number 1
+K Dec 04 23:03:10 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 04 23:03:12 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 04 23:03:12 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 04 23:03:12 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 23:03:12 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 04 23:03:12 kernel: usb usb1: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 23:03:12 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 04 23:03:12 kernel: hub 1-0:1.0: USB hub found
+K Dec 04 23:03:12 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 04 23:03:12 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 04 23:03:12 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 04 23:03:12 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 04 23:03:12 kernel: usb usb2: Manufacturer: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge xhci-hcd
+K Dec 04 23:03:12 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 04 23:03:12 kernel: hub 2-0:1.0: USB hub found
+23:03:12.905 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+## linux#4311 head (one-shot)
+ROLES0 port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes | 
+UDC0 402280000.usb:not attached: 40a280000.usb:not attached: 
+USB0 
+XHCI0 module 
+00:00:39.380 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 402280000.usb:not attached: 40a280000.usb:not attached:  USB 
+K Dec 05 00:01:01 kernel: sn201202x 1-0a: port replug for its partner requested (5 s disconnected): 0
+K Dec 05 00:01:02 kernel: sn201202x 1-0a: port replug for its partner failed: -16 (unlock result 0), locked again: -16 (try 2)
+00:01:38.945 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+00:01:44.634 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 05 00:01:44 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 05 00:01:44 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 05 00:01:44 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 05 00:01:44 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 05 00:01:44 kernel: usb usb1: Manufacturer: Linux 7.3.0-mrp4311 xhci-hcd
+K Dec 05 00:01:44 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 05 00:01:44 kernel: hub 1-0:1.0: USB hub found
+K Dec 05 00:01:44 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 05 00:01:44 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 05 00:01:44 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 05 00:01:44 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 05 00:01:44 kernel: usb usb2: Manufacturer: Linux 7.3.0-mrp4311 xhci-hcd
+K Dec 05 00:01:44 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 05 00:01:44 kernel: hub 2-0:1.0: USB hub found
+00:02:05.156 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 05 00:02:05 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 05 00:02:05 kernel: usb usb2: USB disconnect, device number 1
+K Dec 05 00:02:05 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 2 deregistered
+K Dec 05 00:02:05 kernel: xhci-hcd xhci-hcd.9.auto: remove, state 4
+K Dec 05 00:02:05 kernel: usb usb1: USB disconnect, device number 1
+K Dec 05 00:02:05 kernel: xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+K Dec 05 00:02:10 kernel: dwc3-apple 402280000.usb: No USB3 device PHY: gadget at high speed
+K Dec 05 00:02:10 kernel: phy-apple-atc 402a90000.phy: USB device role: no SuperSpeed device mode, using USB2
+00:02:11.369 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 402280000.usb:not attached: 40a280000.usb:not attached:  USB 
+00:02:25.885 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=host [device] pr=source [sink] partner=no | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB 
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 1
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: irq 144, io mem 0x402280000
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 2
+K Dec 05 00:02:31 kernel: xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+K Dec 05 00:02:31 kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+K Dec 05 00:02:31 kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 05 00:02:31 kernel: usb usb1: Product: xHCI Host Controller
+K Dec 05 00:02:31 kernel: usb usb1: Manufacturer: Linux 7.3.0-mrp4311 xhci-hcd
+K Dec 05 00:02:31 kernel: usb usb1: SerialNumber: xhci-hcd.9.auto
+K Dec 05 00:02:31 kernel: hub 1-0:1.0: USB hub found
+K Dec 05 00:02:31 kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+K Dec 05 00:02:31 kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+K Dec 05 00:02:31 kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+K Dec 05 00:02:31 kernel: usb usb2: Product: xHCI Host Controller
+K Dec 05 00:02:31 kernel: usb usb2: Manufacturer: Linux 7.3.0-mrp4311 xhci-hcd
+K Dec 05 00:02:31 kernel: usb usb2: SerialNumber: xhci-hcd.9.auto
+K Dec 05 00:02:31 kernel: hub 2-0:1.0: USB hub found
+00:02:32.100 ROLES port0(1-08) dr=[device] pr=[sink] partner=yes | port1(1-0c) dr=[host] device pr=[source] sink partner=yes | port2(1-0a) dr=host [device] pr=source [sink] partner=yes |  UDC 40a280000.usb:not attached:  USB usb1=1d6b:0002/xHCI_Host_Controller/480M/402280000.usb usb2=1d6b:0003/xHCI_Host_Controller/10000M/402280000.usb 
+OOPS=0
+DONE

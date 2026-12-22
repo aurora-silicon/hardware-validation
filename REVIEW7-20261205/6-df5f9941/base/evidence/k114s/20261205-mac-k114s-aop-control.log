@@ -1,0 +1,22 @@
+K114S stock Fedora 44 AOP IIO control, exact Linux 1675a62307d2a1033e06be35d8b2a97b06600701.
+Aura Stage 2 checked live. ESP twins match the saved handback. Stub 27.2 was recorded on the same saved install in 20261205-mac-k114s-aes-control.log.
+Reads cover each exported AOP raw and processed input. Missing devices are checked against registered IIO names.
+2026-12-05T17:57:38+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura_stage2=1.0.0b19
+14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1  /boot/efi/m1n1/boot.bin
+14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1  /boot/efi/m1n1/boot-ctxr.bin
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_success=1
+next_entry=
+selinux=Enforcing
+failed_units=0
+iio:device0 aop-sensors-als
+  in_colortemp_input status=0 value=5815.228027
+  in_illuminance_input status=0 value=90.107643
+iio:device1 aop-sensors-devmotion6
+  in_rot_quaternion_raw status=1 value=cat: '/sys/bus/iio/devices/iio:device1/in_rot_quaternion_raw': No data available
+iio:device2 aop-sensors-als-temp
+  in_temp_input status=0 value=21781
+missing_iio=aop-sensors-accel
+missing_iio=aop-sensors-gyro

@@ -1,0 +1,36 @@
+2026-12-05 J413 camera paired trial
+
+Runtime release 7.3.0-m2-gpu-lane, 16 KiB, control Image and signed modules from
+Linux d0684a0604a0fc9a3cea3e0ee367b476d4196b11. This is the sole direct
+parent of Linux #4408, 39f1640c83693fdad41d851aed73159d29fbe7c2. The
+two J413 DTBs are from that PR head. The only changed source file is
+t8112.dtsi, and both compiled-DTB comparisons show only the camera
+ISP filter-bank delta. Saved default kernel options were used.
+
+Image SHA-256 5705d9a6cbb1e54f8774c95ff277b167839251ce76287d61048441ba1ca5ff1a
+Signed modules SHA-256 324ef17c4ed7707554ad5302924f8d321916e1a8257ccd146276ac9507e1bfee
+Aurora GPU module build ID 25d38cfc84247f61747b204114d1b80c5071f665
+fw27 DTB SHA-256 e3069ed197b8f23a1b4c4f7aef91c7301d7b846b820d50f6df2148b35e189095
+Aura head eb62892b56a9ad0cf81266bda790e46859089d4f
+Hosted ESP artifact run 47480041091, live stage 1.0.0b19-geb62892b
+Composed Stage 2 SHA-256 6bf399115f41822ddf730a81950d3073a56a55bfec7bc3e022a62a09b1698a7c
+Stub/system firmware 27.2
+
+The exact one-shot boot had one display output, seven input devices, SSH
+and four audio cards. SGv2 started normally at 13.629 seconds into the
+trial boot. The repeated row used a durable bounded camera session after
+SSH dropped during a prior sleep on the same boot. The fleet dead-man
+stayed active. The detached camera row verified 13 ISP DART ranges and
+13 controls, fresh 20/20 and 20/20 after each of three 15-second PMU RTC
+deep-sleep cycles. Four successful EOS events took 1.818 to 1.890 seconds.
+Three deep entries and exits, zero ISP DART faults and ISP boot errors.
+All four streams were sent to fakesink. Same boot through all three wakes.
+
+Stock signed Mesa 26.3.0-39 headless VkMark, Apple M2, 12 s Phong
+PASS at 2461 FPS and 0.406 ms. Zero GPU faults and AVCs. SGv2 active.
+
+The saved kernel 1675a62307d2 and Aura 1.0.0b19 returned with the same
+committed Stage 2 SHA-256, BLS selector, kernel options and sleep setting.
+GRUB boot_success=1, next entry and PMU wakealarm empty, Enforcing,
+SGv2 active and zero failed units. Owned trial files removed and both
+J413 aliases released. No change to the saved default.

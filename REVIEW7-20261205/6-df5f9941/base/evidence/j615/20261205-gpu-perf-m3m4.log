@@ -1,0 +1,18 @@
+board: j615 (Apple M3 Air, G15G C0)
+kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+mesa: aurora-wip f6d1c6012121 + PRs #1660/#1661/#1662/#1664/#1666 (VK_DRIVER_FILES, no reboot, no modprobe)
+gpubench-vk (--depths 4 --verify, paired ABBA):
+  #1660 (merged): render.pass_chain[all_bar,14,half] 1.078x (1262.6/1256.3 -> 1168.2/1168.2 us), CTS synchronization2 42/42 PASS, stress 11/12 PASS
+  #1661 (merged): vkQuake shaderdb -339 instrs / -1780 B, CTS 785/785 PASS, stress 3/3 PASS
+  #1662: render.bindless_ubo 1.412x (345.3/374.3 -> 254.8/254.6 us, 8.04 Mdraws/s), compute.small_dispatches rec 1.129x, CTS 157/157 PASS, stress 3/3 PASS
+  #1664: vkQuake shaderdb -526 instrs (-1.23%) / -521 ALU (-1.53%) / -1874 B, CTS 1052/1052 PASS, stress 4/4 PASS (58.6M+ checks)
+  #1666: compute.small_dispatches[pre=32] 2.769x (563.4/421.1 -> 177.8/177.8 us, gpu 4.046x, rec 3.235x), CTS 847/847 PASS, stress 3/3 PASS (68.1M+ checks)
+  Note: apple-pmp-report drops DRAM memory floor after ~527 ms on GPU-only workloads; short 80 ms windows used for ABBA.
+
+Wave 2 (mesa aurora-wip 5f57c6fe4d8e + PRs #1671/#1673/#1679/#1682/#1685/#1686):
+  #1671 (merged, AGX3B RT compute CProgs): rt.scene[solarbay] 1.038x, rt.scene[medium] 1.030x, rt.asupdate 1.241x, rq.stress 281.9M + 94.2M rays PASS
+  #1673 (merged, AGX3B draw-stream elision): render.bindless_ubo 2.667x GPU / 2.108x CPU rec / 1.580x wall, CTS 919/919 PASS, stress 16/16 PASS
+  #1679 (APPROVED 26e52046957c, Gen1 RT batched build): rt.asupdate[build] +21.8% rec / +22.8% sub, rq.stress 189.27M checks PASS
+  #1682 (APPROVED f311930621b7, AGX3 early-coverage/A2C): 4-layer discard 3.935x (10.05 -> 2.55 ms), 4x MSAA static A2C 3.775x (10.36 -> 2.74 ms), deriv_after_demote 1.76x + bit-exact CRCs, quad_swap_after_demote bit-exact CRCs, stress 16/16 PASS
+  #1685 (APPROVED 0e00f2559e2c, AGX3 OQ render-retirement stamps + lazy alloc): query[occlusion, d=1] 90.04 -> 2.64 us (34.11x lower overhead), d=16 53.39 -> -0.35 us (zero overhead, +55.5% submit throughput), test_oq_visibility 1200/1200 PASS (0 fail), stress 16/16 PASS
+  #1686 (APPROVED 4d18860e0049, G15 native graphics CProgs + uniform_exports): render.heavy[fill] 1.5055x (+50.55%, 436.36 -> 289.86 us, 76.03 -> 114.46 Gpix/s), render.shadow 1.8648x GPU, render.deferred 1.0194x, rt.scene[medium] +26.2% rec bit-exact CRC cbf74919, CTS 187/187 PASS, stress 16/16 PASS (77.59M rays)

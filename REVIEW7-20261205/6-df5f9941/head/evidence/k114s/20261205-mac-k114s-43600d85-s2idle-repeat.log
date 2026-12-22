@@ -1,0 +1,30 @@
+K114S guarded repeat of the dated/public Edge cut for Linux #4487.
+Stub 27.2. Kernel source 43600d85f38649ddb648d8b4163da0f4d629f173, Aura dev-90b2157ae49d, U-Boot 5c0d5fe1, default cmdline.
+The one-shot Stage 2 image SHA256 was 386a024ce6c2aca6e4c4f404a84b6bbd876841c1eb80c20a02bd8b1a6a38fb8d, identical to the first fleet Cut 2 trial.
+No dock, WLAN settings, or saved selector changes.
+kernel=7.3.0-43600d85f386-47498894242.1-aurora-edge aura=dev-90b2157ae49d mode=resume
+before elapsed_s=0 associated=1 frequency_mhz=5745.0 neighbor_before=STALE replies=3/3 rx_packets=13080 tx_packets=773 rx_dropped=24 tx_dropped=0 tx_errors=0
+driver before elapsed_s=0 rx received 13097 reposted 13097 bad 0
+driver before elapsed_s=0 tx submitted 773 completed 773 in_flight 0 failed 0 bad 0 coalesced 132
+driver before elapsed_s=0 tx queued 0 capped 0 cap_bypassed 0
+rtcwake: wakeup from "freeze" using /dev/rtc1 at Sat Dec  5 10:29:51 2026
+Scheduled RTC wake was 21:29:51 AEDT. Neither known SSH path was reachable at 21:31:07. The saved kernel answered at 21:31:46 with a different boot ID and no tether action.
+No post-resume fixture lines or completion marker were recovered. The previous full journal ends around +242.35 s, with no persisted suspend entry, exit, panic or normal shutdown around this attempt. pstore had zero files. The reset phase and cause remain unverified.
+The original post-resume Wi-Fi probe failed on the first Cut 2 trial, which did complete resume. This repeat supplies only a pre-sleep Wi-Fi sample.
+Saved awake control: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-4487-saved-awake.log
+
+[Independent settled saved handback]
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+next_entry=
+Saved selector matches.
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+Trial files and dead-man arm absent.
+aurora-trial-guard.timer=inactive
+aurora-fleet-deadman.service=inactive
+SELinux=Enforcing
+gdm=active
+failed_units=0
+boot_success=1
+2026-12-05T21:34:13+11:00

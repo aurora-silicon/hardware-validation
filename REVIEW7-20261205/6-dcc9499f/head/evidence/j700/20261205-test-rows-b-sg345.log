@@ -1,0 +1,6 @@
+Date: 2026-12-05 (21:56 AEDT)
+Machine: MacBook Neo A18 Pro (J700, T8140, Fedora 45 ARM64, glibc 2.44)
+Kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=6da000ed, SELinux=Enforcing, failed=0, no reboot, zero audio)
+PR: aurora-silicon/speakerguardd#345 (6be2c630c6cae792e402a21b09cc29c13461db0a)
+Binaries: aurora-speaker-tuning (sha256:bf2fb4b17cce2d20179ad128fe1b24dd00221b1a813bc9ab1eb4252e7ed0540c), test-mechanisms (sha256:754016debbc776726fd5035ddfc1e33eda94d737be2de036a42fb3e095dde4a4)
+Result: 5 passed; 0 failed (0.05s) including live CLI integration tests (cli_mechanisms_and_compile_refusal_report_all_missing_mechanisms, cli_lsm2_mitigation_disabled_reports_mechanism_and_refuses_compile). Transient /var/lib/aurora-test/sg-345 removed.

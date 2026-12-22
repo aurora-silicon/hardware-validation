@@ -1,0 +1,123 @@
+# j713 speakers + touchid-lid-disable rows, 2026-12-05 (lane BOARD-SYNC-2, saved default 7.3.0-1675a62307d2 / aura 1.0.0b19, no reboot/default change; hostnames normalized to 'j713')
+
+########## j713.log ##########
+=== SGV2 SPEAKER ROW START 2026-12-05T01:23:19+00:00 ===
+host=j713 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aurora-audio-4.1-18.fc45.noarch
+aurora-speaker-upgrade-0.1-0.31.20261130git51a0d09f4b5b.fc45.noarch
+pipewire-1.6.11-1.fc45.aurora1.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.noarch
+wireplumber-0.5.19-1.fc45.aarch64
+=== CHECK SPEAKERSAFETYD ===
+speakersafetyd: inactive (not active)
+=== CHECK SPEAKERGUARDD-V2 ===
+speakerguardd-v2.service: active
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-12-05 00:52:34 UTC; 30min ago
+ Invocation: 5f6d02d8192f437d8a21a0f740f31016
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+    Process: 2819 ExecCondition=/usr/libexec/speakerguardd-v2/speakerguardd-gate v2 (code=exited, status=0/SUCCESS)
+    Process: 2876 ExecStartPre=/usr/libexec/speakerguardd-v2/speakerguardd-gate interface (code=exited, status=0/SUCCESS)
+   Main PID: 2945 (speakerguardd)
+     Status: "supervising"
+      Tasks: 5 (limit: 9454)
+     Memory: 16.4M (peak: 19.5M)
+        CPU: 1.011s
+     CGroup: /system.slice/speakerguardd-v2.service
+             └─2945 /usr/libexec/speakerguardd-v2/speakerguardd --card AppleJ713 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin
+
+Dec 05 00:52:35 j713 speakerguardd[2945]: engine sense binding: refused by the unit's LSID companion
+Dec 05 00:52:35 j713 speakerguardd[2945]: sense binding withdrawn
+Dec 05 00:52:35 j713 speakerguardd[2945]: engine sense binding: none
+Dec 05 00:52:36 j713 speakerguardd[2945]: protection ready: every check holds, granted while a stream plays
+Dec 05 00:52:36 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 00:52:36 j713 speakerguardd[2945]: engine sense binding: refused by the unit's LSID companion
+Dec 05 00:52:36 j713 speakerguardd[2945]: sense binding withdrawn
+Dec 05 00:52:37 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+desktop_user=user uid=1000
+=== PIPEWIRE DEFAULT SINK/SOURCE ===
+default_sink=sgv2.voicing.j713 (MacBook Air Speakers)
+default_source=sgv2.mic.j713 (MacBook Air Microphone)
+orig_sink_state=Volume: 0.00 [MUTED] (vol=0.00 muted=1)
+generated /var/lib/aurora-test/bsync2-spk/sweep.wav: 7.00s stereo 48kHz
+=== PLAYBACK WINDOW START 2026-12-05 01:23:20 (vol=0.50) ===
+active_sink_state=Volume: 0.50
+pw_play_rc=0
+restored_sink_state=Volume: 0.00 [MUTED]
+=== SPEAKERGUARDD-V2 JOURNAL (WINDOW) ===
+Dec 05 01:23:22 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 01:23:22 j713 speakerguardd[2945]: the engine beats again after the sleep
+Dec 05 01:23:22 j713 speakerguardd[2945]: lease lapsed; re-qualifying
+Dec 05 01:23:22 j713 speakerguardd[2945]: system sleep: waiting for the engine's first beat after the thaw before trusting its heartbeat
+Dec 05 01:23:23 j713 speakerguardd[2945]: the engine beats again after the sleep
+Dec 05 01:23:23 j713 speakerguardd[2945]: protection granted
+=== SPEAKERGUARDD-V2 JOURNAL (BOOT SUMMARY) ===
+Dec 05 00:52:34 j713 speakerguardd[2945]: self-check: j713 wiring 291295bd06c656d0 (derived), kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge, params 83c2e840184d
+Dec 05 00:52:34 j713 speakerguardd[2945]: V/I sense initialized: 8 switches enabled and read back
+Dec 05 00:52:34 j713 speakerguardd[2945]: crossover declared to the kernel: true
+Dec 05 00:52:34 j713 speakerguardd[2945]: j713: card 1 (AppleJ713), speaker PCM 1 "Secondary" (1 substreams), blob 0xda512c95 at 11900 mV full scale
+Dec 05 00:52:35 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 00:52:35 j713 speakerguardd[2945]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 05 00:52:35 j713 speakerguardd[2945]: engine sense binding: refused by the unit's LSID companion
+Dec 05 00:52:35 j713 speakerguardd[2945]: sense binding withdrawn
+Dec 05 00:52:36 j713 speakerguardd[2945]: protection ready: every check holds, granted while a stream plays
+Dec 05 00:52:36 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 00:52:36 j713 speakerguardd[2945]: engine sense binding: refused by the unit's LSID companion
+Dec 05 00:52:36 j713 speakerguardd[2945]: sense binding withdrawn
+Dec 05 00:52:37 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 00:52:37 j713 speakerguardd[2945]: sense binding withdrawn
+Dec 05 01:23:22 j713 speakerguardd[2945]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 01:23:23 j713 speakerguardd[2945]: protection granted
+=== MIC CAPTURE ANALYSIS ===
+mic_wav: sr=48000 ch=1 sw=2 dur=12.95s peak=0.0748
+rms_dbfs: pre_quiet=-47.9 pink=-38.8 (delta=+9.1 dB) gap=-41.5 sweep=-32.1 (delta=+15.9 dB) post_quiet=-47.6
+band_low_160_315Hz: quiet=-75.9 pink=-71.2 (+4.7 dB) sweep=-65.9 (+10.0 dB)
+band_mid_500_1600Hz: quiet=-94.9 pink=-85.3 (+9.6 dB) sweep=-74.9 (+20.1 dB)
+band_high_2200_4500Hz: quiet=-115.2 pink=-94.6 (+20.6 dB) sweep=-83.1 (+32.2 dB)
+=== SGV2 SPEAKER ROW DONE 2026-12-05T01:23:34+00:00 ===
+
+########## j713-touchid-lid.log ##########
+=== j713 fprintd / lid state ===
+aurora-touchid-rearm-1-5.fc45.aarch64
+fprintd-1.94.5-99.fc45.aurora4.aarch64
+fprintd-pam-1.94.5-99.fc45.aurora4.aarch64
+libfprint-1.94.100-1.fc45.aurora13.aarch64
+libfprint-selinux-1.94.100-1.fc45.aurora13.noarch
+=== BEFORE === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== OPEN_WITH_UINPUT === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== LID_CLOSED === LidClosed=b true fprintd_rc=1
+   No devices available
+=== LID_REOPENED === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== AFTER_CLEANUP === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== CHECK TUXVDMTOOL / TIPD ON J713 ===
+/usr/local/bin/tuxvdmtool
+error: Found argument 'list' which wasn't expected, or isn't valid in this context
+
+USAGE:
+    tuxvdmtool [OPTIONS] [SUBCOMMAND]
+
+For more information try --help

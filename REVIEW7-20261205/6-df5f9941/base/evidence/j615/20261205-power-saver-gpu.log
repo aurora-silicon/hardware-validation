@@ -1,0 +1,175 @@
+# J615 Power Saver GPU leg (linux#4306, PR linux#4384), kernel 7.3.0-m3gaps2 (main c95c5914 + #4319 + #4384 637eb4d1), aura 1.0.0b19, 27.2 stub, default cmdline, aurora-power-budget 0.1.13-10, 2026-12-05
+Results (pp-0212/pp.log):
+- balanced GPU only: GPU S8, heatpipe 9.84 W, 688 / 763 fps (before / after power-saver).
+- power-saver GPU only: CLPC GPU cap stepped 4375 -> 1875 mW, GPU S4-S5, heatpipe 5.05 W (-49 %), PHPC ~5.5 W (target 5.0),
+  340 fps; P cap 2172 MHz (1960 rounded up to the table).
+- power-saver 8T + GPU: GPU S1 (cap 1250-1875 mW, its floor), P 1414 MHz, heatpipe 8.1 W (12-04 balanced: 19.9 W), max 63 C.
+- back to balanced: cap 0, GPU S8 again.
+pp-0159 = the first attempt (pp2.sh, back-to-back heavy loads). With aurora-power-budget 0.1.13-6 (which steps aside for
+## pp.log
+== 2026-12-05T02:12:53+00:00 7.3.0-m3gaps2 boot 8658704f-e5c7-446a-88fb-3b11438d07e6 stage2 1.0.0b19
+clpc node: apple,low-power-frequency-max-mhz=000007a8
+ apple,low-power-gpu-cap= apple,low-power-mw=00001388
+ apple,power-key-id=5048504300
+ apple,smc=00000001
+ compatible=6170706c652c74383132322d636c706300617070
+ name=706572666f726d616e63652d636f6e74726f6c6c
+ phandle=000000b7
+ 
+platform-profile: /sys/class/platform-profile/platform-profile-0 name=apple-clpc choices=low-power balanced performance
+TYPEC port0 source [sink]
+TYPEC port1 [sink]
+TYPEC port2 source [sink]
+BAT Full 
+== PROFILE balanced pp=balanced tuned= balanced max0=4056000 max1=2748000
+{"profile": "balanced", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "balanced"}}
+
+S 1796436781.212 balanced:idle p0cur=1092000 p0max=4056000 p1cur=1476000 p1max=2748000 sys=6462670 heat=2062319 phpc=1965 gpu=S2/S2 tmax=38604 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436783.433 balanced:idle p0cur=696000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=6606709 heat=1868583 phpc=2191 gpu=S2/S2 tmax=38604 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436785.647 balanced:idle p0cur=696000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6684036 heat=2029694 phpc=2126 gpu=S2/S2 tmax=38604 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436787.854 balanced:idle p0cur=696000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6748552 heat=2094468 phpc=2191 gpu=S2/S2 tmax=39088 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:idle CLPC host_gpu busy: 85 permille (none)
+balanced:idle CLPC host_gpu: active 0 request_ns 76661026355 sequence 156
+balanced:idle CLPC samples: 631 update errors: 0
+balanced:idle CLPC profile: balanced power -1 mW (50 new of 552 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:idle CLPC power key PHPC target 5000 mW gpu cap 0 mW
+S 1796436791.223 balanced:gpu p0cur=1596000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6827845 heat=2159007 phpc=12289 gpu=S2/S2 tmax=43948 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436793.230 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=6763264 heat=12289128 phpc=12192 gpu=S8/S8 tmax=49510 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436794.710 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20450349 heat=11848601 phpc=12225 gpu=S8/S8 tmax=50963 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436796.190 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20786767 heat=12225108 phpc=8211 gpu=S8/S8 tmax=52401 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436797.736 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=19978532 heat=6265015 phpc=8532 gpu=S8/S8 tmax=50713 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436799.253 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13875803 heat=8532031 phpc=12449 gpu=S8/S8 tmax=53838 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436800.697 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20989631 heat=12065408 phpc=6807 gpu=S8/S8 tmax=54807 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436802.309 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=16513837 heat=6423206 phpc=6423 gpu=S8/S8 tmax=51916 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436803.874 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13302036 heat=7350614 phpc=7062 gpu=S8/S8 tmax=51682 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436805.537 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13359486 heat=6395826 phpc=12478 gpu=S8/S8 tmax=51682 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436807.043 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=12478273 phpc=12294 gpu=S8/S8 tmax=54088 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436808.535 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20707304 heat=11904304 phpc=11904 gpu=S8/S8 tmax=57448 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436809.954 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=12415720 phpc=12545 gpu=S8/S8 tmax=57682 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:gpu [terrain] duration=20: FPS: 688 FrameTime: 1.455 ms
+balanced:gpu CLPC host_gpu busy: 1000 permille (reported)
+balanced:gpu CLPC host_gpu: active 0 request_ns 108022021727 sequence 174
+balanced:gpu CLPC samples: 640 update errors: 0
+balanced:gpu CLPC profile: balanced power -1 mW (50 new of 552 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:gpu CLPC power key PHPC target 5000 mW gpu cap 0 mW
+== PROFILE power-saver pp=low-power tuned= powersave max0=2172000 max1=2004000
+{"profile": "power-saver", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "low-power"}, "reason": "kernel apple-clpc holds power-saver"}
+
+S 1796436819.510 power-saver:idle p0cur=1356000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=6496729 heat=2513386 phpc=2062 gpu=S2/S2 tmax=44916 clpc="power 2062 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796436821.699 power-saver:idle p0cur=696000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=7367821 heat=2030047 phpc=2029 gpu=S2/S2 tmax=43698 clpc="power 2029 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796436823.885 power-saver:idle p0cur=696000 p0max=2172000 p1cur=1044000 p1max=2004000 sys=6594804 heat=2061959 phpc=2158 gpu=S2/S2 tmax=43213 clpc="power 2158 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+S 1796436826.246 power-saver:idle p0cur=696000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=6571826 heat=2158881 phpc=1997 gpu=S2/S2 tmax=42245 clpc="power 1997 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 5000 mW " pp=low-power
+power-saver:idle CLPC host_gpu busy: 199 permille (none)
+power-saver:idle CLPC host_gpu: active 0 request_ns 108802061423 sequence 208
+power-saver:idle CLPC samples: 827 update errors: 0
+power-saver:idle CLPC profile: low-power power 2642 mW (67 new of 725 readings) ceilings (kHz): cpu0 2172000 cpu1 2004000
+power-saver:idle CLPC power key PHPC target 5000 mW gpu cap 5000 mW
+S 1796436829.520 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=6587029 heat=2642740 phpc=6072 gpu=S2/S2 tmax=45401 clpc="power 6072 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 4375 mW " pp=low-power
+S 1796436831.637 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=14936183 heat=5218223 phpc=5217 gpu=S8/S5 tmax=45166 clpc="power 5217 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 3125 mW " pp=low-power
+S 1796436833.318 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10944204 heat=4962401 phpc=4962 gpu=S8/S5 tmax=45401 clpc="power 5120 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436834.973 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10814112 heat=5120342 phpc=4737 gpu=S8/S4 tmax=45401 clpc="power 4737 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436836.674 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10405324 heat=4543505 phpc=4865 gpu=S8/S4 tmax=45651 clpc="power 4865 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436838.346 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10531131 heat=4576813 phpc=4576 gpu=S8/S4 tmax=45885 clpc="power 10188 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1875 mW " pp=low-power
+S 1796436839.941 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10407092 heat=10188327 phpc=4867 gpu=S8/S3 tmax=47088 clpc="power 4867 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1875 mW " pp=low-power
+S 1796436841.640 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=13836494 heat=4383807 phpc=4895 gpu=S8/S4 tmax=46370 clpc="power 4895 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436843.332 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10527200 heat=4639430 phpc=4639 gpu=S8/S4 tmax=46370 clpc="power 4929 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436844.981 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10445935 heat=4929871 phpc=4963 gpu=S8/S4 tmax=46370 clpc="power 4963 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436846.667 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10482297 heat=4737800 phpc=4831 gpu=S8/S4 tmax=46370 clpc="power 4831 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+S 1796436848.323 power-saver:gpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10666065 heat=4673842 phpc=4673 gpu=S8/S4 tmax=46135 clpc="power 4866 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 2500 mW " pp=low-power
+power-saver:gpu [terrain] duration=20: FPS: 340 FrameTime: 2.949 ms
+power-saver:gpu CLPC host_gpu busy: 1000 permille (reported)
+power-saver:gpu CLPC host_gpu: active 0 request_ns 146280024345 sequence 228
+power-saver:gpu CLPC samples: 1030 update errors: 0
+power-saver:gpu CLPC profile: low-power power 4866 mW (87 new of 919 readings) ceilings (kHz): cpu0 2172000 cpu1 2004000
+power-saver:gpu CLPC power key PHPC target 5000 mW gpu cap 2500 mW
+S 1796436849.673 power-saver:cpugpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=10408581 heat=4866237 phpc=14650 gpu=S4/S4 tmax=59980 clpc="power 14650 mW ceilings (kHz): cpu0 2172000 cpu1 2004000 gpu cap 1875 mW " pp=low-power
+S 1796436851.845 power-saver:cpugpu p0cur=2172000 p0max=2172000 p1cur=2004000 p1max=2004000 sys=17224102 heat=13883978 phpc=11717 gpu=S8/S1 tmax=63010 clpc="power 11717 mW ceilings (kHz): cpu0 1884000 cpu1 2004000 gpu cap 1250 mW " pp=low-power
+S 1796436853.480 power-saver:cpugpu p0cur=1884000 p0max=1884000 p1cur=1476000 p1max=1476000 sys=20866947 heat=10793458 phpc=10060 gpu=S8/S1 tmax=61525 clpc="power 10060 mW ceilings (kHz): cpu0 1596000 cpu1 1476000 gpu cap 1250 mW " pp=low-power
+S 1796436855.396 power-saver:cpugpu p0cur=1356000 p0max=1356000 p1cur=1476000 p1max=1476000 sys=17860248 heat=8881613 phpc=7891 gpu=S8/S1 tmax=56571 clpc="power 7891 mW ceilings (kHz): cpu0 1356000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436857.383 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=15064351 heat=7637838 phpc=6965 gpu=S8/S1 tmax=53521 clpc="power 6965 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436859.636 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13645230 heat=7061195 phpc=6774 gpu=S8/S1 tmax=53185 clpc="power 6774 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436861.587 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13531789 heat=7094546 phpc=6964 gpu=S8/S1 tmax=53313 clpc="power 6964 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436863.384 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13685976 heat=7060371 phpc=6837 gpu=S8/S1 tmax=53201 clpc="power 6837 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436865.614 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13437643 heat=6838817 phpc=6774 gpu=S8/S1 tmax=53022 clpc="power 6774 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+S 1796436867.876 power-saver:cpugpu p0cur=1092000 p0max=1092000 p1cur=1044000 p1max=1044000 sys=13431323 heat=6869336 phpc=6870 gpu=S8/S1 tmax=53246 clpc="power 6870 mW ceilings (kHz): cpu0 1092000 cpu1 1044000 gpu cap 1250 mW " pp=low-power
+power-saver:cpugpu WORK threads=8 secs=20 units=288353 per_thread=[35937, 36016, 35845, 36115, 36086, 36231, 35998, 36125]
+power-saver:cpugpu [terrain] duration=20: FPS: 341 FrameTime: 2.934 ms
+power-saver:cpugpu CLPC host_gpu busy: 1000 permille (reported)
+power-saver:cpugpu CLPC host_gpu: active 0 request_ns 166480029460 sequence 272
+power-saver:cpugpu CLPC samples: 1239 update errors: 0
+power-saver:cpugpu CLPC profile: low-power power 6966 mW (107 new of 1108 readings) ceilings (kHz): cpu0 1092000 cpu1 1044000
+power-saver:cpugpu CLPC power key PHPC target 5000 mW gpu cap 1250 mW
+== PROFILE balanced pp=balanced tuned= balanced max0=4056000 max1=2748000
+{"profile": "balanced", "capping": false, "budget_mw": 2503, "kernel_profiles": {"platform-profile-0": "balanced"}}
+
+S 1796436877.995 balanced:idle p0cur=1092000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6498326 heat=1997428 phpc=1997 gpu=S2/S2 tmax=44682 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436880.333 balanced:idle p0cur=696000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=6658317 heat=1933122 phpc=2481 gpu=S2/S2 tmax=46370 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436882.400 balanced:idle p0cur=696000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6714959 heat=2449146 phpc=2029 gpu=S2/S2 tmax=43463 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436884.595 balanced:idle p0cur=696000 p0max=4056000 p1cur=1044000 p1max=2748000 sys=6722402 heat=1868474 phpc=2094 gpu=S2/S2 tmax=42979 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:idle CLPC host_gpu busy: 491 permille (none)
+balanced:idle CLPC host_gpu: active 0 request_ns 167267054505 sequence 300
+balanced:idle CLPC samples: 1253 update errors: 0
+balanced:idle CLPC profile: balanced power -1 mW (107 new of 1108 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:idle CLPC power key PHPC target 5000 mW gpu cap 0 mW
+S 1796436888.006 balanced:gpu p0cur=1356000 p0max=4056000 p1cur=2004000 p1max=2748000 sys=6661111 heat=2030047 phpc=12672 gpu=S2/S2 tmax=49276 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436889.866 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=9106405 heat=12417173 phpc=12449 gpu=S8/S8 tmax=50963 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436891.390 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20834592 heat=12001032 phpc=12001 gpu=S8/S8 tmax=55291 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436892.884 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=12511008 phpc=12479 gpu=S8/S8 tmax=55291 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436894.397 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20832216 heat=12131203 phpc=12131 gpu=S8/S8 tmax=57448 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436895.884 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=12418626 phpc=7891 gpu=S8/S8 tmax=57916 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436897.544 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=17888046 heat=6297526 phpc=7764 gpu=S8/S8 tmax=56729 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436899.084 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13727913 heat=7764897 phpc=6967 gpu=S8/S8 tmax=55041 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436900.664 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13338992 heat=6296792 phpc=12445 gpu=S8/S8 tmax=54807 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436902.135 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=13919409 heat=12445903 phpc=12670 gpu=S8/S8 tmax=59604 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436903.616 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=21884679 heat=12293085 phpc=12765 gpu=S8/S8 tmax=59838 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436905.047 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=0 heat=12765554 phpc=12416 gpu=S8/S8 tmax=59838 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+S 1796436906.550 balanced:gpu p0cur=4056000 p0max=4056000 p1cur=2748000 p1max=2748000 sys=20955991 heat=12065760 phpc=12737 gpu=S8/S8 tmax=61276 clpc="power -1 mW ceilings (kHz): cpu0 0 cpu1 0 gpu cap 0 mW " pp=balanced
+balanced:gpu [terrain] duration=20: FPS: 763 FrameTime: 1.312 ms
+balanced:gpu CLPC host_gpu busy: 1000 permille (reported)
+balanced:gpu CLPC host_gpu: active 0 request_ns 204794018177 sequence 320
+balanced:gpu CLPC samples: 1263 update errors: 0
+balanced:gpu CLPC profile: balanced power -1 mW (107 new of 1108 readings) ceilings (kHz): cpu0 0 cpu1 0
+balanced:gpu CLPC power key PHPC target 5000 mW gpu cap 0 mW
+== restored Current active profile: balanced pp=balanced max0=4056000 max1=2748000
+## g16 cooling decisions (CLPC share/ceiling)
+Dec 05 02:11:46 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(2798030278) mc=42010 sensor=None governor=0 power=0 backstop=8 clpc_share=0 clpc_ceiling=S8 limit=S1
+Dec 05 02:11:55 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(11879354341) mc=55564 sensor=None governor=0 power=0 backstop=7 clpc_share=0 clpc_ceiling=S8 limit=S1
+Dec 05 02:11:56 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(12957349245) mc=61356 sensor=None governor=0 power=0 backstop=6 clpc_share=1000 clpc_ceiling=S8 limit=S2
+Dec 05 02:11:57 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(14065710483) mc=48057 sensor=None governor=0 power=0 backstop=5 clpc_share=1000 clpc_ceiling=S8 limit=S3
+Dec 05 02:11:58 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(15149050757) mc=46370 sensor=None governor=0 power=0 backstop=4 clpc_share=1000 clpc_ceiling=S8 limit=S4
+Dec 05 02:11:59 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16232381763) mc=45651 sensor=None governor=0 power=0 backstop=3 clpc_share=1000 clpc_ceiling=S8 limit=S5
+Dec 05 02:12:00 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17182383528) mc=44916 sensor=None governor=0 power=0 backstop=2 clpc_share=1000 clpc_ceiling=S8 limit=S6
+Dec 05 02:12:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17724097900) mc=44916 sensor=None governor=0 power=0 backstop=1 clpc_share=1000 clpc_ceiling=S8 limit=S7
+Dec 05 02:12:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(18277516795) mc=44682 sensor=None governor=0 power=0 backstop=0 clpc_share=1000 clpc_ceiling=S8 limit=S8
+Dec 05 02:13:50 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(126953703070) mc=44198 sensor=None governor=0 power=0 backstop=0 clpc_share=875 clpc_ceiling=S6 limit=S6
+Dec 05 02:13:51 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(127991150483) mc=45401 sensor=None governor=0 power=0 backstop=0 clpc_share=750 clpc_ceiling=S5 limit=S5
+Dec 05 02:13:54 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(131012043849) mc=45401 sensor=None governor=0 power=0 backstop=0 clpc_share=500 clpc_ceiling=S4 limit=S4
+Dec 05 02:13:59 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(136000384650) mc=45885 sensor=None governor=0 power=0 backstop=0 clpc_share=375 clpc_ceiling=S3 limit=S3
+Dec 05 02:14:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(137979777463) mc=47088 sensor=None governor=0 power=0 backstop=0 clpc_share=500 clpc_ceiling=S4 limit=S4
+Dec 05 02:14:10 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(146970564347) mc=49026 sensor=None governor=0 power=0 backstop=0 clpc_share=375 clpc_ceiling=S3 limit=S3
+Dec 05 02:14:11 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(148088961699) mc=59980 sensor=None governor=0 power=0 backstop=0 clpc_share=250 clpc_ceiling=S1 limit=S1
+Dec 05 02:14:29 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(166540263514) mc=53246 sensor=None governor=0 power=0 backstop=0 clpc_share=0 clpc_ceiling=S8 limit=S8
+## clpc/g16 kernel lines
+Dec 05 02:11:46 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(2798030278) mc=42010 sensor=None governor=0 power=0 backstop=8 clpc_share=0 clpc_ceiling=S8 limit=S1
+Dec 05 02:11:50 m3-mba kernel: apple_sep 29e400000.sep: SEP platform profile: T8122/J613
+Dec 05 02:11:55 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(11879354341) mc=55564 sensor=None governor=0 power=0 backstop=7 clpc_share=0 clpc_ceiling=S8 limit=S1
+Dec 05 02:11:56 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(12957349245) mc=61356 sensor=None governor=0 power=0 backstop=6 clpc_share=1000 clpc_ceiling=S8 limit=S2
+Dec 05 02:11:57 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(14065710483) mc=48057 sensor=None governor=0 power=0 backstop=5 clpc_share=1000 clpc_ceiling=S8 limit=S3
+Dec 05 02:11:58 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(15149050757) mc=46370 sensor=None governor=0 power=0 backstop=4 clpc_share=1000 clpc_ceiling=S8 limit=S4
+Dec 05 02:11:59 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16232381763) mc=45651 sensor=None governor=0 power=0 backstop=3 clpc_share=1000 clpc_ceiling=S8 limit=S5
+Dec 05 02:12:00 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17182383528) mc=44916 sensor=None governor=0 power=0 backstop=2 clpc_share=1000 clpc_ceiling=S8 limit=S6
+Dec 05 02:12:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17724097900) mc=44916 sensor=None governor=0 power=0 backstop=1 clpc_share=1000 clpc_ceiling=S8 limit=S7
+Dec 05 02:12:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(18277516795) mc=44682 sensor=None governor=0 power=0 backstop=0 clpc_share=1000 clpc_ceiling=S8 limit=S8
+Dec 05 02:13:50 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(126953703070) mc=44198 sensor=None governor=0 power=0 backstop=0 clpc_share=875 clpc_ceiling=S6 limit=S6
+Dec 05 02:13:51 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(127991150483) mc=45401 sensor=None governor=0 power=0 backstop=0 clpc_share=750 clpc_ceiling=S5 limit=S5
+Dec 05 02:13:54 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(131012043849) mc=45401 sensor=None governor=0 power=0 backstop=0 clpc_share=500 clpc_ceiling=S4 limit=S4
+Dec 05 02:13:59 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(136000384650) mc=45885 sensor=None governor=0 power=0 backstop=0 clpc_share=375 clpc_ceiling=S3 limit=S3
+Dec 05 02:14:01 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(137979777463) mc=47088 sensor=None governor=0 power=0 backstop=0 clpc_share=500 clpc_ceiling=S4 limit=S4
+Dec 05 02:14:10 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(146970564347) mc=49026 sensor=None governor=0 power=0 backstop=0 clpc_share=375 clpc_ceiling=S3 limit=S3
+Dec 05 02:14:11 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(148088961699) mc=59980 sensor=None governor=0 power=0 backstop=0 clpc_share=250 clpc_ceiling=S1 limit=S1
+Dec 05 02:14:29 m3-mba kernel: aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(166540263514) mc=53246 sensor=None governor=0 power=0 backstop=0 clpc_share=0 clpc_ceiling=S8 limit=S8
+[    0.040076] raid6: using neon recovery algorithm
+[    0.438638] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[    4.637018] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[   11.421447] apple_sep 29e400000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+DONE /var/lib/aurora-test/m3gaps/pp-0212

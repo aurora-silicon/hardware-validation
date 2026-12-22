@@ -1,0 +1,27 @@
+J473 Mac mini M2, stock Fedora 45, 2026-12-05 AEDT.
+Kernel 1675a62307d2 (build 47318133913.1), Aura Stage 2 1.0.0b19, stub 27.2.
+Signed Fedora 45 Testing snapshot testing-f45-20261204.1.
+All six selected user-space RPM signatures checked on J473; DNF preview and install updated only four Mesa RPMs, power-profiles-daemon and aurora-power-budget.
+power-profiles-daemon-0.30-4.fc45.aurora1.aarch64
+aurora-power-budget-0.1.13-10.fc45.noarch
+Daemon driver for all three profiles: platform_profile. Performance degraded: no.
+
+Request       Kernel profile     policy0 cap (kHz)    policy4 cap (kHz)
+power-saver   low-power          2004000              1968000
+balanced      balanced           2424000              3204000
+performance   performance        2424000              3204000
+
+All three switches returned zero. Original Balanced restored.
+Live DT exposes apple,low-power-frequency-max-mhz; no apple,low-power-gpu-cap property was found.
+The CPU and userspace control path passed. T8112 GPU power limiting is tracked in linux#4383.
+DNF reported the previous downloaded offline transaction invalidated; no offline activation marker was present before the upgrade.
+
+GPU-only check: same Vulkan gpubench render.heavy 2160p fill under Balanced,
+Power Saver, and Balanced again. Each arm used a 500 ms warm-up and a 7 s
+timed run. Medians of the final six SMC GPU PP1b samples were respectively
+8.654 W, 8.650 W, and 8.699 W. Power Saver selected low-power in apple-clpc
+but did not lower GPU rail power in this check. Balanced was restored.
+
+Before and after the combined userspace retest: the running and saved kernel,
+native startup selectors, Aura and stub matched, the GRUB one-shot was empty,
+SELinux was Enforcing and there were zero failed systemd units. boot_success=1.

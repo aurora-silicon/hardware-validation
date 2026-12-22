@@ -1,0 +1,81 @@
+# j473 hands-free rows, 2026-12-05 11:35-11:58 AEDT (lane BOARD-SYNC, j473 lock held), saved default boot: nightly 7.3.0-1675a62307d2 + aura 1.0.0b19 (stage2=1.0.0b19, os-fw 27.2).
+# No boot/default change. MAC addresses masked.
+
+########## bench-cpu: Geekbench 6.7.1 Linux ARM preview, CPU (no options), AC, idle desktop (load 0.06 before the run)
+host=m2-mm kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge profile=balanced tuned=
+balanced date=2026-12-05T00:36:03+00:00
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. Mac mini (M2)
+  Motherboard                   Apple Inc. J473
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 8 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 51 revision 0
+  Base Frequency                2.42 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+Memory Information
+  Size                          7.35 GB
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+Upload succeeded. Visit the following link and view your results online:
+  https://browser.geekbench.com/v6/cpu/19558809
+Visit the following link and add this result to your profile:
+
+########## bench-gpu OpenCL: geekbench6 --gpu OpenCL
+host=m2-mm kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge profile=balanced tuned=
+balanced date=2026-12-05T00:41:18+00:00
+Error: GPU API 'OpenCL' is not available.
+--- installed: mesa-aurora-libOpenCL-26.3.0-30.fc45.aurora.aarch64 mesa-aurora-dri-drivers-26.3.0-30.fc45.aurora.aarch64 ocl-icd-2.3.5-1.fc45.aarch64 libclc-23.1.5-2.fc45.aarch64 
+--- ctypes probe (clGetPlatformIDs / clGetDeviceIDs), default env, RUSTICL_ENABLE=asahi, RUSTICL_ENABLE=llvmpipe:
+RUSTICL_ENABLE=None platforms rc=0 n=1 name=Mesa/X.org
+ devices ALL rc=-1 n=0 
+ devices GPU rc=-1 n=0 
+RUSTICL_ENABLE=asahi platforms rc=0 n=1 name=Mesa/X.org
+ devices ALL rc=-1 n=0 
+ devices GPU rc=-1 n=0 
+RUSTICL_ENABLE=llvmpipe platforms rc=0 n=1 name=Mesa/X.org
+ devices ALL rc=0 n=1 llvmpipe (LLVM 23.1.5, 128 bits); 
+ devices GPU rc=-1 n=0 
+--- geekbench6 --gpu-list with RUSTICL_ENABLE=asahi lists Vulkan only (Apple M2 (G14G B0)); clGetDeviceIDs = -1 (CL_DEVICE_NOT_FOUND) for asahi
+
+########## power-profiles
+ppd: power-profiles-daemon-0.30-4.fc45.aarch64 tuned-ppd: package tuned-ppd is not installed aurora-power-budget: aurora-power-budget-0.1.13-7.fc45.noarch (inactive)
+aa{sv} 2 3 "Profile" s "power-saver" "PlatformDriver" s "placeholder" "Driver" s "placeholder" 3 "Profile" s "balanced" "PlatformDriver" s "placeholder" "Driver" s "placeholder"
+platform-profile: apple-clpc choices=[low-power balanced performance] profile=balanced
+kernel DT performance-controller apple,low-power-frequency-max-mhz=1960
+--- 11:41 sudo powerprofilesctl set power-saver (3 s) then balanced, cpufreq per policy:
+## profile=power-saver
+policy0 max=2424000 hwmax=2424000 gov=schedutil
+policy4 max=3204000 hwmax=3204000 gov=schedutil
+## profile=balanced
+policy0 max=2424000 hwmax=2424000 gov=schedutil
+policy4 max=3204000 hwmax=3204000 gov=schedutil
+--- => Fedora's stock ppd 0.30-4.fc45 (placeholder driver) does not drive apple-clpc: Power Saver caps nothing. Aurora's ppd 0.30-4.fc45.aurora1 (platform_profile driver) is available and staged in a pending offline update:
+power-profiles-daemon.aarch64 0.30-4.fc45         fedora
+power-profiles-daemon.aarch64 0.30-4.fc45         fedora
+power-profiles-daemon.aarch64 0.30-4.fc45.aurora1 aurora
+pending upgrades (cacheonly): 216
+
+########## wake-on-lan: magic packet from the buildbox wakes s2idle (fallback RTC alarm 120 s on the apple-pmu RTC rtc1)
+	Supports Wake-on: g
+	Wake-on: g
+end0 = tg3 0000:03:00.0, power/wakeup=enabled; rtc1=apple-pmu-rtc 23d714000.spmi:pmic@e:rtc; mem_sleep=[s2idle]
+--- target: systemd-run 'sleep 4; rtcwake -d rtc1 -m freeze -s 120'; buildbox: wait for no ping, +15 s, work/swarm/wake.sh j473 eth (UDP 7/9 bcast + unicast), wait for ping
+buildbox: asleep (no ping) at +5s; magic sent at 1796432146 (11:55:46); ping back 3.1 s after magic
+target: unit start 1796432126.768249192, rtcwake returned 1796432147.102533733 (wall 20.3 s incl. 4 s pre-sleep, i.e. ~1 s after the magic packet, 100 s before the RTC alarm); /sys/power/pm_wakeup_irq=133
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 00:57:31 2026
+ 133: 1 0 0 0 0 0 0 0 PCI-MSI-0000:00:02.0 0 Edge PCIe PME, aerdrv
+[34017.438033] m2-mm kernel: PM: suspend entry (s2idle)
+[34018.142919] m2-mm kernel: PM: suspend devices took 0.480 seconds
+[34018.154788] m2-mm kernel: tg3 0000:03:00.0 end0: Link is down
+[34018.158333] m2-mm kernel: PM: suspend exit
+[34020.833827] m2-mm kernel: tg3 0000:03:00.0 end0: Link is up at 1000 Mbps, full duplex

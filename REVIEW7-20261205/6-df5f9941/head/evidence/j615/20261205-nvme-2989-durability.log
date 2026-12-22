@@ -1,0 +1,18 @@
+J615 MacBook Air M3 (T8122), 2026-12-05
+Linux PR #2989 source: bbbfc7960831c16ad5654ce5c406452360c1e6ba
+One-shot kernel: 7.3.0-nvdl1, default command line
+Machine result: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436906033
+Public issue: https://github.com/aurora-silicon/linux/issues/4469
+
+On the saved 1675a623 kernel, two NVMe passthrough FUA runs lost the last
+acknowledged token in 3,057/4,096 and 4,096/4,096 slots, respectively. Some
+later writes survived out of order in the first run. The last durable write
+in the second run was about 115 ms before the last acknowledgement. In a
+separate fdatasync baseline, 2,807/4,096 slots lost their latest acknowledged
+write, with a trailing gap of about 58 ms.
+
+On the guarded PR build, flush_interval=0 and all three namespaces advertised
+fua=0. The fdatasync and O_DSYNC runs survived abrupt resets with 0/1,650 and
+0/1,624 missing acknowledged writes. These candidate results cover block-layer
+flush and FUA emulation. Saved 1675a623 was restored, SELinux was Enforcing,
+zero units failed and the owner removed the trial kernel and test file.

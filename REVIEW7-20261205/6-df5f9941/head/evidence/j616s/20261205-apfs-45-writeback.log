@@ -1,0 +1,8 @@
+APFS #45 b2505aa2646c60bf56acdf5aac8241f0aa81c34f
+Author-reported exact native J616s result.
+https://github.com/aurora-silicon/apfs/pull/45#issuecomment-7435816688
+Kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge. SELinux enforcing.
+4 KiB and 16 KiB disposable loopback APFS volumes passed create, write, xattr,
+unlink, sync and clean unmount. Each verified 62 directory entries with zero hash
+mismatches and clean allocation maps; module unload and kernel log were clean.
+This receipt covers normal writeback. The report gives no injected key failure.

@@ -1,0 +1,151 @@
+# j413 media row, 2026-12-05 12:59 AEDT (lane BOARD-SYNC, j413 lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Kit kits/test/20261203-media-parity: row.sh on the Mac as root (GStreamer v4l2 elements + prores/jpeg tools), verify.sh on the buildbox (ffmpeg software decode, PSNR-Y vs the raw sources).
+# dartfault=2 = since boot: both are the 09:25/09:36 ISP faults (camera, linux#4370), none during this row.
+
+########## row.log (Mac)
+== 2026-12-05T12:59:40+11:00 j413 7.3.0-1675a62307d2-47318133913.1-aurora-edge boot <id>
+model apple,j413apple,t8112apple,arm-platform
+stage2 1.0.0b19
+libva-v4l2request: detected 1 Request API decoder
+gst GStreamer 1.28.9 avd-fw avd-fw-0.1-5.fc45.aurora.aarch64
+libva-v4l2request: detected 1 Request API decoder
+== B: binds
+ENGINES avd 1
+ENGINES apple-ave 1
+ENGINES apple-ave-mctf 0
+ENGINES apple-prores 1
+ENGINES apple-prores-decode 1
+ENGINES apple-jpeg 2
+ENGINES apple-scaler 1
+ENGINES apple-isp 1
+/home/user/.cache/bsync-mp/row.sh: line 32: /proc/device-tree/soc/scaler@263000000/status: No such file or directory
+DT /soc/scaler@263000000 [apple,t8112-scaler apple,scaler ] status=okay
+/home/user/.cache/bsync-mp/row.sh: line 32: /proc/device-tree/soc/video-codec@27d000000/status: No such file or directory
+DT /soc/video-codec@27d000000 [apple,t8112-prores apple,prores ] status=okay
+DT /soc/isp@22a000000 [apple,t8112-isp apple,isp ] status=okay
+/home/user/.cache/bsync-mp/row.sh: line 32: /proc/device-tree/soc/avd@269080000/status: No such file or directory
+DT /soc/avd@269080000 [apple,t8112-avd ] status=okay
+DT /soc/video-codec@267100000 [apple,t8112-ave ] status=okay
+DT /soc/jpeg@265000000 [apple,t8112-jpeg apple,jpeg ] status=okay
+DT /soc/jpeg@265008000 [apple,t8112-jpeg apple,jpeg ] status=okay
+GST v4l2slh264dec
+GST v4l2slh265dec
+GST v4l2slvp9alphadecodebin
+GST v4l2slvp9dec
+GST v4l2convert
+GST v4l2deviceprovider
+GST v4l2h264enc
+GST v4l2h265enc
+GST v4l2jpegenc
+GST v4l2proresdec
+GST v4l2proresenc
+GST v4l2radio
+GST v4l2sink
+GST v4l2src
+GST v4l2video12jpegenc
+== D: AVD decode vs software refs
+DEC av1-10.mkv                 SKIP no v4l2slav1dec
+DEC av1-1080-t1x2.mkv          SKIP no v4l2slav1dec
+DEC av1-1080-t2x1.mkv          SKIP no v4l2slav1dec
+DEC av1-1080-t2x2.mkv          SKIP no v4l2slav1dec
+DEC av1-4k-10.mkv              SKIP no v4l2slav1dec
+DEC av1-4k-t4x1.mkv            SKIP no v4l2slav1dec
+DEC av1-8.mkv                  SKIP no v4l2slav1dec
+DEC av1-8k-10.mkv              SKIP no v4l2slav1dec
+DEC av1-8k-t2x1.mkv            SKIP no v4l2slav1dec
+DEC h264-4k.mp4                nv12    3840x2160 BIT-EXACT 60/60 rc=0 ms=553 colorimetry=? 
+DEC h264-high8.mp4             nv12    1920x1080 BIT-EXACT 600/600 rc=0 ms=1077 colorimetry=? 
+DEC hevc-4k-main10-hdr10.mp4   p010le  3840x2160 BIT-EXACT 60/60 rc=0 ms=962 colorimetry=bt2100-pq 
+DEC hevc-8k-main10.mkv         p010le  7680x4320 BIT-EXACT 10/10 rc=0 ms=783 colorimetry=2:0:0:0 
+DEC hevc-8k-main8.mkv          nv12    7680x4320 BIT-EXACT 10/10 rc=0 ms=333 colorimetry=2:0:0:0 
+DEC hevc-main10.mkv            p010le  1920x1080 BIT-EXACT 300/300 rc=0 ms=1314 colorimetry=2:0:0:0 
+DEC hevc-main8.mp4             nv12    1920x1080 BIT-EXACT 300/300 rc=0 ms=555 colorimetry=? 
+DEC vp9-4k.webm                nv12    3840x2160 BIT-EXACT 60/60 rc=0 ms=440 colorimetry=2:0:0:0 
+DEC vp9-p0.webm                nv12    1920x1080 BIT-EXACT 300/300 rc=0 ms=615 colorimetry=2:0:0:0 
+DEC vp9-p2.webm                p010le  1920x1080 BIT-EXACT 120/120 rc=0 ms=417 colorimetry=2:0:0:0 
+== E: AVE encode
+ENC ave1 /dev/video13 v4l2h264enc 1080-nv12 rc=0 ms=379 bytes=1092493 
+ENC ave1 /dev/video13 v4l2h264enc 2160-nv12 rc=0 ms=288 bytes=240588 
+ENC ave1 /dev/video13 v4l2h264enc 1080-nv12-high rc=0 ms=393 bytes=1252459 
+ENC ave1 /dev/video13 v4l2h265enc 1080-nv12 rc=0 ms=410 bytes=1290622 
+ENC ave1 /dev/video13 v4l2h265enc 2160-nv12 rc=0 ms=319 bytes=232775 
+ENC ave1 /dev/video13 v4l2h265enc 1080-p010-main10 rc=0 ms=241 bytes=373593 
+== P: ProRes
+PENC apr1 /dev/video15 p0 nv16 files=4 frames 80 errors 0 time 0.026 s fps 3110.6 avg_bytes 181677 
+PENC apr1 /dev/video15 p1 nv16 files=4 frames 80 errors 0 time 0.026 s fps 3090.7 avg_bytes 403776 
+PENC apr1 /dev/video15 p2 nv16 files=4 frames 80 errors 0 time 0.027 s fps 2923.3 avg_bytes 588386 
+PENC apr1 /dev/video15 p3 nv16 files=4 frames 80 errors 0 time 0.028 s fps 2904.5 avg_bytes 893491 
+PENC apr1 /dev/video15 p4 nv24 files=4 frames 80 errors 0 time 0.041 s fps 1946.2 avg_bytes 1337820 
+PENC apr1 /dev/video15 p5 nv24 files=4 frames 80 errors 0 time 0.044 s fps 1826.5 avg_bytes 2088521 
+PENC apr1 /dev/video15 p3 p216 frames 80 errors 0 time 0.028 s fps 2872.2 avg_bytes 891630 
+PDEC apr1 /dev/video16 prores-1080-p0 p216 rc=0 bytes=66355200 frames 24 errors 0 size 1920x1080 stride 3840 time 0.062 s fps 389.1 
+PDEC apr1 /dev/video16 prores-1080-p1 p216 rc=0 bytes=66355200 frames 24 errors 0 size 1920x1080 stride 3840 time 0.054 s fps 443.0 
+PDEC apr1 /dev/video16 prores-1080-p2 p216 rc=0 bytes=66355200 frames 24 errors 0 size 1920x1080 stride 3840 time 0.066 s fps 364.0 
+PDEC apr1 /dev/video16 prores-1080-p3 p216 rc=0 bytes=66355200 frames 24 errors 0 size 1920x1080 stride 3840 time 0.064 s fps 375.4 
+PDEC apr1 /dev/video16 prores-1080-p4 p416 rc=0 bytes=99532800 frames 24 errors 0 size 1920x1080 stride 3840 time 0.090 s fps 267.7 
+PDEC apr1 /dev/video16 prores-1080-p5 p416 rc=0 bytes=99532800 frames 24 errors 0 size 1920x1080 stride 3840 time 0.113 s fps 212.8 
+PDEC apr1 /dev/video16 prores-2160-p3 p216 rc=0 bytes=132710400 frames 12 errors 0 size 3840x2160 stride 7680 time 0.148 s fps 81.1 
+PDEC apr1 /dev/video16 prores-4320-p3 p216 rc=0 bytes=265420800 frames 6 errors 0 size 7680x4320 stride 15360 time 0.277 s fps 21.6 
+== J: JPEG
+JPEG jpeg1 /dev/video10 bytes=347705 
+JPEG jpeg2 /dev/video12 bytes=347705 
+== J2: JPEG encode NV12 + NV16 on every node, decoder presence
+JENC jpeg1 /dev/video10 nv12 rc=0 ms=47 files=4 bytes0=347705 
+JENC jpeg1 /dev/video10 nv16 rc=0 ms=39 files=4 bytes0=374764 
+JENC jpeg2 /dev/video12 nv12 rc=0 ms=36 files=4 bytes0=347705 
+JENC jpeg2 /dev/video12 nv16 rc=0 ms=39 files=4 bytes0=374764 
+JDEC MISSING: no V4L2 JPEG decode node (both apple-jpeg nodes are encoders)
+== S: scaler (v4l2-ctl, 4 frames each)
+SCL scaler1 /dev/video11 nv12-bgra in=1920x1080/NV12 req=1920x1080/BA24 rc=127 ms=2 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 nv12-bgrx in=1920x1080/NV12 req=1920x1080/BX24 rc=127 ms=1 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 bgra-nv12 in=1920x1080/BA24 req=1920x1080/NV12 rc=127 ms=1 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 p010-nv12 in=1920x1080/P010 req=1920x1080/NV12 rc=127 ms=2 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 nv12-720 in=1920x1080/NV12 req=1280x720/NV12 rc=127 ms=2 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 nv12-bgra-720 in=1920x1080/NV12 req=1280x720/BA24 rc=127 ms=2 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+SCL scaler1 /dev/video11 2160-1080 in=3840x2160/NV12 req=1920x1080/NV12 rc=127 ms=1 bytes= timeout: failed to run command ‘v4l2-ctl’: No such file or directory
+== M: AVE MCTF temporal filter
+MCTF none: no apple-ave-mctf node
+== K: kernel lines during the row
+health serror=0 dartfault=2
+DONE /home/user/.cache/bsync-mp/out-j413
+
+########## verify.txt (buildbox)
+ENCV ave1-1080-nv12-high.h264 decode_errors=0 stream=[High,1920,1080,yuv420p,60] psnr_y=35.127862
+ENCV ave1-1080-nv12.h264 decode_errors=0 stream=[Baseline,1920,1080,yuv420p,60] psnr_y=34.256070
+ENCV ave1-2160-nv12.h264 decode_errors=0 stream=[Baseline,3840,2160,yuv420p,10] psnr_y=31.864801
+ENCV ave1-1080-nv12.h265 decode_errors=0 stream=[Main,1920,1080,yuv420p,60] psnr_y=37.311148
+ENCV ave1-1080-p010-main10.h265 decode_errors=0 stream=[Main 10,1920,1080,yuv420p10le,20] psnr_y=35.339927
+ENCV ave1-2160-nv12.h265 decode_errors=0 stream=[Main,3840,2160,yuv420p,10] psnr_y=34.633088
+PENCV enc1-p0 frames=4 undecodable=0 fourcc=200\0001001 pix=yuv422p10le psnr_y=31.322654
+PENCV enc1-p1 frames=4 undecodable=0 fourcc=200\0001001 pix=yuv422p10le psnr_y=34.273778
+PENCV enc1-p2 frames=4 undecodable=0 fourcc=200\0001001 pix=yuv422p10le psnr_y=35.410291
+PENCV enc1-p3 frames=4 undecodable=0 fourcc=200\0001001 pix=yuv422p10le psnr_y=36.087951
+PENCV enc1-p3-p216 frames=4 undecodable=0 fourcc=200\0001001 pix=yuv422p10le psnr_y=34.991525
+PENCV enc1-p4 frames=4 undecodable=0 fourcc=300\0001001 pix=yuv444p10le psnr_y=35.000392
+PENCV enc1-p5 frames=4 undecodable=0 fourcc=300\0001001 pix=yuv444p10le psnr_y=35.067635
+PDECV dec1-prores-1080-p0.p216 bytes=66355200 ref=66355200 differs psnr_y=70.946917
+PDECV dec1-prores-1080-p1.p216 bytes=66355200 ref=66355200 differs psnr_y=70.910107
+PDECV dec1-prores-1080-p2.p216 bytes=66355200 ref=66355200 differs psnr_y=70.883651
+PDECV dec1-prores-1080-p3.p216 bytes=66355200 ref=66355200 differs psnr_y=70.860765
+PDECV dec1-prores-2160-p3.p216 bytes=132710400 ref=132710400 differs psnr_y=70.916907
+PDECV dec1-prores-4320-p3.p216 bytes=265420800 ref=265420800 differs psnr_y=71.200750
+PDECV dec1-prores-1080-p4.p416 bytes=99532800 ref=99532800 differs psnr_y=80.919741
+PDECV dec1-prores-1080-p5.p416 bytes=99532800 ref=99532800 differs psnr_y=80.731629
+JPEGV j1-nv12-0.jpg decode_errors=0 psnr_y=31.289397
+JPEGV j1-nv12-1.jpg decode_errors=0 psnr_y=30.520480
+JPEGV j1-nv12-2.jpg decode_errors=0 psnr_y=29.161469
+JPEGV j1-nv12-3.jpg decode_errors=0 psnr_y=27.998151
+JPEGV j1-nv16-0.jpg decode_errors=0 psnr_y=31.045568
+JPEGV j1-nv16-1.jpg decode_errors=0 psnr_y=30.520480
+JPEGV j1-nv16-2.jpg decode_errors=0 psnr_y=29.161469
+JPEGV j1-nv16-3.jpg decode_errors=0 psnr_y=27.998151
+JPEGV j2-nv12-0.jpg decode_errors=0 psnr_y=31.289397
+JPEGV j2-nv12-1.jpg decode_errors=0 psnr_y=30.520480
+JPEGV j2-nv12-2.jpg decode_errors=0 psnr_y=29.161469
+JPEGV j2-nv12-3.jpg decode_errors=0 psnr_y=27.998151
+JPEGV j2-nv16-0.jpg decode_errors=0 psnr_y=31.289397
+JPEGV j2-nv16-1.jpg decode_errors=0 psnr_y=30.520480
+JPEGV j2-nv16-2.jpg decode_errors=0 psnr_y=29.161469
+JPEGV j2-nv16-3.jpg decode_errors=0 psnr_y=28.577122
+JPEGV jpeg1.jpg decode_errors=0 psnr_y=31.045568
+JPEGV jpeg2.jpg decode_errors=0 psnr_y=31.289397

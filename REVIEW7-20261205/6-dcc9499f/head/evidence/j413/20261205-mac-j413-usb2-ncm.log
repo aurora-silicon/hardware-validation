@@ -1,0 +1,19 @@
+# J413 USB-C device-mode NCM, 2026-12-05 AEDT.
+Saved Fedora 45 nightly Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, stub 27.2.
+J413 Left-back stayed in its negotiated device role. J713 stayed in its negotiated host role on 1-0a. The temporary NCM function was bound to the J413 382280000.usb UDC at its default maximum speed.
+elapsed=0s state=not attached speed=UNKNOWN
+elapsed=1s state=not attached speed=UNKNOWN
+elapsed=2s state=not attached speed=UNKNOWN
+elapsed=3s state=not attached speed=UNKNOWN
+elapsed=4s state=not attached speed=UNKNOWN
+elapsed=5s state=not attached speed=UNKNOWN
+elapsed=6s state=not attached speed=UNKNOWN
+elapsed=7s state=not attached speed=UNKNOWN
+elapsed=8s state=not attached speed=UNKNOWN
+elapsed=9s state=not attached speed=UNKNOWN
+elapsed=10s state=configured speed=high-speed
+NCM_IFACE usb0
+ENUMERATED elapsed=0s 1-1 1d6b:0104 driver=cdc_ncm speed=480M
+10 packets transmitted, 0 received, 100% packet loss, time 9244ms
+RESTORE PASS: original interfaces, default routes, roles and saved boots match; gadget absent
+Enumeration passed at 480 Mb/s. The isolated IPv4 ping run received zero of ten replies. No packet-path diagnosis was inferred from the result.

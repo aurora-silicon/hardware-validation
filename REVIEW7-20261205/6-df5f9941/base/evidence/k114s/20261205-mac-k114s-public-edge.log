@@ -1,0 +1,55 @@
+K114S MacBook Pro 14-inch M5 Pro, guarded public Edge replay, 2026-12-05 AEDT
+Linux 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+Kernel release 7.3.0-4315aae31d3e-47344369726.1-aurora-edge
+Aura 1.0.0b19, stub 27.2, F44 signed Mesa 26.3.0-39
+Release checksums verified. Release K114S DTB matched saved Stage 2 byte for byte.
+Saved kernel 1675a62307d2a1033e06be35d8b2a97b06600701 and GRUB entry were preserved.
+Stock command line, with a one-shot kernel entry and no Stage 2 trial.
+2026-12-05 16:37:29 k114s back after 42 s boot_id=d5b123f8
+2026-12-05 16:38:09 k114s ON THE TRIAL KERNEL 7.3.0-4315aae31d3e-47344369726.1-aurora-edge
+FEAT stage2=1.0.0b19
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT conn.DP-2=connected/enabled/1920x1080
+FEAT conn.eDP-1=connected/enabled/3024x1986
+FEAT connectors_connected=2
+FEAT dcp_bound=5/5
+FEAT handoff_errors=0
+FEAT wifi_state=connected
+FEAT wifi_driver=apple_centauri_t6050
+FEAT wifi_ping=ok
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=9
+FEAT gpu_render_driver=aurora,
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT kerr_count=7
+FEAT oops=0
+FEAT dart_faults=0
+EHT/320/MLO capability lines=0
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+Got EOS from element "pipeline0".
+Execution ended after 0:00:02.056409002
+Camera: requested 4032x3024 NV12, driver chose 1920x1080. Captured 30 1080p NV12 frames to fakesink, without retaining frames.
+Test case 'dEQP-VK.mesh_shader.ext.api.draw.draw_count_1.no_indirect_args.no_count_limit.no_count_offset.no_task_shader'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.sint8_sint32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+same_boot=yes wall_seconds=16 success_delta=1 fail_delta=0
+S2IDLE_PASS
+s2idle: 14-second alarm on apple-pmu-rtc, 16-second measured suspend/resume, same boot.
+Dec 05 16:39:57 k114s kernel: PM: suspend entry (s2idle)
+Dec 05 16:40:13 k114s kernel: PM: suspend exit
+Wi-Fi remained associated. Gateway received 0/3 at 23 seconds after resume and 3/3 on recheck at 40 seconds.
+USB inventory: saved boot showed 4 root hubs, trial after wake showed 2 with changed Type-C roles. Both enumerated 9 non-root devices. No controlled device transfer was run.
+Saved handback: Linux 1675a62307d2, original Stage 2 twins 14e04d71faa4, clean GRUB one-shot and all trial boot files unstaged.
+next_entry=
+boot_success=1
+next_entry=
+Enforcing
+failed_units=0
+usb_root_hubs=2
+Saved boot after reboot also enumerated 2 USB root hubs.

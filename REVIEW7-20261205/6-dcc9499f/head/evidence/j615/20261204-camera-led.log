@@ -1,0 +1,4 @@
+# J615 camera privacy LED, hands-on RyanTheTide 2026-12-04 22:2x AEDT
+kernel 7.3.0-mrp4289 (one-shot; LED is hardware-gated by the camera ISP stream, same on edge)
+/dev/video0 (apple-isp) streamed 11:21:24-11:21:38 UTC via v4l2-ctl --stream-mmap
+Ryan: green LED on while streaming, off after.

@@ -1,0 +1,14 @@
+# J713 (MacBook Air 13" M4, T8132, G16G B0, sysfw 27.2)
+# TEST-ROWS-B Linux Batch 1 (7.3.0-trb-b1) + Mesa #1680 / #1681 cloud overlays
+
+linux_batch1_trial: boot_id=ef37e788 kernel=7.3.0-trb-b1 stage2=1.0.0b19 selinux=Enforcing failed_units=[]
+features: 39/39 feats; dcp_bound=3/3; handoff_errors=0; ane_accel=accel0; wifi=connected; oops=0
+gpu_smoke: vkcube 300 frames PASS rc=0 gpu=IntegratedGpu
+s2idle: rtcwake_rc=0 wall=20s success_delta=1 fail_delta=0 SLEEP PASS
+
+PR#4307 CLPC DCS floor A/B (test_4307_clpc, 64MB pointer-chase, 20M loads x 5):
+  baseline EDGE 7.3.0-1675a62307d2 (boot_id=db6e40dc): median 109.26 ns/load
+  PR#4307 7.3.0-trb-b1 (boot_id=6fb9a00d): 87.34, 87.20, 87.36, 87.29, 87.34 -> median 87.34 ns/load (-20.06%)
+
+mesa#1680 (1fdbefc75fbc, F45 cloud overlay): GL 4.6 compute shader 0/64 mismatches + gpubench-vk 12/12 valid, 0 faults (merged)
+mesa#1681 (5a8fb8b1b32b, F45 cloud overlay): DMA-BUF P010/P012 external-sampler A/B green chroma tint 0.0059->0.0000, narrow-white 0.9922->1.0000, 0 faults

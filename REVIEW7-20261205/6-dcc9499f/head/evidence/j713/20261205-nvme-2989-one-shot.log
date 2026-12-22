@@ -1,0 +1,14 @@
+J713 MacBook Air M4 (T8132), 2026-12-05
+Linux PR #2989 source: bbbfc7960831c16ad5654ce5c406452360c1e6ba
+One-shot kernel: 7.3.0-nvdl1, default command line
+Machine result: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436809340
+
+Booted the guarded candidate. The three NVMe namespaces advertised write-back
+cache and fua=0. PMU RTC s2idle resumed successfully. Three ordinary 64 MiB
+O_DIRECT plus fsync writes completed successfully. SELinux was Enforcing and
+there were zero failed units. This was a boot, suspend and write regression
+check. The owner conducted the abrupt-reset durability comparison on J413.
+
+Saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge was restored. The trial
+kernel and boot entry were removed, next_entry was empty, and the owner
+released the lease at 21:55:53 AEDT.

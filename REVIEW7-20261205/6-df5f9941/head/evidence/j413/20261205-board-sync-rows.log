@@ -1,0 +1,52 @@
+# j413 rows, 2026-12-05 12:18-12:30 AEDT (lane BOARD-SYNC, j413 lock held), saved default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19. No boot/default change. Hostnames replaced by 'j413'.
+# Scripts: evidence/fleet/20261205-board-sync-scripts/{lidrow.py,pprow.sh,ppgpu.sh}
+
+########## touchid-lid-disable: emulated lid (uinput SW_LID), run under systemd-inhibit --what=handle-lid-switch:sleep --mode=block; PMU RTC (rtc1) alarm +300 s armed as a backstop, disabled after
+packages: libfprint-1.94.100-1.fc45.aurora13.aarch64 libfprint-selinux-1.94.100-1.fc45.aurora13.noarch fprintd-1.94.5-99.fc45.aurora4.aarch64 
+real SW_LID device: Apple SMC power/lid events
+12:18:58 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+12:19:00 emulated SW_LID device created (open)
+12:19:00 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+12:19:00 lid CLOSED (SW_LID=1)
+12:19:01 closed +1.0s: GetDevices = (@ao [],)
+12:19:04 closed +4.0s: GetDevices = (@ao [],)
+12:19:04 lid OPENED (SW_LID=0)
+12:19:05 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+12:19:05 emulated device destroyed
+12:19:07 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+Dec 05 12:18:58.498153 j413 kernel: input: board-sync emulated lid as /devices/virtual/input/input16
+Dec 05 12:18:58.524825 j413 systemd-logind[1210]: Watching system buttons on /dev/input/event7 (board-sync emulated lid)
+Dec 05 12:19:00.504674 j413 systemd-logind[1210]: Lid closed.
+Dec 05 12:19:04.518612 j413 systemd-logind[1210]: Lid opened.
+PM: suspend entries during the row: 0
+
+########## power-profiles: CPU leg (pprow.sh: 1T spin pinned to the first CPU of each policy, sampled at +4 s; SMC Total System Power)
+ppd: power-profiles-daemon-0.30-4.fc45.aurora1.aarch64; DT performance-controller: apple,low-power-frequency-max-mhz apple,smc compatible name 
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge start profile=balanced; policies: policy0[0 1 2 3] hwmax=2424000 policy4[4 5 6 7] hwmax=3204000 
+## ppd=balanced platform-profile=balanced idle: Total System Power=7605mW 
+  policy0 cpu0 1T spin: cur=2424000 scaling_max=2424000 Total System Power=8637mW 
+  policy4 cpu4 1T spin: cur=3204000 scaling_max=3204000 Total System Power=13260mW 
+## ppd=power-saver platform-profile=low-power idle: Total System Power=2171mW 
+  policy0 cpu0 1T spin: cur=2004000 scaling_max=2004000 Total System Power=3069mW 
+  policy4 cpu4 1T spin: cur=1968000 scaling_max=1968000 Total System Power=4345mW 
+## ppd=performance platform-profile=performance idle: Total System Power=2248mW 
+  policy0 cpu0 1T spin: cur=2424000 scaling_max=2424000 Total System Power=3599mW 
+  policy4 cpu4 1T spin: cur=3204000 scaling_max=3204000 Total System Power=8147mW 
+## ppd=balanced platform-profile=balanced idle: Total System Power=2173mW 
+  policy0 cpu0 1T spin: cur=2424000 scaling_max=2424000 Total System Power=3589mW 
+  policy4 cpu4 1T spin: cur=3204000 scaling_max=3204000 Total System Power=8145mW 
+restored profile=balanced platform-profile=balanced
+(first balanced idle sample 7.6 W: panel/greeter just woken by the lid row; later idle samples 2.2 W)
+
+########## power-profiles: GPU leg (ppgpu.sh: vkmark headless as the desktop user; SMC 'GPU PP1b' + Total System Power sampled at +8 s)
+--- run 1: shading phong 800x600 (too light: GPU ~0.2 W, CPU-bound)
+## ppd=balanced platform-profile=balanced vkmark rc=0 GPU=223mW total=2875mW | [shading] shading=phong:duration=12: FPS: 2361 FrameTime: 0.424 ms  vkmark Score: 2361 
+## ppd=power-saver platform-profile=low-power vkmark rc=0 GPU=222mW total=2866mW | [shading] shading=phong:duration=12: FPS: 2355 FrameTime: 0.425 ms  vkmark Score: 2355 
+## ppd=balanced platform-profile=balanced vkmark rc=0 GPU=196mW total=2844mW | [shading] shading=phong:duration=12: FPS: 2402 FrameTime: 0.416 ms  vkmark Score: 2402 
+restored balanced / balanced
+--- run 2: effect2d edge 3840x2160
+## ppd=balanced platform-profile=balanced vkmark rc=0 GPU=4317mW total=8943mW |  vkmark Score: 1043 
+## ppd=power-saver platform-profile=low-power vkmark rc=0 GPU=5140mW total=9467mW |  vkmark Score: 987 
+## ppd=balanced platform-profile=balanced vkmark rc=0 GPU=3729mW total=8802mW |  vkmark Score: 973 
+restored balanced / balanced
+=> Power Saver holds the CPUs (P 3204->1968 MHz, E 2424->2004 MHz; 1T P system power 8.1 -> 4.3 W) but leaves the GPU alone (GPU 5.1 W in power-saver vs 3.7-4.3 W balanced, same vkmark score).

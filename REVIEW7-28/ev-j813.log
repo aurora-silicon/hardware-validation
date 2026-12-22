@@ -1,0 +1,36 @@
+diff --git a/evidence/j813/20261209-wave2-rows.log b/evidence/j813/20261209-wave2-rows.log
+new file mode 100644
+index 00000000..d22761c1
+--- /dev/null
+++ b/evidence/j813/20261209-wave2-rows.log
+@@ -0,0 +1,29 @@
+# Hardware verification evidence for J813 (MacBook Air 13-inch M5, T8142) - wave 2
+# Date: 2026-12-09
+# Kernel: 7.3.0-aurora-j813-mlvnr+ (e89765077333)
+# Aura: 1.0.0b19-g4d795572
+
+## sep
+- apple_sep 30a600000.sep: SEP platform profile: T8142/J813, J815
+- apple_sep 30a600000.sep: xART: APFS-resolved .gl extent (base 0x4df000); 170 slots, 13 live records, 0 malformed; writes ENABLED
+- apple_sep 30a600000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+- apple_sep 30a600000.sep: ready in 1437 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+- apple_sep 30a600000.sep: hwrng: registered after ready-phase survey (attempt 1); rng_current=apple-sep
+- /dev/hwrng read: dd bs=32 count=1 -> 32 bytes
+- Device nodes present: /dev/sep-bio, /dev/sep-bio-rearm, /dev/sep-key, /dev/sep-pnon
+
+## camera
+- /dev/video0: apple-isp (MacBook Air Camera, platform:4a0000000.isp)
+- v4l2-ctl -d /dev/video0 --stream-mmap=3 --stream-count=3 --stream-to=/dev/null -> <<< (3 frames captured cleanly)
+
+## cpuidle
+- /sys/devices/system/cpu/cpuidle/current_driver: apple_idle
+- cpu0 state0 (WFI): usage=10578, time=50625 us
+- cpu0 state1 (WFI): usage=2322439, time=61336550333 us
+
+## nvram
+- /sys/bus/nvmem/devices/: mtd0 (3a5118000.spi/spi0.0), spmi_nvmem1 (388714000.spmi/0-0e), spmi_nvmem2 (388614000.spmi/1-0e)
+- /dev/mtd0ro readable (dd bs=64 count=1 -> 64 bytes); write/persistence not exercised
+
+## usb
+- Dual xHCI root hubs bound cleanly (Bus 001..004, Linux Foundation 2.0/3.0 root hubs); throughput not separately benchmarked
+diff --git a/evidence/j873g/20261209-wave2-rows.log b/evidence/j873g/20261209-wave2-rows.log

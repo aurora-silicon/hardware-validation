@@ -1,0 +1,15 @@
+J314s (14-inch MacBook Pro M1 Pro, T6000) — Linux #2989 one-shot NVMe durability check
+Date: 2026-12-05
+Operator: NVME-DATALOSS
+Source: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7437096257
+Head: bbbfc7960831c16ad5654ce5c406452360c1e6ba
+Tree: 68cf24cc5cfeffe28b8b39d5a94759a259ceff5f
+Candidate: 7.3.0-nvdl1. Saved comparison: 7.3.0-1675a62307d2-47318133913.1-aurora-edge.
+Method: Compare the last acknowledged sequence for each written slot with the post-reset record. Counts include sequence zero. A trailing gap measures the time between the last durable and last acknowledged sequence.
+
+Candidate flush_interval=0, all three namespaces report fua=0 and write-back cache.
+PASS after abrupt reset, fdatasync trial 53: 0/478 latest acknowledged writes missing.
+PASS after abrupt reset, O_DSYNC trial 54: 0/456 latest acknowledged writes missing.
+Saved comparison, passthrough FUA trial 51: 4096/4096 latest acknowledged slots missing, no sequence from the trial durable, approximately two seconds of writes.
+Saved comparison, fdatasync trial 52: 4096/4096 latest acknowledged slots missing, newest durable sequence 31915, last acknowledged sequence 63644, trailing gap 965 ms.
+Saved boot restored, one-shot removed, empty next_entry, Enforcing and zero failed units.

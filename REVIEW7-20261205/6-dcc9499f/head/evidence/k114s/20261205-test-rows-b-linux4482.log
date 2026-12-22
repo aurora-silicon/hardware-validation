@@ -1,0 +1,5 @@
+Date: 2026-12-05 (22:05-22:07 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, Aura 1.0.0b19, sysfw 27.2, Fedora 44)
+PR: aurora-silicon/linux#4482 (e1157f187857, pure-DTB unconditional t6050 die-0 ANE)
+Method: Guarded DTB-only one-shot (t6050-k114s.dtb sha256:0a8a0797ac3dad8e, saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge, boot_id=9322a60e, SELinux=Enforcing, failed=0, OOPS_FAULT_COUNT=0, silent)
+Result: PASS — ane-firmware-{text,data} status=okay, [drm] Initialized ane 3.2.0 for 508000000.neural-processor on minor 0, H17 ANE accel node ready (ABI 3), /dev/accel/accel0 present; 7/10 t6050 DTBs byte-identical, 3/10 sorted-diff=0, j775d enables die-0 ANE. Restored cleanly to saved boot-ctxr.bin.

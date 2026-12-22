@@ -1,0 +1,197 @@
+# J316s (MacBook Pro 16" M1 Pro) quick checks, 2026-12-05 (00:0x AEDT), saved default boot after the EDGE roll: linux 1675a62307d2 (7.3.0-1675a62307d2-47318133913.1-aurora-edge), aura 1.0.0b19, firmware 27.2. Headless (eDP disconnected, lid closed).
+# Script: hvchk.sh / hvchk2.sh / hvx.sh / hvs2.sh (MAC-ROWS). Media: synthetic ffmpeg testsrc2 640x360 clips. Reference decodes and PSNR on an x86 ffmpeg 8.1.2 build.
+
+HOST Apple MacBook Pro (16-inch, M1 Pro, 2021) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 boot=be8df402-0602-4a69-97b7-3ee78526814d date=2026-12-04T13:03:33Z
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Vendor ID:                               Apple
+BIOS Vendor ID:                          Apple Inc.
+Model name:                              Icestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+Core(s) per socket:                      2
+Socket(s):                               1
+CPU(s) scaling MHz:                      83%
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+Model name:                              Firestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      86%
+CPU max MHz:                             3228.0000
+CPU min MHz:                             600.0000
+NUMA node0 CPU(s):                       0-9
+policy0 cpus=0 1 max=2064000 min=600000 gov=schedutil
+policy2 cpus=2 3 4 5 max=3228000 min=600000 gov=schedutil
+policy6 cpus=6 7 8 9 max=3228000 min=600000 gov=schedutil
+RESULT cpu-info working online 0-9 (10 CPUs), 3 clusters
+### cpufreq
+policy0 cpu0 idle=2064000 busy=2064000 max=2064000 after=600000
+policy2 cpu2 idle=3228000 busy=3228000 max=3228000 after=2208000
+policy6 cpu6 idle=3228000 busy=3228000 max=3228000 after=1752000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### smc
+macsmc_battery: temp=22400; 
+cat: '/sys/class/hwmon/hwmon2/*_label': No such file or directory
+macsmc_ac: =7073478; 
+macsmc_hwmon: PMU IP6b=0; PMU IP7b=0; PMU IP8b=0; PMU IP9b=138; PMU IPab=0; Rail IR0b=0; Rail IR0l=12; Rail IR0s=0; Rail IR1b=0; Rail IR3b=235; AC Input Current=347; Rail IR4b=0; Rail IR5b=0; Rail IR6b=0; Rail IR8b=0; Rail IRab=67; PMU IPMC=160; PMU IPSC=341; PMU IPBR=13; E-cluster IP0b=0; PMU IP0s=0; PMU IP1l=7; E-cluster IP2b=0; PMU IP2l=8; PMU IP3b=41; PMU IP4b=0; PMU IP5l=16; Fan 1=0; Fan 2=0; Charger Input
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 2920a1300.spmi:pmic@f:rtc wakealarm=yes
+RESULT smc working SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (rtcwake rows on this board) present
+### battery
+status=Full
+capacity=100
+cycle_count=116
+voltage_now=12718000
+current_now=0
+energy_full=87221400
+energy_full_design=99111600
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+RESULT battery working capacity/status/cycles read, charge limit settable (80 set and restored to 100)
+### power-profiles
+v s "balanced"
+active: s "balanced"
+"power-saver" "balanced" "performance" 
+RESULT power-profiles partial power-profiles D-Bus service answers (s "balanced"); macOS-like per-profile budgets not verified here
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  4 23:55 accel0
+[    2.288591] ane 285c04000.ane: DART containment armed: 0
+[    2.368346] [drm] Initialized ane 1.0.0 for 285c04000.ane on minor 0
+[    2.368349] ane 285c04000.ane: loaded ane
+RESULT ane partial accel0 node bound; no inference run in this check
+### video
+h264: rc=0 frames=60 hw_md5=7fffcec10338 sw_md5=afe1f8b90959 DIFF
+hevc: rc=0 frames=60 hw_md5=141e1998463c sw_md5=141e1998463c MATCH
+vp9: rc=0 frames=60 hw_md5=ec91706d7c99 sw_md5=ec91706d7c99 MATCH
+hvchk.sh: line 29: d-av1.yuv: No such file or directory
+stat: cannot statx 'd-av1.yuv': No such file or directory
+hvchk.sh: line 29: /(640*360*3/2) : arithmetic syntax error: operand expected (error token is "/(640*360*3/2) ")
+### video-enc
+h264 enc rc=0 bytes=216452 h264,640,360,60 psnr=
+h265 enc rc=0 bytes=243463 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+video10 out='NV12' 'NV16'  cap='JPEG' 
+video11 out='NV12' 'NV16'  cap='JPEG' 
+### prores
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg video12=apple-ave video13=apple-scaler video14=apple-prores video15=apple-prores-decode video16=avd 
+/sys/class/video4linux/video14/name
+/sys/class/video4linux/video15/name
+### scaler
+scaler rc=0 bytes=6220800 expect=5184000 psnr=
+### usb
+port0 dr=host [device] pr=source [sink]
+port1 dr=host [device] pr=source [sink]
+port1-partner dr= pr=
+port2 dr=host [device] pr=source [sink]
+port3 dr=[device] pr=[sink]
+port3-partner dr= pr=
+
+### sensors-aop
+aop-sensors-devmotion6: in_rot_quaternion_raw=1073731904 834965 4549477 -3537  
+aop-sensors-accel: in_accel_x_raw=534 in_accel_y_raw=-101 in_accel_z_raw=-65502 
+aop-sensors-las: in_angl_raw=125 in_angl_raw=125 in_angl_scale=0.017453293 
+aop-sensors-gyro: in_anglvel_x_raw=24000 in_anglvel_y_raw=12000 in_anglvel_z_raw=32000 in_anglvel_sampling_frequency=50 in_anglvel_scale=0.000000266 in_anglvel_x_raw=24000 in_anglvel_y_raw=12000 in_anglvel_z_raw=40000 
+aop-sensors-als-temp: in_temp_input=20000 in_temp_sampling_frequency=1 
+aop-sensors-als: in_illuminance_input=0.000000 
+### kbd-backlight
+max=255 set max->255 set 0->0 restored 85
+RESULT kbd-backlight working brightness max/0 taken and restored (visual not checked)
+### camera
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+capture rc=0 bytes=31104000 uniq_bytes_sample=12
+no privacy LED class device
+### crypto-aes
+name         : ctr(aes)
+driver       : ctr-aes-apple-sio
+priority     : 150
+selftest     : passed
+name         : cbc(aes)
+driver       : cbc-aes-apple-sio
+priority     : 150
+selftest     : passed
+name         : ecb(aes)
+driver       : ecb-aes-apple-sio
+priority     : 150
+selftest     : passed
+### mics
+default source=
+mic rms -49.8 dBFS over 151552 samples (room ambience)
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+[   10.483473] apple_sep 396400000.sep: Touch ID: unlock preflight gate passed for user 1000
+[   10.635407] apple_sep 396400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+DONE
+hvchk2.sh: line 4: s-h264.yuv: No such file or directory
+h264 sw(avdec_h264) rc=1 md5= hw_md5=7fffcec10338
+hvchk2.sh: line 4: s-hevc.yuv: No such file or directory
+hevc sw(avdec_h265) rc=1 md5= hw_md5=141e1998463c
+vp9 sw(avdec_vp9) rc=0 md5=fca3b51896a9 hw_md5=ec91706d7c99
+hvchk2.sh: line 4: d-av1.yuv: No such file or directory
+av1 sw(dav1ddec) rc=0 md5=128599b6f2bb hw_md5=
+h264 enc decoded frames=60 psnr=40.86 dB over 60 frames
+[vist#0:0/hevc @ 0xaaab909eb550] Decoding requested, but no decoder found for: hevc
+Error opening output file e.h265.nv12.
+Error opening output files: Invalid argument
+stat: cannot statx 'e.h265.nv12': No such file or directory
+hvchk2.sh: line 7: /345600 : arithmetic syntax error: operand expected (error token is "/345600 ")
+jpeg enc psnr=
+video10 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video11 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video13 apple-scaler out:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ] cap:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ]
+scaler /dev/video13 rc=0 Width/Height:320/180 bytes=103680 psnr_vs_lanczos=
+DONE2
+### wifi
+wld0:wifi:connected
+lo:loopback:connected (externally)
+br-4620c22064b4:bridge:connected (externally)
+docker0:bridge:connected (externally)
+	SSID: <lab AP>
+	freq: 5745.0
+	rx bitrate: 300.0 MBit/s
+	tx bitrate: 400.0 MBit/s
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.818/2.893/2.988/0.070 ms
+### bluetooth
+Controller xx:xx:xx:xx:xx:xx (public)
+	Name: <host>
+	Powered: yes
+scan devices seen: 49
+### ethernet
+wld0 drv=brcmfmac speed= carrier=1
+### gpu
+user=ryan
+	apiVersion         = 1.4.363
+	deviceName         = Apple M1 Pro (G13S C0)
+	driverName         = Borealis
+	apiVersion         = 1.4.363
+### hdmi
+card1-HDMI-A-1 disconnected disabled modes=
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+DONEX
+
+## follow-ups
+s2idle on the default boot: S2IDLE rtc=rtc1 rc=0 success_delta=1 fail_delta=0 suspend entry (s2idle) wifi=connected edp=disconnected failed=0 selinux=Enforcing
+camera (apple-isp /dev/video0): 10 frames 1920x1080 NV12; last-frame luma min 0 max 40 mean 16.4 stdev 1.9 (dark: headless, lid closed)
+sdcard: mmc0 host present, no card inserted
+gpu: Vulkan device enumerates (Borealis, Apple M1 Pro G13S C0); no render test (no display/session compositor)
+
+## reference comparisons (x86 ffmpeg 8.1.2)
+decode NOT bit-exact (linux#4315): h264 hw 7fffcec10338 vs ref afe1f8b90959 PSNR 24.9 dB; hevc hw 141e1998463c vs ref c8edf2aa3279 PSNR 20.2 dB; vp9 hw ec91706d7c99 vs ref fca3b51896a9 PSNR 20.1 dB; 20-39k of 230k luma px differ per frame (max 130-216) in row bands from frame 0; no temporal/spatial offset; av1: no AV1 decoder on T6000 (none expected)
+h264 encode (v4l2h264enc): 60 frames, PSNR 40.86 dB vs source
+hevc encode (v4l2h265enc): 61 frames for 60 inputs (duplicate pts); aligned (skip 1) PSNR 38.49 dB
+jpeg encode (v4l2jpegenc, apple-jpeg): 640x360, PSNR 39.49 dB; both apple-jpeg nodes NV12/NV16 -> JPEG (encode only)
+scaler (v4l2-ctl on apple-scaler 640x360 -> 320x180 NV12): 384-byte stride output, cropped 320x180 vs ffmpeg lanczos PSNR 40.17 dB (hardware downscale works); gst v4l2convert path returns the 384-stride buffers (103680 B/frame) unpacked
+prores: apple-prores (video14) + apple-prores-decode (video15) bound; no ProRes run in this check

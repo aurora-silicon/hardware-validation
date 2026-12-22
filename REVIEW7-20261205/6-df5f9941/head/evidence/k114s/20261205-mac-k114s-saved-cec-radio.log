@@ -1,0 +1,29 @@
+K114S saved Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub 27.2, 21:49 AEDT.
+Read-only CEC adapter ioctls, connector correlation and passive WLAN scan.
+card1-HDMI-A-1 connector_id=107 status=disconnected
+DEVNAME=/dev/cec0
+SUBSYSTEM=cec
+boot_success=1
+next_entry=empty
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2b2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 107
+	Physical Address           : f.f.f.f
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	OSD Name                   : ''
+	Logical Addresses          : 0 
+The adapter is on the native HDMI connector. Its physical address is unregistered because the connector was disconnected. No CEC messages were transmitted, and a connected CEC sink is required for bus validation.
+passive BSS total=24 6GHz=0
+No 6 GHz BSS was visible. A compatible AP is required for the association and traffic row.

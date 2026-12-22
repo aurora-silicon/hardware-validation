@@ -1,0 +1,74 @@
+board=K114s snapshot=2026-12-05T15:14:44+11:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+asahi,m1n1-stage2-version=1.0.0b19
+asahi,os-fw-version=27.2
+cmdline-extra-display-knob=absent
+connected outputs and first sysfs mode
+card1-DP-2 connected enabled 1920x1080
+card1-eDP-1 connected enabled 3024x1986
+card1-HDMI-A-1 disconnected disabled 
+eDP kernel timing and connector adaptive-sync property
+49	48	connected	eDP-1          	302x199		1	48
+  #0 3024x1986 120.00 3024 3048 3056 3064 1986 2754 2812 2848 1047153 flags: phsync, pvsync; type: preferred, driver
+	50 vrr_capable:
+		value: 1
+Min: 24
+Max: 120
+eotf: SDR (0)
+vrr_enabled: 0
+output_pq: 0
+output_hdr: 0
+output_edr: 0
+active compositor panel configuration
+└──Monitor eDP-1 (Built-in display)
+   │   ├──3024x1986@120.000
+   │   │   ├──Refresh rate: 120.000
+   │   └──3024x1986@120.000+vrr
+   │       ├──Refresh rate: 120.000
+   │           ├──is-current ⇒  yes
+   │           └──refresh-rate-mode ⇒  variable
+       ├──min-refresh-rate ⇒  47
+       ├──color-mode ⇒  default
+       ├──supported-color-modes ⇒  [default, sdr-native, bt2100]
+DRM active modes
+crtc[47]: crtc-0
+	mode: "3024x1986": 120 1047153 3024 3048 3056 3064 1986 2754 2812 2848 0x48 0x5
+crtc[66]: crtc-1
+	mode: "1920x1080": 180 414090 1920 1968 2000 2080 1080 1083 1088 1106 0x48 0x0
+crtc[79]: crtc-2
+crtc[92]: crtc-3
+crtc[105]: crtc-4
+dry-run BT.2100 greeter configuration (verification only)
+mutter_verify_hdr_rc=0
+Acer DP audio sink
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+sink_name=QG270 S3 sad_count=1 first_sad_channels=2
+format: S24_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+state: RUNNING
+hw_ptr      : 18592
+state: RUNNING
+hw_ptr      : 59648
+digital_silence_playback_rc=0
+native HDMI CEC
+	Driver Name                : apple-dcp
+	DRM Connector Info         : card 1, connector 107
+	Physical Address           : f.f.f.f
+	Logical Address Mask       : 0x0000
+dcp_crash_count=0
+SELinux=Enforcing
+saved_entry=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+next_entry=
+failed_units=0
+Selected exact DisplayPort PCM hw:CARD=USBC,DEV=0 with QG270 S3 ELD
+DP tone playback rc=0
+player_ssh_rc=0
+channel=0
+tone_hz=997 baseline_dbfs=-109.8 peak_dbfs=-106.9
+tone_hz=1499 baseline_dbfs=-118.7 peak_dbfs=-117.8
+channel=1
+tone_hz=997 baseline_dbfs=-110.0 peak_dbfs=-107.0
+tone_hz=1499 baseline_dbfs=-119.7 peak_dbfs=-117.7

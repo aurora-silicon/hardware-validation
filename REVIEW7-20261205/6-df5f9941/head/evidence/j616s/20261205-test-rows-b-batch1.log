@@ -1,0 +1,8 @@
+# J616s (MacBook Pro 16" M4 Pro, T6040, G16S B1, sysfw 27.2.1)
+# TEST-ROWS-B Linux Batch 1 (7.3.0-trb-b1, ffa2cdc5d7b1 atop 1da341136110)
+
+full_trial: boot_id=26f04386 kernel=7.3.0-trb-b1 stage2=1.0.0b19 selinux=Enforcing failed_units=[]
+features: 39/39 feats; eDP-1 3456x2234; dcp_bound=3/3; handoff_errors=0; kerr_count=0; oops=0
+gpu_smoke: glmark2=23059 PASS
+s2idle: rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 SLEEP PASS
+restored: saved EDGE 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=fc6fdf7b), next_entry=, trb-trial unstaged

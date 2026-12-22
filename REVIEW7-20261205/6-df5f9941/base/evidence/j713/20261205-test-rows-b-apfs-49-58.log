@@ -1,0 +1,3 @@
+# J713 (MacBook Air 13" M4, T8132, 16K pages, boot_id=91779437)
+apfs#49 (fff9131fd94c, apfuse d5da7399): 8/8 aarch64 Rust test suites PASS (217 passed, 0 failed; session 36/36) + live RO NVMe /dev/nvme0n1p2 APFS container info clean (merged)
+apfs#58 (8b96f30e41ac, apfuse-mount 17de1a93): 10/10 apfuse-fuse tests PASS + live FUSE rw mount (-o foreground) + write + xattr + SIGTERM clean flush/unmount + raw image cat persisted + verify 0 hash mismatches + space --check-allocation checkpoint 3 PASS (merged)

@@ -1,0 +1,30 @@
+2026-12-05 J413 published Aurora EDGE validation
+
+Linux 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+7.3.0-4315aae31d3e-47344369726.1-aurora-edge
+Aura 1.0.0b19, stub 27.2, system firmware 27.2, saved kernel options.
+Image/modules checks passed against the published release manifest.
+Both released J413 DTBs match the saved Nightly and the live Stage 2 inputs.
+Base DTB sha256 bb7d25ee4c845e642c58af110969d48065a6ec6a002a5d1de9f8574bd0646b62
+FW27 DTB sha256 4f755dc4fbdb88a07d0ea81b986a3a2a94236318796df71a0df871375cd297d5
+
+The first one-shot booted the release and returned to saved Nightly after
+an inventory helper timed out during its built-in 240 s settle. Retried with
+focused readouts and a detached PMU wake test. The retry booted exact EDGE
+with a one-shot watchdog, unchanged Stage 2 and kernel options, SELinux
+Enforcing, and zero failed units. One display connector, seven input event
+nodes, one ANE device node, four sound cards, and SGv2 active. Wi-Fi gateway
+answered 3/3 packets. Silent glmark2 smoke scored 3384 on Apple M2 G14G.
+No scoped GPU faults or SELinux denials were recorded.
+
+The camera delivered all 20 fresh NV12 buffers to fakesink, with EOS and
+exit 0. A 17-second apple-pmu-rtc deep sleep committed one entry and exit
+on the same boot. Post-wake camera streaming ended with exit 1, DART
+stream 0 translation fault, and ISP firmware startup -19. This reproduces
+Linux #4370 on the public release.
+
+Returned to saved Linux 1675a62307d2 and Aura 1.0.0b19 without changing the
+saved GRUB entry, committed Stage 2, or default kernel options. Normal
+boot_success=1, next entry and PMU wakealarm empty, Enforcing, zero failed
+units. Unstaged the trial Image, initramfs, modules and BLS entry, removed
+its upload directory, and released both J413 aliases.

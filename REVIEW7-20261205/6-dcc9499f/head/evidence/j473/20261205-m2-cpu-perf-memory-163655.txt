@@ -1,0 +1,38 @@
+J473 stock Linux 1675a62307d2, Aura b19, Balanced, 16 KiB pages, AC.
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 1 70787
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 1 71358
+# stream threads=1 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 1 72076
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 8 60948
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 8 60828
+# stream threads=8 array=256 MiB x3 ntimes=5 chunk=512KiB-dynamic validate=ok
+RESULT triad 8 60494
+dependent_add policy=policy0 cpus=0
+cpu=0 freq_summary n=20 min=2.3722 p10=2.3988 median=2.4118 p90=2.4147 max=2.4147 sink=1
+dependent_add policy=policy0 cpus=0 1 2 3
+cpu=0 freq_summary n=20 min=2.3458 p10=2.3969 median=2.4056 p90=2.4125 max=2.4126 sink=1
+cpu=1 freq_summary n=20 min=2.3464 p10=2.3964 median=2.4067 p90=2.4138 max=2.4140 sink=1
+cpu=2 freq_summary n=20 min=2.3473 p10=2.4003 median=2.4084 p90=2.4138 max=2.4140 sink=1
+cpu=3 freq_summary n=20 min=2.3464 p10=2.3993 median=2.4067 p90=2.4137 max=2.4138 sink=1
+dependent_add policy=policy4 cpus=4
+cpu=4 freq_summary n=20 min=2.4288 p10=3.1287 median=3.1366 p90=3.1455 max=3.1456 sink=1
+dependent_add policy=policy4 cpus=4 5 6 7
+cpu=4 freq_summary n=20 min=2.4336 p10=3.1313 median=3.1372 p90=3.1431 max=3.1433 sink=1
+cpu=5 freq_summary n=20 min=2.4378 p10=3.1330 median=3.1399 p90=3.1444 max=3.1446 sink=1
+cpu=6 freq_summary n=20 min=2.4398 p10=3.1331 median=3.1403 p90=3.1444 max=3.1445 sink=1
+cpu=7 freq_summary n=20 min=2.4421 p10=3.1334 median=3.1398 p90=3.1443 max=3.1446 sink=1
+socket_wakeup_us n=200 median=72.79 p95=90.13 max=123.50
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+CPU-X 5.4.1 vendor artifact checksum passed; excerpts follow.
+      Core Speed:  600 MHz
+       Code Name: Blizzard
+   Specification: M2
+           Cores: 1
+         Threads: 8
+Linux sysfs cpufreq reports CPU0–3 and CPU4–7. Use those masks for the 4+4 topology.
+Same physical mini, archived native macOS 26.6.2 BENCHWAR primary trial: one/eight-thread STREAM triad 63.878/57.411 GB/s, 16 KiB pages; background load was higher. The alternate native run measured 65.445/58.645 GB/s.

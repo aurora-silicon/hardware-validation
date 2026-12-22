@@ -1,0 +1,2 @@
+# J713 (MacBook Air 13" M4, T8132, G16G B0, Fedora 45, boot_id=bd752c6d)
+mesa#1689 (6dee06e63a4f): headless GL 4.6 second-family non-regression check on Apple M4 (G16G B0): case1_swtnl_ssbo_xfb_blend PASS, matches baseline system Mesa with 0 GPU faults (merged)

@@ -1,0 +1,17 @@
+# K114s (MacBook Pro 14" M5 Pro OLED, T6050, G17S B1, sysfw 27.2)
+# TEST-ROWS-B Linux Batch 1 (7.3.0-trb-b1, ffa2cdc5d7b1 atop 1da341136110)
+# Guarded one-shot trial boot + matched DTB, restored to saved EDGE 1675a62307d2
+
+full_trial: boot_id=75766774 kernel=7.3.0-trb-b1 stage2=1.0.0b19 selinux=Enforcing failed_units=[]
+features: 40/40 feats; eDP-1 3024x1986 + external DP-2 1920x1080; dcp_bound=5/5; handoff_errors=0
+audio_dp: 3 apple_dcp DP/HDMI audio cards (HDMI, USBC, USBC_1) + AppleK114 speakers (silent)
+ane: ane_accel=accel0; wifi=connected; typec_ports=4; oops=0; dart_faults=0; gpu_kernel_errors=0; avc=0
+
+targeted_trial: boot_id=4e684611 kernel=7.3.0-trb-b1 selinux=Enforcing failed=0 dmesg_oops_faults=0
+PR#3700 (G17 UAPI bit 48): ASAHI_PARAMS gpu_gen=17 gpu_variant=83 features=0x00033d3e7cfe7c07 bit48_refusal_untouched=1
+PR#3251 (G17S B1 gpubench-vk --verify, 8/8 CRC valid):
+  render.light d1=130.21us (crc=2ece57ac valid) d4=30.44us (crc=a2999b51 valid)
+  render.heavy d1=127.40 Gpix/s (crc=9f52c724 valid) d4=232.11 Gpix/s (crc=aadaac32 valid)
+  compute.small_dispatches d1=0.2832 Mdisp/s (crc=36b83306 valid) d4=0.5856 Mdisp/s (crc=36b83306 valid)
+  compute.edge d1=7962.62 Mpix/s (crc=27c79e6d valid) d4=14929.92 Mpix/s (crc=27c79e6d valid)
+PRs validated & merged: linux#2009, #2835, #3251, #3259, #3360, #3700, #3736, #3766, #4256; alarm-aurora#413

@@ -1,0 +1,40 @@
+J616s, saved Fedora Aurora Nightly 2026-12-05.
+H16G MobileNetV1 224, 28 linked tasks, 16 reference images.
+
+AC=1 battery=93
+2026-12-05T15:24:05+11:00
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+asahi,m1n1-stage1-version 1.0.0b10-g2296392f
+asahi,m1n1-stage2-version 1.0.0b19
+sections built: buffer IDs {'input0': 5, 'output0': 4, 'scratch': 6} BAR refs [(3, 6), (6, 5), (7, 4), (8, 1007)] tasks 28
+device /dev/accel/accel0
+loaded: 2 surfaces, sizes [301056, 458752], directions [1, 2]
+img0: ANE top1=795 ref=795 OK; 4250/49049 logits equal the CPU chain, max |diff| 0.07031; 0.643 ms
+img1: ANE top1=905 ref=905 OK; 6283/49049 logits equal the CPU chain, max |diff| 0.03906; 0.325 ms
+img2: ANE top1=507 ref=507 OK; 7996/49049 logits equal the CPU chain, max |diff| 0.05469; 0.262 ms
+img3: ANE top1=589 ref=589 OK; 7749/49049 logits equal the CPU chain, max |diff| 0.04688; 0.270 ms
+img4: ANE top1=795 ref=795 OK; 4218/49049 logits equal the CPU chain, max |diff| 0.05469; 0.278 ms
+img5: ANE top1=477 ref=477 OK; 6005/49049 logits equal the CPU chain, max |diff| 0.04688; 0.302 ms
+img6: ANE top1=736 ref=736 OK; 7662/49049 logits equal the CPU chain, max |diff| 0.04688; 0.293 ms
+img7: ANE top1=507 ref=507 OK; 7107/49049 logits equal the CPU chain, max |diff| 0.03906; 0.302 ms
+img8: ANE top1=795 ref=795 OK; 3977/49049 logits equal the CPU chain, max |diff| 0.07812; 0.297 ms
+img9: ANE top1=905 ref=905 OK; 8437/49049 logits equal the CPU chain, max |diff| 0.03906; 0.352 ms
+img10: ANE top1=905 ref=905 OK; 4991/49049 logits equal the CPU chain, max |diff| 0.03906; 0.269 ms
+img11: ANE top1=722 ref=722 OK; 8905/49049 logits equal the CPU chain, max |diff| 0.03125; 0.273 ms
+img12: ANE top1=795 ref=795 OK; 4202/49049 logits equal the CPU chain, max |diff| 0.0625; 0.260 ms
+img13: ANE top1=921 ref=921 OK; 6627/49049 logits equal the CPU chain, max |diff| 0.04688; 0.291 ms
+img14: ANE top1=907 ref=907 OK; 3413/49049 logits equal the CPU chain, max |diff| 0.05469; 0.300 ms
+img15: ANE top1=546 ref=546 OK; 6686/49049 logits equal the CPU chain, max |diff| 0.03125; 0.295 ms
+host EXECUTE latency over 5 runs: p50 0.286 ms, p90 0.289 ms
+device side, kernel means over 5 runs: firmware 0.257 ms (gate open 0.002, submit->ack 0.109, ack->first report 0.000, report->done 0.145, gate close 0.000), polls 25.2
+kernel outside the firmware: lock 0.001 ms, copy-in 0.014 ms, prepare 0.000 ms, finish 0.000 ms, copy-out 0.009 ms, untimed 0.003 ms; ioctl 0.284 ms
+host side: host mean 0.288 ms, so syscall + Python 0.004 ms
+top-1 16/16
+PASS
+inference_rc=0
+ANE/DART/AVC events since test start:
+default_matches_running=yes
+boot_success=1
+next_entry=
+Enforcing
+failed_units=0

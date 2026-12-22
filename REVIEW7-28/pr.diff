@@ -1,0 +1,749 @@
+diff --git a/Boards/README.md b/Boards/README.md
+index 188a9708..ef2e6bca 100644
+--- a/Boards/README.md
++++ b/Boards/README.md
+@@ -54,7 +54,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
+ | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [10/69 working](../Series/M4.md) |
+ | [`j575c`](j575c.md) | Mac Studio M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores |  | [0/54 working](../Series/M4.md) |
+ | [`k114s`](k114s.md) | MacBook Pro 14" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1986 120 Hz | [51/74 working](../Series/M5.md) |
+-| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [17/64 working](../Series/M5.md) |
++| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [20/64 working](../Series/M5.md) |
+ | [`j815`](j815.md) | MacBook Air 15" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/64 working](../Series/M5.md) |
+ | [`j704`](j704.md) | MacBook Pro 14" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 14.2" 3024x1964 120 Hz | [23/70 working](../Series/M5.md) |
+ | [`j714s`](j714s.md) | MacBook Pro 14" M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1964 120 Hz | [1/73 working](../Series/M5.md) |
+@@ -68,7 +68,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
+ | [`k116s`](k116s.md) | MacBook Pro 16" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 16.3" 3472x2266 120 Hz | [0/74 working](../Series/M5.md) |
+ | [`k116c`](k116c.md) | MacBook Pro 16" M5 Max (OLED) | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores | 16.3" 3472x2266 120 Hz | [0/74 working](../Series/M5.md) |
+ | [`j804`](j804.md) | MacBook Pro 14" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 14.2" 3024x1964 120 Hz | [1/72 working](../Series/M6.md) |
+-| [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [17/55 working](../Series/M6.md) |
++| [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [21/55 working](../Series/M6.md) |
+ | [`j833ct`](j833ct.md) | iMac 24" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M6.md) |
+ | [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [47/52 working](../Series/A18-Pro.md) |
+ | [`j273a`](j273a.md) | Developer Transition Kit (A12Z, 2020) | T8027 |  |  | [❓](../Series/DTK.md) |
+diff --git a/Boards/j813.md b/Boards/j813.md
+index c6c146b7..45fffb5f 100644
+--- a/Boards/j813.md
++++ b/Boards/j813.md
+@@ -53,7 +53,7 @@ Chip: [M5](../Chips.md#m5) (SoC T8142) · GPU: [G17G](../GPUs.md#g17g) AGX3C, 8/
+ | High-impedance headphones (auto 1.25 / 3 V RMS output) | ⬜ |  |  |  |
+ | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | f5f6446c0265 | 2026-12-07 | Internal microphone works on -56. |
+ | Mic hardware disconnect on lid close (capture recovers on open) | ⬜ |  |  |  |
+-| Camera | ⬜ |  |  |  |
++| Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | apple-isp (/dev/video0 MacBook Air Camera) captures live frames cleanly via v4l2-ctl --stream-mmap. |
+ | On-screen camera and microphone privacy indicator (GNOME) | ⬜ |  |  |  |
+ | 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View | ⬜ |  |  |  |
+ | Wi-Fi | [⚠️](https://github.com/aurora-silicon/linux/issues/4616) | f5f6446c0265 | 2026-12-07 | N1 scans, connects and passes traffic once started manually via debugfs rom_boot 1->2->3; automatic boot on probe tracked in linux#4616 / PR #4624. |
+@@ -65,7 +65,7 @@ Chip: [M5](../Chips.md#m5) (SoC T8142) · GPU: [G17G](../GPUs.md#g17g) AGX3C, 8/
+ | Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ |  |  |  |
+ | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |  |  |  |
+ | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | ⬜ |  |  |  |
+-| Secure Enclave: mailbox, secure storage, TRNG | ⬜ |  |  |  |
++| Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | apple_sep ready in 1437 ms with 12 endpoints, xART APFS writes enabled, trusted ref-key seal, apple-sep hwrng (32 B read), and /dev/sep-{bio,bio-rearm,key,pnon}. |
+ | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | ⬜ |  |  |  |
+ | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | macsmc_hwmon (59 temp channels, 4 power rails), macsmc-ac online=1, apple-pmu-rtc wakeup enabled + macsmc-rtc; fanless hardware. |
+ | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | macsmc-battery: 99%, 6 cycles, 49.93/53.47 Wh, charge_control_end_threshold=80 active. |
+@@ -73,14 +73,14 @@ Chip: [M5](../Chips.md#m5) (SoC T8142) · GPU: [G17G](../GPUs.md#g17g) AGX3C, 8/
+ | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | tps6598x dual Type-C ports bound (port0/port1 + partners), source-psy online=1. |
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |  |  |  |
+ | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | schedutil active on 10/10 CPUs: policy0 P-cluster 300-4464 MHz, policy1 E-cluster 300-2964 MHz. |
+-| CPU idle states (deep idle, residency) | ⬜ |  |  |  |
++| CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | apple_idle active with WFI state0/state1 residency (2.32M entries, 61.3s on cpu0). |
+ | CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple_t8142_pmu counts cycles (501,444) and instructions (908,405) via perf stat. |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | ⬜ |  |  |  |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ⬜ |  |  |  |
+ | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | f5f6446c0265 | 2026-12-07 | Suspend and resume work cleanly with audio on -56. |
+ | Deep sleep (SoC off) + wake | ⬜ |  |  |  |
+ | Reboot, power off, watchdog | ⬜ |  |  |  |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ |  |  |  |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | APPLE SSD AP0512Z: 128 MiB direct+fsync write 1.8 GB/s, SHA-256 verified, 2T discard. |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | /dev/accel/accel0 bound (device-level check only, no inference run). |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | avd bound on /dev/video15 (device-level check only). |
+@@ -89,7 +89,7 @@ Chip: [M5](../Chips.md#m5) (SoC T8142) · GPU: [G17G](../GPUs.md#g17g) AGX3C, 8/
+ | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple-jpeg bound on /dev/video10-11 (device-level check only). |
+ | ProRes encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | e89765077333 | 2026-12-09 | apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). |
+ | Hardware scaler / colour converter (M2M) | ⬜ |  |  |  |
+-| USB-C data, USB4/Thunderbolt | ⬜ |  |  |  |
++| USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | e89765077333 | 2026-12-09 | Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |  |  |  |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |  |  |  |
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |  |  |  |
+diff --git a/Boards/j873g.md b/Boards/j873g.md
+index e1204c27..b303f0b3 100644
+--- a/Boards/j873g.md
++++ b/Boards/j873g.md
+@@ -31,9 +31,9 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | OS stub and system firmware both 27.2 (mBoot-20457.41.3). |
+ | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | External 1920x1200 display active on card0-DP-1 via apple-dcpib. |
+ | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ |  |  |  |
+-| HDMI port: native output (mode set, hot-plug) | ⬜ |  |  |  |
++| HDMI port: native output (mode set, hot-plug) | [✅](https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704) | 63108936100b | 2026-12-09 | HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes, 0 pcon/ADT errors) at boot and after s2idle resume. |
+ | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ⬜ |  |  |  |
+-| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ |  |  |  |
++| Audio over HDMI / DisplayPort (incl. multichannel) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | 63108936100b | 2026-12-09 | ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort, card 2 DisplayPort_1); audible sink playback not separately verified. |
+ | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ |  |  |  |
+ | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/mesa/issues/1554#issuecomment-7550345375) | 63108936100b | 2026-12-09 | G18G B1 Vulkan 1.4.363 (Borealis) on /dev/dri/renderD128: mesa#1554 (+123 Fail->Pass, 0 regressions), mesa#611 (bit 52 compute + 64/64 private-scratch compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults. |
+ | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ⬜ |  |  |  |
+@@ -55,13 +55,13 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | [✅](https://github.com/aurora-silicon/linux/pull/5089) | e357ca13916f | 2026-12-09 | T8152 CLPC low-power profile and SMC notice merged in linux#5089 and verified on J873g. |
+ | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | All 12 CPUs online: policy0 P/M-cluster 1440-4788 MHz, policy1 E-cluster 972-2940 MHz. |
+ | CPU idle states (deep idle, residency) | ⬜ |  |  |  |
+-| CPU performance counters (perf on every core type) | ⬜ |  |  |  |
++| CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/linux/pull/5317) | 4fcf78217f98 | 2026-12-09 | T8152 CPU PMU (apple_t8152_pmu, 8 counters) merged in linux#5317; verified across all 12 CPUs, 8/9-counter runs, FIQ perf record, KUnit 25/25, and s2idle resume. |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | ⬜ |  |  |  |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ⬜ |  |  |  |
+ | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/pull/5276#issuecomment-7551591150) | 38c07fa7c742 | 2026-12-09 | rtcwake -d /dev/rtc0 -m freeze -s 3 (apple-pmu-rtc) s2idle suspend/wake passed cleanly on J873g. |
+ | Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/5218) | cf557eddae46 | 2026-12-09 | Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled across all drivers. |
+ | Reboot, power off, watchdog | ⬜ |  |  |  |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ |  |  |  |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | 63108936100b | 2026-12-09 | SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | APPLE SSD AP0256Z: 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified, 2T discard. |
+ | Neural Engine | [✅](https://github.com/aurora-silicon/linux/pull/5211) | 48ed848bfb37 | 2026-12-09 | T8152 H18G ANE driver + DART merged in linux#5211 with live J873g inference verification. |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | avd bound on /dev/video10 (device probe check only on this boot). |
+@@ -69,7 +69,7 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). |
+ | JPEG encode + decode (hardware) | ⬜ |  |  |  |
+ | ProRes encode + decode (hardware) | ⬜ |  |  |  |
+-| Hardware scaler / colour converter (M2M) | ⬜ |  |  |  |
++| Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/linux/pull/5276) | 400ed084982c | 2026-12-09 | T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF conversions verified on J873g. |
+ | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | 8 USB 2.0/3.0 root hubs enumerated; Apple USB2.0/3.1 hubs and HID keyboard/mouse active. |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |  |  |  |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |  |  |  |
+@@ -78,7 +78,7 @@ Chip: [M6](../Chips.md#m6) (SoC T8152) · GPU: [G18G](../GPUs.md#g18g) AGX3D, 10
+ | Wired Ethernet (1 / 2.5 / 10 GbE) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | RTL8127A (r8169) end0 link UP at 1000Mb/s Full duplex with active SSH traffic. |
+ | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ |  |  |  |
+ | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/5219) | 698b04c2fca6 | 2026-12-09 | apple-aes (ctr/cbc/ecb-aes-apple-sio) + SIO DART merged in linux#5219; selftests passed live on J873g. |
+-| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ |  |  |  |
++| NFC (Stockholm, Apple Pay controller on SPMI) | [✅](https://github.com/aurora-silicon/linux/pull/5278) | a999d5490485 | 2026-12-09 | T8152 Stockholm NFC (aop_spmi0 + smc_pcio VEN GPIO) merged in linux#5278 and verified bound on J873g. |
+ | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | 63108936100b | 2026-12-09 | lscpu + cpufreq: 6 E-cores (972-2940 MHz) + 6 P/M-cores (1440-4788 MHz), 12/12 online. |
+ | Geekbench 6 CPU (single / multi) | ⬜ |  |  |  |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |  |  |  |
+diff --git a/Features.md b/Features.md
+index f70de948..a7ebad60 100644
+--- a/Features.md
++++ b/Features.md
+@@ -15,7 +15,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | Notch / Dynamic Island: desktop kept below the camera housing, full panel usable (only j316s, j314s, j314c, j316c, j413, j415, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `notch` | 1/4 | 1/6 | 4/9 | 2/7 | 2/11 | 0/1 |  |  |
+ | External display (USB-C/TB/HDMI) | `ext-display` | 2/11 | 1/12 | 2/12 | 3/12 | 2/14 | 1/3 | 1/1 |  |
+ | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) (only j316s, j314s, j314c, j316c, j274, j375c, j375d, j456, j457, j473, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j604, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `ext-display-max` | 0/9 | 0/9 | 0/10 | 0/10 | 1/12 | 0/3 |  |  |
+-| HDMI port: native output (mode set, hot-plug) (only j316s, j314s, j314c, j316c, j274, j375c, j375d, j473, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j504, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j604, j773g, j614s, j773s, j614c, j616c, j575c, k114s, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g) | `hdmi-out` | 0/7 | 1/9 | 1/8 | 0/8 | 1/12 | 0/2 |  |  |
++| HDMI port: native output (mode set, hot-plug) (only j316s, j314s, j314c, j316c, j274, j375c, j375d, j473, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j504, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j604, j773g, j614s, j773s, j614c, j616c, j575c, k114s, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g) | `hdmi-out` | 0/7 | 1/9 | 1/8 | 0/8 | 1/12 | 1/2 |  |  |
+ | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) (only j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j604, j773g, j614s, j773s, j614c, j616c, j575c, k114s, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g) | `hdmi-hfr` |  | 0/8 | 0/7 | 0/8 | 0/12 | 0/2 |  |  |
+ | Audio over HDMI / DisplayPort (incl. multichannel) | `display-audio` | 1/11 | 1/12 | 1/12 | 2/12 | 0/14 | 0/3 | 1/1 |  |
+ | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | `hdcp` | 0/11 | 0/12 | 0/12 | 1/12 | 0/14 | 0/3 | 0/1 |  |
+@@ -27,7 +27,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | High-impedance headphones (auto 1.25 / 3 V RMS output) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `headphones-hiz` | 0/6 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 |  |  |
+ | Microphones (HQ default, LP hidden) (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `mics` | 3/8 | 1/7 | 4/11 | 2/9 | 3/11 | 0/2 | 1/1 |  |
+ | Mic hardware disconnect on lid close (capture recovers on open) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `mic-lid-disconnect` | 2/6 | 1/7 | 2/9 | 2/7 | 0/11 | 0/1 | 1/1 |  |
+-| Camera (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `camera` | 2/8 | 1/7 | 4/11 | 2/9 | 2/11 | 0/2 | 1/1 |  |
++| Camera (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `camera` | 2/8 | 1/7 | 4/11 | 2/9 | 3/11 | 0/2 | 1/1 |  |
+ | On-screen camera and microphone privacy indicator (GNOME) (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `capture-privacy-overlay` | 0/8 | 1/7 | 1/11 | 2/9 | 1/11 | 0/2 | 1/1 |  |
+ | 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View (only j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct) | `center-stage` |  |  |  | 0/9 | 0/11 | 0/2 |  |  |
+ | Wi-Fi | `wifi` | 3/11 | 2/12 | 5/12 | 4/12 | 3/14 | 1/3 | 1/1 |  |
+@@ -40,7 +40,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | Touch ID, built-in sensor (enrol + unlock + sudo) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `touchid-internal` | 2/6 | 0/7 | 2/9 | 2/7 | 2/11 | 0/1 | 1/1 |  |
+ | Touch ID on an external Magic Keyboard with Touch ID | `touchid-external` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
+ | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `touchid-lid-disable` | 2/6 | 1/7 | 3/9 | 2/7 | 1/11 | 0/1 | 1/1 |  |
+-| Secure Enclave: mailbox, secure storage, TRNG | `sep` | 3/11 | 2/12 | 4/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
++| Secure Enclave: mailbox, secure storage, TRNG | `sep` | 3/11 | 2/12 | 4/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
+ | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | `secure-boot` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
+ | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 4/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+ | SMC battery + charging (incl. charge limit) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `battery` | 3/6 | 1/7 | 4/9 | 2/7 | 3/11 | 0/1 | 1/1 |  |
+@@ -48,8 +48,8 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | `usb-pd` | 3/11 | 2/12 | 2/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 3/11 | 2/12 | 3/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
+ | CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 4/11 | 2/12 | 4/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+-| CPU idle states (deep idle, residency) | `cpuidle` | 4/11 | 2/12 | 5/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
+-| CPU performance counters (perf on every core type) | `perf-pmu` | 4/11 | 2/12 | 3/12 | 3/12 | 5/14 | 0/3 | 1/1 |  |
++| CPU idle states (deep idle, residency) | `cpuidle` | 4/11 | 2/12 | 5/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
++| CPU performance counters (perf on every core type) | `perf-pmu` | 4/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+ | Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 3/12 | 3/14 | 0/3 | 1/1 |  |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `mte` |  |  |  |  | 2/14 | 0/3 |  |  |
+ | Sleep (s2idle) + wake | `s2idle` | 4/11 | 2/12 | 5/12 | 4/12 | 4/14 | 1/3 | 1/1 |  |
+@@ -63,7 +63,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 1/11 | 2/12 | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
+ | JPEG encode + decode (hardware) | `jpeg` | 3/11 | 2/12 | 3/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
+ | ProRes encode + decode (hardware) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `prores` | 2/6 | 2/12 | 3/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
+-| Hardware scaler / colour converter (M2M) | `scaler` | 2/11 | 2/12 | 4/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
++| Hardware scaler / colour converter (M2M) | `scaler` | 2/11 | 2/12 | 4/12 | 3/12 | 4/14 | 1/3 | 1/1 |  |
+ | USB-C data, USB4/Thunderbolt | `usb` | 2/11 | 1/12 | 2/12 | 2/12 | 3/14 | 1/3 | 1/1 |  |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) (only j316s, j313, j293, j314s, j314c, j316c, j274, j375c, j375d, j456, j457, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `usb4-pcie` | 0/11 | 2/12 | 2/12 | 3/12 | 1/14 | 0/3 |  |  |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) (only j316s, j313, j293, j314s, j314c, j316c, j274, j375c, j375d, j456, j457, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `egpu` | 0/11 | 1/12 | 1/12 | 1/12 | 0/14 | 0/3 |  |  |
+@@ -80,7 +80,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
+ | Keyboard backlight (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `kbd-backlight` | 3/6 | 1/7 | 3/9 | 2/7 | 3/11 | 0/1 |  |  |
+ | Camera privacy indicator LED (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `cam-privacy-led` | 1/8 | 0/7 | 3/11 | 1/9 | 1/11 | 0/2 | 0/1 |  |
+ | Hardware AES crypto engine (apple-aes) | `crypto-aes` | 4/11 | 2/12 | 5/12 | 3/12 | 3/14 | 1/3 | 1/1 |  |
+-| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 2/11 | 2/12 | 2/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
++| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 2/11 | 2/12 | 2/12 | 3/12 | 2/14 | 1/3 | 1/1 |  |
+ | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |  |
+ | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 4/11 | 2/12 | 5/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+ | Geekbench 6 CPU (single / multi) | `bench-cpu` | 2/11 | 2/12 | 4/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
+diff --git a/Platform/Mac-mini.md b/Platform/Mac-mini.md
+index d8b86087..c0aeb7b6 100644
+--- a/Platform/Mac-mini.md
++++ b/Platform/Mac-mini.md
+@@ -10,9 +10,9 @@
+ | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/aurora-installer/pull/333) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | External display (USB-C/TB/HDMI) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519760412) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+-| HDMI port: native output (mode set, hot-plug) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
++| HDMI port: native output (mode set, hot-plug) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704) |
+ | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+-| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
++| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) |
+ | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-hdcp-j773g.log) | ⬜ | ⬜ | ⬜ |
+ | GPU full clocks + GL/Vulkan | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/mesa/issues/1554#issuecomment-7550345375) |
+ | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
+@@ -34,13 +34,13 @@
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-power-profiles-macos-parity.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5089) |
+ | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+-| CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
++| CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5317) |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
+ | Sleep (s2idle) + wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276#issuecomment-7551591150) |
+ | Deep sleep (SoC off) + wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/2026-12-08-linux5123-49e6e799-j473-j413-pmp-sleep.md) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/5218) |
+ | Reboot, power off, watchdog | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-nvram-roundtrip.log) | ⬜ | ⬜ | ⬜ |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-nvram-roundtrip.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5211) |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+@@ -48,7 +48,7 @@
+ | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+ | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | ⬜ |
+-| Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
++| Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276) |
+ | USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-usb4-pcie-egpu-ro.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log) | ⬜ | ⬜ | ⬜ |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log) | ⬜ | ⬜ | ⬜ |
+@@ -59,12 +59,12 @@
+ | Wired Ethernet (1 / 2.5 / 10 GbE) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+ | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5219) |
+-| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
++| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5278) |
+ | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+ | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19569390) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
+ 
+-107 of 353 applicable cells working (3 not applicable).
++111 of 353 applicable cells working (3 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -82,7 +82,9 @@
+ - ⚠️ **j773g** Headphone jack: unmodified linux@main 1c415a208e16: CS42L84 rev 36 probed (card 1 AppleJack); Headphone Jack, Headset Mic Jack (off, nothing plugged), Jack Impedance (0..100000) and DAC/ADC controls live; physical headset playback not yet tested (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log)
+ - ⚠️ **j773g** Wi-Fi 6 GHz band (Wi-Fi 6E / 7): unmodified linux@main 1c415a208e16: BCM4388c2 wld0 advertises full 6 GHz Band 4 (HE160 2x2 MCS 0-11, 59 active channels 5955-7115 MHz at 30.0 dBm) in iw phy; no 6 GHz AP in scan range to associate (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log)
+ - ⚠️ **j773g** Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough): unmodified linux@main feebf517706c: eGPU passthrough display live at 3840x2160 (card2-HDMI-A-2) through TREBLEET TBT5 dock concurrently with card1-DP-3 3840x2160 on 27.2 stub; native DCP DP-IN tunnel through a plain TB dock still owed (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log)
++- ⚠️ **j873g** Audio over HDMI / DisplayPort (incl. multichannel): ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort, card 2 DisplayPort_1); audible sink playback not separately verified. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Deep sleep (SoC off) + wake: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled across all drivers. (https://github.com/aurora-silicon/linux/pull/5218)
++- ⚠️ **j873g** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video10 (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+ - ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+ 
+diff --git a/Platform/MacBook-Air.md b/Platform/MacBook-Air.md
+index 0b4dcb47..e2461250 100644
+--- a/Platform/MacBook-Air.md
++++ b/Platform/MacBook-Air.md
+@@ -21,7 +21,7 @@
+ | High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | ⬜ |
+ | Mic hardware disconnect on lid close (capture recovers on open) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-mic-lid-353-fakelid.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-f45-testing.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-mic-lid-353-fakelid.log) | ⬜ | ⬜ | ⬜ |
+-| Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7520584668) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4203) | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519009696) | [✅](https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7513974467) | ⬜ | ⬜ | ⬜ |
++| Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7520584668) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4203) | [✅](https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519009696) | [✅](https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7513974467) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | On-screen camera and microphone privacy indicator (GNOME) | ⬜ | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811) | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811) | ⬜ | ⬜ | ⬜ |
+ | 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View | ➖ | ➖ | ➖ | ➖ | ➖ | [⚠️](https://github.com/aurora-silicon/linux/issues/4398) | ⬜ | ⬜ | ⬜ |
+ | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4616) | ⬜ |
+@@ -33,7 +33,7 @@
+ | Touch ID, built-in sensor (enrol + unlock + sudo) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/3) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-f5f6446c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-touchid.log) | ⬜ | ⬜ | ⬜ |
+ | Touch ID on an external Magic Keyboard with Touch ID | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261205-touchid-lid-disable.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ |
+-| Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ |
++| Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | ⬜ | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) | ⬜ | ⬜ | ⬜ |
+ | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+@@ -41,14 +41,14 @@
+ | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/7ee4d9d1c45e4295969954ed3016a41db90c0073/evidence/j413/20261206-mac-j413-native-lpm-ac-mixed.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4374#issuecomment-7431766505) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ |
+ | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+-| CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ |
++| CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4362) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
+ | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log) | ⬜ | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | ⬜ |
+ | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [⚠️](https://github.com/aurora-silicon/linux/issues/5215) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ |
+ | Reboot, power off, watchdog | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-night-r2.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-nvram.log) | ⬜ | ⬜ | ⬜ |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-night-r2.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-nvram.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Neural Engine | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4052) | [✅](evidence/j615/20261210-default-5c54ae5a-reverify.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+@@ -57,7 +57,7 @@
+ | JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-jpeg-enc-dec.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-prores-parity-f5f6446c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
+ | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4183) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | ⬜ |
+-| USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/5327) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | ⬜ | ⬜ |
++| USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/5327) | [⚠️](https://github.com/aurora-silicon/linux/issues/4416) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt) | ⬜ | ⬜ | ⬜ |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556) | [⚠️](evidence/j713/20261201-egpu-summary.txt) | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4319) | ⬜ | ⬜ | ⬜ | ⬜ |
+@@ -71,7 +71,7 @@
+ | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19569391) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19569385) | [✅](https://browser.geekbench.com/v6/cpu/19569387) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006228) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7009471) | [✅](https://browser.geekbench.com/v6/compute/7008674) | ⬜ | ⬜ | ⬜ |
+ 
+-221 of 525 applicable cells working (0 not applicable).
++224 of 525 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -119,9 +119,11 @@
+ - ⚠️ **j813** Wi-Fi: N1 scans, connects and passes traffic once started manually via debugfs rom_boot 1->2->3; automatic boot on probe tracked in linux#4616 / PR #4624. (https://github.com/aurora-silicon/linux/issues/4616)
+ - ⚠️ **j813** Bluetooth: Beta HCI transport registers once N1 is manually started via rom_boot 1->2->3; pairing untested and automatic boot tracked in linux#4616 / PR #4624. (https://github.com/aurora-silicon/linux/issues/4616)
+ - ⚠️ **j813** Keyboard, trackpad, Force Touch: Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ⚠️ **j813** Neural Engine: /dev/accel/accel0 bound (device-level check only, no inference run). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video15 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video12 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** JPEG encode + decode (hardware): apple-jpeg bound on /dev/video10-11 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** ProRes encode + decode (hardware): apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** USB-C data, USB4/Thunderbolt: Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ 
+diff --git a/README.md b/README.md
+index 2b7f71db..8c0a8029 100644
+--- a/README.md
++++ b/README.md
+@@ -20,21 +20,21 @@ Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (ev
+ | [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 12% | 82 | 12 | 1 | 571 | 2 |
+ | [M3](Series/M3.md) | 12 | `██░░░░░░░░` 23% | 170 | 64 | 18 | 484 | 0 |
+ | [M4](Series/M4.md) | 12 | `██░░░░░░░░` 21% | 154 | 21 | 3 | 552 | 1 |
+-| [M5](Series/M5.md) | 14 | `██░░░░░░░░` 16% | 157 | 50 | 6 | 745 | 0 |
+-| [M6](Series/M6.md) | 3 | `█░░░░░░░░░` 10% | 18 | 6 | 0 | 162 | 0 |
++| [M5](Series/M5.md) | 14 | `██░░░░░░░░` 17% | 160 | 52 | 6 | 740 | 0 |
++| [M6](Series/M6.md) | 3 | `█░░░░░░░░░` 12% | 22 | 8 | 0 | 156 | 0 |
+ | [A18 Pro](Series/A18-Pro.md) | 1 | `█████████░` 90% | 47 | 4 | 0 | 1 | 0 |
+ | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 0 | 0 |
+-| **All** | 66 | `██░░░░░░░░` 19% | 752 | 182 | 30 | 2950 | 5 |
++| **All** | 66 | `██░░░░░░░░` 19% | 759 | 186 | 30 | 2939 | 5 |
+ 
+ ## Platform tracker
+ 
+ | Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
+ |---|---|---|---|---|---|---|---|
+-| [MacBook Air](Platform/MacBook-Air.md) | 9 | `████░░░░░░` 42% | 221 | 49 | 0 | 255 | 0 |
++| [MacBook Air](Platform/MacBook-Air.md) | 9 | `████░░░░░░` 43% | 224 | 51 | 0 | 250 | 0 |
+ | [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 15% | 312 | 107 | 29 | 1695 | 2 |
+ | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `█████████░` 90% | 47 | 4 | 0 | 1 | 0 |
+ | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 371 | 0 |
+-| [Mac mini](Platform/Mac-mini.md) | 7 | `███░░░░░░░` 30% | 107 | 16 | 1 | 229 | 3 |
++| [Mac mini](Platform/Mac-mini.md) | 7 | `███░░░░░░░` 31% | 111 | 18 | 1 | 223 | 3 |
+ | [Mac Studio](Platform/Mac-Studio.md) | 8 | `██░░░░░░░░` 16% | 65 | 6 | 0 | 348 | 0 |
+ | [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 51 | 0 |
+ | [Other](Platform/Other.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 0 | 0 |
+diff --git a/Series/M5.md b/Series/M5.md
+index d08bad27..9e97f0db 100644
+--- a/Series/M5.md
++++ b/Series/M5.md
+@@ -27,7 +27,7 @@
+ | High-impedance headphones (auto 1.25 / 3 V RMS output) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/mic-record.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+ | Mic hardware disconnect on lid close (capture recovers on open) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-mic-lid-edgea-d781b827.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+-| Camera | [✅](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/frame-stats.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
++| Camera | [✅](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/frame-stats.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+ | On-screen camera and microphone privacy indicator (GNOME) | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+ | 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View | [⚠️](https://github.com/aurora-silicon/linux/issues/4398) | ⬜ | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/formats.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+ | Wi-Fi | [⚠️](https://github.com/aurora-silicon/linux/issues/4965) | [⚠️](https://github.com/aurora-silicon/linux/issues/4616) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/iw-link.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/2884) | ⬜ | ⬜ | ⬜ |
+@@ -39,7 +39,7 @@
+ | Touch ID, built-in sensor (enrol + unlock + sudo) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-touchid.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-sudo-lockscreen.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+ | Touch ID on an external Magic Keyboard with Touch ID | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+-| Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-works.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-sep-nfc.log) | ⬜ | ⬜ | ⬜ |
++| Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-works.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-sep-nfc.log) | ⬜ | ⬜ | ⬜ |
+ | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | [❌](https://github.com/aurora-silicon/aurora-platform/issues/57) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/upower.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+@@ -47,14 +47,14 @@
+ | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/powerprofiles.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4374#issuecomment-7431026628) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-power-profiles.log) | ⬜ | ⬜ | ⬜ |
+ | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpufreq-load.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3853#issuecomment-7330907744) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+-| CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpuidle.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
++| CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpuidle.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/perf-all-cores.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/sme-mte.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/mte-support.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log) | [✅](https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) | ⬜ | ⬜ | ⬜ |
+ | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f6dc1e7394e6186d5bb71e42e01306f9b039eaa3/evidence/k114s/20261208-deep-sleep-edge-84734bd0.log) | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4531) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Reboot, power off, watchdog | [✅](https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206.2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3029) | ⬜ | ⬜ | ⬜ |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3099) | ⬜ | ⬜ | ⬜ |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3099) | ⬜ | ⬜ | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/fio-summary.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Neural Engine | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane-usability.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-ane.log) | ⬜ | ⬜ | ⬜ |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
+@@ -63,7 +63,7 @@
+ | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4463) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode-extra.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [⚠️](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) | ⬜ | ⬜ | ⬜ |
+ | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-venc-prores-parity-f5f6446c.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) | ⬜ | ⬜ | ⬜ |
+ | Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4376) | [✅](https://github.com/aurora-silicon/linux/pull/4732#issuecomment-7454667600) | ⬜ | ⬜ | ⬜ |
+-| USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | ⬜ | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/typec-three-ports.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4267) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
++| USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log) | ⬜ | [✅](https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/typec-three-ports.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4267) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | [✅](https://github.com/aurora-silicon/linux/pull/4488#issuecomment-7437382158) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | [⚠️](https://github.com/aurora-silicon/linux/issues/4494) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+ | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | [⚠️](https://github.com/aurora-silicon/linux/issues/4471) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+@@ -83,7 +83,7 @@
+ | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19569423) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | [✅](https://browser.geekbench.com/v6/cpu/19567436) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/5) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | [✅](https://browser.geekbench.com/v6/compute/7007710) | ⬜ | ⬜ | ⬜ |
+ 
+-157 of 958 applicable cells working (0 not applicable).
++160 of 958 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+@@ -112,11 +112,13 @@
+ - ⚠️ **j813** Wi-Fi: N1 scans, connects and passes traffic once started manually via debugfs rom_boot 1->2->3; automatic boot on probe tracked in linux#4616 / PR #4624. (https://github.com/aurora-silicon/linux/issues/4616)
+ - ⚠️ **j813** Bluetooth: Beta HCI transport registers once N1 is manually started via rom_boot 1->2->3; pairing untested and automatic boot tracked in linux#4616 / PR #4624. (https://github.com/aurora-silicon/linux/issues/4616)
+ - ⚠️ **j813** Keyboard, trackpad, Force Touch: Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ⚠️ **j813** Neural Engine: /dev/accel/accel0 bound (device-level check only, no inference run). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video15 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video12 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** JPEG encode + decode (hardware): apple-jpeg bound on /dev/video10-11 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
+ - ⚠️ **j813** ProRes encode + decode (hardware): apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log)
++- ⚠️ **j813** USB-C data, USB4/Thunderbolt: Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log)
+ - ❌ **j704** Boot to desktop (default cmdline): the installer's protocol: linux entry logs 'ctxr-execmem: kernel image [...] does not fit window' and 'unusable window: keeping the secondary CPUs offline' (ESP captures j704boot.log / j704kern.log), while this boot through protocol: efi logs execmem-confine enforcing and brings up CPUs 0-9 (https://github.com/aurora-silicon/alarm-aurora/issues/551)
+ - ⚠️ **j704** Variable refresh rate on the internal ProMotion panel (adaptive sync): panel reported VRR capable; kscreen-doctor on KWin 6.8.2 has no vrrPolicy and DCP mode_set logs VRR=NO, so it cannot be enabled from the desktop (https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt)
+ - ⚠️ **j704** HDR (internal XDR panel: mini-LED local dimming / tandem OLED): hdr.enable is accepted and DCP loads the LTM IMem/DMem (ltm_en 1); no visual check against reference content yet (https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt)
+diff --git a/Series/M6.md b/Series/M6.md
+index d1e0ba1b..3772f828 100644
+--- a/Series/M6.md
++++ b/Series/M6.md
+@@ -15,9 +15,9 @@
+ | Notch / Dynamic Island: desktop kept below the camera housing, full panel usable | ⬜ | ➖ | ➖ |
+ | External display (USB-C/TB/HDMI) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ | ⬜ | ⬜ |
+-| HDMI port: native output (mode set, hot-plug) | ⬜ | ⬜ | ➖ |
++| HDMI port: native output (mode set, hot-plug) | ⬜ | [✅](https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704) | ➖ |
+ | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ⬜ | ⬜ | ➖ |
+-| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ |
++| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | ⬜ |
+ | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ | ⬜ | ⬜ |
+ | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/mesa/issues/1554#issuecomment-7550345375) | ⬜ |
+ | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ⬜ | ⬜ | ⬜ |
+@@ -48,13 +48,13 @@
+ | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5089) | ⬜ |
+ | CPU frequency scaling (all clusters reach max, idle down) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | CPU idle states (deep idle, residency) | ⬜ | ⬜ | ⬜ |
+-| CPU performance counters (perf on every core type) | ⬜ | ⬜ | ⬜ |
++| CPU performance counters (perf on every core type) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5317) | ⬜ |
+ | Arm SME matrix unit (M4 / A18 Pro and later) | ⬜ | ⬜ | ⬜ |
+ | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ⬜ | ⬜ | ⬜ |
+ | Sleep (s2idle) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/4837#issuecomment-7458673076) | [✅](https://github.com/aurora-silicon/linux/pull/5276#issuecomment-7551591150) | ⬜ |
+ | Deep sleep (SoC off) + wake | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/5218) | ⬜ |
+ | Reboot, power off, watchdog | [⚠️](https://github.com/aurora-silicon/linux/pull/4832) | ⬜ | ⬜ |
+-| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ |
++| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log) | ⬜ |
+ | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5211) | ⬜ |
+ | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+@@ -62,7 +62,7 @@
+ | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ |
+ | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ |
+-| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ |
++| Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276) | ⬜ |
+ | USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ |
+ | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | ⬜ | ⬜ |
+@@ -75,19 +75,21 @@
+ | Keyboard backlight | ⬜ | ➖ | ➖ |
+ | Camera privacy indicator LED | ⬜ | ➖ | ⬜ |
+ | Hardware AES crypto engine (apple-aes) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5219) | ⬜ |
+-| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ |
++| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5278) | ⬜ |
+ | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) | ⬜ |
+ | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ |
+ | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ |
+ 
+-18 of 186 applicable cells working (0 not applicable).
++22 of 186 applicable cells working (0 not applicable).
+ 
+ ## Not working / partial
+ 
+ - ⚠️ **j804** SMC battery + charging (incl. charge limit): Exact capability-property replacement trial. macsmc-ac and macsmc-battery published live power, voltage, charge and temperature. Unplugged discharge and USB-C PD charge limits remain outside the trial. (https://github.com/aurora-silicon/linux/pull/4837#issuecomment-7458673076)
+ - ⚠️ **j804** Sleep (s2idle) + wake: Exact author trial. Awake SW_LID and KEY_POWER worked, then 2/2 s2idle wakes passed with one power-button wake and one lid-open wake. The separate RTC-alarm result was 4/4 at Linux #4832 9137c8e5: https://github.com/aurora-silicon/linux/pull/4832 At Linux #4840 c75b9f0bf3bb the writable SMC RTC is rtc0 and the PMU alarm is rtc1. Two explicit rtc1 alarm wakes passed; default rtc0 is for clock writes. https://github.com/aurora-silicon/linux/pull/4840 At replacement 384c2f54, the DT property is present and the author repeated awake lid/button events and 2/2 s2idle wakes via the button and lid. (https://github.com/aurora-silicon/linux/pull/4837#issuecomment-7458673076)
+ - ⚠️ **j804** Reboot, power off, watchdog: Author trial at the exact Linux head. SMC reboot handler registered and rebooted cleanly to macOS. Poweroff and watchdog were outside this trial. The Linux #4840 exact c75b9f0bf3bb RTC alias trial also rebooted cleanly via SMC. https://github.com/aurora-silicon/linux/pull/4840 (https://github.com/aurora-silicon/linux/pull/4832)
++- ⚠️ **j873g** Audio over HDMI / DisplayPort (incl. multichannel): ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort, card 2 DisplayPort_1); audible sink playback not separately verified. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Deep sleep (SoC off) + wake: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled across all drivers. (https://github.com/aurora-silicon/linux/pull/5218)
++- ⚠️ **j873g** Boot NVRAM: set startup disk, reboot to macOS / recovery: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log)
+ - ⚠️ **j873g** Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row): avd bound on /dev/video10 (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+ - ⚠️ **j873g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot). (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log)
+ 
+diff --git a/data/hardware.json b/data/hardware.json
+index c00ebf31..ae94aa9d 100644
+--- a/data/hardware.json
++++ b/data/hardware.json
+@@ -2541,7 +2541,7 @@
+    "chip_name": "M5",
+    "gpu_gen": "G17G",
+    "validation": {
+-    "working": 17,
++    "working": 20,
+     "applicable": 64,
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md"
+    }
+@@ -3270,7 +3270,7 @@
+    "chip_name": "M6",
+    "gpu_gen": "G18G",
+    "validation": {
+-    "working": 17,
++    "working": 21,
+     "applicable": 55,
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md"
+    }
+diff --git a/evidence/j813/20261209-wave2-rows.log b/evidence/j813/20261209-wave2-rows.log
+new file mode 100644
+index 00000000..d22761c1
+--- /dev/null
++++ b/evidence/j813/20261209-wave2-rows.log
+@@ -0,0 +1,29 @@
++# Hardware verification evidence for J813 (MacBook Air 13-inch M5, T8142) - wave 2
++# Date: 2026-12-09
++# Kernel: 7.3.0-aurora-j813-mlvnr+ (e89765077333)
++# Aura: 1.0.0b19-g4d795572
++
++## sep
++- apple_sep 30a600000.sep: SEP platform profile: T8142/J813, J815
++- apple_sep 30a600000.sep: xART: APFS-resolved .gl extent (base 0x4df000); 170 slots, 13 live records, 0 malformed; writes ENABLED
++- apple_sep 30a600000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
++- apple_sep 30a600000.sep: ready in 1437 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
++- apple_sep 30a600000.sep: hwrng: registered after ready-phase survey (attempt 1); rng_current=apple-sep
++- /dev/hwrng read: dd bs=32 count=1 -> 32 bytes
++- Device nodes present: /dev/sep-bio, /dev/sep-bio-rearm, /dev/sep-key, /dev/sep-pnon
++
++## camera
++- /dev/video0: apple-isp (MacBook Air Camera, platform:4a0000000.isp)
++- v4l2-ctl -d /dev/video0 --stream-mmap=3 --stream-count=3 --stream-to=/dev/null -> <<< (3 frames captured cleanly)
++
++## cpuidle
++- /sys/devices/system/cpu/cpuidle/current_driver: apple_idle
++- cpu0 state0 (WFI): usage=10578, time=50625 us
++- cpu0 state1 (WFI): usage=2322439, time=61336550333 us
++
++## nvram
++- /sys/bus/nvmem/devices/: mtd0 (3a5118000.spi/spi0.0), spmi_nvmem1 (388714000.spmi/0-0e), spmi_nvmem2 (388614000.spmi/1-0e)
++- /dev/mtd0ro readable (dd bs=64 count=1 -> 64 bytes); write/persistence not exercised
++
++## usb
++- Dual xHCI root hubs bound cleanly (Bus 001..004, Linux Foundation 2.0/3.0 root hubs); throughput not separately benchmarked
+diff --git a/evidence/j873g/20261209-wave2-rows.log b/evidence/j873g/20261209-wave2-rows.log
+new file mode 100644
+index 00000000..3368e303
+--- /dev/null
++++ b/evidence/j873g/20261209-wave2-rows.log
+@@ -0,0 +1,33 @@
++# Hardware verification evidence for J873g (Mac mini M6, T8152) - wave 2
++# Date: 2026-12-09
++# Kernel (stock): 7.3.0-aurora-j873-ave+ (63108936100b)
++# Aura: 1.0.0b20-g3e3cc568 (hdmi-out) / 1.0.0b19-g4d795572 (stock)
++
++## perf-pmu (merged in aurora-silicon/linux#5317, 4fcf78217f98)
++- Probed: hw perfevents: enabled with apple_t8152_pmu PMU driver, 8 (0,000000ff) counters available
++- KUnit: apple-m1-cpu-pmu: pass:25 fail:0 skip:0 total:25 (Totals: 58/58)
++- All 12 CPUs (cpu0..11, E-cores and P/M-cores): cycles + instructions counted accurately
++- 8 concurrent counters (PMC0..7) on both clusters with 0% mux; 9-counter mux clean
++- FIQ overflow sampling (perf record) captured samples on both clusters
++- s2idle suspend/resume (rtcwake -d /dev/rtc0 -m freeze -s 3) + post-resume perf stat PASS
++
++## scaler (merged in aurora-silicon/linux#5276, 400ed084982c)
++- apple-scaler (MSR26) probed cleanly on T8152; NV12->AB24 and BA24 DMA-BUF conversions verified
++
++## nfc (merged in aurora-silicon/linux#5278, a999d5490485)
++- stockholm-nfc bound on aop_spmi0 with VEN GPIO via smc_pcio
++
++## hdmi-out (aura#621, aura 1.0.0b20-g3e3cc568)
++- /sys/class/drm/card0-DP-1: connected, modes=1920x1200
++- HDMI link rate 0x1e, DPTX 4 active lanes, 0 pcon power failed / outside ADT errors
++- Preserved cleanly across s2idle suspend/resume (rtcwake -d /dev/rtc0 -m freeze -s 3)
++
++## nvram (stock 63108936100b)
++- /sys/bus/nvmem/devices/: mtd0 (331118000.spi/spi0.0) and spmi_nvmem0 (308714000.spmi/0-0e)
++- /dev/mtd0ro readable (dd bs=64 count=1 -> 64 bytes); write/persistence not exercised
++
++## display-audio (stock 63108936100b)
++- aplay -l:
++  card 1: DisplayPort [Apple DisplayPort], device 0: Apple DisplayPort
++  card 2: DisplayPort_1 [Apple DisplayPort], device 0: Apple DisplayPort
++- PCM playback devices enumerated; audible sink playback not separately verified
+diff --git a/status/j813.yml b/status/j813.yml
+index 50a82a6a..f2802b31 100644
+--- a/status/j813.yml
++++ b/status/j813.yml
+@@ -37,6 +37,15 @@ features:
+       on 27.2 stub: 10 CPUs online, GPU bound to aurora (card0/card1/renderD128),
+       Omarchy Hyprland desktop boots cleanly.'
+     state: working
++  camera:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
++    kernel: e89765077333
++    note: apple-isp (/dev/video0 MacBook Air Camera) captures live frames cleanly
++      via v4l2-ctl --stream-mmap.
++    state: working
+   cpu-info:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+@@ -55,6 +64,15 @@ features:
+     note: 'schedutil active on 10/10 CPUs: policy0 P-cluster 300-4464 MHz, policy1
+       E-cluster 300-2964 MHz.'
+     state: working
++  cpuidle:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
++    kernel: e89765077333
++    note: apple_idle active with WFI state0/state1 residency (2.32M entries, 61.3s
++      on cpu0).
++    state: working
+   crypto-aes:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+@@ -135,6 +153,15 @@ features:
+     note: 'APPLE SSD AP0512Z: 128 MiB direct+fsync write 1.8 GB/s, SHA-256 verified,
+       2T discard.'
+     state: working
++  nvram:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
++    kernel: e89765077333
++    note: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound;
++      write/persistence not exercised.
++    state: partial
+   perf-pmu:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+@@ -169,6 +196,15 @@ features:
+     kernel: e89765077333
+     note: AOP IIO sensors (las, devmotion6, als-temp, als) bound in /sys/bus/iio/devices/.
+     state: working
++  sep:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
++    kernel: e89765077333
++    note: apple_sep ready in 1437 ms with 12 endpoints, xART APFS writes enabled,
++      trusted ref-key seal, apple-sep hwrng (32 B read), and /dev/sep-{bio,bio-rearm,key,pnon}.
++    state: working
+   smc:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+@@ -194,6 +230,15 @@ features:
+     note: Live OS stub and system firmware both 27.2 (26B123). Debian minimal booted
+       from internal NVMe with 0 failed units on kernel 7.3.0-1-aurora.
+     state: working
++  usb:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
++    kernel: e89765077333
++    note: Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput
++      not separately benchmarked.
++    state: partial
+   usb-pd:
+     aura: 1.0.0b18-100-g99488019
+     by: sithglan
+diff --git a/status/j873g.yml b/status/j873g.yml
+index 6e32b37f..db26d222 100644
+--- a/status/j873g.yml
++++ b/status/j873g.yml
+@@ -62,6 +62,15 @@ features:
+     note: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled
+       across all drivers.
+     state: partial
++  display-audio:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
++    kernel: 63108936100b
++    note: ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort,
++      card 2 DisplayPort_1); audible sink playback not separately verified.
++    state: partial
+   ethernet:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan
+@@ -89,6 +98,24 @@ features:
+       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
+       shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
+     state: working
++  hdmi-out:
++    aura: 1.0.0b20-g3e3cc568
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704
++    kernel: 63108936100b
++    note: HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes,
++      0 pcon/ADT errors) at boot and after s2idle resume.
++    state: working
++  nfc:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/linux/pull/5278
++    kernel: a999d5490485
++    note: T8152 Stockholm NFC (aop_spmi0 + smc_pcio VEN GPIO) merged in linux#5278
++      and verified bound on J873g.
++    state: working
+   nvme:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan
+@@ -98,6 +125,25 @@ features:
+     note: 'APPLE SSD AP0256Z: 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified,
+       2T discard.'
+     state: working
++  nvram:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
++    kernel: 63108936100b
++    note: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence
++      not exercised.
++    state: partial
++  perf-pmu:
++    aura: 1.0.0b20-g3e3cc568
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/linux/pull/5317
++    kernel: 4fcf78217f98
++    note: T8152 CPU PMU (apple_t8152_pmu, 8 counters) merged in linux#5317; verified
++      across all 12 CPUs, 8/9-counter runs, FIQ perf record, KUnit 25/25, and s2idle
++      resume.
++    state: working
+   power-profiles:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan
+@@ -116,6 +162,15 @@ features:
+     note: rtcwake -d /dev/rtc0 -m freeze -s 3 (apple-pmu-rtc) s2idle suspend/wake
+       passed cleanly on J873g.
+     state: working
++  scaler:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/linux/pull/5276
++    kernel: 400ed084982c
++    note: T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF
++      conversions verified on J873g.
++    state: working
+   smc:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan

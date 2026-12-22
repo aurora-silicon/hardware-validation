@@ -1,0 +1,170 @@
+K114S MSI Thunderbolt DP HDR investigation, 2026-12-05 AEDT
+=== DRM topology ===
+card0 driver=aurora device=/sys/devices/platform/soc/2300000000.gpu
+card1 driver=apple-drm device=/sys/devices/platform/display-subsystem
+
+card1-DP-2 status=connected enabled=enabled original_connector_id=120
+    Display Product Name: 'QG270 S3'
+    BT2020RGB
+  HDR Static Metadata Data Block:
+      SMPTE ST2084
+    Desired content max luminance: 98 (417.710 cd/m^2)
+    Desired content max frame-average luminance: 95 (391.429 cd/m^2)
+    Desired content min luminance: 35 (0.079 cd/m^2)
+
+card1-DP-6 status=connected enabled=enabled original_connector_id=148
+    Display Product Name: 'MPG 325CQRXF'
+    BT2020RGB
+  HDR Static Metadata Data Block:
+      SMPTE ST2084
+    Desired content max luminance: 98 (417.710 cd/m^2)
+    Desired content max frame-average luminance: 98 (417.710 cd/m^2)
+    Desired content min luminance: 0 (0.000 cd/m^2)
+
+card1-eDP-1 status=connected enabled=enabled original_connector_id=49
+    Display Product Name: 'Apple Panel'
+    Display Range Limits:
+    BT2020RGB
+  HDR Static Metadata Data Block:
+      SMPTE ST2084
+    Desired content max luminance: 170 (1986.972 cd/m^2)
+    Desired content max frame-average luminance: 170 (1986.972 cd/m^2)
+    Desired content min luminance: 0 (0.000 cd/m^2)
+
+=== TB/PCI topology ===
+0003:01:00.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+	Subsystem: Device [2222:1111]
+	Kernel driver in use: pcieport
+0003:02:00.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+	Subsystem: Device [2222:1111]
+	Kernel driver in use: pcieport
+0003:02:01.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+	Subsystem: Device [2222:1111]
+	Kernel driver in use: pcieport
+0003:02:02.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+	Subsystem: Device [2222:1111]
+	Kernel driver in use: pcieport
+0003:02:03.0 PCI bridge [0604]: Intel Corporation JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+	Subsystem: Device [2222:1111]
+	Kernel driver in use: pcieport
+0003:03:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80] (rev a1)
+	Subsystem: NVIDIA Corporation Device [10de:119e]
+	Kernel modules: nouveau
+0003:03:00.1 Audio device [0403]: NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0] (rev a1)
+0-0 device_name=iOS authorized=1 
+0-1 device_name=TBT5 authorized=1 rx_speed=40.0 Gb/s tx_speed=40.0 Gb/s 
+domain0 
+
+=== DRM properties ===
+2026-12-05T20:11:53+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+=== Package set, boot state, and kernel faults ===
+mutter-50.6-7.fc44.aurora.aarch64
+gnome-shell-50.6-1.fc44.aurora3.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+boot_success=1
+next_entry=
+
+Live kernel routing and receiver observation
+nouveau 0003:03:00.0: probe with driver nouveau failed with error -22
+apple-dcp 302e00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+apple-dcp 302e00000.dcp: 0x1440@280 Hz DSC=YES VRR=NO link: 1
+Ryan observed MSI OSD Type-C, 2560x1440 280 Hz, HDR, 10-bit. Photo shows clipped highlights and altered saturated colors on MSI next to the internal OLED.
+
+Live KMS connector props and decoded HDR metadata
+card1-DP-2 connector_id=120
+  link-status=1 Bad
+  CRTC_ID=66
+  Colorspace=0 Default
+  HDR_OUTPUT_METADATA=0
+  Broadcast RGB=0 Automatic
+  max bpc=12
+card1-DP-6 connector_id=148
+  link-status=1 Bad
+  CRTC_ID=79
+  Colorspace=9 BT2020_RGB
+  HDR_OUTPUT_METADATA=215
+  HDR blob=215 type=0 EOTF=2 descriptor=0
+  R x=0.70800 y=0.29200
+  G x=0.17000 y=0.79700
+  B x=0.13100 y=0.04600
+  white x=0.31270 y=0.32900
+  max_mastering=0 nits min_mastering=0.0000 nits max_cll=0 max_fall=0
+  Broadcast RGB=0 Automatic
+  max bpc=12
+card1-eDP-1 connector_id=49
+  link-status=0 Good
+  CRTC_ID=47
+  Colorspace=9 BT2020_RGB
+  HDR_OUTPUT_METADATA=214
+  HDR blob=214 type=0 EOTF=2 descriptor=0
+  R x=0.70800 y=0.29200
+  G x=0.17000 y=0.79700
+  B x=0.13100 y=0.04600
+  white x=0.31270 y=0.32900
+  max_mastering=0 nits min_mastering=0.0000 nits max_cll=0 max_fall=0
+
+DCP selected color states
+=== DP-6
+timing_id: 94
+color_id: 119
+depth: 10
+format: RGB (0)
+colorimetry: BT2020_RGB (9)
+eotf: PQ (2)
+range: Full (0)
+vrr_enabled: 0
+output_pq: 1
+output_hdr: 1
+output_edr: 0
+hdr_service: 0
+hdr_infoframe: 0
+hdr_sent_valid: 0
+=== DP-2
+timing_id: 85
+color_id: 96
+depth: 10
+format: RGB (0)
+colorimetry: Default_RGB (16)
+eotf: SDR (0)
+range: Full (0)
+vrr_enabled: 0
+output_pq: 0
+output_hdr: 0
+output_edr: 0
+hdr_service: 0
+hdr_infoframe: 0
+hdr_sent_valid: 0
+=== eDP-1
+timing_id: 2
+color_id: 1
+depth: 9
+format: RGB (0)
+colorimetry: Default_RGB (16)
+eotf: SDR (0)
+range: Full (0)
+vrr_enabled: 0
+output_pq: 0
+output_hdr: 0
+output_edr: 1
+hdr_service: 0
+hdr_infoframe: 0
+hdr_sent_valid: 0
+
+Mutter color mode and current scanout
+DP-2: current=1920x1080@180.002 color-mode=0
+eDP-1: current=3024x1986@120.000+vrr color-mode=1
+DP-6: current=2560x1440@280.001+vrr color-mode=1
+Apple DRM debugfs showed gnome-shell XR30 scanout on CRTC 79 for MSI DP-6.
+
+Linux 7.3.0-1675a62307d2, Aura 1.0.0b19. Read-only capture, no modesetting, no cable changes. Connector state is driver readback; no on-wire analyzer was used. Native DP Alt Mode and same-monitor macOS controls still pending.
+
+Supplement: live Mutter per-output luminance overrides and DCP service admission
+=== GNOME output-luminance policy ===
+org.gnome.mutter output-luminance @a(ssssud) []
+apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:16 eotf:0 range:0 vrr:1
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
+apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=5 name=dcpav-service-epic unit=0)
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1

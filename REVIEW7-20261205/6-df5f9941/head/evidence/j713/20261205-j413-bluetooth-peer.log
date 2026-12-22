@@ -1,0 +1,11 @@
+# J713 radio as Bluetooth peripheral, J413 as central, 2026-12-05
+# Saved defaults. Pairing and HID results extracted from the peer test.
+KERNEL 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+AURA 1.0.0b19
+STUB 27.2
+POWER ac=1 battery=100%
+HEALTH saved-default=true next-entry=empty SELinux=Enforcing failed-units=0
+RESULT mode=pair status=PASS discover_s=0.96 rssi=0 pair_s=4.89 paired=True bonded=True hid_dev=/dev/input/event7 hid_s=1.4 keys_down=5 keys_up=5
+RESULT pair=OK discover_s=4.66 pair_s=4.48 bonded=True legacy=False sdp_uuids=0e5a,110a,110b,110c,110e,111e,111f,1200,1800,1801,180a l2ping=n/a
+RESTORE PASS: original bonds and flags match; both saved boots are healthy
+# Overall fixture exit 1. Both pairing subtests report success; Classic L2CAP ping is unavailable in this fixture.

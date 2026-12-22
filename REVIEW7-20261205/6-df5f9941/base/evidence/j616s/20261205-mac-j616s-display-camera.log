@@ -1,0 +1,40 @@
+J616s / T6040, saved Aurora Nightly Linux 1675a62307d2, Aura 1.0.0b19, 26.6.2 stub.
+
+Internal HDR / XDR. GNOME BT.2100 with reference tagged Gtk fills.
+The DCP enables EDR on the internal panel. Output remains RGB/SDR in the DCP mode readout, with EDR doing the internal luminance mapping.
+gnome-shell-51.1-1.fc45.aurora1.aarch64
+mutter-51.1-22.fc45.aurora.aarch64
+gtk4-4.24.1-1.fc45.aarch64
+HDR color=bt2100 brightness=184/184
+output_edr: 1
+pass=1 fill=srgb 128 black_lux=191.635 measured_lux=195.416
+pass=1 fill=srgb 255 black_lux=194.010 measured_lux=200.857
+pass=1 fill=pq 594 black_lux=194.340 measured_lux=200.912
+pass=1 fill=pq 800 black_lux=194.198 measured_lux=232.674
+pass=1 fill=pq 1000 black_lux=194.430 measured_lux=242.202
+pass=2 fill=srgb 128 black_lux=193.852 measured_lux=195.885
+pass=2 fill=srgb 255 black_lux=194.282 measured_lux=201.047
+pass=2 fill=pq 594 black_lux=194.408 measured_lux=200.384
+pass=2 fill=pq 800 black_lux=194.295 measured_lux=232.861
+pass=2 fill=pq 1000 black_lux=194.288 measured_lux=242.556
+output_edr: 1
+Restore verified: original BT.2100 and backlight 184, saved kernel unchanged, next_entry empty, SELinux Enforcing, 0 failed units.
+
+Internal variable refresh. eDP at 3456x2234 nominal 120 Hz.
+DRM accepted VRR_ENABLED=0 and VRR_ENABLED=1. Swap-complete trace per arm and requested rate. Mean grid distance is measured against the fixed 120 Hz grid.
+VRR	Rate (Hz)	Intervals	Median (ms)	Mean grid distance (ms)
+false	90	34	12.47	2.805
+false	72	34	12.504	2.816
+false	60	34	16.668	0.007
+false	53	34	18.747	2.083
+false	45	34	20.836	2.768
+false	40	34	25.0	0.012
+true	90	34	12.472	2.805
+true	72	34	12.51	2.813
+true	60	34	16.667	0.005
+true	53	34	20.818	2.206
+true	45	34	20.837	2.693
+true	40	34	25.0	0.006
+The 90 Hz off/on arms did not separate. DCP minimum still needs a live capture. Issue: https://github.com/aurora-silicon/linux/issues/4405
+
+Center Stage. apple-isp capture modes topped out at 1920x1080. A TRY_FMT at 4032x3024 NV12 returned 1920x1080 NV12. Thirty 1920x1080 NV12 frames reached fakesink, exit 0. aurora-camera-denoise 0.1.0-9 ships ANE and AVE denoise backends on this install. No framing or Desk View control or effects backend was exposed. No frames retained. Issue: https://github.com/aurora-silicon/linux/issues/4398

@@ -1,0 +1,22 @@
+2026-12-05 J413 default Fedora 45 GPU acceptance PASS
+MacBook Air 13-inch M2 (J413), Apple M2 GPU (G14G B0)
+Kernel 1675a62307d2, Aurora Edge build 47318133913.1
+Aura Stage 2 1.0.0b19, stub and system firmware 27.2
+Signed Fedora Mesa 1:26.3.0-39.fc45.aurora, source d1c183b2c3
+Release https://github.com/aurora-silicon/fedora-aurora/releases/tag/testing-f45-20261204.1
+Four installed Aurora Mesa packages updated (filesystem, DRI, Vulkan and VA).
+Added the packaged Rusticl runtime, OpenCL ICD loader and filesystem, Clang
+libraries and resource filesystem, and the LLVM SPIR-V translator.
+The exact RPM transaction was dependency-tested and audited before replay.
+
+Fresh default Rusticl discovery selected Apple M2. The RPM reported bundled
+Mesa libclc 22.1.8.3. The FP32 and workgroup-exchange smoke kernels verified
+2,097,152 output values across 8 runs. Median GPU time 95.042 us FP32 and
+13.750 us exchange. The runtime came from the installed Btrfs root.
+Geekbench 6.7.1 OpenCL, 8/8 PASS https://browser.geekbench.com/v6/compute/7003581
+Geekbench 6.7.1 Vulkan, 8/8 PASS https://browser.geekbench.com/v6/compute/7003583
+
+Boot ID, default kernel and GRUB environment matched before and after.
+Next boot entry empty, boot_success=1, Enforcing, 0 failed units, no new GPU
+faults or AVCs. Signed Mesa -39 retained. Both lab locks released.
+DNF reported an earlier downloaded offline plan invalid. Its immediately preceding validity was not captured. Original metadata and 96 cached RPMs remained present, and offline activation markers were absent at handback.

@@ -1,0 +1,13 @@
+J616s stock signed ISP control, 2026-12-05 AEDT
+Linux 1675a62307d2, Aura 1.0.0b19, default cmdline. Three independent kernel ISP capture starts, NV12 1920x1080 at 30 fps, 150 frames per arm. Thirty warm-up frames discarded for statistics. Converted only in memory, no raw frames stored.
+The ROI samples the current scene and is a repeatability control. Quantitative MLVNR effectiveness requires a controlled scene, comparable exposure and a witness the candidate processed frames.
+stock arm 1
+{"changing_patch_frame_pairs": 119, "delivery_fps": 29.997, "flat_patch_frame_mean_y_max": 108.4287, "flat_patch_frame_mean_y_min": 107.791, "flat_patch_mean_y": 108.0862, "flat_patch_spatial_std_y": 16.0438, "flat_patch_temporal_mean_abs_delta_y": 2.6042, "measured_frames": 120, "patch": [896, 476, 128, 128], "received_frames": 150, "warmup_frames": 30}
+stock arm 2
+{"changing_patch_frame_pairs": 119, "delivery_fps": 29.991, "flat_patch_frame_mean_y_max": 108.2793, "flat_patch_frame_mean_y_min": 95.041, "flat_patch_mean_y": 107.1771, "flat_patch_spatial_std_y": 15.8385, "flat_patch_temporal_mean_abs_delta_y": 2.5992, "measured_frames": 120, "patch": [896, 476, 128, 128], "received_frames": 150, "warmup_frames": 30}
+stock arm 3
+{"changing_patch_frame_pairs": 119, "delivery_fps": 30.038, "flat_patch_frame_mean_y_max": 108.5176, "flat_patch_frame_mean_y_min": 103.1445, "flat_patch_mean_y": 106.4558, "flat_patch_spatial_std_y": 15.7345, "flat_patch_temporal_mean_abs_delta_y": 2.6484, "measured_frames": 120, "patch": [896, 476, 128, 128], "received_frames": 150, "warmup_frames": 30}
+No ISP/DART failures from test start
+boot_success=1
+Enforcing
+usb4-peer=present

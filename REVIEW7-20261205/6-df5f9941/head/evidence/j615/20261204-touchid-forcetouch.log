@@ -1,0 +1,10 @@
+# J615 Touch ID + Force Touch, hands-on by RyanTheTide 2026-12-04 ~22:00 AEDT
+kernel 7.3.0-aurora-edge, stub 27.2, default cmdline
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-middle-finger
+ - #1: right-index-finger
+Dec 04 11:01:13 m3-mba kernel: apple_sep 29e400000.sep: scrd: unlock policy after the match: satisfied true, generation 4
+Dec 04 11:01:21 m3-mba kernel: apple_sep 29e400000.sep: scrd: unlock policy after the match: satisfied true, generation 5
+Dec 04 11:01:35 m3-mba kernel: apple_sep 29e400000.sep: scrd: unlock policy after the match: satisfied true, generation 7
+Dec 04 11:01:35 m3-mba audit[79383]: USER_AUTH    subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_fprintd acct="user" exe="/
+Dec 04 11:01:35 m3-mba audit[79383]: CRED_REFR    subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_fprintd acct="user" exe="/usr/lib

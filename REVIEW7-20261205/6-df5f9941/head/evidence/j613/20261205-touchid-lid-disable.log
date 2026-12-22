@@ -1,0 +1,31 @@
+# j613 touchid-lid-disable row, 2026-12-05 (kernel 7.3.0-1-53.202612041642-ARCH / 5bce6852512b, aura 1.0.0b19-g647f1d5a, default cmdline, no reboot)
+=== j613 fprintd / lid packages ===
+libfprint-aurora 1.94.100-11
+fprintd-aurora 1.94.5-6
+7.3.0-1-53.202612041642-ARCH
+=== BEFORE === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== OPEN_WITH_UINPUT === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/0
+   Using device /net/reactivated/Fprint/Device/0
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== LID_CLOSED === LidClosed=b true fprintd_rc=1
+   No devices available
+=== LID_REOPENED === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger
+=== AFTER_CLEANUP === LidClosed=b false fprintd_rc=0
+   found 1 devices
+   Device at /net/reactivated/Fprint/Device/1
+   Using device /net/reactivated/Fprint/Device/1
+   Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+    - #0: right-index-finger

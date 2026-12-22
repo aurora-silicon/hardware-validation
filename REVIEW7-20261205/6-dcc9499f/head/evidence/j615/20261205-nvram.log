@@ -1,0 +1,45 @@
+# J615 (M3 Air 15, T8122) nvram row, kernel 7.3.0-1675a62307d2 (edge), aura 1.0.0b19, 27.2 firmware, 2026-12-05 (lane MAC-J615)
+# DEV one-shot Stage 2 = live 4222d999 with only 'read-only' removed from the nvram partition; spi_apple_qspi read_only=N only around writes
+## trial state
+2026-12-05 17:18:28 j615 ON THE TRIAL aura/triotry.bin kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+2026-12-05 17:18:28 TRIAL kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot=edcf4310 stage2=1.0.0b19 trial=aura/triotry.bin boot_success=0 next_entry= selinux=Enforcing failed=0 marker=spent s2=4222d99981e1f0de guard=enabled
+## read
+## pre 2026-12-05T06:18:28+00:00 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge trial=aura/triotry.bin mtd=mtd3 flags=0xc00 read_only=Y
+pre.img d3bcde6bf4c54e35
+vars=37
+StartupMute=MissingPartitionName
+default=Aurora Fedora Remix next=Aurora Fedora Remix
+ 1) Macintosh HD
+*2) Aurora Fedora Remix
+## test variable + bless verify
+## bless verify: b1.img 2bcb96e910303adf vs dry: AFTER==DRY default=Aurora Fedora Remix next=Macintosh HD
+vars=38
+StartupMute: VariableNotFound
+## testvar t0.img 2bcb96e910303adf
+write rc=0
+readback: common:aurora-nvram-rowtest=nvram-row-20261205
+t1.img d1b42e110f4cbf7f changed_bytes=75 vars=39
+delete rc=0
+after-delete read: VariableNotFound
+t2.img 90df8146369d8b2d
+NAMES-UNCHANGED vars=38
+default=Aurora Fedora Remix next=Macintosh HD read_only=Y flags=0xc00
+## bless
+## bless 2026-12-05T06:18:43+00:00 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge trial=aura/triotry.bin mtd=mtd3 flags=0xc00 read_only=Y
+b0.img d3bcde6bf4c54e35
+Will set volume Macintosh HD as the boot target for next boot only
+dry rc=0 changed_bytes=162 dry_next=Macintosh HD dry_default=Aurora Fedora Remix
+read_only=N
+Will set volume Macintosh HD as the boot target for next boot only
+bless rc=0
+read_only=Y
+## reboot to next-only Macintosh HD, watch
+2026-12-05 17:19:42 REBOOT -> next-only Macintosh HD
+2026-12-05 17:20:34 t+50s 247=- 120=-
+2026-12-05 17:24:14 t+271s 247=- 120=up
+2026-12-05 17:24:15 LINUX BACK at t+271s boot=a91b8234 (macos_ssh=0)
+## nvram after return vs before reboot: only alt-boot-volume removed (iBoot consumed it); no macOS-written variable changed
+## after
+2026-12-05 17:26:13 AFTER kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot=a91b8234 stage2=1.0.0b19 trial=none boot_success=1 next_entry= selinux=Enforcing failed=0 marker=none s2=4222d99981e1f0de guard=not-found
+2026-12-05 17:26:16 default=Aurora Fedora Remix next=Aurora Fedora Remix mtdflags=0x800
+## result: read + write (test var, bless --next) work with the DT read-only removed; production DT is read-only (linux#4438); native macOS did not come up (no network, no NVRAM writes, back on Linux at t+271 s), same as the 15:0x attempt

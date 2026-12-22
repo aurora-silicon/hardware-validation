@@ -1,0 +1,151 @@
+HOST Apple MacBook Pro (16-inch, M1 Pro, 2021) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=13.5 date=2026-12-05T00:25:30Z user=ryan
+### bench-cpu
+ac_online=1 bat=100%
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19558776
+gb6-cpu rc=0
+### bench-gpu (OpenCL)
+OpenCL vendors: rusticl.icd
+libRusticlOpenCL.so.1
+Error: GPU API 'OpenCL' is not available.
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+  /var/lib/aurora-test/bsync2/gb6/Geekbench-6.7.1-LinuxARMPreview/geekbench6 [
+gb6-ocl rc=255
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  5 02:06 accel0
+{"row": "bosize", "result": {"16K": 0, "4G+16K": -7, "4G": -7, "2^46": -7, "u64max": -7}}
+ane bosize rc=0
+{"row": "single", "pid": 58052, "n": 20, "fails": 0, "digests": ["d204a71ab8e044be"], "p50_us": 3675, "p90_us": 3697, "isz": 458752, "osz": 458752}
+ane classify single rc=0
+{"row": "pair0", "pid": 58055, "n": 10, "fails": 0, "digests": ["d204a71ab8e044be"], "p50_us": 7716, "p90_us": 9857, "isz": 458752, "osz": 458752}
+{"row": "pair1", "pid": 58056, "n": 10, "fails": 0, "digests": ["d204a71ab8e044be"], "p50_us": 7732, "p90_us": 13774, "isz": 458752, "osz": 458752}
+{"row": "pair", "rcs": [0, 0]}
+ane classify pair rc=0
+### prores
+=== HOST ===
+RyanMBP-Fedora
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+apple,j316s apple,t6000 apple,arm-platform 
+ffmpeg-avd-8.1-1.fc44.aarch64
+ffmpeg-free-9.0.2-3.fc45.aarch64
+gstreamer1-plugins-good-1.28.8-1.fc45.aarch64
+gstreamer1-plugins-good-gtk-1.28.8-1.fc45.aarch64
+gstreamer1-plugins-good-qt-1.28.8-1.fc45.aarch64
+gstreamer1-plugins-good-qt6-1.28.8-1.fc45.aarch64
+no /lib/firmware/apple/prores*
+[    3.818656] apple-prores 311000000.video-codec: ProRes codec, id 0x10001
+ENC_DEV=/dev/video10 DEC_DEV=/dev/video11
+=== V4L2 DECODE (prores-dec vs SW ffmpeg) ===
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 46.6
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 44.2
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 42.9
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 40.6
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 10.9
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 27.9
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 25.7
+=== V4L2 ENCODE (prores-enc -> SW ffmpeg decode check) ===
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 1363.0
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 253.3
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 1047.5
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 740.5
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 82.5
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 347.1
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 191.4
+=== FFMPEG prores_v4l2m2m ===
+ DEVIL. prores               Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks prores_ks_vulkan)
+ D.VIL. prores_raw           Apple ProRes RAW
+FFMPEG_DEC	MISSING_prores_v4l2m2m
+FFMPEG_ENC	MISSING_prores_v4l2m2m
+=== GSTREAMER v4l2proresdec / v4l2proresenc ===
+GST_DEC_PLUGIN=MISSING
+GST_ENC_PLUGIN=MISSING
+DONE_PRORES_ROW
+prores rc=0
+### power-profiles
+tuned-ppd=active aurora-power-budget=active CLPC=none
+PROFILE balanced: ppd=balanced tuned=balanced
+
+  policy0 scaling_max=2064000 cpuinfo_max=2064000
+  policy2 scaling_max=3228000 cpuinfo_max=3228000
+  policy6 scaling_max=3228000 cpuinfo_max=3228000
+PROFILE power-saver: ppd=power-saver tuned=powersave
+{"profile": "power-saver", "capping": true, "budget_mw": 8471, "estimated_mw": 6, "caps_khz": {"policy0": 2064000, "policy2": 1980000, "policy6": 1980000}}
+  policy0 scaling_max=2064000 cpuinfo_max=2064000
+  policy2 scaling_max=1980000 cpuinfo_max=3228000
+  policy6 scaling_max=1980000 cpuinfo_max=3228000
+PROFILE performance: ppd=performance tuned=aurora-performance
+{"profile": "performance", "capping": false, "budget_mw": 8471}
+  policy0 scaling_max=2064000 cpuinfo_max=2064000
+  policy2 scaling_max=3228000 cpuinfo_max=3228000
+  policy6 scaling_max=3228000 cpuinfo_max=3228000
+PROFILE balanced: ppd=balanced tuned=balanced
+{"profile": "performance", "capping": false, "budget_mw": 8471}
+  policy0 scaling_max=2064000 cpuinfo_max=2064000
+  policy2 scaling_max=3228000 cpuinfo_max=3228000
+  policy6 scaling_max=3228000 cpuinfo_max=3228000
+LOAD power-saver idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.818W macsmc_hwmon/PMU PP3b=0.212W macsmc_hwmon/PMU PP4b=0.334W macsmc_hwmon/PMU PP5l=0.003W macsmc_hwmon/PMU PP6b=0.000W macsmc_hwmon/PMU PP7b=0.000W macsmc_hwmon/PMU PP8b=0.095W macsmc_hwmon/PMU PP9b=0.000W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.000W macsmc_hwmon/Rail PR0l=0.010W macsmc_hwmon/Total System Power=3.260W macsmc_hwmon/Rail PR0s=0.002W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.304W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.000W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.000W macsmc_hwmon/Rail PRab=0.330W macsmc_hwmon/PMU PPMC=0.399W macsmc_hwmon/PMU PPSC=1.126W macsmc_hwmon/AC Input Power=2.818W macsmc_hwmon/PMU PPBR=0.183W macsmc_hwmon/3.8 V Rail Power=2.154W macsmc_hwmon/Heatpipe Power=1.703W macsmc_hwmon/E-cluster PP0b=0.293W macsmc_hwmon/PMU PP0s=0.000W macsmc_hwmon/PMU PP1l=0.021W macsmc_hwmon/E-cluster PP2b=0.000W macsmc_hwmon/PMU PP2l=0.016W 
+LOAD power-saver busy: policy0=2064000 policy2=1296000 policy6=1296000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=11.154W macsmc_hwmon/PMU PP3b=0.083W macsmc_hwmon/PMU PP4b=0.000W macsmc_hwmon/PMU PP5l=0.024W macsmc_hwmon/PMU PP6b=0.000W macsmc_hwmon/PMU PP7b=0.000W macsmc_hwmon/PMU PP8b=0.157W macsmc_hwmon/PMU PP9b=0.016W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.259W macsmc_hwmon/Rail PR0l=0.010W macsmc_hwmon/Total System Power=11.150W macsmc_hwmon/Rail PR0s=0.000W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.340W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.000W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.025W macsmc_hwmon/Rail PRab=0.330W macsmc_hwmon/PMU PPMC=1.293W macsmc_hwmon/PMU PPSC=1.218W macsmc_hwmon/AC Input Power=11.154W macsmc_hwmon/PMU PPBR=0.182W macsmc_hwmon/3.8 V Rail Power=3.070W macsmc_hwmon/Heatpipe Power=8.644W macsmc_hwmon/E-cluster PP0b=0.455W macsmc_hwmon/PMU PP0s=0.005W macsmc_hwmon/PMU PP1l=0.022W macsmc_hwmon/E-cluster PP2b=0.076W macsmc_hwmon/PMU PP2l=0.017W 
+LOAD balanced idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.671W macsmc_hwmon/PMU PP3b=0.102W macsmc_hwmon/PMU PP4b=0.000W macsmc_hwmon/PMU PP5l=0.003W macsmc_hwmon/PMU PP6b=0.058W macsmc_hwmon/PMU PP7b=0.000W macsmc_hwmon/PMU PP8b=0.000W macsmc_hwmon/PMU PP9b=0.046W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.181W macsmc_hwmon/Rail PR0l=0.015W macsmc_hwmon/Total System Power=2.736W macsmc_hwmon/Rail PR0s=0.000W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.443W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.000W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.000W macsmc_hwmon/Rail PRab=0.303W macsmc_hwmon/PMU PPMC=0.401W macsmc_hwmon/PMU PPSC=1.098W macsmc_hwmon/AC Input Power=2.671W macsmc_hwmon/PMU PPBR=0.188W macsmc_hwmon/3.8 V Rail Power=1.999W macsmc_hwmon/Heatpipe Power=1.739W macsmc_hwmon/E-cluster PP0b=0.000W macsmc_hwmon/PMU PP0s=0.004W macsmc_hwmon/PMU PP1l=0.021W macsmc_hwmon/E-cluster PP2b=0.000W macsmc_hwmon/PMU PP2l=0.016W 
+LOAD balanced busy: policy0=2064000 policy2=3228000 policy6=3228000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=32.140W macsmc_hwmon/PMU PP3b=0.213W macsmc_hwmon/PMU PP4b=0.000W macsmc_hwmon/PMU PP5l=0.030W macsmc_hwmon/PMU PP6b=0.000W macsmc_hwmon/PMU PP7b=0.011W macsmc_hwmon/PMU PP8b=0.101W macsmc_hwmon/PMU PP9b=0.021W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.000W macsmc_hwmon/Rail PR0l=0.009W macsmc_hwmon/Total System Power=32.096W macsmc_hwmon/Rail PR0s=0.004W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.295W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.000W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.120W macsmc_hwmon/Rail PRab=0.212W macsmc_hwmon/PMU PPMC=1.349W macsmc_hwmon/PMU PPSC=1.233W macsmc_hwmon/AC Input Power=32.140W macsmc_hwmon/PMU PPBR=0.192W macsmc_hwmon/3.8 V Rail Power=3.122W macsmc_hwmon/Heatpipe Power=26.170W macsmc_hwmon/E-cluster PP0b=0.438W macsmc_hwmon/PMU PP0s=0.001W macsmc_hwmon/PMU PP1l=0.023W macsmc_hwmon/E-cluster PP2b=0.057W macsmc_hwmon/PMU PP2l=0.017W 
+LOAD performance idle: macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=2.735W macsmc_hwmon/PMU PP3b=0.120W macsmc_hwmon/PMU PP4b=0.000W macsmc_hwmon/PMU PP5l=0.003W macsmc_hwmon/PMU PP6b=0.000W macsmc_hwmon/PMU PP7b=0.000W macsmc_hwmon/PMU PP8b=0.000W macsmc_hwmon/PMU PP9b=0.021W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.000W macsmc_hwmon/Rail PR0l=0.016W macsmc_hwmon/Total System Power=2.752W macsmc_hwmon/Rail PR0s=0.000W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.461W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.000W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.000W macsmc_hwmon/Rail PRab=0.000W macsmc_hwmon/PMU PPMC=0.407W macsmc_hwmon/PMU PPSC=1.112W macsmc_hwmon/AC Input Power=2.735W macsmc_hwmon/PMU PPBR=0.188W macsmc_hwmon/3.8 V Rail Power=2.056W macsmc_hwmon/Heatpipe Power=2.042W macsmc_hwmon/E-cluster PP0b=0.000W macsmc_hwmon/PMU PP0s=0.000W macsmc_hwmon/PMU PP1l=0.022W macsmc_hwmon/E-cluster PP2b=0.000W macsmc_hwmon/PMU PP2l=0.015W 
+LOAD performance busy: policy0=2064000 policy2=3228000 policy6=3228000  macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=32.330W macsmc_hwmon/PMU PP3b=0.287W macsmc_hwmon/PMU PP4b=0.000W macsmc_hwmon/PMU PP5l=0.030W macsmc_hwmon/PMU PP6b=0.000W macsmc_hwmon/PMU PP7b=0.000W macsmc_hwmon/PMU PP8b=0.063W macsmc_hwmon/PMU PP9b=0.062W macsmc_hwmon/PMU PPab=0.000W macsmc_hwmon/Rail PR0b=0.424W macsmc_hwmon/Rail PR0l=0.010W macsmc_hwmon/Total System Power=32.169W macsmc_hwmon/Rail PR0s=0.000W macsmc_hwmon/Rail PR1b=0.000W macsmc_hwmon/Rail PR3b=0.341W macsmc_hwmon/Rail PR4b=0.000W macsmc_hwmon/Rail PR5b=0.125W macsmc_hwmon/Rail PR6b=0.000W macsmc_hwmon/Rail PR8b=0.076W macsmc_hwmon/Rail PRab=0.252W macsmc_hwmon/PMU PPMC=1.349W macsmc_hwmon/PMU PPSC=1.272W macsmc_hwmon/AC Input Power=32.330W macsmc_hwmon/PMU PPBR=0.162W macsmc_hwmon/3.8 V Rail Power=3.298W macsmc_hwmon/Heatpipe Power=26.376W macsmc_hwmon/E-cluster PP0b=0.447W macsmc_hwmon/PMU PP0s=0.000W macsmc_hwmon/PMU PP1l=0.021W macsmc_hwmon/E-cluster PP2b=0.076W macsmc_hwmon/PMU PP2l=0.016W 
+RESTORED profile=balanced
+### mics + tb + deep-sleep-check + speakers-check
+env: ‘pactl’: No such file or directory
+env: ‘pactl’: No such file or directory
+PipeWire 'pipewire-0' [1.6.9, ryan@RyanMBP-Fedora, cookie:3374697750]
+ └─ Clients:
+        40. uresourced                          [1.6.9, ryan@RyanMBP-Fedora, pid:2248]
+        41. WirePlumber                         [1.6.9, ryan@RyanMBP-Fedora, pid:3181]
+        42. gnome-shell                         [1.6.9, ryan@RyanMBP-Fedora, pid:2302]
+        43. xdg-desktop-portal                  [1.6.9, ryan@RyanMBP-Fedora, pid:2747]
+        44. aurora-camera-denoise               [1.6.9, ryan@RyanMBP-Fedora, pid:3183]
+        45. pipewire                            [1.6.9, ryan@RyanMBP-Fedora, pid:3184]
+        46. GNOME Volume Control Media Keys     [1.6.9, ryan@RyanMBP-Fedora, pid:2523]
+        47. GNOME Shell Volume Control          [1.6.9, ryan@RyanMBP-Fedora, pid:2302]
+        48. pipewire                            [1.6.9, ryan@RyanMBP-Fedora, pid:3180]
+        49. pipewire                            [1.6.9, ryan@RyanMBP-Fedora, pid:3180]
+        50. pipewire                            [1.6.9, ryan@RyanMBP-Fedora, pid:3180]
+        56. pw-dump                             [1.6.9, ryan@RyanMBP-Fedora, pid:3240]
+        57. pw-cli                              [1.6.9, ryan@RyanMBP-Fedora, pid:3242]
+        67. WirePlumber [client]                [1.6.9, ryan@RyanMBP-Fedora, pid:3181]
+       231. wpctl                               [1.6.9, ryan@RyanMBP-Fedora, pid:60181]
+
+Audio
+ ├─ Devices:
+ │      81. Built-in Audio                      [alsa]
+ │      82. Built-in Audio                      [alsa]
+ │      83. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │      37. MacBook Pro J316 speaker protection hold (no device) [vol: 0.00 MUTED]
+ │      98. Built-in Audio Headphones           [vol: 0.00 MUTED]
+ │  
+ ├─ Sources:
+ │      38. MacBook Pro Microphone array (raw channels) [vol: 1.00]
+ │      99. Built-in Audio Headset Microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │    - sgv2.speakers.j316                                          
+ │      35. sgv2.speaker.j316                                            [Audio/Sink/Internal]
+ │      36. sgv2.sense.j316                                              [Audio/Source/Internal]
+ │    - filter-chain-3180-30                                        
+ │      51. alsa_output.platform-sound.RawSpeakers                       [Audio/Sink/Internal]
+ │      52. sgv2.protect.j316.out                                        [Stream/Output/Audio]
+ │    - filter-chain-3180-31                                        
+mem_sleep=[s2idle]
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-12-05 02:06:53 AEDT; 9h ago
+ Invocation: b067fef5d6e94e27b838f44a7351a4d7
+### dmesg-errors
+selinux=Enforcing failed=0 next=empty
+BSYNC2_J316S_DONE

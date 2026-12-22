@@ -1,0 +1,9 @@
+# J616s (MacBook Pro 16" M4 Pro) panel refresh/VRR switching, 2026-12-04, saved default: linux e7015fb2d11e (fleet94), aura 1.0.0b18, 26.6.2 stub. GNOME (Mutter gdctl), MSI on DP-2 kept at 2560x1440@280+vrr.
+start eDP=3456x2234@120.000+vrr DP-2=2560x1440@280.001+vrr kernel=7.3.0-aurora-fleet94
+set 3456x2234@60.000 rc=0 -> eDP now 3456x2234@60.000 drm=On 
+set 3456x2234@48.000 rc=0 -> eDP now 3456x2234@48.000 drm=On 
+set 3456x2234@120.000 rc=0 -> eDP now 3456x2234@120.000 drm=On 
+set 3456x2234@60.000+vrr rc=0 -> eDP now 3456x2234@60.000+vrr drm=On 
+set 3456x2234@120.000+vrr rc=0 -> eDP now 3456x2234@120.000+vrr drm=On 
+dcp/drm errors during row: 0
+# eDP-1 offers 3456x2234 at 120/60/59.94/50/48/47.952 Hz, each with and without +vrr.

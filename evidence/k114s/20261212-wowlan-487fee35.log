@@ -1,0 +1,59 @@
+# K114s WoWLAN on saved EDGE 487fee35, 2026-12-12 20:23-20:40 (lane MAC-K114S). Own logs; NOT tainted.
+Purpose: linux#3921 exact-head row planning + linux#3578 (Wi-Fi wake) refresh.
+Finding: K114s (T6050) binds apple_centauri_t6050 (drivers/net/wireless/apple/centauri/t6050/), which already has WoWLAN "any"
+on main (centauri_t6050_wowlan_support, pm_wowlan_armed). linux#3921 changes only the shared centauri/centauri_wifi.c
+(J813/J815 and other T8142/T8152 N1 boards), so a K114s row cannot cover #3921's exact head.
+- wow.sh -> control-saved-487f.txt: armed deep (iw wowlan any): association kept (same phy0 + BSSID, gateway 3/3 at +0 s);
+  unarmed deep: wiphy re-created (phy0 -> phy1), NM rejoin, gateway 0/3 at +5 s, 3/3 at +30 s; armed s2idle: kept link.
+  (Later 0/3 samples = known AP periodic loss, linux#4487.) 3 N1 err lines on this boot (bt D0 after unarmed reset).
+- wifiwake.sh -> wifiwake-saved-487f.txt: armed + unarmed deep with a 70 s rtc1 alarm, buildbox pinged 10.1.1.12 at
+  2 Hz from +18 s for 20 s: both woke only at the alarm (71.9 s). Wi-Fi traffic does not wake the host (no N1 wake path).
+Used by: linux#3921, linux#3578, board cell wake-on-lan.
+
+## control-saved-487f.txt
+kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge trial=none gw=10.1.1.1
+/tmp/wow.sh: line 8: /proc/device-tree/chosen/aurora,trial: No such file or directory
+dt wakeup-source: 0
+wowlan caps:  * wake up on anything (device continues operating normally); software interface modes (can always be added):;
+pre: phy=phy0 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm= ping=3 received
+arm rc=0
+wowlan(phy0)=WoWLAN is enabled:  * wake up on special any trigger 
+ROW armed-deep: rtcwake_rc=0 wall=41.92s | +0 phy=phy0 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm= ping=3 received | +5 ping=2 received | +30 ping=3 received phy=phy0 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm=
+  K armed-deep: Dec 12 20:23:39 k114s kernel: PM: suspend entry (deep)
+  K armed-deep: Dec 12 20:24:21 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  K armed-deep: Dec 12 20:24:21 k114s kernel: PM: suspend exit
+wowlan(phy0)=WoWLAN is disabled. 
+ROW unarmed-deep: rtcwake_rc=0 wall=42.09s | +0 phy=  nm= ping= | +5 ping=0 received | +30 ping=3 received phy=phy1 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm=
+  K unarmed-deep: Dec 12 20:25:08 k114s kernel: PM: suspend entry (deep)
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: apple_centauri_t6050 0000:01:00.0: firmware country update failed: -125
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: btcentauri_t6050 0000:01:00.2: Unable to change power state from unknown to D0, device inaccessible
+  K unarmed-deep: Dec 12 20:25:50 k114s kernel: PM: suspend exit
+  K unarmed-deep: Dec 12 20:25:53 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware Rev 92.4.10 PrxB1 dF=0
+  K unarmed-deep: Dec 12 20:25:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+  K unarmed-deep: Dec 12 20:25:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  K unarmed-deep: Dec 12 20:25:54 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  K unarmed-deep: Dec 12 20:25:54 k114s kernel: apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+  K unarmed-deep: Dec 12 20:25:57 k114s kernel: apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+  K unarmed-deep: Dec 12 20:25:57 k114s kernel: apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+  K unarmed-deep: Dec 12 20:25:57 k114s kernel: apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+  K unarmed-deep: Dec 12 20:25:58 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  K unarmed-deep: Dec 12 20:25:58 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi statistics 7: no usable report in a 640-byte reply
+arm rc=0
+wowlan(phy1)=WoWLAN is enabled:  * wake up on special any trigger 
+ROW armed-s2idle: rtcwake_rc=0 wall=42.19s | +0 phy=phy1 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm= ping=3 received | +5 ping=2 received | +30 ping=0 received phy=phy1 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm=
+  K armed-s2idle: Dec 12 20:26:36 k114s kernel: PM: suspend entry (s2idle)
+  K armed-s2idle: Dec 12 20:27:18 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  K armed-s2idle: Dec 12 20:27:18 k114s kernel: PM: suspend exit
+post: phy=phy1 bssid=d2:21:f9:43:59:ed ssid=WiFiOnNeoGoBrr freq=5745.0  nm= ping=0 received mem_sleep=s2idle [deep] failed=0
+n1 errors this boot: 3
+
+## wifiwake-saved-487f.txt
+WAKE armed wall=71.95s (alarm 70) wake_reason=98 
+link=d2:21:f9:43:59:ed
+WAKE unarmed wall=71.87s (alarm 70) wake_reason=98 
+link=
+command failed: No such file or directory (-2)
+command failed: No such device (-19)

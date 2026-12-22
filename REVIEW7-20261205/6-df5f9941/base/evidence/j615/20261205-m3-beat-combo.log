@@ -1,0 +1,59 @@
+# oneshot-j615-combo: J615 one-shot of the combined kernel 7.3.0-m3beatc (lane M3-BEAT-MACOS, 2026-12-05 21:16-21:44 AEDT)
+What: kernel 042eb5f0 = main d0684a06 + linux#4425 (g16 GPU busy edges -> PMP memory floor; merged f28f4e2b) + linux#4423 (CPU floor
+busy-CPU sampling, head 3afc9930, pmp-report.c byte-identical) + linux#4034 (Dj, G16 submit latency). Booted one-shot via the trio
+KEEPLIVE fork (live aura b19 + live U-Boot, kernel's own t8122-j615.dtb), trial-guard + dead-man, soft reboots; restored to saved
+edge 1675a623 and verified (restore-verify.txt). Userland: rebuilt J615 root (J615-REBUILD 20:43) with Mesa mesa-aurora 26.3.0-39.
+How: kits/test/20261205-m3-beat-gpumap/oneshot (trio.sh compose/precheck/base/stage/trial/restore/unstage), rows run as units on
+the Mac: m3-beat-cpu/trialrow.sh (floor latency + GB7), m3-beat-gpumap/row.sh vk (gpubench ae90a40 full plan incl. RT).
+Results:
+- #4423 J615 row: 8/8 bursts after 2.5 s idle at 67 GB/s from the first 100 ms slice (cpu/m3beatc/lat-notick); edge 1675a623 had
+  22 GB/s until a late raise and 3/6 bursts never raised (traces/perf/20261205-m3-beat-cpu/probe1).
+- GB7 CPU 2813 / 11995 (https://browser.geekbench.com/v7/cpu/1028733) vs edge 2711 / 11848 (v7/cpu/1027157): +3.8 % / +1.2 %.
+- gpubench vs the same-Mac Metal record: geomean 1.086x Metal on the 109 rows the 15:38 edge+Mesa-32 run had (that run: 0.714x),
+  1.123x over all 189 matched rows (gapmap-combo.md, -rows.tsv). Caveat: kernel AND Mesa (-32 -> -39) differ vs the 15:38 run;
+  floor-bound rows (compute.heavy bw 0.24 -> 1.03, copy fill 0.27 -> 1.06, render.heavy geom 0.54 -> 1.00) are the kernel.
+  Remaining < 1: render.heavy fill ~0.69 (fixed by mesa#1686, merged, not in -39), query occlusion/timestamp (mesa#1685 merged),
+  rt.asbuild refit 1M 0.66, render.light tri 0.91, compute.light[queues] 0.90.
+- glmark2 smoke 5869 (edge base) -> 9619 (trial). 0 Oops/BUG, 0 GPU faults.
+
+== gpubench ae90a40 vs same-Mac Metal (macOS 27.2 26B123), gapmap
+matched rows: sys 109  tip 189  (Metal ok rows 191)
+geomean x Metal (rows both arms have, n=109): sys 0.714  tip 1.086
+geomean x Metal (all rows per arm): sys 0.714  tip 1.123
+
+| group | n | sys xMetal | tip xMetal |
+|---|---|---|---|
+| query:occlusion | 1 | 0.033 | 0.059 |
+| query:timestamp | 2 | 0.167 | 0.658 |
+| render.heavy:fill | 15 | 0.688 | 0.718 |
+| concurrent.cr | 1 | 0.548 | 0.896 |
+| sync.signal | 1 | 0.554 | 0.899 |
+| compute.light[queues] | 3 | 0.872 | 0.900 |
+| render.light:tri | 7 | 0.582 | 0.910 |
+| copy.bw:buf2img | 2 | 0.143 | 0.924 |
+| compute.light[procs] | 4 | 0.744 | 0.947 |
+| compute.heavy:alu[procs] | 3 | 0.977 | 0.992 |
+| rt.scene | 47 | nan | 0.992 |
+| compute.heavy:alu[queues] | 3 | 0.998 | 0.997 |
+| concurrent.cr[queues] | 1 | 1.007 | 0.999 |
+| render.heavy:geom | 7 | 0.539 | 1.000 |
+| compute.heavy:alu | 7 | 0.987 | 1.003 |
+| render.tvb | 6 | 0.871 | 1.011 |
+| compute.heavy:bw | 7 | 0.238 | 1.028 |
+| copy.bw:buf2buf | 2 | 0.432 | 1.029 |
+| compute.light | 7 | 0.671 | 1.036 |
+| sync.signal[queues] | 2 | 0.813 | 1.046 |
+| copy.bw:fill | 2 | 0.267 | 1.064 |
+| render.light:tri[procs] | 3 | 0.724 | 1.165 |
+| render.light:tri[queues] | 3 | 1.036 | 1.412 |
+| rt.asbuild | 15 | nan | 1.412 |
+| rt.rays | 18 | nan | 1.563 |
+| render.light:clear | 2 | 0.994 | 1.567 |
+| mem.buffer | 5 | 1.002 | 1.720 |
+| idle.wake | 3 | 1.742 | 2.110 |
+| submit.empty | 7 | 3.416 | 2.598 |
+| mem.image | 3 | 0.954 | 4.377 |
+
+## worst 25 rows by tip speed (x Metal; <1 = Linux slower)
+
+| # | lane test params mode d | metric | Metal | sys | tip | sys x | tip x | gpu_us M/tip | gap_us M/tip | submit_cpu M/tip |

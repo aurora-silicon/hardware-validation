@@ -1,0 +1,37 @@
+# j473 rows, 2026-12-05 ~13:40-13:44 AEDT (lane BOARD-SYNC, j473 lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+
+########## ane: in-kernel ane_t6021 (no module swap), programs + runner from kits/test/20261202-m2-ane-272, 200 runs each, compared to the kit's expected surfaces
+== add
+device /dev/accel/accel0, H14
+loaded in 9.6 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 199: 512/512 exact, max 0 ulp
+host latency over 200 runs: p50 106.8 us, p90 160.7 us, p99 166.6 us, mean 110.9 us
+PASS
+== mul
+device /dev/accel/accel0, H14
+loaded in 0.4 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 477/512 exact, max 0 ulp
+case 0 run 199: 477/512 exact, max 0 ulp
+host latency over 200 runs: p50 105.8 us, p90 159.1 us, p99 173.0 us, mean 111.1 us
+PASS
+== relu
+device /dev/accel/accel0, H14
+loaded in 0.4 ms: 2 surfaces, sizes [32768, 32768], directions [1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 199: 512/512 exact, max 0 ulp
+host latency over 200 runs: p50 102.9 us, p90 106.6 us, p99 161.3 us, mean 103.3 us
+PASS
+== mobilenet
+device /dev/accel/accel0, H14
+loaded in 23.3 ms: 2 surfaces, sizes [301056, 458752], directions [1, 2]
+case 0 run 0: 50176/50176 exact, max 0 ulp
+case 0 run 199: 50176/50176 exact, max 0 ulp
+host latency over 200 runs: p50 411.8 us, p90 1250.6 us, p99 1304.2 us, mean 663.4 us
+PASS
+kernel warn/oops/fault lines in the row: 0
+accel0: DRIVER=ane_t6021
+
+########## display-audio (HDMI, Acer QG270 on HDMI-A-1): 5 s 1 kHz tone (-10 dBFS) into the HDMI1 PipeWire sink at 50 %, buildbox USB line-in recorded in parallel
+play rc=0; kernel: dcp-dp-audio 238330000.audio-controller: snd_hwparams_to_dma_slave_config: 0 / dmaengine_slave_config: 0 (stream configured and ran); sink restored to 0 % muted
+buildbox line-in, 1 kHz per second (dBFS): t0:-104 t1:-142 t2:-133 t3:-149 t4:-135 t5:-141 t6:-128 t7:-130 t8:-129 t9:-145 t10:-150 t11:-133 => the line-in is not wired to the Acer's audio out; audible output unverified (a first attempt with a broken tone file is discarded).

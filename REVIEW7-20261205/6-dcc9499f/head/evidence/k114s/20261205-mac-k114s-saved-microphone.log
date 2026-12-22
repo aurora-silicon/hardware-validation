@@ -1,0 +1,35 @@
+2026-12-05T20:04:19+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+api.alsa.path = "hw:0"
+device.profile.name = "multichannel-input"
+media.class = "Audio/Source"
+node.name = "alsa_input.platform-audio.6.auto.multichannel-input"
+alsa_card0_id=AppleK114HPAI
+sample_format=FLOAT_LE frames=96000 channels=3 duration=2.000
+channel=1 rms_dbfs=-72.25
+channel=2 rms_dbfs=-72.27
+channel=3 rms_dbfs=-67.71
+boot_success=1
+next_entry=
+Enforcing
+active
+failed_units=0
+
+Desktop PipeWire capture as the signed-in user
+2026-12-05T20:04:51+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+api.alsa.path = "hw:0"
+device.profile.name = "multichannel-input"
+* media.class = "Audio/Source"
+* node.name = "alsa_input.platform-audio.6.auto.multichannel-input"
+pipewire_frames=40960 channels=3 sample_rate=48000 format=F32LE
+pipewire_channel=1 rms_dbfs=-75.19
+pipewire_channel=2 rms_dbfs=-75.18
+pipewire_channel=3 rms_dbfs=-70.90
+boot_success=1
+next_entry=
+failed_units=0
+
+Capture samples were discarded in memory.

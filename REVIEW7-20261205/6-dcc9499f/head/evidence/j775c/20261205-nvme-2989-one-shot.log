@@ -1,0 +1,13 @@
+J775c (Apple M5 Max, T6050) — Linux #2989 one-shot NVMe regression check
+Date: 2026-12-05
+Operator and independent reviewer: satchlj
+Source: https://github.com/aurora-silicon/linux/pull/2989#pullrequestreview-6202628287
+Head: bbbfc7960831c16ad5654ce5c406452360c1e6ba
+Tree: 68cf24cc5cfeffe28b8b39d5a94759a259ceff5f
+Kernel: 7.3.0-1-84.2989-ARCH, default command line
+
+PASS clean boot and clean reboot to the saved default, zero failed units.
+PASS before and after suspend: flush_interval=0, sleep_untested=N, all three namespaces report fua=0 and write-back cache.
+PASS 15-second RTC s2idle, rc=0, suspend_stats success/fail advanced from 0/0 to 1/0, no refusals or NVMe/PM warnings or errors.
+PASS 256 × 4 KiB verified reads after synchronous writes. Before sleep: fdatasync 252.6 ops/s (3.96 ms/op), O_DSYNC 238.8 ops/s (4.19 ms/op). After sleep: fdatasync 251.1 ops/s (3.98 ms/op), O_DSYNC 239.9 ops/s (4.17 ms/op).
+Scope: one-shot candidate boot, s2idle, and synced I/O on T6050. Abrupt-reset durability was outside this run.

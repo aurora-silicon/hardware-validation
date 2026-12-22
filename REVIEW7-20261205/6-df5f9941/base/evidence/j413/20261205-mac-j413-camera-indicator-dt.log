@@ -1,0 +1,17 @@
+2026-12-05 J413 saved camera indicator device-tree inspection
+
+Fedora 45 Dec 5 Nightly Linux 1675a62307d2, saved Aura 1.0.0b19,
+stub and system firmware 27.2. Examined both saved J413 DTBs from the
+published kernel artifact. Their digests match the saved Stage 2 inputs.
+
+Base  bb7d25ee4c845e642c58af110969d48065a6ec6a002a5d1de9f8574bd0646b62
+FW27  4f755dc4fbdb88a07d0ea81b986a3a2a94236318796df71a0df871375cd297d5
+
+Decompiled both DTBs with dtc. Each has zero apple,camera-indicator or
+apple,camera-indicator-surface properties. The internal DCP DT declares
+IOMFB surfaces <1 1 0 1>. Linux accepts four swap surfaces. Probe requires
+the indicator surface to sit strictly above the highest enabled normal
+surface. Slot 3 is already enabled on this machine. Slot 2 is below it.
+
+Physical indicator visibility during a capture remains untested. Linux
+#4111 tracks T8112 wiring; #4449 changes other families only.

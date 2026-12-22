@@ -1,0 +1,15 @@
+# J413 saved Fedora 45 nightly boot identity and sleep/reboot recheck, 2026-12-05 AEDT.
+Linux 1675a62307d2a1033e06be35d8b2a97b06600701. Aura 1.0.0b19.
+asahi,os-fw-version=27.2
+asahi,system-fw-version=27.2
+asahi,m1n1-stage2-version=1.0.0b19
+The running kernel matched grubby --default-kernel. Plain restart returned to the same saved kernel before the camera A/B; no GRUB next entry or runtime overrides were present.
+One 17-second deep cycle used the Apple PMU RTC and returned to Linux in the same boot. The camera resume failure is tracked separately in linux#4370.
+The login timer subsequently marked GRUB boot success on this saved boot, verified before the guarded trial.
+boot_success=1
+selinux=Enforcing
+failed=0
+sleep=s2idle [deep]
+wakealarm=
+trial=
+marker=

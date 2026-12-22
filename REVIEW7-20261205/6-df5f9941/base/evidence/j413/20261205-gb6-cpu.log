@@ -1,0 +1,28 @@
+# j413 Geekbench 6 CPU, 2026-12-05 12:35 AEDT (lane BOARD-SYNC, j413 lock), nightly 1675a623 + aura b19, idle (load 0.03), balanced, on AC.
+host=j413 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge profile=balanced tuned=
+balanced date=2026-12-05T12:35:20+11:00
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Air (13-inch, M2)
+  Motherboard                   Apple Inc. J413
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 8 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 51 revision 0
+  Base Frequency                2.42 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+Memory Information
+  Size                          7.25 GB
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+Upload succeeded. Visit the following link and view your results online:
+  https://browser.geekbench.com/v6/cpu/19558960
+Visit the following link and add this result to your profile:
+AC online=1 battery=100%

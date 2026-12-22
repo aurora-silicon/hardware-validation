@@ -1,0 +1,33 @@
+# j473 speakers row, 2026-12-05 12:24-12:26 AEDT (lane BOARD-SYNC, ORCH5 11:57 order: audible allowed, SGv2 only). Default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Script evidence/fleet/20261205-board-sync-scripts/spkrow.sh: 5 s pink noise + 6 s log sweep 200 Hz-4 kHz (-20 dBFS) into sgv2.voicing.j473 at 50 %, volume/mute restored.
+# SGv2 telemetry: kits/test/20261202-j413-sgv2-audible/engine-watch on /run/speakerguardd/1000/engine (1 line/s).
+
+########## run 1 (first play after an s2idle cycle at 11:55)
+(run 1 output was only on the terminal; key lines: SGv2 'the engine beats again after the sleep' -> 'lease lapsed; re-qualifying' -> 'protection granted' 1.1 s after the stream started; 'wake: the first 105 frames (2.2 ms) held until the amps played; 0 frames over capacity since start'; play rc=0; 0 trip/fault lines (one false match on an audit line's 'default-context'))
+
+########## run 2
+01:25:20 sink sgv2.voicing.j473 before: vol 0% mute yes; speakerguardd-v2 speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+01:25:21 play start (vol 50%)
+01:25:33 play rc=0
+01:25:33 restored: vol 0% mute yes
+--- speakerguardd (system) since 2026-12-05 01:25:20:
+01:25:21.808362 m2-mm speakerguardd[2965]: sense binding offered: the engine's sense input is the one the self-check proved
+01:25:21.818721 m2-mm speakerguardd[2965]: protection granted
+01:25:21.878371 m2-mm speakerguardd[2965]: wake: the first 617 frames (12.9 ms) held until the amps played; 0 frames over capacity since start
+--- speakerguardd-session since 2026-12-05 01:25:20:
+01:25:21.806790 m2-mm speakerguardd-session[2968]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+01:25:21.819216 m2-mm speakerguardd-session[2968]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+--- trip/fault/refuse words since 2026-12-05 01:25:20: 0
+amp  temp=31C
+
+--- engine-watch (first 3 + last 4 lines)
+t=  1s step=None pid=2907 crc=2ffa1e7b calls/s=1516 frames/s=738304 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=20 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.532, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t=  2s step=None pid=2907 crc=2ffa1e7b calls/s=0 frames/s=0 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=40 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.532, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t=  3s step=Some(512) pid=2907 crc=2ffa1e7b calls/s=29 frames/s=16384 health=0x0 delay=-1 records=29 lost=0 gaps=0 stale_polls=53 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.506, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t= 16s step=Some(512) pid=2907 crc=2ffa1e7b calls/s=95 frames/s=48640 health=0x0 delay=-1 records=1252 lost=0 gaps=0 stale_polls=53 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[47.247, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t= 17s step=Some(512) pid=2907 crc=2ffa1e7b calls/s=94 frames/s=48128 health=0x0 delay=-1 records=1346 lost=0 gaps=0 stale_polls=53 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.977, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t= 18s step=Some(512) pid=2907 crc=2ffa1e7b calls/s=94 frames/s=48128 health=0x0 delay=-1 records=1440 lost=0 gaps=0 stale_polls=53 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.772, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+t= 19s step=Some(512) pid=2907 crc=2ffa1e7b calls/s=94 frames/s=48128 health=0x0 delay=-1 records=1534 lost=0 gaps=0 stale_polls=53 health_or=0x0 gain_db=[0.0, NaN, NaN, NaN, NaN, NaN] tol=[46.614, NaN, NaN, NaN, NaN, NaN] tcl=[-, -, -, -, -, -] clf=[0, 0, 0, 0, 0, 0] r=[NaN, NaN, NaN, NaN, NaN, NaN]
+--- engine.csv: 1551 records, health values ['0x0'], modelled coil temp tol0 46.22..47.99 C, g0 min 1.000, clf0 max 0
+
+--- buildbox USB line-in recorded in parallel with run 1: -90 to -92 dBFS throughout (it is cabled to a monitor, not a mic); the Mac mini has no microphone, so no acoustic level was captured.

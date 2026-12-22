@@ -1,0 +1,234 @@
+diff --git a/evidence/j274/20261209-wave7.log b/evidence/j274/20261209-wave7.log
+new file mode 100644
+index 00000000..8df14989
+--- /dev/null
++++ b/evidence/j274/20261209-wave7.log
+@@ -0,0 +1,28 @@
++# J274 (Mac mini M1, T8103) Wave 7 live verification log
++# Kernel: 7.3.0-j274-sleep+
++# Date: 2026-12-09
++
++=== 1. ANE inference (omarchy-ane-smoke on /dev/accel/accel0, H13) ===
++omarchy-ane-smoke: add-fixture on t8103: 20/20 calls bit-exact, min 0.058 ms, median 0.063 ms
++{"name": "add-fixture", "chip": "t8103", "die": 0, "available": true, "golden_sha256": "5ad7eccd2977a88a375f123fe42c6780855953a1e9df4ac442cae383bc240dd6", "errors": 0, "min_ms": 0.058, "median_ms": 0.063}
++rc=0
++
++=== 2. GPU hardware render & compute/transfer (Apple M1 G13G B1, /dev/dri/renderD128) ===
++EGL 1.5
++GL_VENDOR:   Mesa
++GL_RENDERER: Apple M1 (G13G B1)
++GL_VERSION:  OpenGL ES 3.2 Mesa 26.3.0~devel.202612070125.73256d5c5e0-2 (git-73256d5c5e)
++bg(2,2)=00 00 ff ff  fg(32,32)=00 ff 00 ff
++RESULT: PASS
++
++Vulkan device: Apple M1 (G13G B1) (API 1.4.363)
++vkCmdFillBuffer 64x u32 = 0xcafebabe..0xcafebabe -> PASS
++
++=== 3. AVD hardware decode (GStreamer v4l2sl*, 640x480@30, 30 frames bit-exact vs SW decode) ===
++H.264 v4l2slh264dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
++VP9 v4l2slvp9dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
++HEVC v4l2slh265dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
++
++=== 4. AVE hardware encode (ffmpeg v4l2m2m, 640x480@30, 30 frames) ===
++H.264 VBR 2M (259812 B): PSNR y:49.060493 u:47.426171 v:47.536976 average:48.467942 min:45.165289 max:51.226670
++HEVC VBR 2M (260376 B, 30/30 frames) raw YUV PSNR: Y=52.05 dB U=49.34 dB V=49.48 dB (minY=45.23 maxY=56.61)
+diff --git a/evidence/j313/20261209-wave7.log b/evidence/j313/20261209-wave7.log
+new file mode 100644
+index 00000000..8cd914c7
+--- /dev/null
++++ b/evidence/j313/20261209-wave7.log
+@@ -0,0 +1,18 @@
++# J313 (MacBook Air M1, T8103) Wave 7 live verification log
++# Kernel: 7.3.0-7-aurora
++# Date: 2026-12-09
++
++=== 1. ANE inference (omarchy-ane-smoke on /dev/accel/accel0, H13) ===
++omarchy-ane-smoke: add-fixture on t8103: 20/20 calls bit-exact, min 0.228 ms, median 0.249 ms
++{"name": "add-fixture", "chip": "t8103", "die": 0, "available": true, "golden_sha256": "5ad7eccd2977a88a375f123fe42c6780855953a1e9df4ac442cae383bc240dd6", "errors": 0, "min_ms": 0.228, "median_ms": 0.249}
++rc=0
++# dmesg: ane 26bc04000.ane: DART containment armed: 3; [drm] Initialized ane 1.0.0; 0 DART faults
++
++=== j313 video (AVD stateless H.264 + VP9 + HEVC bit-exact decode) ===
++Kernel: 7.3.0-7-aurora (J313, Apple M1 MacBook Air)
++Pipeline: libgstreamer-1.0.so.0 (libgstv4l2codecs.so) v4l2sl{h264,vp9,h265}dec ! videoconvert ! video/x-raw,format=I420 vs ffmpeg software reference (640x480@30, 30 frames, 13824000 bytes raw I420)
++H.264 : bit= 118290B sw=13824000B hw=13824000B exact=True sha256=48341a7771f4314e
++VP9   : bit= 143412B sw=13824000B hw=13824000B exact=True sha256=4a0df021fdb09917
++HEVC  : bit=  90413B sw=13824000B hw=13824000B exact=True sha256=929974d02f1beb70
++ALL 3 CODECS BIT-EXACT PASS
++dmesg: avd 269080000.avd: using open-queue transport (7 frames in flight); 0 AVD/DART faults
+diff --git a/evidence/j873g/20261209-wave7-video-enc.log b/evidence/j873g/20261209-wave7-video-enc.log
+new file mode 100644
+index 00000000..58e7ff33
+--- /dev/null
++++ b/evidence/j873g/20261209-wave7-video-enc.log
+@@ -0,0 +1,27 @@
++# J873g (Mac mini M6, T8152) Wave 7 live verification log: video-enc (H.264, HEVC VBR/CBR, MCTF)
++# Merged PRs: aurora-silicon/linux#5346 (1f278cfd1c33, head c2a74b8668ba) and #5347 (4688a2296d3b, head 7cd1e13a0c98)
++# Date: 2026-12-09
++# Firmware: apple-ave fw 26B123 (CRC 0x90325b61, DART stream 12) + MSR23 lossless AL8V scaler
++
++=== 1. Gen 19 HEVC VBR/CBR fix (linux#5346, c2a74b8668ba, diff_cu_qp_delta_depth = 3) ===
++Hardware: J873g (Apple M6 Mac mini, T8152), kernel 7.3.0-aurora-j873-ave-hevc+ (c2a74b8668ba)
++Baseline before fix (7.3.0-aurora-j873-ave+, diff_cu_qp_delta_depth = 2):
++  HEVC 640x480@30 VBR 4M: 20.28 dB PSNR
++  HEVC 1920x1080@30 VBR 6M: 29.61 dB PSNR
++After fix (c2a74b8668ba, diff_cu_qp_delta_depth = 3):
++  HEVC 640x480@30 VBR 4M (30/30 frames): 57.47 dB PSNR (+37.19 dB)
++  HEVC 1920x1080@30 VBR 6M (30/30 frames): 44.25 dB PSNR (+14.64 dB)
++  H.264 640x480@30 VBR: 49.38 dB PSNR (no regression)
++  H.264 1920x1080@30 VBR: 41.17 dB PSNR (no regression)
++  dmesg: 0 DART faults, 0 AVE faults
++
++=== 2. T8152 26B123 MCTF temporal noise filter (linux#5347, 7cd1e13a0c98) ===
++Hardware: J873g (Apple M6 Mac mini, T8152), kernel 7.3.0-aurora-j873-mctf+ (7cd1e13a0c98)
++mctf-stream.py --frames 30 --level -1 (auto):
++  30/30 frames in 0.66 s (45.8 fps, median 21.55 ms)
++  static-region luma diff SD: 11.32 -> 4.33 (output/input = 0.38)
++  moving square preserved: 235 -> 235; 0 blank outputs
++mctf-stream.py --frames 15 --level 0 (pass-through):
++  15/15 frames, output/input = 1.00
++Coexistence: H.264 encode 49.64 dB PSNR followed by second MCTF run (output/input = 0.38)
++dart_audit: all streams safe; 0 DART/AVE faults
+diff --git a/status/j274.yml b/status/j274.yml
+index 949adaa8..0daca814 100644
+--- a/status/j274.yml
++++ b/status/j274.yml
+@@ -4,11 +4,11 @@ features:
+     aura: 1.0.0b20
+     by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave7.log
+     kernel: 7.3.0-j274-sleep+
+-    note: ane 26bc04000.ane bound with DART containment armed (3) and /dev/accel/accel0
+-      registered; live inference workload not separately exercised
+-    state: partial
++    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20 calls
++      bit-exact (golden_sha256 5ad7eccd..., min 0.058 ms, median 0.063 ms, 0 errors).'
++    state: working
+   boot:
+     aura: 1.0.0b20
+     by: sithglan
+@@ -94,11 +94,12 @@ features:
+     aura: 1.0.0b20
+     by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave7.log
+     kernel: 7.3.0-j274-sleep+
+-    note: aurora 206400000.gpu G13G B1 (8 cores) + Vulkan 1.4.363 physical device
+-      enumerated (asahi_icd.json); headless unit, graphical render/swapchain not exercised
+-    state: partial
++    note: 'Apple M1 (G13G B1, /dev/dri/renderD128): EGL 1.5 / OpenGL ES 3.2 Mesa 26.3.0~devel
++      FBO shader render verified exact pixels (bg=00 00 ff ff, fg=00 ff 00 ff) and
++      Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS.'
++    state: working
+   hdmi-out:
+     aura: 1.0.0b20
+     by: sithglan
+@@ -185,17 +186,18 @@ features:
+     aura: 1.0.0b20
+     by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave7.log
+     kernel: 7.3.0-j274-sleep+
+-    note: 'avd (/dev/video16): GStreamer v4l2slh264dec (30 frames 640x480) and v4l2slvp9dec
+-      (30 frames 640x480) hardware decode passed; HEVC not separately exercised'
+-    state: partial
++    note: 'avd (/dev/video16): GStreamer v4l2slh264dec, v4l2slvp9dec, and v4l2slh265dec
++      all decode 30/30 640x480@30 frames (13824000 B) bit-exact vs software decode.'
++    state: working
+   video-enc:
+     aura: 1.0.0b20
+     by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave7.log
+     kernel: 7.3.0-j274-sleep+
+-    note: 'apple-ave (/dev/video10): ffmpeg h264_v4l2m2m encoded 30 frames 640x480
+-      H.264 (ffprobe verified); HEVC and MCTF pre-filter not separately exercised'
+-    state: partial
++    note: 'apple-ave (/dev/video10): ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
++      H.264 h264_v4l2m2m (259812 B, 48.47 dB avg PSNR) and HEVC hevc_v4l2m2m (260376
++      B, raw YUV PSNR Y=52.05 / U=49.34 / V=49.48 dB).'
++    state: working
+diff --git a/status/j313.yml b/status/j313.yml
+index 75688838..6e0262b0 100644
+--- a/status/j313.yml
++++ b/status/j313.yml
+@@ -1,15 +1,15 @@
+ # Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
+ features:
+   ane:
+-    aura: 1.0.0b20
+-    by: Yasuno-5555
+-    date: '2026-12-08'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+-    kernel: f5f6446c
+-    note: ane driver bound to 26bc04000.ane (H13), /dev/accel/accel0 present (wedged=0,
+-      power_state=suspended), 0 kernel errors; device-level check only, no inference
+-      run
+-    state: partial
++    aura: 1.0.0b19-gb226aae1
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
++    kernel: 7.3.0-7-aurora
++    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20 calls
++      bit-exact (golden_sha256 5ad7eccd..., min 0.228 ms, median 0.249 ms, 0 errors,
++      0 DART faults).'
++    state: working
+   battery:
+     aura: 1.0.0b20
+     by: Yasuno-5555
+@@ -281,14 +281,15 @@ features:
+       power-out not separately tested
+     state: working
+   video:
+-    aura: 1.0.0b20
+-    by: Yasuno-5555
+-    date: '2026-12-08'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+-    kernel: f5f6446c
+-    note: AVD via GStreamer v4l2slh264dec (libopenh264, 30/30 frames) and v4l2slvp9dec
+-      (libvpx-vp9, 30/30 frames) bit-exact vs software decode (HEVC not exercised)
+-    state: partial
++    aura: 1.0.0b19-gb226aae1
++    by: sithglan
++    date: '2026-12-09'
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
++    kernel: 7.3.0-7-aurora
++    note: 'avd (269080000.avd) via GStreamer libgstv4l2codecs (v4l2slh264dec, v4l2slvp9dec,
++      v4l2slh265dec): all 3 codecs decode 30/30 640x480@30 frames (13824000 B I420)
++      bit-exact vs software decode with 0 AVD/DART faults.'
++    state: working
+   video-enc:
+     aura: 1.0.0b19-gb226aae1
+     by: sithglan
+diff --git a/status/j873g.yml b/status/j873g.yml
+index 477d4675..c5b3236c 100644
+--- a/status/j873g.yml
++++ b/status/j873g.yml
+@@ -313,12 +313,16 @@ features:
+       VP9 VP9F (44.95 dB PSNR).'
+     state: working
+   video-enc:
++    aura: 1.0.0b19-g4d795572
++    by: sithglan
+     date: '2026-12-09'
+-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
+-    note: 'apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30
+-      (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower
+-      quality than H.264); MCTF untested.'
+-    state: partial
++    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave7-video-enc.log
++    kernel: 4688a2296d3b
++    note: 'apple-ave (fw 26B123, linux#5346 1f278cfd1c33 + linux#5347 4688a2296d3b):
++      HEVC VBR 480p30 57.47 dB / 1080p30 44.25 dB, H.264 480p30 49.38 dB / 1080p30
++      41.17 dB, and T8152 MCTF 30/30 frames @ 45.8 fps (noise ratio 0.38, dart_audit
++      clean).'
++    state: working
+   wifi:
+     aura: 1.0.0b19-g4d795572
+     by: sithglan

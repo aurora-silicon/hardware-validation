@@ -1,0 +1,30 @@
+# j413 speakers row, 2026-12-05 13:02 AEDT (lane BOARD-SYNC, j413 lock; ORCH5 11:57 order: audible allowed, SGv2 only). Default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# The Mac sat at the GDM greeter: temporary AutomaticLogin=user in /etc/gdm/custom.conf + gdm restart for the row, file restored (cmp) + gdm restarted after (greeter back, 0 failed units).
+# Script evidence/fleet/20261205-board-sync-scripts/spkrow.sh (5 s pink noise + 6 s 200 Hz-4 kHz sweep, -20 dBFS, sgv2.voicing.j413 at 50 %); SGv2 telemetry engine-watch (kits/test/20261202-j413-sgv2-audible). No mic capture (speaker-only).
+
+13:02:18 sink sgv2.voicing.j413 before: vol 30% mute yes; speakerguardd-v2 speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+13:02:19 play start (vol 50%)
+13:02:31 play rc=0
+13:02:31 restored: vol 30% mute yes
+--- speakerguardd (system) since 2026-12-05 13:02:18:
+13:02:19.503530 j413 speakerguardd[1701]: sense binding offered: the engine's sense input is the one the self-check proved
+13:02:19.513537 j413 speakerguardd[1701]: lease lapsed; re-qualifying
+13:02:19.523503 j413 speakerguardd[1701]: system sleep: waiting for the engine's first beat after the thaw before trusting its heartbeat
+13:02:19.553542 j413 speakerguardd[1701]: engine sense binding: not bound: the unit has no LSID companion
+13:02:20.053569 j413 speakerguardd[1701]: the engine beats again after the sleep
+13:02:20.086965 j413 speakerguardd[1701]: protection granted
+13:02:20.233649 j413 speakerguardd[1701]: wake: the first 383 frames (8.0 ms) held until the amps played; 0 frames over capacity since start
+--- speakerguardd-session since 2026-12-05 13:02:18:
+13:02:19.502605 j413 speakerguardd-session[51192]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+13:02:20.096444 j413 speakerguardd-session[51192]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+--- trip/fault/refuse words since 2026-12-05 13:02:18: 0
+amp Right Woofer temp=21C
+amp Right Tweeter temp=21C
+amp Left Woofer temp=24C
+amp Left Tweeter temp=22C
+--- engine-watch (first 2 + last 3 lines; r = per-amp sense resistance, tol/tcl = thermal model)
+t=  1s step=None pid=51164 crc=f1289c2d calls/s=48 frames/s=49152 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=20 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, NaN, NaN] tol=[50.0, 50.0, 50.0, 50.0, NaN, NaN] tcl=[(30.74), (30.74), (30.74), (30.74), -, -] clf=[0, 0, 0, 0, 0, 0] r=[3.903, 3.939, 3.527, 3.578, NaN, NaN]
+t=  2s step=None pid=51164 crc=f1289c2d calls/s=0 frames/s=0 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=40 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, NaN, NaN] tol=[50.0, 50.0, 50.0, 50.0, NaN, NaN] tcl=[(30.74), (30.74), (30.74), (30.74), -, -] clf=[0, 0, 0, 0, 0, 0] r=[3.903, 3.939, 3.527, 3.578, NaN, NaN]
+t= 17s step=Some(512) pid=51164 crc=f1289c2d calls/s=94 frames/s=48128 health=0x0 delay=1568 records=1296 lost=0 gaps=2 stale_polls=56 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, NaN, NaN] tol=[50.243, 50.22, 50.12, 50.12, NaN, NaN] tcl=[(16.24), (15.65), (13.08), (11.47), -, -] clf=[0, 0, 0, 0, 0, 0] r=[3.699, 3.73, 3.356, 3.395, NaN, NaN]
+t= 18s step=Some(512) pid=51164 crc=f1289c2d calls/s=95 frames/s=48640 health=0x0 delay=1568 records=1391 lost=0 gaps=2 stale_polls=56 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, NaN, NaN] tol=[50.203, 50.184, 50.099, 50.099, NaN, NaN] tcl=[(16.24), (15.65), (13.08), (11.47), -, -] clf=[0, 0, 0, 0, 0, 0] r=[3.699, 3.73, 3.356, 3.395, NaN, NaN]
+t= 19s step=Some(512) pid=51164 crc=f1289c2d calls/s=94 frames/s=48128 health=0x0 delay=1568 records=1485 lost=0 gaps=2 stale_polls=56 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, NaN, NaN] tol=[50.172, 50.156, 50.082, 50.082, NaN, NaN] tcl=[(16.24), (15.65), (13.08), (11.47), -, -] clf=[0, 0, 0, 0, 0, 0] r=[3.699, 3.73, 3.356, 3.395, NaN, NaN]

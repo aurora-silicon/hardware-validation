@@ -1,0 +1,103 @@
+2026-12-05T19:40:49+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+camera=/sys/devices/platform/soc/580000000.isp
+
+Formats and controls
+
+User Controls
+
+           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=1 value=1 (50 Hz) flags=has-min-max
+				1: 50 Hz
+				2: 60 Hz
+
+Camera Controls
+
+     exposure_dynamic_framerate 0x009a0903 (bool)   : default=1 value=1 flags=has-min-max
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x960
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1080x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+
+TRY_FMT dimensions (does not change active format)
+requested=640x480 rc=0 returned=640/480
+requested=1280x720 rc=0 returned=1280/720
+requested=1920x1080 rc=0 returned=1920/1080
+requested=2560x1440 rc=0 returned=1920/1080
+requested=3840x2160 rc=0 returned=1920/1080
+requested=4032x3024 rc=0 returned=1920/1080
+
+Crop and compose selections
+crop rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+crop_default rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+crop_bounds rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+compose rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+compose_default rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+compose_bounds rc=255 VIDIOC_G_SELECTION: failed: Inappropriate ioctl for device
+
+Packaged camera backends
+aurora-camera-denoise-0.1.0-10.fc44.aarch64
+libcamera-0.7.2-2.fc44.aarch64
+pipewire-plugin-libcamera-1.6.11-1.fc44.aurora2.aarch64
+/usr/lib64/aurora-camera-denoise/cdn-backend-ane.so
+/usr/lib64/aurora-camera-denoise/cdn-backend-ave.so
+/usr/share/aurora-camera-denoise/ane
+/usr/share/aurora-camera-denoise/ane/h16g-960x540
+/usr/share/aurora-camera-denoise/ane/h16g-960x540/generic.bin
+/usr/share/aurora-camera-denoise/ane/h16g-960x540/model.hwx
+/usr/share/aurora-camera-denoise/ane/h16g-960x540/operation.bin
+/usr/share/aurora-camera-denoise/ane/h16g-960x540/procedure.bin
+/usr/share/aurora-camera-denoise/ane/h16g-960x540/text-properties.bin
+/usr/share/doc/aurora-camera-denoise/docs/ane-backend.md
+/usr/share/doc/aurora-camera-denoise/docs/effects.md
+
+Saved state
+boot_success=1
+next_entry=
+Enforcing
+active
+failed_units=0
+
+Streaming matrix (frames discarded, saved V4L2 format restored)
+2026-12-05T19:41:10+11:00
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+aura=1.0.0b19
+requested=640x480 negotiated=640/480 frames=8/8
+requested=1280x720 negotiated=1280/720 frames=8/8
+requested=1280x960 negotiated=1280/960 frames=8/8
+requested=1080x1080 negotiated=1080/1080 frames=8/8
+requested=1920x1080 negotiated=1920/1080 frames=8/8
+boot_success=1
+next_entry=
+failed_units=0
+restore=verified original=1920/1080 NV12

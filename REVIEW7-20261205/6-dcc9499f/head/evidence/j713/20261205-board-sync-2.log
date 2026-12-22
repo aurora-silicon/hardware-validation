@@ -1,0 +1,145 @@
+HOST Apple MacBook Air (13-inch, M4, 2025) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=27.2 date=2026-12-05T00:55:59Z user=user
+### bench-cpu
+ac_online=1 bat=100%
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19558853
+gb6-cpu rc=0
+### bench-gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 (G16G B0)
+	driverInfo         = Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp
+OpenCL vendors: none
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Vulkan Information
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7003228
+gb6-vk rc=0
+gb6-ocl SKIP (no OpenCL ICD installed on default image)
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  5 00:52 accel0
+sections built: buffer IDs {'i0': 5, 'o0': 4, 'i1': 6}, BAR refs [(6, 5), (7, 4), (8, 6)], tasks 1
+device /dev/accel/accel0, H16
+loaded in 8.9 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1]
+case 0 run 0: 16384/16384 exact, max 0 ulp
+case 0 run 9: 16384/16384 exact, max 0 ulp
+host latency over 10 runs: p50 107.9 us, p90 276.0 us, p99 276.0 us, mean 134.1 us
+PASS
+ane-run add128 rc=0
+sections built: buffer IDs {'input0': 5, 'output0': 4, 'scratch': 6} BAR refs [(3, 6), (6, 5), (7, 4), (8, 1007)] tasks 28
+device /dev/accel/accel0
+loaded: 2 surfaces, sizes [301056, 458752], directions [1, 2]
+img0: ANE top1=795 ref=795 OK; 4250/49049 logits equal the CPU chain, max |diff| 0.07031; 0.532 ms
+img1: ANE top1=905 ref=905 OK; 6283/49049 logits equal the CPU chain, max |diff| 0.03906; 0.445 ms
+img2: ANE top1=507 ref=507 OK; 7996/49049 logits equal the CPU chain, max |diff| 0.05469; 0.358 ms
+img3: ANE top1=589 ref=589 OK; 7749/49049 logits equal the CPU chain, max |diff| 0.04688; 0.361 ms
+host EXECUTE latency over 10 runs: p50 0.327 ms, p90 0.332 ms
+device side, kernel means over 10 runs: firmware 0.302 ms (gate open 0.002, submit->ack 0.127, ack->first report 0.000, report->done 0.172, gate close 0.000), polls 26.7
+kernel outside the firmware: lock 0.001 ms, copy-in 0.013 ms, prepare 0.000 ms, finish 0.000 ms, copy-out 0.010 ms, untimed 0.001 ms; ioctl 0.326 ms
+host side: host mean 0.328 ms, so syscall + Python 0.002 ms
+top-1 4/4
+PASS
+ane-mobilenet rc=0
+### video-enc
+libva-v4l2request: detected 1 Request API decoder
+ENC h264 rc=0 bytes=1092333 decode_errors=0 stream=[h264,Baseline,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:34.256122 u:40.189552 v:40.471587 average:35.511208
+libva-v4l2request: detected 1 Request API decoder
+ENC h265 rc=0 bytes=1280618 decode_errors=3 stream=[hevc,Main,1920,1080,unknown,N/A] decoded_frames=0/60 
+MCTF node=none
+### nvme (idle re-measure)
+256 MiB fsync write 1363 MB/s, cold read 2036 MB/s, sha MATCH
+### power-profiles
+tuned-ppd=active aurora-power-budget=active CLPC=/sys/kernel/debug/382800000.power-management:performance-controller@3/status
+/sys/class/platform-profile/platform-profile-0/name:apple-clpc
+/sys/class/platform-profile/platform-profile-0/choices:low-power balanced performance
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4464000 cpuinfo_max=4464000
+  policy1 scaling_max=2892000 cpuinfo_max=2892000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE power-saver: ppd=power-saver tuned=powersave
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4104000 cpuinfo_max=4464000
+  policy1 scaling_max=2892000 cpuinfo_max=2892000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE performance: ppd=performance tuned=aurora-performance
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4464000 cpuinfo_max=4464000
+  policy1 scaling_max=2892000 cpuinfo_max=2892000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+PROFILE balanced: ppd=balanced tuned=balanced
+/sys/class/platform-profile/platform-profile-0/profile:balanced
+{"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+  policy0 scaling_max=4464000 cpuinfo_max=4464000
+  policy1 scaling_max=2892000 cpuinfo_max=2892000
+profile: balanced power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 0 cpu1 0
+LOAD power-saver idle: macsmc_hwmon/AC Input Power=3.624W macsmc_hwmon/3.8 V Rail Power=0.885W macsmc_hwmon/Total System Power=3.998W macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=3.624W apple_pmp_power/P CPU rail (PP0b)=0.011W apple_pmp_power/E CPU rail (PPbb)=0.005W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=0.016W 
+LOAD power-saver busy: policy0=3468000 policy1=2172000  macsmc_hwmon/AC Input Power=28.191W macsmc_hwmon/3.8 V Rail Power=25.011W macsmc_hwmon/Total System Power=29.559W macsmc_battery/power1_input=-1.411W macsmc_ac/power1_input=28.191W apple_pmp_power/P CPU rail (PP0b)=15.079W apple_pmp_power/E CPU rail (PPbb)=1.854W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=16.933W 
+LOAD balanced idle: macsmc_hwmon/AC Input Power=3.695W macsmc_hwmon/3.8 V Rail Power=0.958W macsmc_hwmon/Total System Power=3.731W macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=3.695W apple_pmp_power/P CPU rail (PP0b)=0.011W apple_pmp_power/E CPU rail (PPbb)=0.006W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=0.017W 
+LOAD balanced busy: policy0=3096000 policy1=1860000  macsmc_hwmon/AC Input Power=25.754W macsmc_hwmon/3.8 V Rail Power=22.048W macsmc_hwmon/Total System Power=27.704W macsmc_battery/power1_input=-0.549W macsmc_ac/power1_input=25.754W apple_pmp_power/P CPU rail (PP0b)=13.126W apple_pmp_power/E CPU rail (PPbb)=1.637W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=14.763W 
+LOAD performance idle: macsmc_hwmon/AC Input Power=3.707W macsmc_hwmon/3.8 V Rail Power=0.971W macsmc_hwmon/Total System Power=3.736W macsmc_battery/power1_input=0.000W macsmc_ac/power1_input=3.707W apple_pmp_power/P CPU rail (PP0b)=0.012W apple_pmp_power/E CPU rail (PPbb)=0.006W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=0.018W 
+LOAD performance busy: policy0=3468000 policy1=2172000  macsmc_hwmon/AC Input Power=25.879W macsmc_hwmon/3.8 V Rail Power=22.128W macsmc_hwmon/Total System Power=27.370W macsmc_battery/power1_input=-0.457W macsmc_ac/power1_input=25.879W apple_pmp_power/P CPU rail (PP0b)=13.154W apple_pmp_power/E CPU rail (PPbb)=1.651W apple_pmp_power/GPU rail (PP1b)=0.000W apple_pmp_power/CPU/GPU rail sum (budgeted)=14.805W 
+RESTORED profile=balanced
+direct_pp_before=balanced
+direct_pp_low_power=low-power clpc=profile: low-power power -1 mW (0 new of 0 readings) ceilings (kHz): cpu0 2088000 cpu1 2172000
+  direct_low_power policy0 scaling_max=2088000
+  direct_low_power policy1 scaling_max=2172000
+direct_pp_restored=balanced
+### tb + nfc-dt + usb + speakers-check
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-12-05 00:52:34 UTC; 9min ago
+ Invocation: 5f6d02d8192f437d8a21a0f740f31016
+### dmesg-errors
+> [  548.142403] ane_t6021 500000000.ane: H16 DAPF protect/lock 2 2
+> [  548.142407] ane_t6021 500000000.ane: H16 DAPF record/r4 0 0
+> [  548.142408] ane_t6021 500000000.ane: H16 DAPF flags/enable 31 1
+> [  548.142409] ane_t6021 500000000.ane: H16 DAPF start/end 48d668000 48d668003
+> [  548.142411] ane_t6021 500000000.ane: H16 DAPF record/r4 1 0
+> [  548.142411] ane_t6021 500000000.ane: H16 DAPF flags/enable 31 1
+> [  548.142412] ane_t6021 500000000.ane: H16 DAPF start/end 38070c000 38070c01b
+> [  548.142413] ane_t6021 500000000.ane: H16 DAPF record/r4 2 0
+> [  548.142414] ane_t6021 500000000.ane: H16 DAPF flags/enable 31 1
+> [  548.142414] ane_t6021 500000000.ane: H16 DAPF start/end 380700570 380700573
+> [  548.142415] ane_t6021 500000000.ane: H16 DAPF record/r4 3 0
+> [  548.142416] ane_t6021 500000000.ane: H16 DAPF flags/enable 31 1
+> [  548.142416] ane_t6021 500000000.ane: H16 DAPF start/end 3807273cc 3807273cf
+> [  548.142418] ane_t6021 500000000.ane: H16 DAPF record/r4 4 0
+> [  548.142418] ane_t6021 500000000.ane: H16 DAPF flags/enable 31 1
+> [  548.142419] ane_t6021 500000000.ane: H16 DAPF start/end 302668000 302668003
+> [  548.142419] ane_t6021 500000000.ane: H16 DAPF records matching 5 5
+> [  548.142511] ane_t6021 500000000.ane: H16 CE state/error 15 0
+> [  548.142522] ane_t6021 500000000.ane: H16 CE ack bits/delays 2 1
+> [  548.142526] ane_t6021 500000000.ane: H16 tunables applied 0 f
+selinux=Enforcing failed=0 next=next_entry=
+BSYNC2_J713_DONE
+
+### video-enc (buildbox ffmpeg SW decode verification of J713 HEVC bitstream)
+J713_BUILDBOX_HEVC_VERIFY decode_errors=0 stream=[hevc,Main,1920,1080,yuv420p,60] decoded_frames=60/60 PSNR y:37.335275 u:43.093017 v:43.250963 average:38.563759
+
+### power-profiles package
+rpm_apb=aurora-power-budget-0.1.13-6.fc45.noarch
+
+### deep-sleep (15 s rtcwake on apple-pmu-rtc rtc1)
+rtc0=macsmc-rtc macsmc-rtc wake=no
+rtc1=apple-pmu-rtc 388714000.spmi:pmic@0:rtc wake=yes
+boot0=db6e40dc-d482-429a-bff0-037758c184c4
+rtcwake: wakeup from "mem" using rtc1 at Sat Dec  5 01:03:14 2026
+PM: suspend entry (deep)
+PM: suspend exit
+boot1=db6e40dc-d482-429a-bff0-037758c184c4
+selinux=Enforcing failed=0 next=next_entry=

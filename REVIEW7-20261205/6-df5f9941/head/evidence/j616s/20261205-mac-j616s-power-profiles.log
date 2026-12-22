@@ -1,0 +1,32 @@
+J616s / T6040, saved Aurora Nightly 1675a62307d2, Aura 1.0.0b19, 26.6.2 stub.
+Fedora 45 signed Testing snapshot testing-f45-20261204.1. DNF transaction upgraded only aurora-power-budget.
+
+AC=1 battery=93
+aurora-power-budget-0.1.13-10.fc45.noarch.rpm: OK
+aurora-power-budget-0.1.13-10.fc45.noarch.rpm:
+    Header OpenPGP V4 EdDSA/SHA512 signature, key fingerprint: d6c974933c41aace00ae3c4591b639b8c6a77ac1: OK
+    Header SHA256 digest: OK
+    Payload SHA256 digest: OK
+aurora-power-budget-0.1.13-5.fc45.noarch
+tuned-ppd-2.28.0-1.fc45.noarch
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+ Upgrading:          1 package
+ Replacing:          1 package
+aurora-power-budget-0.1.13-10.fc45.noarch
+desktop=balanced apple-clpc=balanced expected=balanced
+policy0 max=4512000 ceiling=4512000
+policy1 max=2592000 ceiling=2592000
+policy9 max=4512000 ceiling=4512000
+desktop=power-saver apple-clpc=low-power expected=low-power
+policy0 max=4512000 ceiling=2868000
+policy1 max=2592000 ceiling=2592000
+policy9 max=4512000 ceiling=2868000
+desktop=performance apple-clpc=performance expected=performance
+policy0 max=4512000 ceiling=4512000
+policy1 max=2592000 ceiling=2592000
+policy9 max=4512000 ceiling=4512000
+boot_success=1
+next_entry=
+Enforcing
+failed_units=0
+restored_profile=performance

@@ -1,0 +1,68 @@
+# j616s rows, 2026-12-05 13:16-13:22 AEDT (lane BOARD-SYNC, j616s lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19 (booted 13:14 after another lane's one-shot; verified default, next_entry empty, Enforcing). Scripts: evidence/fleet/20261205-board-sync-scripts/.
+
+########## touchid-lid-disable: emulated lid (uinput SW_LID) under systemd-inhibit --what=handle-lid-switch:sleep --mode=block; PMU RTC alarm +300 s backstop, disabled after
+packages: libfprint-1.94.100-1.fc45.aurora12.aarch64 fprintd-1.94.5-99.fc45.aurora4.aarch64 
+13:16:14 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+13:16:16 emulated SW_LID device created (open)
+13:16:16 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+13:16:16 lid CLOSED (SW_LID=1)
+13:16:17 closed +1.0s: GetDevices = (@ao [],)
+13:16:20 closed +4.0s: GetDevices = (@ao [],)
+13:16:20 lid OPENED (SW_LID=0)
+13:16:21 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+13:16:21 emulated device destroyed
+13:16:23 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+Dec 05 13:16:14.684588 mbp kernel: input: board-sync emulated lid as /devices/virtual/input/input14
+Dec 05 13:16:14.723457 mbp systemd-logind[1365]: Watching system buttons on /dev/input/event9 (board-sync emulated lid)
+Dec 05 13:16:16.687525 mbp systemd-logind[1365]: Lid closed.
+Dec 05 13:16:20.694353 mbp systemd-logind[1365]: Lid opened.
+PM: suspend entries during the row: 0
+
+########## speakers: SGv2 row (sink sgv2.voicing.j616; a first call with the name j616s was refused by the script: no such sink, nothing played)
+13:16:53 sink sgv2.voicing.j616 before: vol 30% mute yes; speakerguardd-v2 speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+13:16:54 play start (vol 50%)
+13:17:05 play rc=0
+13:17:06 restored: vol 30% mute yes
+--- speakerguardd (system) since 2026-12-05 13:16:53:
+13:16:54.467498 mbp speakerguardd[2160]: sense binding offered: the engine's sense input is the one the self-check proved
+13:16:54.496882 mbp speakerguardd[2160]: protection granted
+13:16:54.504515 mbp speakerguardd[2160]: engine sense binding: not bound: the unit has no LSID companion
+13:16:54.584534 mbp speakerguardd[2160]: wake: the first 855 frames (17.8 ms) held until the amps played; 0 frames over capacity since start
+--- speakerguardd-session since 2026-12-05 13:16:53:
+13:16:54.463562 mbp speakerguardd-session[2124]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+13:16:54.501205 mbp speakerguardd-session[2124]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+--- trip/fault/refuse words since 2026-12-05 13:16:53: 0
+amp Left Woofer 2 temp=22C
+amp Left Tweeter temp=24C
+amp Right Woofer 1 temp=24C
+amp Right Woofer 2 temp=22C
+amp Right Tweeter temp=21C
+amp Left Woofer 1 temp=24C
+--- engine-watch (first + last 2 lines)
+t=  1s step=None pid=2086 crc=a33670c0 calls/s=49 frames/s=50176 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=20 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.0, 50.0, 50.0, 50.0, 50.0, 50.0] tcl=[(32.38), (32.04), (32.38), (32.04), (32.38), (32.04)] clf=[0, 0, 0, 0, 0, 0] r=[3.288, 3.341, 3.383, 3.478, 3.342, 3.252]
+t= 18s step=Some(512) pid=2086 crc=a33670c0 calls/s=94 frames/s=48128 health=0x0 delay=1824 records=1452 lost=0 gaps=2 stale_polls=50 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.062, 50.062, 50.062, 50.062, 50.003, 50.003] tcl=[(32.49), (31.67), (31.97), (30.98), (32.38), (32.04)] clf=[0, 0, 0, 0, 0, 0] r=[3.292, 3.326, 3.366, 3.434, 3.342, 3.252]
+t= 19s step=Some(1024) pid=2086 crc=a33670c0 calls/s=91 frames/s=47616 health=0x0 delay=1824 records=1543 lost=0 gaps=3 stale_polls=50 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.054, 50.054, 50.054, 50.054, 50.002, 50.002] tcl=[(32.49), (31.67), (31.97), (30.98), (32.38), (32.04)] clf=[0, 0, 0, 0, 0, 0] r=[3.292, 3.326, 3.366, 3.434, 3.342, 3.252]
+
+########## power-profiles (pprow.sh via the PowerProfiles D-Bus API; tuned-ppd)
+packages: tuned-ppd-2.28.0-1.fc45.noarch aurora-power-budget-0.1.13-5.fc45.noarch 
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge start profile=performance; policies: policy0[0 5 6 7 8] hwmax=4512000 policy1[1 2 3 4] hwmax=2592000 policy9[9 10 11 12 13] hwmax=4512000 
+## ppd=balanced tuned=balanced platform-profile=balanced idle: Total System Power=12200mW 
+  policy0 cpu0 1T spin: cur=4044000 scaling_max=4512000 Total System Power=24294mW 
+  policy1 cpu1 1T spin: cur=2592000 scaling_max=2592000 Total System Power=12918mW 
+  policy9 cpu9 1T spin: cur=4512000 scaling_max=4512000 Total System Power=23738mW 
+## ppd=power-saver tuned=powersave platform-profile=balanced idle: Total System Power=11816mW 
+  policy0 cpu0 1T spin: cur=4104000 scaling_max=4104000 Total System Power=16986mW 
+  policy1 cpu1 1T spin: cur=2592000 scaling_max=2592000 Total System Power=9688mW 
+  policy9 cpu9 1T spin: cur=4104000 scaling_max=4104000 Total System Power=16531mW 
+## ppd=performance tuned=aurora-performance platform-profile=balanced idle: Total System Power=7762mW 
+  policy0 cpu0 1T spin: cur=4044000 scaling_max=4512000 Total System Power=19315mW 
+  policy1 cpu1 1T spin: cur=2592000 scaling_max=2592000 Total System Power=9642mW 
+  policy9 cpu9 1T spin: cur=4512000 scaling_max=4512000 Total System Power=19998mW 
+## ppd=balanced tuned=balanced platform-profile=balanced idle: Total System Power=7593mW 
+  policy0 cpu0 1T spin: cur=4512000 scaling_max=4512000 Total System Power=20181mW 
+  policy1 cpu1 1T spin: cur=2592000 scaling_max=2592000 Total System Power=9643mW 
+  policy9 cpu9 1T spin: cur=4044000 scaling_max=4512000 Total System Power=19761mW 
+restored profile=performance platform-profile=balanced
+power-budget status: {"profile": null, "capping": false, "reason": "kernel apple-clpc profile handler"}
+kernel apple-clpc profile handler present; not capping
+=> the kernel apple-clpc profile stays 'balanced' in every profile: aurora-power-budget 0.1.13-5 stands aside for the kernel handler but does not hand it the profile (hand-over: aurora-platform PR #38, merged 11-22; this Mac's package predates it, -10 pending). Power Saver here = tuned powersave only (P ceiling 4104 MHz).

@@ -1,0 +1,378 @@
+# j473 hands-free hardware-validation sweep, 2026-12-05 (lane BOARD-SYNC), saved default boot: nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Scripts: hvsweep.sh (pass 1) + hvsweep2.sh (pass 2) (evidence/fleet/20261205-board-sync-scripts/) (silent: no audio playback, no reboot/sleep, brightness/kbd/charge-limit restored).
+# Lines 'RESULT' are the script's own verdicts; the board cells cite the named sections. Decode references = ffmpeg on x86 (md5 of yuv420p).
+
+########## PASS 1
+HOST Apple Mac mini (M2, 2023) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=27.2 boot=ca3b44a0-4690-4a85-a80b-17d319408904 date=2026-12-04T22:25:46Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry=empty selinux=Enforcing
+RESULT boot working default kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge booted to a wayland active desktop session (0 failed units)
+### stub-272
+os-fw-version=27.2 stage2=1.0.0b19
+### display
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-DP-2 status=disconnected enabled=disabled modes=
+card1-HDMI-A-1 status=connected enabled=enabled modes=1920x1080 1920x1080 1920x1080 
+RESULT display untested no connected eDP
+### notch
+chosen show-notch=absent
+cat: '/sys/class/drm/card*-eDP-*/modes': No such file or directory
+card*-eDP-* modes: 
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 1.0
+### refresh
+       ├──1920x1080@180.002
+       ├──1920x1080@144.000
+       ├──1920x1080@120.000
+       ├──1920x1080@119.880
+       ├──1920x1080@60.000
+       ├──1920x1080@59.940
+       ├──1920x1080@50.000
+       ├──1680x1050@60.000
+       ├──1440x900@60.000
+       ├──1280x1024@75.000
+       ├──1280x1024@60.000
+       ├──1280x960@60.000
+       ├──1280x800@60.000
+       ├──1280x720@60.000
+       ├──1280x720@59.940
+       ├──1280x720@50.000
+       ├──1152x864@75.000
+       ├──1024x768@75.000
+       ├──1024x768@70.000
+       ├──1024x768@60.000
+       ├──800x600@75.000
+       ├──800x600@72.000
+       ├──800x600@60.000
+       ├──800x600@56.000
+### ext-display
+card1-DP-1 status=disconnected enabled=disabled monitor= '' mode=[]
+card1-DP-2 status=disconnected enabled=disabled monitor= '' mode=[]
+card1-HDMI-A-1 status=connected enabled=enabled monitor=ACR 'QG270 S3' mode=['1920x1080']
+### display-audio
+ 0 [AppleJ473      ]: macaudio - Mac mini J473
+                      Mac mini J473
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+48	sgv2.voicing.j473	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+81	alsa_output.platform-sound.HiFi__Headphones__sink	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+106	alsa_output.platform-238330000.audio-controller.HiFi__HDMI1__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+### gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple M2 (G14G B0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":100,"runs":2,"run_ms":200,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":303.7712,"p5":300.2422,"p95":307.3002,"n":2,"samples":[307.6923,299.8501]},"latency_us":{"unit":"us","better":"lower","median":265.5,"p5":220.4,"p95":310.8498,"n":1317},"submit_cpu_us":{"unit":"us","better":"lower","median":37.166,"p5":24.75,"p95":42.658,"n":1317},"record_cpu_us":{"unit":"us","better":"lower","median":19,"p5":12.416,"p95":20.167,"n":1317},"gpu_us":{"unit":"us","better":"lower","median":33.417,"p5":32.75,"p95":39.583,"n":1927},"gpu_gap_us":{"unit":"us","better":"lower","median":259.208,"p5":229.1331,"p95":289.9331,"n":1927},"us_per_submit_timed":{"unit":"us","better":"lower","median":318.9793,"p5":298.1701,"p95":320.3595,"n":3,"samples":[320.5128,295.858,318.9793]}},"counts":{"submits":1317},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"executor":{"api":"gl","renderer":"Apple M2 (G14G B0)","vendor":"Mesa","version":"4.6 (Core Profile) Mesa 26.3.0-devel (git-d4ad4a4dce)","suite_sha":"ae90a40","loader_driver_override":"","compute":true,"timer_queries":true,"fma":true,"timer_bits":64},"warmup_ms":300,"runs":1,"run_ms":300,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":292.113,"p5":292.113,"p95":292.113,"n":1,"samples":[292.113]},"latency_us":{"unit":"us","better":"lower","median":268.125,"p5":235.7042,"p95":315.9082,"n":1027},"submit_cpu_us":{"unit":"us","better":"lower","median":66.75,"p5":60.417,"p95":76.6544,"n":1027},"record_cpu_us":{"unit":"us","better":"lower","median":14.833,"p5":13.292,"p95":15.75,"n":1027},"gpu_us":{"unit":"us","better":"lower","median":184.417,"p5":166.625,"p95":205.8277,"n":2884},"gpu_gap_us":{"unit":"us","better":"lower","median":119.125,"p5":96.833,"p95":151.875,"n":2884},"us_per_submit_timed":{"unit":"us","better":"lower","median":311.2033,"p5":310.9131,"p95":313.8428,"n":3,"samples":[310.8808,314.1361,311.2033]}},"counts":{"submits":1027},"status":"ok","primary":"us_per_submit"}
+gpubench vk rc=0 gl rc=0
+### gpu-rt-mesh
+ext: 
+gpubench rt.rays rc=skip
+new gpu fault lines: 0
+### gpu-neural
+### speakers
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+alsa_output.platform-238330000.audio-controller.HiFi__HDMI1__sink
+### headphones
+	Name: sgv2.voicing.j473
+	Name: alsa_output.platform-sound.HiFi__Headphones__sink
+		device.icon_name = "audio-headphones"
+	Active Port: [Out] Headphones
+	Name: alsa_output.platform-238330000.audio-controller.HiFi__HDMI1__sink
+	Active Port: [Out] HDMI1
+numid=1,iface=CARD,name='Headphone Jack'   : values=off numid=16,iface=MIXER,name='Headphone Switch'   : values=on numid=25,iface=MIXER,name='Headphone Playback Mux' numid=13,iface=MIXER,name='Jack ADC HPF Switch'   : values=off numid=10,iface=MIXER,name='Jack ADC PGA Capture Volume'   : values=0 numid=9,iface=MIXER,name='Jack ADC Preamp Capture Volume'   : values=0 numid=11,iface=MIXER,name='Jack ADC WNF Switch'   : values=off numid=8,iface=MIXER,name='Jack DAC Playback Volume'   : values=0,0 numid=29,iface=MIXER,name='Jack DACA Select' numid=30,iface=MIXER,name='Jack DACB Select' numid=14,iface=MIXER,name='Jack HPF Corner Frequency'   : values=0 numid=31,iface=MIXER,name='Jack SDOUT1 Select' numid=12,iface=MIXER,name='Jack WNF Corner Frequency'   : values=0 
+### mics
+default source=alsa_input.platform-sound.HiFi__Headset__source
+mic rms -240.0 dBFS over 0 samples (room ambience)
+### camera
+node=
+led=
+### wifi
+iface=wld0
+	channel 1 (2412 MHz), width: 20 MHz, center1: 2412 MHz
+	txpower 31.00 dBm
+3 packets transmitted, 0 received, 100% packet loss, time 2050ms
+
+### wifi-6ghz
+6GHz channels enabled: 59 disabled: 0
+country 00: DFS-UNSET
+country 99: DFS-UNSET
+associated freq=
+scan-dump BSS on 6 GHz: 0
+### wifi7
+EHT lines: 0
+### thread
+no ieee802154 class device
+### bluetooth
+	Name: m2-mm
+	Powered: yes
+	Discovering: no
+devices seen in 8 s scan: 19
+### input
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard 
+Device:                  Mac mini J473 Headphone Jack	Capabilities:            keyboard 
+### touchid
+Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+### sep
+[   13.200351] apple_sep 25e400000.sep: bringup: the device tree describes no fingerprint sensor; /dev/sep-bio is not published
+[   13.201846] apple_sep 25e400000.sep: ready in 3119 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   13.657481] apple_sep 25e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   14.342910] apple_sep 25e400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+/sys/bus/platform/drivers/apple_sep
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+trusted key add: 378936651
+keyctl_read_alloc: Permission denied
+trusted key len=0
+### smc
+macsmc_hwmon: Rail IR4l=16; Rail IR5b=23; Rail IR8b=34; Rail IRcl=82; AC Input Current=1148; P-cluster IP0b=94; E-cluster IPbb=24; GPU IP1b=61; PMU IP2b=121; PMU IP4b=27; PMU IP7b=29; PMU IP7l=2; PMU IP9b=22; Fan=1690; AC Input Voltage=12169; PMU VP9l=1799; PMU VPdb=1248; Rail VR4l=734; Rail VR5b=781; Rail VR6b=7
+macsmc_soc_die: 
+fans: 1700 
+ac_online=
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 23d714000.spmi:pmic@e:rtc wakealarm=yes
+### battery
+### magsafe + usb-pd
+tps6598x-source-psy-0-0038: type=USB online=0 usb_type=C [PD] 
+tps6598x-source-psy-0-003f: type=USB online=0 usb_type=[C] PD 
+port0 dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes 0.0
+port1 dr=host [device] pr=source [sink] opmode=default partner=no 
+0-0038 0-003f 
+
+### cpu-info
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Model name:                              Blizzard-M2
+BIOS Model name:                         Apple M2 T8112 CPU @ 3.5GHz
+CPU(s) scaling MHz:                      72%
+CPU max MHz:                             2424.0000
+CPU min MHz:                             600.0000
+Model name:                              Avalanche-M2
+BIOS Model name:                         Apple M2 T8112 CPU @ 3.5GHz
+CPU(s) scaling MHz:                      37%
+CPU max MHz:                             3204.0000
+CPU min MHz:                             660.0000
+policy0 cpus=0 1 2 3 max=2424000 min=600000 gov=schedutil
+policy4 cpus=4 5 6 7 max=3204000 min=660000 gov=schedutil
+RESULT cpu-info working online 0-7 (8 CPUs), 2 cpufreq clusters
+### cpufreq
+policy0 cpu0 idle=1284000 busy=2424000 max=2424000 after=1752000
+policy4 cpu4 idle=660000 busy=3204000 max=3204000 after=660000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### cpuidle
+driver=apple_idle governor=menu
+cpu0 WFI:+69x/0.2% CPU PD:+1022x/91.7%
+cpu1 WFI:+15x/0.0% CPU PD:+977x/99.4%
+cpu2 WFI:+13x/0.0% CPU PD:+1043x/98.8%
+cpu3 WFI:+8x/0.0% CPU PD:+908x/99.7%
+cpu4 WFI:+1x/0.0% CPU PD:+494x/100.0%
+cpu5 WFI:+0x/0.0% CPU PD:+82x/102.0%
+cpu6 WFI:+0x/0.0% CPU PD:+47x/101.2%
+cpu7 WFI:+0x/0.0% CPU PD:+22x/96.1%
+### perf-pmu
+apple_avalanche_pmu apple_blizzard_pmu breakpoint kprobe software tracepoint uprobe 
+paranoid=2
+cpu0: cycles=1214400352 instructions=4087619295
+cpu4: cycles=1593117208 instructions=9245756509
+### sme
+
+sme_default_vector_length=
+sme exec rc=-4 
+### sleep this boot
+mem_sleep=[s2idle]
+### reboot
+  -2 40a444edefeb492399676d162de3c581 Fri 2026-12-04 15:14:39 UTC Fri 2026-12-04 15:23:49 UTC
+  -1 4b6ba85d30fe4e049a1abfdd368c692a Fri 2026-12-04 15:24:08 UTC Fri 2026-12-04 15:27:14 UTC
+   0 ca3b44a046904a85a80b17d319408904 Fri 2026-12-04 15:28:33 UTC Fri 2026-12-04 22:26:22 UTC
+2026-12-04T15:25:25+00:00 m2-mm geoclue[2505]: Service not used for 60 seconds. Shutting down..
+prev boot kernel: Linux version 7.3.0-aurora-m1m2j4n
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+RuntimeWatchdogUSec=1min RebootWatchdogUSec=1min 
+### nvram
+/dev/mtd0 /dev/mtd0ro /dev/mtd1 /dev/mtd1ro /dev/mtd2 /dev/mtd2ro /dev/mtd3 /dev/mtd3ro /dev/mtd4 /dev/mtd4ro  /dev/mtd: by-name 
+dev:    size   erasesize  name
+mtd0: 00004000 00004000 "aura_stage1.log"
+mtd1: 00004000 00004000 "aura_stage2.log"
+mtd2: 00060000 00004000 "adt"
+mtd3: 00100000 00001000 "nvram"
+mtd4: 00700000 00001000 "firmware"
+asahi-nvram read: 36 variables
+
+### nvme
+nvme0n1 APPLE SSD AP0256Z 233.8G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 2498 MB/s, cold read 1221 MB/s, sha MATCH
+/: 57 GiB (61223395328 bytes) trimmed
+new nvme error lines: 0
+### ane
+crw-rw----+ 1 root accel 261, 0 Dec  4 15:28 accel0
+[   10.942190] ane_t6021 26a000000.ane: H16 ANE: powered down
+[   10.942195] ane_t6021 26a000000.ane: H16 ANE: idle: parked until the next request
+### media nodes
+video10=apple-scaler video11=apple-jpeg video12=apple-jpeg video13=apple-prores video14=apple-prores-decode video15=avd video16=apple-ave 
+### video
+v4l2convert v4l2h264enc v4l2h265enc v4l2jpegenc v4l2proresenc v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec v4l2video12jpegenc 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=17f77ba4037f DIFF
+/home/user/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/sw-hevc.yuv: No such file or directory
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5= DIFF
+### av1
+/home/user/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/d-av1.yuv: No such file or directory
+stat: cannot statx '/var/lib/aurora-test/hvsweep/d-av1.yuv': No such file or directory
+/home/user/bsync-kit/hvsweep.sh: line 211: /(640*360*3/2) : arithmetic syntax error: operand expected (error token is "/(640*360*3/2) ")
+### video-enc
+h264 enc rc=0 bytes=669595 h264,640,360,60 psnr=average:21.526749
+h265 enc rc=0 bytes=790030 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+### prores
+/dev/video13=apple-prores
+/dev/video14=apple-prores-decode
+### scaler
+scaler rc=0 bytes=6220800 expect=5184000 psnr=average:8.815065
+apple-scaler
+### usb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2109:2817 VIA Labs, Inc. USB2.0 Hub             
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 2109:0817 VIA Labs, Inc. USB3.0 Hub             
+Bus 002 Device 003: ID 090c:1000 Silicon Motion, Inc. - Taiwan (formerly Feiya Technology Corp.) Flash Drive
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+    |__ Port 002: Dev 003, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+### usb4-pcie + tb5
+0-0 name=Apple Inc. iOS gen=4 rx=x tx=x auth=1
+0-1 name=Linux mbp gen= rx=20.0 Gb/sx2 tx=20.0 Gb/sx2 auth=
+-[0000:00]-+-00.0-[01]--+-00.0  Broadcom Inc. and subsidiaries BCM4388 802.11ax Dual Band Wireless LAN Controller
+           |            \-00.1  Broadcom Inc. and subsidiaries BCM4388 Bluetooth Controller
+           +-01.0-[02]----00.0  ASMedia Technology Inc. ASM2142/ASM3142 USB 3.1 Host Controller
+           \-02.0-[03]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
+### usb-a + ethernet + wol
+thunderbolt0     UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+end0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wld0             DOWN           XX:XX:XX:XX:XX:XX <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+end0:  Speed: 1000Mb/s; Duplex: Full; Supports Wake-on: g; Wake-on: g; Link detected: yes;
+### hdmi-cec
+no cec device
+### sdcard
+### sensors-aop
+### kbd-backlight
+no kbd_backlight led
+### crypto-aes
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+cbc-aes-apple-sio key=128: [Errno 2] No such file or directory
+cbc-aes-apple-sio key=256: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=128: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=256: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=128: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=256: [Errno 2] No such file or directory
+### touchscreen
+### new kernel warnings during sweep
+DONE
+
+########## PASS 2
+HOST Apple Mac mini (M2, 2023) kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 date=2026-12-04T22:36:09Z user=user
+### gpu
+user session=1 type=wayland
+render.light api=None renderer=None version= us_per_submit_median=276.2858
+render.light api=gl renderer=Apple M2 (G14G B0) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d4ad4a4dce) us_per_submit_median=277.5208
+gpubench render.light vk rc=0 gl rc=0
+### gpu-rt-mesh
+device: Apple M2 (G14G B0) (Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp)
+rt.rays {}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### video
+v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+### av1
+no v4l2slav1dec element (no AV1 decoder exposed)
+### scaler
+scaler 640x360->320x180 NV12 rc=0 bytes=5184000 expect=5184000 psnr_vs_ffmpeg_bilinear=average:35.773743
+### crypto-aes (dm-crypt, apple driver vs CPU driver, bit-exact ciphertext)
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=60845bd83ad9 vs cbc-aes-ce ct=60845bd83ad9 BIT-EXACT; decrypt roundtrip hw=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=bb191df3e529 vs cbc-aes-ce ct=bb191df3e529 BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=0776da4232bf vs ctr-aes-ce ct=0776da4232bf BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=356d37fdbfc2 vs ctr-aes-ce ct=356d37fdbfc2 BIT-EXACT; decrypt roundtrip hw=OK
+driver       : ctr-aes-apple-sio
+driver       : cbc-aes-apple-sio
+apple driver refcnt/use: refcnt : 1 refcnt : 1 refcnt : 1 
+### prores
+dec=/dev/video14 enc=/dev/video13
+v4l2-ctl not installed: ProRes nodes present, stream test not run
+### sep
+Joined session keyring: 1072721913
+trusted key add (session keyring): 348630235
+sealed blob bytes=226
+trusted source=
+### mics
+82	alsa_input.platform-sound.HiFi__Headset__source	PipeWire	s32le 1ch 48000Hz	SUSPENDED
+internal source=
+### camera (gst)
+### type-c ports
+port0 dev=0-0038 of=usb-pd label=USB-C Back-left psy=tps6598x-source-psy-0-0038  online=0  dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes
+port1 dev=0-003f of=usb-pd label=USB-C Back-right psy=tps6598x-source-psy-0-003f  online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+usb-pd@38: USB-C Back-left  magsafe=0
+usb-pd@3f: USB-C Back-right  magsafe=0
+macsmc-ac: online=; battery status= current_now=
+### boot + sleep history
+boot -11 kernel=7.3.0-aurora-fleet94 end=reboot s2idle=0 deep=0 exits=0
+boot -10 kernel=7.3.0-mrows3667 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -9 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -8 kernel=7.3.0-mrpc3265 end=unclean/none s2idle=1 deep=0 exits=1
+boot  -7 kernel=7.3.0-mrpc3265 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -6 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=3 deep=0 exits=3
+boot  -5 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -4 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=reboot s2idle=1 deep=0 exits=1
+boot  -3 kernel=7.3.0-aurora-m1m2j4n end=unclean/none s2idle=0 deep=0 exits=0
+boot  -2 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=reboot s2idle=0 deep=0 exits=0
+boot  -1 kernel=7.3.0-aurora-m1m2j4n end=unclean/none s2idle=0 deep=0 exits=0
+boot   0 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=0 deep=0 exits=0
+DONE
+
+########## FOLLOW-UP
+### rt json
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"skip","reason":"device lacks VK_KHR_acceleration_structure/ray_query"}
+device: Apple M2 (G14G B0) (Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp)
+### vk ext
+
+### prores enc (gst)
+libav:  avdec_prores: libav Apple ProRes (iCodec Pro) decoder
+libav:  avenc_prores: libav Apple ProRes encoder
+libav:  avenc_prores_aw: libav Apple ProRes encoder
+libav:  avenc_prores_ks: libav Apple ProRes (iCodec Pro) encoder
+video4linux2:  v4l2proresdec: V4L2 ProRes Decoder
+video4linux2:  v4l2proresenc: V4L2 ProRes Encoder
+v4l2proresenc rc=1 bytes=0
+[in#0 @ 0xaaaaee83beb0] moov atom not found
+[in#0 @ 0xaaaaee83bc90] Error opening input: Invalid data found when processing input
+prores HW encode -> ffmpeg decode psnr_vs_source=
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xaaabc74d8020] moov atom not found
+pe.mov: Invalid data found when processing input
+### camera
+### sources
+48	sgv2.voicing.j473.monitor	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+81	alsa_output.platform-sound.HiFi__Headphones__sink.monitor	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+82	alsa_input.platform-sound.HiFi__Headset__source	PipeWire	s32le 1ch 48000Hz	SUSPENDED
+106	alsa_output.platform-238330000.audio-controller.HiFi__HDMI1__sink.monitor	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+card 0: AppleJ473 [Mac mini J473], device 0: Primary (*) []
+card 0: AppleJ473 [Mac mini J473], device 2: Speaker Sense (*) []
+### aes
+apple-sio
+apple-sio-aes-crypto
+/proc/device-tree/soc/aes@23500c000 compat=apple,t8112-aes apple,aes  status=
+[    0.000000] Linux version 7.3.0-1675a62307d2-47318133913.1-aurora-edge (aurora@github) (clang version 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881), LLD 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881)) #1796380826 SMP PREEMPT_DYNAMIC Fri, 4 Dec 2026 05:40:26 -0500
+[    0.000000] OF: reserved mem: 0x00000009e2040000..0x00000009e2043fff (16 KiB) nomap non-reusable sio-firmware-data@9e2040000
+[    0.000000] OF: reserved mem: 0x00000009e2044000..0x00000009e2047fff (16 KiB) nomap non-reusable sio-firmware-data@9e2044000

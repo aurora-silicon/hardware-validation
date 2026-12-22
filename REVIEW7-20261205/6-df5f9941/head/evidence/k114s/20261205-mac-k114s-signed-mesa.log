@@ -1,0 +1,39 @@
+K114S Fedora 44 default boot, Linux 1675a62307d2a1033e06be35d8b2a97b06600701, Aura 1.0.0b19, matching DTB, stub 27.2.
+Normal signed Testing update installed Mesa 26.3.0-39 at d1c183b2c3 and the matching default OpenCL runtime. No kernel package or boot selector changed.
+/clang-libs-22.1.8-4.fc44.aarch64.rpm: digests signatures OK
+/clang-resource-filesystem-22.1.8-4.fc44.aarch64.rpm: digests signatures OK
+/mesa-aurora-dri-drivers-26.3.0-39.fc44.aurora.aarch64.rpm: digests signatures OK
+/mesa-aurora-filesystem-26.3.0-39.fc44.aurora.aarch64.rpm: digests signatures OK
+/mesa-aurora-libOpenCL-26.3.0-39.fc44.aurora.aarch64.rpm: digests signatures OK
+/mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64.rpm: digests signatures OK
+/ocl-icd-2.3.4-2.fc44.aarch64.rpm: digests signatures OK
+/opencl-filesystem-1.0-24.fc44.noarch.rpm: digests signatures OK
+/spirv-llvm-translator-22.1.2-1.fc44.aarch64.rpm: digests signatures OK
+bundled(mesa-libclc) = 22.1.8.3
+platform=rusticl
+gpu=Apple M5 Pro (G17S B1)
+driver_version=26.3.0-devel (git-d1c183b2c3)
+floating PASS values=262144 runs=4 gpu_us_median=168.338
+exchange PASS values=262144 runs=4 gpu_us_median=257.556
+
+OpenCL Geekbench run terminated after scratch-using work was dropped. No OpenCL benchmark score was accepted.
+MESA: error: asahi: rejected G17P compute metadata: grid=0 preamble=0 scratch=0/32 main=128+8044/8172 gprs=78 staging_known=1 workgroup=32x4x1
+MESA: error: asahi: compute Ioto dispatch has no proven native descriptor encoding on G17S
+matching_dropped_work_lines=2849
+
+Vulkan section, exact stock device and all eight workloads:
+Geekbench 6 Vulkan
+  Device Name                   Apple M5 Pro (G17S B1)
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7003602
+GPU_fault_lines=0 AVC_lines=0
+next_entry=
+Enforcing
+Signed Mesa remains installed on the saved default. Verified 0 failed system units and released the lock.

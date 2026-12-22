@@ -1,0 +1,14 @@
+Date: 2026-12-05 (21:50-21:59 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, G17S B1, Aura 1.0.0b19, sysfw 27.2, Fedora 44)
+Kernel: 7.3.0-trb-b5 (k-batch5 c1c4d8a2646e atop main bcbb6346cc04, guarded one-shot with AES-disabled k-batch2 t6050-k114s.dtb excluding #4440 per #4478)
+Boot IDs: ad27532b (pass1, 48s to SSH), 0dfe57ef (pass2 GPU, 47s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=338500d7, 545d348e), SELinux=Enforcing, failed=0, speakers silent.
+EG02/GTX 1080 control (#4478): Intel JHL9480 TB5 Hub (0003:01:00.0/02:00.0) + GTX 1080 (0003:03:00.0 nouveau, card2-HDMI-A-2 1920x1080) attached on both boots; 0 early resets, 0 AER/SErrors.
+Results (0 oops/BUG/WARNING/SError/GPU faults):
+- linux#1959 (85245b60cc77): /sys/bus/hid/drivers/hid-apple-mtp-haptic/0019:05AC:0361.0004/click_strength 0,0 -> 128,128 -> 0,0, invalid 999,999 rejected -> PASS (merged).
+- linux#2794 (77cdce304951): T6050 PCIe Gen5 root ports (32GT/s cap) + Wi-Fi/BT 8GT/s + SD 5GT/s + TB5 JHL9480 AER IRQ 230 clean link/retrain -> PASS.
+- linux#3674 (70d4871b96fd): SEP attach-time recovery exercised live on attempt 1 nonce timeout -> retry cleared partial state -> restored 2 Touch ID identities, unlock preflight passed -> PASS.
+- linux#4464 (cf5d5aaf2562) / linux#4417 (eb4445a19464): gpubench-vk on G17S B1: render.light d1 9,886 submits (115.31 us/submit), d4 66,902 submits (18.27 us/submit, submit_cpu_us=1.459 us); render.heavy d1/d4 3.5832 Gpix/s; compute.edge d1/d4 787.97 Mpix/s CRC 27c79e6d == 27c79e6d valid=true; 10/10 short-lived VK clients -> PASS.
+- linux#3644 (17c31256244b): 3x mid-flight SIGKILL of active render.heavy d4 Vulkan clients followed by clean render.light verification -> POST_SIGKILL_CLOSED_VM_VERIFY=PASS, 0 faults.
+- linux#4406 (9377c08daf3f): spmi_nvmem0, nvm_active0, nvm_non_active0, mtd0..3 bound cleanly -> PASS.
+- linux#4437 (0394ebc43a25): apple_t6050_pmu non-regression cpu0 hw_cycles=27581623 hw_inst=165868597, cpu4 hw_cycles=27068957 hw_inst=165863937 (e=0) -> PASS.
+- linux#3269 (3b32d06f7ae5): 4 displays (eDP-1 3024x1986, DP-2 1920x1080, DP-6 2560x1440, HDMI-A-2 1920x1080) + TB5 domain0 non-regression -> PASS (held per Dj docked J616s requirement).

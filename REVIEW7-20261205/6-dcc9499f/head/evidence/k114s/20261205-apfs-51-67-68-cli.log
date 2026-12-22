@@ -1,0 +1,19 @@
+Author-reported native K114s results, 16 KiB pages and SELinux enforcing.
+Kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge. No reboot.
+
+APFS #51 9a69845b0b7d95de1201872bf3730f5dacac19fa
+https://github.com/aurora-silicon/apfs/pull/51#issuecomment-7435918720
+Native CLI and pipe-FD checks and initcpio syntax reported. The receipt calls a
+1024-byte input overlong; source PASSWORD_MAX is 1024. REVIEW10 separately
+verified the true over-limit and exact-limit cases offline. Native limit length
+and end-to-end initcpio boot are outside verified coverage.
+
+APFS #67 ae4bd982cc168983d8b20f83bd20819cd1adcfe2
+https://github.com/aurora-silicon/apfs/pull/67#issuecomment-7435920436
+213 native Rust cases passed. Live APFS info, space and xart-map were read-only.
+The synthetic-image file round trip and verification passed.
+
+APFS #68 ed9cf3b6a46df2f1b6aa3437b13890672dc88e53
+https://github.com/aurora-silicon/apfs/pull/68#issuecomment-7435908815
+216 native Rust cases passed, with read-only live container inspection.
+The direct-write partial-I/O fault used an in-memory fixture.

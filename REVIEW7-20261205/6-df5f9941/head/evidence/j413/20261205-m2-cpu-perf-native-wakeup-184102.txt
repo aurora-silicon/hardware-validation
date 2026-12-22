@@ -1,0 +1,4 @@
+Same physical J413. Perl AF_UNIX round-trip, 200 samples with 10 ms sleeps. Stock Linux, then native macOS 27.2.1 at the login window on AC. This is process wakeup latency.
+Linux socket_wakeup_us n=200 median=73.27 p95=105.67 max=2520.84
+macOS socket_wakeup_us n=200 median=20.00 p95=36.00 max=48.00
+The native window used verified next-boot-only selection. Saved Aurora, boot_success=1, empty GRUB next entry, Enforcing and zero failed units were verified after return. Both aliases released.

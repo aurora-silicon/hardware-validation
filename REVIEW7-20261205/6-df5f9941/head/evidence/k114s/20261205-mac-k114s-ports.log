@@ -1,0 +1,14 @@
+K114s kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 firmware=27.2 UTC=2026-12-05T04:09:19Z
+AC=1 battery=100%
+### usb4-pcie/tb-display-tunnel/tb5
+PCI hotplug slots=0 bolt=active
+### sdcard
+mmc0 driver=sdhci-pci cards=0
+### magsafe
+port0 partner=absent power=[sink] mode=default
+port1 partner=present power=source [sink] mode=usb_power_delivery
+port2 partner=absent power=source [sink] mode=default
+port3 partner=present power=[source] sink mode=usb_power_delivery
+### restoration
+default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge running=7.3.0-1675a62307d2-47318133913.1-aurora-edge SELinux=Enforcing failed=0
+next_entry=empty

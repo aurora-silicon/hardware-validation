@@ -1,0 +1,23 @@
+J413 exact signed Linux #4421 CPUFreq and Geekbench row.
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+source=4e9479400a703544c96f2cbdad4f5cac02e8541f running cmdline matches the saved boot apart from BOOT_IMAGE
+kernel=7.3.0-aurora-ci boost=1 expected_boost=1 page_size=16384
+policy0 cpus=0 1 2 3 min=600000 max=2424000 governor=schedutil
+policy4 cpus=4 5 6 7 min=660000 max=3504000 governor=schedutil
+socket_wakeup_us n=200 median=49.10 p95=90.33 max=1758.13
+placement busy_s=0.0005 sleep_s=0.01 {'policy0': 30}
+placement busy_s=0.008 sleep_s=0.002 {'policy0': 1, 'policy4': 29}
+freq_summary n=50 min=2.4150 p10=3.2531 median=3.4133 p90=3.4317 max=3.4337 sink=1
+active_platform_profile=balanced
+low-power policy0 max=2004000
+low-power policy4 max=1968000
+restored-profile policy0 max=2424000
+restored-profile policy4 max=3504000
+fleet_inventory {"display": [{"connector": "DP-1", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "DP-2", "driver": "apple-drm", "enabled": false, "modes": [], "status": "disconnected"}, {"connector": "eDP-1", "driver": "apple-drm", "enabled": true, "modes": ["2560x1664"], "status": "connected"}], "eld": {}, "pcm": {"AppleJ413/c": 2, "AppleJ413/p": 2, "AppleJ413HPAI/c": 2, "DisplayPort/p": 1, "USBC/p": 1}, "protection": "active", "render": ["aurora"]}
+input_events 7
+link wld0 UP BROADCAST,MULTICAST,UP,LOWER_UP
+running=7.3.0-1675a62307d2-47318133913.1-aurora-edge default=vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge saved_matches_running=yes next_entry_empty=yes selinux=Enforcing failed_units=0
+ACC granted P1 3504 MHz and four P 3204 MHz. E reached 2424. Settled idle 600/660 MHz.
+GB6 2746/10034 https://browser.geekbench.com/v6/cpu/19559741
+dEQP harness stopped before drawing when two non-root user managers were present.
+Saved Linux and boot_success=1, original Stage 2 digest, zero failed units. Both aliases released.

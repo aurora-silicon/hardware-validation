@@ -1,0 +1,14 @@
+J700 (MacBook Neo) packaged peripheral admission, 2026-12-05
+Candidate: Fedora 45 aurora-firmware 44-7
+Fedora source: ff1c1f50f67ad760318fd949bbaa9e96c51240c0
+Kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+CI RPM: https://github.com/aurora-silicon/fedora-aurora/actions/runs/47457489045
+Machine result: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
+
+The owner reported a successful warm reboot with keyboard, trackpad,
+ambient light sensor, Wi-Fi and Bluetooth functional. The peripherals
+service finished with zero failed units and zero SELinux AVCs. A separate
+read-only check of the admission script produced the AOP deferral message
+with the ALS calibration file absent. After it was restored its checksum
+matched and package verification was clean. The production packages were
+restored and a verification reboot had Wi-Fi up and zero failed units.

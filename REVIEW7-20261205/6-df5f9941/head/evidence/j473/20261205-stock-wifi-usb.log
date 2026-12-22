@@ -1,0 +1,19 @@
+# J473 saved Fedora default, December 5, 2026
+Kernel commit 1675a62307d2a1033e06be35d8b2a97b06600701. Aura Stage 2 1.0.0b19, stub 27.2.
+Wi-Fi: an ordinary NetworkManager WPA2 association using a volatile profile with Ethernet management retained. After deletion a separate SSH verified wld0 disconnected, Enforcing and no remaining test profile.
+end0:ethernet:connected
+wld0:wifi:disconnected
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+lab_ap_visible_frequencies_mhz=2437 MHz,5745 MHz
+	freq: 5745.0
+	signal: -59 dBm
+dhcp4_addresses=1
+3 packets transmitted, 3 received, 0% packet loss, time 602ms
+rtt min/avg/max/mdev = 6.232/7.134/7.823/0.666 ms
+end0:ethernet:connected
+wld0:wifi:deactivating
+boot_success=1
+Enforcing
+ssh_status=0
+
+USB: one USB3 mass-storage device enumerated through xHCI at 5 Gb/s. Two O_DIRECT reads of the first 8 MiB returned equal SHA-256 digests. This was read-only. USB4 tether was up and enumerated as an XDomain network peer. No new USB4 data test completed.

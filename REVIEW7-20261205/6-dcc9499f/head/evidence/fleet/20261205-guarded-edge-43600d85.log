@@ -1,0 +1,36 @@
+2026-12-05 — FLEET-CADENCE guarded Edge cut c12052100-43600d85
+Linux: 43600d85f38649ddb648d8b4163da0f4d629f173
+Kernel: 7.3.0-43600d85f386-47498894242.1-aurora-edge
+Trial Aura: dev-90b2157ae49d, shared source payload SHA256 prefix a86c3e7034a973cf
+Saved kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+Saved Aura: 1.0.0b19
+Build: https://github.com/aurora-silicon/linux/actions/runs/47498894242
+Release: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
+
+Board   Verdict  GPU smoke  Trial s2idle  Post-wake Wi-Fi gateway
+J713    PASS     3/3        PASS (7 s)    PASS
+J616s   PASS     3/3        PASS (20 s)   PASS
+J413    PASS     3/3        PASS (21 s)   PASS
+J316s   PASS     3/3        PASS (21 s)   PASS
+J615    PASS     3/3        PASS (21 s)   PASS
+J700    PASS     3/3        PASS (21 s)   PASS
+K114S   FAIL     N/A        PASS (23 s)   FAIL
+
+J700 passed on the replay. The first attempt's early trial-marker read timed
+out, while its later same-boot feature snapshot recorded the expected trial.
+On the replay, GPU smoke passed all three runs. Median glmark2 was 9,958 saved
+and 8,176 trial. The replay retained the connected display and both bound DCPs
+through s2idle, with Wi-Fi reachable afterward and zero scoped kernel errors.
+
+K114S added an active external HDMI connector and a Nouveau render node, which
+triggered the fleet equality checks. Post-wake Wi-Fi was still associated but
+missed all three gateway replies. The saved post-wake arm returned 3/3.
+See https://github.com/aurora-silicon/linux/issues/4487 and the detailed
+K114S report in evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log.
+
+These were one-shot comparison boots with promotion disabled. The fleet run
+used its own GPU smoke recipes and did not control for independent changes in
+the kernel and Aura. Results describe the tested pair.
+
+Neo returned to saved Linux 1675a623/Aura 1.0.0b19, with boot_success=1,
+empty next entry, Enforcing and zero failed units. Fleet released the lease.

@@ -1,0 +1,3 @@
+# J713 (MacBook Air 13" M4, T8132, G16G B0, sysfw 27.2, Fedora 45, glibc-2.44)
+fex#55 (c00d96f3e59d, FEX-2603-c00d96f): boot_id=ee98bade PR_AURORA_SET_EXEC_PAGE_SIZE=4096 RFCE Catch2 45/45 PASS (merged)
+linux#4451 (85d4f8683401): boot_id=4bb3929d guarded DTB-only one-shot trial (t8132-j713.dtb f831d1fdda24) PASS, SELinux=Enforcing, failed=0, all 6 driverless apple,t8132-dart-smmu nodes disabled, devices_deferred empty, eDP-1 2560x1664 + V4L2/ISP/AVD/AVE/JPEG/scaler up, restored boot_id=bd752c6d (receipt posted)

@@ -1,0 +1,64 @@
+# j615 rows, 2026-12-05 13:19-13:23 AEDT (lane BOARD-SYNC, j615 lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19 (booted 13:16 after another lane's one-shot). This boot has the known nouveau eGPU oops (linux#4326): uinput was already loaded, so no module was loaded by these rows (Oops count stayed 1). Scripts: evidence/fleet/20261205-board-sync-scripts/.
+
+########## touchid-lid-disable (uinput SW_LID under systemd-inhibit --what=handle-lid-switch:sleep --mode=block; PMU RTC alarm +300 s backstop, disabled after)
+packages: libfprint-1.94.100-1.fc45.aurora13.aarch64 fprintd-1.94.5-99.fc45.aurora4.aarch64 
+02:19:49 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+02:19:51 emulated SW_LID device created (open)
+02:19:51 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+02:19:51 lid CLOSED (SW_LID=1)
+02:19:52 closed +1.0s: GetDevices = (@ao [],)
+02:19:55 closed +4.0s: GetDevices = (@ao [],)
+02:19:55 lid OPENED (SW_LID=0)
+02:19:56 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+02:19:57 emulated device destroyed
+02:19:59 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+Dec 05 02:19:49.966947 m3-mba kernel: input: board-sync emulated lid as /devices/virtual/input/input12
+Dec 05 02:19:50.000463 m3-mba systemd-logind[1151]: Watching system buttons on /dev/input/event7 (board-sync emulated lid)
+Dec 05 02:19:51.971149 m3-mba systemd-logind[1151]: Lid closed.
+Dec 05 02:19:55.983177 m3-mba systemd-logind[1151]: Lid opened.
+PM: suspend entries during the row: 0
+
+########## speakers (SGv2 row, sgv2.voicing.j615 at 50 %)
+02:20:05 sink sgv2.voicing.j615 before: vol 0% mute yes; speakerguardd-v2 speakerguardd-v2-1.0.0~alpha.2-0.70.20261203gitddbb58f69fa0.fc45.aarch64
+02:20:06 play start (vol 50%)
+02:20:18 play rc=0
+02:20:18 restored: vol 0% mute yes
+--- speakerguardd (system) since 2026-12-05 02:20:05:
+02:20:06.501769 m3-mba speakerguardd[3119]: sense binding offered: the engine's sense input is the one the self-check proved
+02:20:06.536651 m3-mba speakerguardd[3119]: protection granted
+02:20:06.541675 m3-mba speakerguardd[3119]: engine sense binding: not bound: the unit has no LSID companion
+--- speakerguardd-session since 2026-12-05 02:20:05:
+02:20:06.500618 m3-mba speakerguardd-session[3043]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+02:20:06.542287 m3-mba speakerguardd-session[3043]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+--- trip/fault/refuse words since 2026-12-05 02:20:05: 0
+amp Left Tweeter temp=28C
+amp Left Woofer 2 temp=29C
+amp Right Woofer 1 temp=27C
+amp Right Tweeter temp=27C
+amp Right Woofer 2 temp=25C
+amp Left Woofer 1 temp=29C
+--- engine-watch (first + last 2 lines)
+t=  1s step=None pid=3015 crc=ef7ed294 calls/s=49 frames/s=50176 health=0x0 delay=-1 records=0 lost=0 gaps=0 stale_polls=20 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.0, 50.0, 50.0, 50.0, 50.0, 50.0] tcl=[(26.51), (26.51), (26.51), (26.51), (26.51), (26.51)] clf=[0, 0, 0, 0, 0, 0] r=[3.769, 3.916, 3.62, 3.751, 3.971, 4.089]
+t= 18s step=Some(512) pid=3015 crc=ef7ed294 calls/s=95 frames/s=48640 health=0x0 delay=1568 records=1445 lost=0 gaps=2 stale_polls=50 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.05, 50.048, 50.036, 50.037, 50.048, 50.046] tcl=[(28.32), (27.74), (26.51), (26.51), (27.31), (26.76)] clf=[0, 0, 0, 0, 0, 0] r=[3.85, 3.973, 3.62, 3.751, 4.008, 4.101]
+t= 19s step=Some(512) pid=3015 crc=ef7ed294 calls/s=94 frames/s=48128 health=0x0 delay=1568 records=1539 lost=0 gaps=2 stale_polls=50 health_or=0x0 gain_db=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tol=[50.043, 50.04, 50.026, 50.026, 50.041, 50.04] tcl=[(28.32), (27.74), (26.51), (26.51), (27.31), (26.76)] clf=[0, 0, 0, 0, 0, 0] r=[3.85, 3.973, 3.62, 3.751, 4.008, 4.101]
+
+########## power-profiles (pprow.sh via the PowerProfiles D-Bus API; tuned-ppd + aurora-power-budget; no CLPC node in this DT, so no platform-profile class device)
+packages: tuned-ppd-2.28.0-1.fc45.noarch aurora-power-budget-0.1.13-10.fc45.noarch 
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge start profile=balanced; policies: policy0[0 5 6 7] hwmax=4056000 policy1[1 2 3 4] hwmax=2748000 
+## ppd=balanced tuned=balanced platform-profile= idle: Total System Power=12213mW 
+  policy0 cpu0 1T spin: cur=4056000 scaling_max=4056000 Total System Power=19582mW 
+  policy1 cpu1 1T spin: cur=2748000 scaling_max=2748000 Total System Power=13543mW 
+## ppd=power-saver tuned=powersave platform-profile= idle: Total System Power=6127mW 
+  policy0 cpu0 1T spin: cur=2424000 scaling_max=2424000 Total System Power=8642mW 
+  policy1 cpu1 1T spin: cur=2748000 scaling_max=2748000 Total System Power=7540mW 
+## ppd=performance tuned=aurora-performance platform-profile= idle: Total System Power=6176mW 
+  policy0 cpu0 1T spin: cur=4056000 scaling_max=4056000 Total System Power=13853mW 
+  policy1 cpu1 1T spin: cur=2748000 scaling_max=2748000 Total System Power=7723mW 
+## ppd=balanced tuned=balanced platform-profile= idle: Total System Power=6267mW 
+  policy0 cpu0 1T spin: cur=3780000 scaling_max=4056000 Total System Power=13582mW 
+  policy1 cpu1 1T spin: cur=2748000 scaling_max=2748000 Total System Power=7583mW 
+restored profile=balanced platform-profile=
+clusters: policy0 696000-4056000 kHz x4, ceiling 2424000, policy1 744000-2748000 kHz x4, ceiling 2748000; power-saver CPU budget 2503 mW (energy-model units)
+power-saver: CPU budget 2503 mW active
+profile performance: CPU caps released
+=> Power Saver CPU leg from aurora-power-budget: P 4056 -> 2424 MHz, 1T P system power 13.6 -> 8.6 W; Performance = Balanced caps (no High Power mode on Airs). No GPU leg on this nightly (linux#4306; the T8122 CLPC node + GPU cap = linux#4374/#4384, not in 1675a623).

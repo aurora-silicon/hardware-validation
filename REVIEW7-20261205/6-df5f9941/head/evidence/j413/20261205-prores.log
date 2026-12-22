@@ -1,0 +1,43 @@
+# j413 ProRes row, 2026-12-05 (lane BOARD-SYNC), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19. Kit kits/test/20261202-prores-all (run-prores.sh + prores-dec/prores-enc V4L2 tools, clips encoded by ffmpeg prores_ks), run as root (the seat ACL on /dev/video* belongs to the console user).
+# V4L2_DEC: hardware decode vs SW ffmpeg (10-bit PSNR, max diff); V4L2_ENC: hardware encode decoded by SW ffmpeg (sw_err=0) + PSNR vs source; FFMPEG_*: prores_v4l2m2m; GST_*: v4l2proresdec/enc.
+=== HOST ===
+7.3.0-1675a62307d2-47318133913.1-aurora-edge
+apple,j413 apple,t8112 apple,arm-platform 
+ffmpeg-free-9.0.2-4.fc45.aurora1.aarch64
+gstreamer1-plugins-good-1.28.9-1.fc45.aurora1.aarch64
+gstreamer1-plugins-good-gtk-1.28.9-1.fc45.aurora1.aarch64
+gstreamer1-plugins-good-qt6-1.28.9-1.fc45.aurora1.aarch64
+no /lib/firmware/apple/prores*
+ENC_DEV=/dev/video15 DEC_DEV=/dev/video16
+=== V4L2 DECODE (prores-dec vs SW ffmpeg) ===
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 244.7
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 233.9
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 167.2
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 281.0
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 63.8
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 168.0
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 133.9
+=== V4L2 ENCODE (prores-enc -> SW ffmpeg decode check) ===
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 2562.7
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 1685.8
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 1217.1
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 842.7
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 601.8
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 460.0
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 244.3
+=== FFMPEG prores_v4l2m2m ===
+ DEVIL. prores               Apple ProRes (iCodec Pro) (decoders: prores prores_v4l2m2m) (encoders: prores prores_aw prores_ks prores_ks_vulkan prores_v4l2m2m)
+ D.VIL. prores_raw           Apple ProRes RAW
+FFMPEG_DEC	1080-p0	p216	EXACT_VS_V4L2	ff=7117119385eda1e9cfa2b74893da7cc9	v4l=7117119385eda1e9cfa2b74893da7cc9
+FFMPEG_DEC	1080-p3	p216	EXACT_VS_V4L2	ff=f5d90660dd830fc21f6e487c6b1bddd5	v4l=f5d90660dd830fc21f6e487c6b1bddd5
+FFMPEG_DEC	1080-p4	p416	EXACT_VS_V4L2	ff=4fe0340b68426f811f92d6e607cca631	v4l=4fe0340b68426f811f92d6e607cca631
+FFMPEG_DEC	4k-p3	p216	EXACT_VS_V4L2	ff=132cfa452c089a0f30dd85f436c23e0a	v4l=132cfa452c089a0f30dd85f436c23e0a
+FFMPEG_ENC	p0	size=1086296	sw_err=0	probe=apco,bt709,bt709,bt709
+FFMPEG_ENC	p3	size=5342868	sw_err=0	probe=apch,bt709,bt709,bt709
+FFMPEG_ENC	p4	size=7971062	sw_err=0	probe=ap4h,bt709,bt709,bt709
+=== GSTREAMER v4l2proresdec / v4l2proresenc ===
+GST_DEC_PLUGIN=PRESENT
+GST_ENC_PLUGIN=PRESENT
+GST_DEC	PASS	size=33177600	md5=3f1ad93ed24ed8ff163eefdf329563ad
+GST_ENC	PASS	size=1086397	sw_err=0
+DONE_PRORES_ROW

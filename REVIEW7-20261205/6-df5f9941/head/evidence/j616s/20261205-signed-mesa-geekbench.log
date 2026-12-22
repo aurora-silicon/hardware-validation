@@ -1,0 +1,43 @@
+J616s M4 Pro, Fedora 45 Testing signed Mesa 26.3.0-39 (d1c183b2), Edge 1675a62307d2, Aura 1.0.0b19.
+Seven local Aurora RPMs passed signature checks. A dry run validated matching FEX and the four retargeted Mesa versionlocks. The signed transaction installed only Mesa and user-space runtime/tool dependencies.
+Geekbench 6.7.1, AC, installed packages and normal ICD discovery, default memlock. Eight of eight workloads completed with uploads on each API.
+Before and after boot snapshots match: running kernel matches saved default, next entry empty, Enforcing, zero failed units. Zero new AVCs and no GPU fault or timeout matches in the benchmark journal window.
+
+mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+OpenCL-ICD-Loader-3.1-1.20260519gitb7bd280.fc45.aarch64
+clang-libs-23.1.5-2.fc45.aarch64
+clinfo-3.1.26.09.26-1.fc45.aarch64
+Platform #0: rusticl
+ `-- Device #0: Apple M4 Pro (G16S B1)
+
+Vulkan
+  Device Name                   Apple M4 Pro (G16S B1)
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7003644
+
+OpenCL
+  Device Name                   Apple M4 Pro (G16S B1)
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7003648
+
+Targeted installed-Mesa GPUBench: 9/9 completed.
+GPUBench ae90a40 query d16: 16.1582 us/submit
+GPUBench ae90a40 render-light d16: 32.7139 us/submit
+GPUBench ae90a40 render-light d32: 32.7268 us/submit
+GPUBench ae90a40 render-light d64: 26.4943 us/submit

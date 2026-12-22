@@ -1,0 +1,10 @@
+Date: 2026-12-05 (22:23-22:27 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, G16G B0, Aura 1.0.0b19, sysfw 27.2, Fedora 45)
+Kernel: 7.3.0-trb-b6 (k-batch6 7197d62fda20 atop main ca91aadf9ac8, guarded one-shot, t8132-j713.dtb 5f836966f697)
+Boot ID: 363519b6 (41s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=158b0634), SELinux=Enforcing, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4486 (518549ffc316): apple-stockholm 2-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off -> PASS.
+- linux#4455 (a3c51f1920d1): dwc3-apple 40a280000.usb & 402280000.usb gadget at high speed + 2/2 rtc1 s2idle cycles (S2IDLE_SUCCESS 0->2 fail=0) -> PASS.
+- linux#4470 (3205b37da192): macaudio Speaker Protection lease handshake + 2/2 rtc1 s2idle silent -> PASS.
+- linux#4473 (d23dc629ecca): gpubench-vk render.light d4 17,703 (70.58 us), render.heavy d4 100.33 Gpix/s, compute.edge d4 4,080.84 Mpix/s CRC 27c79e6d valid=true; post-s2idle render.light 9,539 submits ok -> PASS.
+- linux#4461 (c09ca9f44158) / #4489 (bce2dccdd2d7): apple-dart AS 42->42, BCM4388 wld0 UP, 0 faults -> PASS.

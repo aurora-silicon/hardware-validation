@@ -1,0 +1,184 @@
+# J700 (MacBook Neo) quick checks, 2026-12-04, saved default boot: linux e7015fb2d11e (7.3.0-aurora-fleet94), aura 1.0.0b18.
+# Scripts hvbase.sh / hvchk.sh / hvchk2.sh (MAC-ROWS). Decode md5 references from x86 ffmpeg 8.1.2: h264 afe1f8b90959, hevc c8edf2aa3279, av1 d018837932c7.
+
+### boot
+system=running failed= kerr=1 oops=0
+Startup finished in 323ms (kernel) + 1.886s (initrd) + 20.136s (userspace) = 22.347s 
+### display
+card1-eDP-1 connected On enabled mode=2408x1506 nmodes=1
+### gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+vkcube 300 frames rc=0
+gpu_fault_lines=0
+### wifi
+neo-wifi0:wifi:connected:neo-wifi
+	Interface neo-wifi0
+		ssid WiFiOnNeoGoBrr
+		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.392/3.713/4.274/0.398 ms
+### bluetooth
+	Name: neo
+	Powered: yes
+scan_new_devices=58
+### input
+"Apple USB-C DisplayPort HDMI/DP";"Apple MTP keyboard";"Apple MTP multi-touch";"Apple SMC power/lid events";"MacBook Neo J700 Headphone Jack";
+### touchscreen
+event1 Apple MTP multi-touch props=5
+apple hid-apple-mtp-haptic hid-generic magicmouse ntrig 
+DONE-BASE
+HOST Apple MacBook Neo kernel=7.3.0-aurora-fleet94 stage2=1.0.0b18 boot=0c665d16-c224-4091-adbf-978ff21da988 date=2026-12-04T02:47:27Z
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  6
+On-line CPU(s) list:                     0-5
+Vendor ID:                               Apple
+BIOS Vendor ID:                          Apple Inc.
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      100%
+CPU max MHz:                             2424.0000
+CPU min MHz:                             816.0000
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+Core(s) per socket:                      2
+Socket(s):                               1
+CPU(s) scaling MHz:                      18%
+CPU max MHz:                             4044.0000
+CPU min MHz:                             744.0000
+NUMA node0 CPU(s):                       0-5
+policy0 cpus=0 5 max=4044000 min=744000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2424000 min=816000 gov=schedutil
+RESULT cpu-info working online 0-5 (6 CPUs), 2 clusters
+### cpufreq
+policy0 cpu0 idle=744000 busy=3756000 max=4044000 after=744000
+policy1 cpu1 idle=1788000 busy=2424000 max=2424000 after=1788000
+RESULT cpufreq partial a cluster stays below 95% of cpuinfo_max under 1-core load (see log)
+### smc
+macsmc_battery: temp=27500; 
+cat: '/sys/class/hwmon/hwmon2/*_label': No such file or directory
+macsmc_ac: =5395674; 
+macsmc_hwmon: SMC IP4l=16; SMC IP5b=0; SMC IP5l=0; SMC IP6b=0; SMC IP6l=0; SMC IP7b=0; SMC IP8b=0; SMC IP9l=0; SMC IPMC=207; SMC IPab=16; SMC IBat=10; SMC IPbb=13; SMC IPbl=6; SMC IPcb=0; SMC IPcl=56; SMC IPdb=0; SMC IPgl=6; SMC IPhl=6; SMC IPil=1; SMC IR1l=0; SMC IR2l=0; SMC IBws=7343; SMC IRil=1; SMC Ib0f=10; SMC Ib1f=10; AC Input Current=601; SMC IP0b=39; SMC IP1b=0; SMC IP1l=52; SMC IP2b=23; SMC IP3b=94; SM
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=apple-pmu-rtc 308714000.spmi:pmic@e:rtc wakealarm=yes
+rtc1=macsmc-rtc macsmc-rtc wakealarm=
+RESULT smc working SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (rtcwake rows on this board) present
+### battery
+status=Full
+capacity=100
+cycle_count=27
+voltage_now=4414000
+current_now=3000
+energy_full=36582600
+energy_full_design=36160800
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+RESULT battery working capacity/status/cycles read, charge limit settable (80 set and restored to 100)
+### power-profiles
+v s "balanced"
+active: s "balanced"
+"power-saver" "balanced" "performance" 
+RESULT power-profiles partial power-profiles D-Bus service answers (s "balanced"); macOS-like per-profile budgets not verified here
+### ane
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  3 22:40 accel0
+[    4.469566] ane_t6021 400000000.ane: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    4.469580] ane_t6021 400000000.ane: H17 ANE: accel node ready; firmware starts on the first request
+[    4.469612] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x1 0x1 0x1, PMGR 0x21ff
+RESULT ane partial accel0 node bound; no inference run in this check
+### video
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=afe1f8b90959 MATCH
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5=c8edf2aa3279 MATCH
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 sw_md5=fca3b51896a9 MATCH
+av1: rc=0 frames=60 hw_md5=d018837932c7 sw_md5=d018837932c7 MATCH
+### video-enc
+h264 enc rc=0 bytes=668089 h264,640,360,60 psnr=
+h265 enc rc=0 bytes=789536 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+video12 out='NV12' 'NV16'  cap='JPEG' 
+video16 out='NV12' 'NV16'  cap='JPEG' 
+### prores
+video0=apple-isp video10=apple-ave video11=apple-ave-mctf video12=apple-jpeg video13=apple-scaler video14=apple-prores video15=apple-prores-decode video16=apple-jpeg video17=avd 
+/sys/class/video4linux/video14/name
+/sys/class/video4linux/video15/name
+### scaler
+scaler rc=1 bytes=0 expect=5184000 psnr=
+### usb
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/2p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+port0 dr=[host] device pr=[source] sink
+port0-partner dr= pr=
+port1 dr=host [device] pr=source [sink]
+port1-partner dr= pr=
+
+### sensors-aop
+aop-sensors-als: in_illuminance_input=13.345606 
+### kbd-backlight
+### camera
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+capture rc=0 bytes=31104000 uniq_bytes_sample=14
+no privacy LED class device
+### crypto-aes
+name         : ctr(aes)
+driver       : ctr-aes-apple-sio
+priority     : 150
+selftest     : passed
+name         : cbc(aes)
+driver       : cbc-aes-apple-sio
+priority     : 150
+selftest     : passed
+name         : ecb(aes)
+driver       : ecb-aes-apple-sio
+priority     : 150
+selftest     : passed
+### mics
+default source=sgv2.mic.j700
+mic rms -45.9 dBFS over 147456 samples (room ambience)
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+[    7.849407] hid-generic 0003:1209:0001.0003: hidraw2: USB HID v1.00 Device [Aurora Touch ID Security Key] on aurora-fido
+[    7.907528] apple_sep 282600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+DONE
+/var/tmp/hvm/hvchk2.sh: line 4: s-h264.yuv: No such file or directory
+h264 sw(avdec_h264) rc=1 md5= hw_md5=afe1f8b90959
+/var/tmp/hvm/hvchk2.sh: line 4: s-hevc.yuv: No such file or directory
+hevc sw(avdec_h265) rc=1 md5= hw_md5=c8edf2aa3279
+/var/tmp/hvm/hvchk2.sh: line 4: s-vp9.yuv: No such file or directory
+vp9 sw(avdec_vp9) rc=1 md5= hw_md5=fca3b51896a9
+/var/tmp/hvm/hvchk2.sh: line 4: s-av1.yuv: No such file or directory
+av1 sw(dav1ddec) rc=1 md5= hw_md5=d018837932c7
+h264 enc decoded frames=60 psnr=55.56 dB over 60 frames
+[vist#0:0/hevc @ 0xaaabb0fe4360] Decoding requested, but no decoder found for: hevc
+Error opening output file e.h265.nv12.
+Error opening output files: Invalid argument
+stat: cannot statx 'e.h265.nv12': No such file or directory
+/var/tmp/hvm/hvchk2.sh: line 7: /345600 : arithmetic syntax error: operand expected (error token is "/345600 ")
+jpeg enc psnr=
+video12 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+video13 apple-scaler out:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ] cap:['BA24' 'BX24' 'NM12' 'NV12' 'P010' 'AL8V' ]
+video16 apple-jpeg out:['NV12' 'NV16' ] cap:['JPEG' ]
+scaler /dev/video13 rc=0 Width/Height:640/360 bytes=345600 psnr_vs_lanczos=
+DONE2
+
+## notes
+camera frame luma: min 0 max 228 mean 45.7 stdev 37.2 (real image)
+scaler: 640x360 -> 320x180 request returned 640x360 (convert only; scaling is linux#4165)
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): scaler (ORCH5: linux#4102 closed)
+node=/dev/video14 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+v4l2-ctl rc=0 	Width/Height : 320/180 	 Bytes per Line : 384 	 Size Image : 103680  bytes=103680
+gst v4l2convert rc=1 bytes=0 expect=5184000
+v4l2-ctl 640x360 -> 320x180 NV12: driver returns 320x180 with a 384-byte stride; cropped 320x180 vs ffmpeg lanczos PSNR 40.17 dB (hardware downscale works)
+gst generic 'v4l2convert' binds /dev/video16 (apple-ave-mctf, probes only 1920x1080 DMA_DRM NV12) instead of the scaler and fails S_FMT NV12 640x360 (EINVAL); the scaler's own element 'v4l2video14convert' works: 60 frames, 103680 B each (384-stride 320x180)

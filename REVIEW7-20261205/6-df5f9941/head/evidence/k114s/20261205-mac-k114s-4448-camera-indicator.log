@@ -1,0 +1,103 @@
+2026-12-05T19:52:11+11:00
+14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1  work/swarm/MAC-K114S/private/saved-stage2.bin
+73ee7ade90465ddc66690cc96d4241335e546eb07e9c1792ebf5331c8a663eeb  kits/test/20261203-nightly-trio/aura.bin
+34df061ce229c79a0b5b1ae48b5cb193881bc3a7f9d947952f0847e23799c89d  kits/test/20261203-nightly-trio/u-boot-nodtb-5c0d5fe1.bin
+361baa4137496ec24fc5a98fd137b0ba8e40a32a1d91a3edae9ba004a26f88c2  traces/boot/20261205-test-rows-b-linux4448/dtb/apple/t6050-k114s.dtb
+dtb apple/t6050-k114s.dtb 361baa4137496ec2 (183285) replaces live 2debbcb4d8051db1 (183064) apple,k114s
+live 14e04d71faa4a6480badc637059421359690658a5513affa2ef7b78fb90042f1 aura_part 1.0.0b19 (3899392 bytes) live_uboot U-Boot 2026.07-g5c0d5fe1a222
+new_aura 73ee7ade90465ddc66690cc96d4241335e546eb07e9c1792ebf5331c8a663eeb 1.0.0b19 (3899392 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b'chosen.asahi,show-notch=1\n'
+candidate f6052fc9afad6ad7881c4a656c9482f736ea453e75ee3d46535789a0076025f4 (4487756 bytes)
+took k114s
+2026-12-05T19:53:38+11:00
+next_entry=
+boot_success=1
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+Created symlink '/etc/systemd/system/timers.target.wants/aurora-trial-guard.timer' → '/etc/systemd/system/aurora-trial-guard.timer'.
+GUARD ON
+DEADMAN-ARMED 7.3.0-1675a62307d2-47318133913.1-aurora-edge 10 min (next boot only)
+ARMED: armed m1n1/mac-k114s-4448.bin | mac-k114s-4448.bin f6052fc9; m1n1/boot-ctxr.bin unchanged 14e04d71
+Running timer as unit: run-p5290-i426.timer
+Will run service as unit: run-p5290-i426.service
+boot_id=0e06208d-026c-4867-97d3-c13811113228
+trial=m1n1/mac-k114s-4448.bin kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19
+surface= 00 00 00 03
+node=/dev/video0
+		VIDIOC_REQBUFS returned 0 (Success)
+		VIDIOC_CREATE_BUFS returned 0 (Success)
+		VIDIOC_QUERYBUF returned 0 (Success)
+		VIDIOC_QUERYBUF returned 0 (Success)
+		VIDIOC_QUERYBUF returned 0 (Success)
+		VIDIOC_QUERYBUF returned 0 (Success)
+		VIDIOC_G_FMT returned 0 (Success)
+		VIDIOC_QBUF returned 0 (Success)
+		VIDIOC_QBUF returned 0 (Success)
+		VIDIOC_QBUF returned 0 (Success)
+		VIDIOC_QBUF returned 0 (Success)
+		VIDIOC_STREAMON returned 0 (Success)
+cap dqbuf: 0 seq:      0 bytesused: 3110400 ts: 16.274837 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:      1 bytesused: 3110400 ts: 16.309549 delta: 34.712 ms field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:      2 bytesused: 3110400 ts: 16.345570 delta: 36.021 ms field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:      3 bytesused: 3110400 ts: 16.386394 delta: 40.824 ms field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:      4 bytesused: 3110400 ts: 16.421950 delta: 35.556 ms fps: 27.19 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:      5 bytesused: 3110400 ts: 16.458058 delta: 36.108 ms fps: 27.29 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:      6 bytesused: 3110400 ts: 16.494021 delta: 35.963 ms fps: 27.37 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:      7 bytesused: 3110400 ts: 16.519297 delta: 25.276 ms fps: 28.63 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:      8 bytesused: 3110400 ts: 16.555182 delta: 35.885 ms fps: 28.54 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:      9 bytesused: 3110400 ts: 16.591346 delta: 36.164 ms fps: 28.44 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:     10 bytesused: 3110400 ts: 16.627869 delta: 36.523 ms fps: 28.33 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:     11 bytesused: 3110400 ts: 16.672991 delta: 45.122 ms fps: 27.63 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:     12 bytesused: 3110400 ts: 16.725613 delta: 52.622 ms fps: 26.62 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:     13 bytesused: 3110400 ts: 16.790876 delta: 65.263 ms fps: 25.19 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:     14 bytesused: 3110400 ts: 16.855978 delta: 65.102 ms fps: 24.09 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:     15 bytesused: 3110400 ts: 16.920821 delta: 64.843 ms fps: 23.22 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:     16 bytesused: 3110400 ts: 16.986489 delta: 65.668 ms fps: 22.48 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:     17 bytesused: 3110400 ts: 17.056119 delta: 69.630 ms fps: 21.76 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:     18 bytesused: 3110400 ts: 17.121641 delta: 65.522 ms fps: 21.26 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:     19 bytesused: 3110400 ts: 17.186462 delta: 64.821 ms fps: 20.84 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:     20 bytesused: 3110400 ts: 17.252300 delta: 65.838 ms fps: 20.46 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:     21 bytesused: 3110400 ts: 17.315444 delta: 63.144 ms fps: 20.18 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:     22 bytesused: 3110400 ts: 17.381948 delta: 66.504 ms fps: 19.87 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:     23 bytesused: 3110400 ts: 17.446958 delta: 65.010 ms fps: 19.62 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:     24 bytesused: 3110400 ts: 17.512112 delta: 65.154 ms fps: 19.40 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:     25 bytesused: 3110400 ts: 17.577293 delta: 65.181 ms fps: 19.19 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 2 seq:     26 bytesused: 3110400 ts: 17.642263 delta: 64.970 ms fps: 19.01 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 3 seq:     27 bytesused: 3110400 ts: 17.707518 delta: 65.255 ms fps: 18.85 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 0 seq:     28 bytesused: 3110400 ts: 17.772718 delta: 65.200 ms fps: 18.69 field: None (ts-monotonic, ts-src-eof)
+cap dqbuf: 1 seq:     29 bytesused: 3110400 ts: 17.837871 delta: 65.153 ms fps: 18.55 field: None (ts-monotonic, ts-src-eof)
+
+VIDIOC_QUERYCAP: ok
+VIDIOC_G_FMT: ok
+VIDIOC_S_FMT: ok
+Format Video Capture:
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	Field             : None
+	Bytes per Line    : 1920
+	Size Image        : 3110400
+	Colorspace        : Rec. 709
+	Transfer Function : Rec. 709
+	YCbCr/HSV Encoding: Rec. 709
+	Quantization      : Limited Range
+	Flags             : 
+capture_rc=0
+apple-isp 580000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+Running timer as unit: run-p4628-i28952.timer
+Will run service as unit: run-p4628-i28952.service
+boot_id=6ca3ef9e-df3f-4993-b8a4-0c698f8aa314
+next_entry=
+boot_success=0
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+Enforcing
+active
+0
+released k114s
+
+Exact PR head: 8a55a487392478f1e5528e5816ec242c83dcf175. Base Aura and U-Boot were those of the saved image. Camera frames went to /dev/null. The replay verified live wiring and the ISP indicator request. Panel illumination was not measured.

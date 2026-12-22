@@ -1,0 +1,355 @@
+# j700 hands-free hardware-validation sweep, 2026-12-05 (lane BOARD-SYNC), saved default boot: nightly 7.3.0-1675a62307d2 + aura 1.0.0b19.
+# Scripts: hvsweep.sh (pass 1) + hvsweep2.sh (pass 2) (evidence/fleet/20261205-board-sync-scripts/) (silent: no audio playback, no reboot/sleep, brightness/kbd/charge-limit restored).
+# Lines 'RESULT' are the script's own verdicts; the board cells cite the named sections. Decode references = ffmpeg on x86 (md5 of yuv420p).
+
+########## PASS 1
+HOST Apple MacBook Neo kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 osfw=26.6.2 boot=280919ba-d5c5-43b4-83b7-5deb692012ac date=2026-12-04T22:25:51Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry=empty selinux=Enforcing
+RESULT boot working default kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge booted to a wayland active desktop session (0 failed units)
+### stub-272
+os-fw-version=26.6.2 stage2=1.0.0b19
+### display
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-eDP-1 status=connected enabled=enabled modes=2408x1506 
+apple-panel-bl max=525 was=315 set=262 actual=262 restored=315
+RESULT display working card1-eDP-1 connected 2408x1506, backlight write taken and restored (see lines)
+### notch
+chosen show-notch=absent
+card1-eDP-1 modes: 2408x1506 
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+       └──eDP-1 (Built-in display)
+### refresh
+       └──2408x1506@59.982
+### ext-display
+card1-DP-1 status=disconnected enabled=disabled monitor= '' mode=[]
+### display-audio
+ 0 [AppleJ700AOP   ]: t8140-aop-audio - MacBook Neo J700 AOP
+                      MacBook Neo J700 AOP Audio
+ 1 [AppleJ700      ]: macaudio - MacBook Neo J700
+                      MacBook Neo J700
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+48	sgv2.voicing.j700	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+85	alsa_output.platform-sound.HiFi__Headphones__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+### gpu
+	apiVersion         = 1.4.363
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-vk’: Permission denied
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-gl’: Permission denied
+gpubench vk rc=126 gl rc=126
+### gpu-rt-mesh
+ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+	meshShaderQueries                      = true
+	meshShader                             = true
+	rayQuery = true
+	rayTracingPipeline                                    = true
+	taskShader                             = true
+timeout: failed to run command ‘/root/bsync-kit/bin/gpubench-rt-vk’: Permission denied
+gpubench rt.rays rc=126
+new gpu fault lines: 0
+### gpu-neural
+VK_KHR_cooperative_matrix
+VK_NV_cooperative_matrix2
+### speakers
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+sgv2.voicing.j700
+### headphones
+	Name: sgv2.voicing.j700
+	Name: alsa_output.platform-sound.HiFi__Headphones__sink
+		device.icon_name = "audio-headphones"
+	Active Port: [Out] Headphones
+numid=1,iface=CARD,name='Headphone Jack'   : values=off numid=19,iface=MIXER,name='Headphone Switch'   : values=off numid=28,iface=MIXER,name='Headphone Playback Mux' numid=7,iface=MIXER,name='Jack ADC Boost Switch'   : values=on numid=10,iface=MIXER,name='Jack ADC HPF Switch'   : values=on numid=6,iface=MIXER,name='Jack ADC Invert Switch'   : values=off numid=4,iface=MIXER,name='Jack ADC Notch Switch'   : values=on numid=8,iface=MIXER,name='Jack ADC Volume'   : values=109 numid=9,iface=MIXER,name='Jack ADC WNF Switch'   : values=off numid=5,iface=MIXER,name='Jack ADC Weak Force Switch'   : values=off numid=15,iface=MIXER,name='Jack DAC HPF Switch'   : values=on numid=13,iface=MIXER,name='Jack DACA Invert Switch'   : values=off numid=14,iface=MIXER,name='Jack DACB Invert Switch'   : values=off numid=11,iface=MIXER,name='Jack HPF Corner Freq' numid=16,iface=MIXER,name='Jack Mixer Volume'   : values=0,0 numid=17,iface=MIXER,name='Jack Slow Start Switch'   : values=on numid=12,iface=MIXER,name='Jack WNF 3dB Freq' 
+### mics
+default source=sgv2.mic.j700
+mic rms -35.3 dBFS over 147456 samples (room ambience)
+### camera
+node=/dev/video0
+led=
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1152x1152
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1760
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+		Size: Discrete 480x640
+		Size: Discrete 640x480
+		Size: Discrete 720x1280
+		Size: Discrete 960x1280
+capture rc=0 bytes=93312000 uniq_bytes_sample=8 led_during= led_after=
+### wifi
+iface=neo-wifi0
+Connected to XX:XX:XX:XX:XX:XX (on neo-wifi0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -53 dBm
+	channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.033/1.196/1.420/0.163 ms
+### wifi-6ghz
+6GHz channels enabled: 24 disabled: 35
+country AU: DFS-ETSI
+associated freq=5745
+scan-dump BSS on 6 GHz: 0
+### wifi7
+EHT lines: 0
+### thread
+no ieee802154 class device
+### bluetooth
+	Name: neo
+	Powered: yes
+	Discovering: no
+devices seen in 8 s scan: 22
+### input
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple MTP multi-touch	Capabilities:            pointer gesture
+Device:                  Apple MTP keyboard	Capabilities:            keyboard 
+Device:                  MacBook Neo J700 Headphone Jack	Capabilities:            keyboard 
+### touchid
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+### sep
+[    7.693020] apple_sep 282600000.sep: sensor: data-ready interrupt configured
+[    7.706884] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[    7.706952] apple_sep 282600000.sep: scrd: cold-match credential established true (3 live)
+[    7.839978] apple_sep 282600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+/sys/bus/platform/drivers/apple_sep
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+trusted key add: 700538505
+trusted key len=226
+### smc
+macsmc_battery: temp=21000; 
+macsmc_ac: 
+macsmc_hwmon: SMC IP4l=10; SMC IP5b=0; SMC IP5l=0; SMC IP6b=0; SMC IP6l=0; SMC IP7b=0; SMC IP8b=0; SMC IP9l=0; SMC IPMC=185; SMC IPab=13; SMC IBat=10; SMC IPbb=12; SMC IPbl=6; SMC IPcb=0; SMC IPcl=55; SMC IPdb=0; SMC IPgl=6; SMC IPhl=6; SMC IPil=4; SMC IR1l=0; SMC IR2l=0; SMC IBws=8918; SMC IRil=2; SMC Ib0f=10; S
+fans: 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=apple-pmu-rtc 308714000.spmi:pmic@e:rtc wakealarm=yes
+rtc1=macsmc-rtc macsmc-rtc wakealarm=
+### battery
+status=Full
+capacity=100
+cycle_count=27
+voltage_now=4413000
+current_now=2000
+energy_full=36377400
+energy_full_design=36160800
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+### magsafe + usb-pd
+macsmc-ac: type=Mains online=1 usb_type= 
+macsmc-battery: type=Battery online= usb_type= POWER_SUPPLY_VOLTAGE_MAX=4445000 POWER_SUPPLY_VOLTAGE_NOW=4413000 
+tps6598x-source-psy-1-0a: type=USB online=1 usb_type=C [PD] 
+tps6598x-source-psy-1-0c: type=USB online=0 usb_type=C [PD] 
+port0 dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes 0.0
+port1 dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes 0.0
+
+input7::capslock input7::compose input7::kana input7::numlock input7::scrolllock 
+### cpu-info
+CPU(s):                                  6
+On-line CPU(s) list:                     0-5
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+CPU(s) scaling MHz:                      74%
+CPU max MHz:                             2424.0000
+CPU min MHz:                             816.0000
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+CPU(s) scaling MHz:                      18%
+CPU max MHz:                             4044.0000
+CPU min MHz:                             744.0000
+policy0 cpus=0 5 max=4044000 min=744000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2424000 min=816000 gov=schedutil
+RESULT cpu-info working online 0-5 (6 CPUs), 2 cpufreq clusters
+### cpufreq
+policy0 cpu0 idle=744000 busy=3972000 max=4044000 after=744000
+policy1 cpu1 idle=816000 busy=2424000 max=2424000 after=1788000
+RESULT cpufreq working every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+### cpuidle
+driver=apple_idle governor=menu
+cpu0 WFI:+0x/0.0% WFI:+14x/103.4%
+cpu1 WFI:+0x/0.0% WFI:+398x/99.8%
+cpu2 WFI:+0x/0.0% WFI:+1229x/94.0%
+cpu3 WFI:+0x/0.0% WFI:+86x/99.3%
+cpu4 WFI:+0x/0.0% WFI:+359x/99.3%
+cpu5 WFI:+0x/0.0% WFI:+508x/102.0%
+### perf-pmu
+apple_t8140_pmu breakpoint kprobe software tracepoint uprobe 
+paranoid=2
+cpu0: cycles=1966089549 instructions=12362161210
+cpu1: cycles=1216525382 instructions=4689878945
+### sme
+sme sme2 smeb16f32 smebi32i32 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+sme_default_vector_length=64
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### sleep this boot
+mem_sleep=s2idle [deep]
+### reboot
+  -2 2f73749801734d2bbd768722b18f65af Sat 2026-12-05 00:16:50 AEDT Sat 2026-12-05 00:33:04 AEDT
+  -1 77a2eee0312749e6bd163b56076b5728 Sat 2026-12-05 00:33:15 AEDT Sat 2026-12-05 00:33:30 AEDT
+   0 280919bad5c543b483b75deb692012ac Sat 2026-12-05 00:33:41 AEDT Sat 2026-12-05 09:26:12 AEDT
+2026-12-05T00:33:30+11:00 neo systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-05T00:33:30+11:00 neo systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-05T00:33:30+11:00 neo systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev boot kernel: Linux version 7.3.0-aurora-3385audio
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+RuntimeWatchdogUSec=1min RebootWatchdogUSec=1min 
+### nvram
+/dev/mtd0 /dev/mtd0ro /dev/mtd1 /dev/mtd1ro /dev/mtd2 /dev/mtd2ro /dev/mtd3 /dev/mtd3ro /dev/mtd4 /dev/mtd4ro  /dev/mtd: by-name 
+dev:    size   erasesize  name
+mtd0: 001d0000 00001000 "nvram"
+mtd1: 00024000 00001000 "syscfg"
+mtd2: 00004000 00004000 "aura_stage1.log"
+mtd3: 00004000 00004000 "aura_stage2.log"
+mtd4: 00068000 00004000 "adt"
+asahi-nvram read: 41 variables
+
+### nvme
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 1199 MB/s, cold read 1265 MB/s, sha MATCH
+/: 25.2 GiB (27027324928 bytes) trimmed
+new nvme error lines: 0
+### ane
+crw-rw----+ 1 root accel 261, 0 Dec  5 00:33 accel0
+[    4.417529] ane_t6021 400000000.ane: H17 ANE: accel node ready; firmware starts on the first request
+[    4.417553] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x1 0x1 0x1, PMGR 0x23ff
+### media nodes
+video0=apple-isp video10=apple-scaler video11=apple-jpeg video12=apple-prores video13=apple-prores-decode video14=apple-jpeg video15=apple-ave video16=apple-ave-mctf video17=avd 
+### video
+v4l2convert v4l2h264enc v4l2h265enc v4l2jpegenc v4l2slav1dec v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec v4l2video14jpegenc 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 sw_md5=17f77ba4037f DIFF
+/root/bsync-kit/hvsweep.sh: line 211: /var/lib/aurora-test/hvsweep/sw-hevc.yuv: No such file or directory
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 sw_md5= DIFF
+### av1
+av1: rc=0 frames=60 hw_md5=d018837932c7 sw_md5=d018837932c7 MATCH
+### video-enc
+h264 enc rc=0 bytes=668091 h264,640,360,60 psnr=average:21.526917
+h265 enc rc=0 bytes=789536 hevc,640,360,N/A psnr=
+### jpeg
+jpeg enc rc=0 mjpeg,640,360 psnr=
+### prores
+/dev/video12=apple-prores
+/dev/video13=apple-prores-decode
+/dev/video12 out: 'NV16' 'P216' 'NV24' 'P416'  cap: 'PRES' 
+/dev/video13 out: 'PRES' 'PRRW'  cap: 'NV16' 'P216' 'NV24' 'P416' 
+### scaler
+scaler rc=1 bytes=0 expect=5184000 psnr=
+apple-scaler
+### usb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2109:2122 VIA Labs, Inc. USB2.0 Hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/2p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+### usb4-pcie + tb5
+-[0000:00]---00.0-[01]--+-00.0  MEDIATEK Corp. Device 7932
+                        \-00.1  MEDIATEK Corp. Device 793b
+### usb-a + ethernet + wol
+neo-wifi0        UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+### hdmi-cec
+no cec device
+### sdcard
+### sensors-aop
+aop-sensors-als: in_illuminance_input=21.902111 
+### kbd-backlight
+no kbd_backlight led
+### crypto-aes
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+cbc-aes-apple-sio key=128: [Errno 2] No such file or directory
+cbc-aes-apple-sio key=256: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=128: [Errno 2] No such file or directory
+ctr-aes-apple-sio key=256: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=128: [Errno 2] No such file or directory
+ecb-aes-apple-sio key=256: [Errno 2] No such file or directory
+### touchscreen
+Device:                  Apple MTP multi-touch
+### new kernel warnings during sweep
+DONE
+
+########## PASS 2
+HOST Apple MacBook Neo kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 date=2026-12-04T22:36:32Z user=user
+### gpu
+user session=1 type=wayland
+render.light api=None renderer=None version= us_per_submit_median=147.2388
+render.light api=gl renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS)) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d4ad4a4dce) us_per_submit_median=236.2205
+gpubench render.light vk rc=0 gl rc=0
+### gpu-rt-mesh
+device: Apple A18 Pro (G17P B1) (Mesa 26.3.0-devel (git-d4ad4a4dce), Borealis, derived from Honeykrisp)
+rt.rays {'us_per_submit': 640.8, 'mrays_s': 409.1, 'latency_us': 633.9, 'record_cpu_us': 1.916, 'submit_cpu_us': 6.5, 'gpu_us': 522.5, 'gpu_gap_us': 115.2, 'us_per_submit_timed': 638.1, 'mrays_s_gpu': 501.8}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### video
+v4l2slav1dec v4l2slh264dec v4l2slh265dec v4l2slvp9alphadec v4l2slvp9dec 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+### av1
+av1: rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+### scaler
+scaler 640x360->320x180 NV12 rc=1 bytes=0 expect=5184000 psnr_vs_ffmpeg_bilinear=
+### crypto-aes (dm-crypt, apple driver vs CPU driver, bit-exact ciphertext)
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=16e3aa99e3f2 vs cbc-aes-ce ct=16e3aa99e3f2 BIT-EXACT; decrypt roundtrip hw=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=0a9f085ae74f vs cbc-aes-ce ct=0a9f085ae74f BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=07e22a4194b8 vs ctr-aes-ce ct=07e22a4194b8 BIT-EXACT; decrypt roundtrip hw=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=1e7ffa1090d3 vs ctr-aes-ce ct=1e7ffa1090d3 BIT-EXACT; decrypt roundtrip hw=OK
+driver       : ctr-aes-apple-sio
+driver       : cbc-aes-apple-sio
+apple driver refcnt/use: refcnt : 1 refcnt : 1 refcnt : 1 
+### prores
+dec=/dev/video13 enc=/dev/video12
+prores HW decode rc=0 bytes=471040 psnr_vs_ffmpeg_decode=average:64.021787
+EOS EVENT
+K
+prores HW encode bytes=0 icpf_at=-1
+<
+### sep
+Joined session keyring: 168123911
+trusted key add (session keyring): 381287976
+sealed blob bytes=226
+trusted source=
+### mics
+51	sgv2.mic.j700	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+86	alsa_input.platform-sound.HiFi__Headset__source	PipeWire	s24-32le 1ch 48000Hz	SUSPENDED
+internal source=sgv2.mic.j700
+internal mic rms -23.9 dBFS over 147456 samples (room ambience)
+### camera (gst)
+gst capture rc=0 bytes=70963200 distinct_bytes=9
+### type-c ports
+port0 dev=1-0a of=usb-pd label=USB-C Left-front psy=tps6598x-source-psy-1-0a  online=1  dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes
+port1 dev=1-0c of=usb-pd label=USB-C Left-back psy=tps6598x-source-psy-1-0c  online=0  dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes
+usb-pd@a: USB-C Left-front  magsafe=0
+usb-pd@c: USB-C Left-back  magsafe=0
+macsmc-ac: online=1; battery status=Full current_now=2000
+### boot + sleep history
+boot -11 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot -10 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -9 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -8 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=2 deep=0 exits=2
+boot  -7 kernel=7.3.0-16a732e9c8e0-47321105711.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -6 kernel=7.3.0-aurora-fleet94 end=unclean/none s2idle=0 deep=0 exits=0
+boot  -5 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -4 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=1 deep=0 exits=1
+boot  -3 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=0 deep=0 exits=0
+boot  -2 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=reboot s2idle=0 deep=0 exits=0
+boot  -1 kernel=7.3.0-aurora-3385audio end=unclean/none s2idle=0 deep=0 exits=0
+boot   0 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge end=unclean/none s2idle=0 deep=0 exits=0
+DONE

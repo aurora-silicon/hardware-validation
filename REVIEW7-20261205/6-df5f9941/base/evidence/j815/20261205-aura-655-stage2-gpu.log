@@ -1,0 +1,16 @@
+J815 (MacBook Air 15-inch M5, T8142)
+Characterization: candidate Stage 2 GPU and live OPP check
+Public receipt: https://github.com/aurora-silicon/aura/pull/655#issuecomment-7435380927
+Running Aura Stage 2: 1.0.0b19-58-g6a640acd
+Source included by the running build: bb47cd40fe2756de21842cee27a3a970ed4395c3
+Reviewed test-only successor: 45580dd269330b0f5d3eece1ecb9c0a1814ae31a
+Both source trees: a0e1c8829762c37fd7d5fd4ea6f721d70561b1d8
+
+The author reports opp-microvolt-sram present for all 13 GPU OPPs, GPU
+stress 17/17 and zero failed units. No kernel error line on this boot
+was attributable to the GPU, its OPPs or devfreq. The tested build
+contains the same runtime source as the test-only successor.
+
+The receipt covers the candidate Stage 2 run. The saved-install GPU
+status and an exact-head build qualification still require their own
+evidence.

@@ -1,0 +1,3 @@
+# J713 (MacBook Air 13" M4, T8132, G16G B0, Fedora 45)
+fedora-aurora#642 (1621c535434b): boot_id=77e16a01 F45 virglrenderer-1.3.0-2.fc45.aurora1 rpm --test PASS, dlopen OK, asahi+aurora strings, live /dev/dri/renderD128 name='aurora', 2/2 test_virglrenderer.py OK (merged)
+linux#4432 (ed025dad8175): boot_id=77e16a01 t8132-j713.dtb byte-identical to parent, live iommu@281020000 bound apple-dart & video-codec@281000000 status=okay (merged)

@@ -1,0 +1,37 @@
+# j413 ANE row, 2026-12-05 ~12:58 AEDT (lane BOARD-SYNC, j413 lock), default boot nightly 7.3.0-1675a62307d2 + aura 1.0.0b19, in-kernel ane_t6021 driver (no module swap).
+# Programs + runner from kits/test/20261202-m2-ane-272 (progs/{add,mul,relu,mobilenet}/program-0.hwx, tools/ane-run.py), 200 runs each, outputs compared to the kit's expected surfaces (MobileNetV1 224: reference = the J413 run of the same program).
+accel0: DRIVER=ane_t6021 26a000000.ane
+== add
+device /dev/accel/accel0, H14
+loaded in 15.1 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 199: 512/512 exact, max 0 ulp
+host latency over 200 runs: p50 181.0 us, p90 241.9 us, p99 303.4 us, mean 193.8 us
+PASS
+rc=0
+== mul
+device /dev/accel/accel0, H14
+loaded in 0.6 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 477/512 exact, max 0 ulp
+case 0 run 199: 477/512 exact, max 0 ulp
+host latency over 200 runs: p50 174.5 us, p90 239.4 us, p99 401.8 us, mean 194.8 us
+PASS
+rc=0
+== relu
+device /dev/accel/accel0, H14
+loaded in 0.6 ms: 2 surfaces, sizes [32768, 32768], directions [1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 199: 512/512 exact, max 0 ulp
+host latency over 200 runs: p50 171.7 us, p90 236.8 us, p99 319.8 us, mean 181.3 us
+PASS
+rc=0
+== mobilenet
+device /dev/accel/accel0, H14
+loaded in 26.5 ms: 2 surfaces, sizes [301056, 458752], directions [1, 2]
+case 0 run 0: 50176/50176 exact, max 0 ulp
+case 0 run 199: 50176/50176 exact, max 0 ulp
+host latency over 200 runs: p50 734.2 us, p90 1416.5 us, p99 1484.3 us, mean 937.6 us
+PASS
+rc=0
+kernel-issues-checked
+(kernel-issues-checked: 0 WARNING/Oops/BUG/fault/error lines in the kernel log between the row markers)

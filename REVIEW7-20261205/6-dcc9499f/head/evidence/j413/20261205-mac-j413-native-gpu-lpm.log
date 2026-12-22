@@ -1,0 +1,31 @@
+J413 Mac14,2 (M2 Air 13), macOS 27.2.1 build 26B131, 2026-12-05 AEDT.
+On battery at 100% initially, with one awake native boot and the same
+offscreen Metal 2160p fill workload in all three arms. Queue depth 4,
+archived 2026-11-17 gpubench-mtl digest
+618514757c1854de80378b66144052fa3007d456691f148dd3517ecd6f46815e.
+
+The battery lowpowermode read back 0, 1, and 0 in order. All three GPU
+workloads completed successfully. Each arm yielded 12 distinct one-second
+powermetrics samples. The collector used the first GPU power field per
+interval because powermetrics repeated that field in its output. The last
+Automatic control ran separately on the same boot after correcting the
+collector. The archived executor reports throughput and status. Output CRC
+verification is unavailable for that executor.
+
+automatic-a: 12 samples, GPU median 9.945 W, range 9.899–10.125 W, frequency 1398–1398 MHz, residency 100.00–100.00%, 82.430 Gpix/s, pressure Nominal
+low-power: 12 samples, GPU median 9.999 W, range 9.966–10.171 W, frequency 1398–1398 MHz, residency 100.00–100.00%, 82.469 Gpix/s, pressure Nominal
+automatic-b: 12 samples, GPU median 9.979 W, range 9.936–10.151 W, frequency 1398–1398 MHz, residency 100.00–100.00%, 82.562 Gpix/s, pressure Nominal
+
+The measured GPU stayed at its highest reported requested state P8 and
+1398 MHz throughout this workload. Thermal pressure was Nominal and GPU
+residency was 100% in all samples. At this workload and power source, Low
+Power Mode kept GPU clock, power, and throughput within the Automatic
+control range. The complete macOS power settings matched by power source
+after restoring Automatic.
+
+Prior saved-install power-profile evidence:
+https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-signed-power-budget.log
+
+Verified saved return
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.

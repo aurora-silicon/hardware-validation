@@ -1,0 +1,8 @@
+Linux #4423 author-reported J316s regression receipt.
+https://github.com/aurora-silicon/linux/pull/4423#issuecomment-7435551665
+Trial 042eb5f0 includes reviewed 3afc9930; saved Edge 1675a623 is the base.
+CPU floor admission covered all three clients and raised under load. The
+eight post-idle bandwidth bursts matched base. s2idle passed and the saved
+default was restored. Vulkan enumerated with zero GPU kernel errors in both
+boots. The headless graphics smoke had no output on either boot.
+The later 9519da8c delta edits only the host fixture, with driver blobs unchanged.

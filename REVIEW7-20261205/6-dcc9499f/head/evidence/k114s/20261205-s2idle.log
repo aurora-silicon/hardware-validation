@@ -1,0 +1,87 @@
+# k114s s2idle row, 2026-12-05 (lane BOARD-SYNC-2, saved default 7.3.0-1675a62307d2 / aura 1.0.0b19; j616s VDM tether standby verified; BSSID/SSID/Tailscale IP redacted)
+
+=== BEFORE 2026-12-05T12:34:25+11:00 ===
+uname=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_id=b7f18c71-b7e1-4f4c-8507-f5aee2d5a81c
+mem_sleep=[s2idle]
+rtc_irq_before= 104:          0          2          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0  apple_spmi              2 Edge      macsmc-rtc
+drm_before=card1-DP-2:enabled card1-eDP-1:enabled 
+ip_before=enu1u2i5 10.1.1.237/24 tailscale0 [redacted] wlp1s0f0 10.1.1.12/24 
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup using rtc1 at Sat Dec  5 01:34:42 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc0 at Sat Dec  5 01:34:38 2026
+rtcwake_rc=0
+=== AFTER 2026-12-05T12:34:42+11:00 ===
+boot_id=b7f18c71-b7e1-4f4c-8507-f5aee2d5a81c
+rtc_irq_after= 104:          0          2          0          0          0          0          0          0          1          0          0          0          0          0          0          0          0          0  apple_spmi              2 Edge      macsmc-rtc
+drm_after=card1-DP-2:enabled card1-eDP-1:enabled 
+ip_after=enu1u2i5 10.1.1.237/24 tailscale0 [redacted] wlp1s0f0 10.1.1.12/24 
+failed=0
+selinux=Enforcing
+=== DMESG PM ===
+[25490.238569] PM: suspend entry (s2idle)
+[25490.395002] PM: suspend devices took 0.124 seconds
+[25491.715065] PM: suspend exit
+DONE
+=== dmesg around PM suspend ===
+[Sat Dec  5 12:24:23 2026] apfs: mounted volume 0 "Test16K" at transaction 2 for writing
+[Sat Dec  5 12:34:37 2026] PM: suspend entry (s2idle)
+[Sat Dec  5 12:34:37 2026] Filesystems sync: 0.000 seconds
+[Sat Dec  5 12:34:37 2026] Freezing user space processes
+[Sat Dec  5 12:34:37 2026] Freezing user space processes completed (elapsed 0.001 seconds)
+[Sat Dec  5 12:34:37 2026] OOM killer disabled.
+[Sat Dec  5 12:34:37 2026] Freezing remaining freezable tasks
+[Sat Dec  5 12:34:37 2026] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[Sat Dec  5 12:34:37 2026] printk: Suspending console(s) (use no_console_suspend to debug)
+[Sat Dec  5 12:34:37 2026] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+[Sat Dec  5 12:34:37 2026] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: __av_service_disconnect: stopping audio service
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5253: hard_power_state 1 fTimingsUpdatePowerState 1 fControllerPowerState 1 fSoftPowerState 0  newCtrlrState 0
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5381: IOMFB: power on -> off vmaod 0 aot 0
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13802: set_run_mode_safe: deferring: 4 -> 1
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:162: power_down_M3: disabling M3
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 0
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4133: Wait for one frame after alpm disable
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1324: shutdown_link_gated
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1328: shutdown_link_gated: link status: 1
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1355: DynamicSDP void VideoInterfaceIOAV::shutdown_link_gated(): completeLink() !
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1368: shutdown_link_gated: ioav i/f is now closed!
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23631: Lower vid clock to 24Mhz
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23640: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 2: perf_state = 1, Flags = 0
+[Sat Dec  5 12:34:37 2026] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 0
+=== check network / drm / input / failed ===
+Connected to [bssid-redacted] (on wlp1s0f0)
+	SSID: [redacted]
+	freq: 2437.0
+	RX: 102791 bytes (852 packets)
+	TX: 1163 bytes (13 packets)
+uname=7.3.0-1675a62307d2-47318133913.1-aurora-edge selinux=Enforcing failed=0 next=next_entry=
+=== suspend_stats ===
+/sys/power/suspend_stats/fail:0
+/sys/power/suspend_stats/failed_freeze:0
+/sys/power/suspend_stats/failed_prepare:0
+/sys/power/suspend_stats/failed_resume:0
+/sys/power/suspend_stats/failed_resume_early:0
+/sys/power/suspend_stats/failed_resume_noirq:0
+/sys/power/suspend_stats/failed_suspend:0
+/sys/power/suspend_stats/failed_suspend_late:0
+/sys/power/suspend_stats/failed_suspend_noirq:0
+/sys/power/suspend_stats/last_failed_errno:0
+/sys/power/suspend_stats/success:1
+=== dmesg PM + wake ===
+[25490.238569] PM: suspend entry (s2idle)
+[25490.326553] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5253: hard_power_state 1 fTimingsUpdatePowerState 1 fControllerPowerState 1 fSoftPowerState 0  newCtrlrState 0
+[25490.326804] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5381: IOMFB: power on -> off vmaod 0 aot 0
+[25490.327127] apple-dcp 392e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[25490.328803] apple-dcp 392e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:162: power_down_M3: disabling M3
+[25490.375783] apple-dcp 392e00000.dcp: dcp_poweroff() done
+[25490.395002] PM: suspend devices took 0.124 seconds
+[25491.262836] apple-dcp 392e00000.dcp: dcp_poweron() starting
+[25491.263933] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5253: hard_power_state 1 fTimingsUpdatePowerState 1 fControllerPowerState 0 fSoftPowerState 1  newCtrlrState 1
+[25491.263943] apple-dcp 392e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5294: IOMFB: power off -> on vmaod 0 aot 0
+[25491.408370] apple-dcp 392e00000.dcp: dcp_set_power_state_req returned, 9854 ms remaining
+[25491.709350] PM: resume devices took 0.456 seconds
+[25491.715065] PM: suspend exit

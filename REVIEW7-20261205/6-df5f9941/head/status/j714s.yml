@@ -1,0 +1,9 @@
+# Status for j714s. Edit with tools/hv set; history: git log -p status/j714s.yml
+features:
+  stub-272:
+    by: moritzvonhase
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4287
+    note: Live /chosen on J714s reports OS stub and system firmware both 27.2. Linux
+      package 7.3.0-17.v272-28-ARCH was built from b32acf0b7844 with 16 board patches.
+    state: working
