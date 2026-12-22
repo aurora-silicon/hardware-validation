@@ -1,5 +1,14 @@
 # Status for j715. Edit with tools/hv set; history: git log -p status/j715.yml
 features:
+  av1:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. v4l2slav1dec returned 12 distinct
+      640x480 NV12 frames from a generated AV1 stream.
+    state: working
   battery:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -28,14 +37,25 @@ features:
       and user).'
     state: working
   camera:
-    aura: 1.0.0b21-69-g8785b07e
-    by: kazuhidet
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-camera.md
-    issue: https://github.com/omacom/omarchy-mac-installer/issues/321
-    kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Image in Google Meet and direct ffmpeg V4L2 capture work (the earlier V4L2 timeout did not recur). Default install lacks the IMX958 setfile isp_2224_01XX.dat, so it streams without sensor tuning (installer gap).'
-    state: partial
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Owner confirmed camera use. Fedora
+      has the IMX958 setfile. Tuning and Center Stage untested. The prior Omarchy
+      installer gap is separate.
+    state: working
+  cpu-info:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. All ten CPUs online. One worker pinned
+      to each CPU in turn reached the policy maximum of 4464 MHz on four P cores and
+      2892 MHz on six E cores.
+    state: working
   cpufreq:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -52,6 +72,24 @@ features:
     kernel: 18caeca80831
     note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.'
     state: working
+  crypto-aes:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. All three Apple SIO AES drivers (CTR,
+      CBC, ECB) passed their kernel self-tests.
+    state: working
+  device-security:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. 19 fwupd attributes returned, 14 passed.
+      No aggregate ARM64 grade. GNOME panel untested.
+    state: partial
   display:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -93,6 +131,24 @@ features:
     note: 'Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used
       for the LUKS passphrase and the whole session.'
     state: working
+  jpeg:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. V4L2 JPEG encode and decode returned
+      12 distinct frames at 640x480.
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Owner confirmed working keyboard illumination.
+      Backlight service present, PWM interface maximum 255.
+    state: working
   mics:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -100,6 +156,34 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
     note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Built-in capture: quiet -66 dBFS, speech -32 dBFS RMS. HQ default / LP hidden not checked.'
+    state: partial
+  nvme:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Live internal NVMe and normal encrypted
+      root I/O through reboot. TRIM, throughput and flush across sleep untested.
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. perf stat counted user cycles and
+      instructions on each of the ten CPUs individually.
+    state: working
+  prores:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. V4L2 ProRes encode and decode passed
+      at 1080p. GStreamer encoder pool activation failed at 640x480 where FFmpeg encoded
+      successfully.
     state: partial
   s2idle:
     aura: 1.0.0b21-69-g8785b07e
@@ -109,6 +193,45 @@ features:
     kernel: 18caeca80831
     note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. One rtcwake freeze cycle (31 s, RTC wake); Wi-Fi, BT, display and MTP input back.'
     state: working
+  scaler:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. v4l2convert returned 12 distinct 320x240
+      BGRA frames from 640x480 NV12.
+    state: working
+  secure-boot:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Owner keys. All five measurements
+      verified, UEFI enforcing, lockdown and strict SEP unlock passed. Physical tamper
+      refusal untested.
+    state: partial
+  sensors-aop:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Two passes read all 11 numeric IIO
+      attributes across six devices, including light, lid angle, rotation, accelerometer
+      and gyro.
+    state: working
+  speakers:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. Owner heard built-in playback with
+      Bluetooth and external audio excluded. SpeakerGuard v2 running, six TAS2764
+      bound, protected 48 kHz sink.
+    state: working
   usb:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -117,6 +240,24 @@ features:
     kernel: 18caeca80831
     note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB 3 NVMe enclosure at 5000 Mbit/s on both ports (Thunderbolt cable). 10 Gbit/s, USB4/TB not tested.'
     state: working
+  video:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. 12 distinct V4L2 decoded frames each
+      for H.264, HEVC and VP9 at 640x480.
+    state: working
+  video-enc:
+    aura: 1.0.0b23.1-2-gb7dfa1bc
+    by: tuxpepe1893
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, stub 27.2, owner boot. V4L2 H.264 and HEVC encode and decode
+      passed at 640x480. MCTF untested.
+    state: partial
   wifi:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
