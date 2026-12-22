@@ -77,9 +77,18 @@ features:
     date: '2026-12-22'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k116c/20261222-omarchy-83.md
     kernel: 9e644d8c8d06
-    note: Keyboard in daily use. Trackpad clicking, right-clicking, two-finger scrolling
-      and palm rejection are fine. Force Touch was not tested.
+    note: Keyboard, trackpad clicking, right-clicking, two-finger scrolling and palm
+      rejection are fine. Force Touch was not tested.
     state: partial
+  kbd-backlight:
+    aura: 1.0.0b23
+    by: errorlol414
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k116c/20261222-omarchy-83.md
+    kernel: 9e644d8c8d06
+    note: Local touchscreen module loaded. Lights up in a dark room and turns off
+      in light, seen by the owner. Driven by the packaged aurora-kbd-light 0.1.0-10.
+    state: working
   mics:
     aura: 1.0.0b23
     by: errorlol414
@@ -98,6 +107,15 @@ features:
     note: 11 of 11 sleeps woke, 6 of them on an unmodified boot, longest 3 h 30 min.
       Battery drain was not measured.
     state: working
+  sensors-aop:
+    aura: 1.0.0b23
+    by: errorlol414
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k116c/20261222-omarchy-83.md
+    kernel: 9e644d8c8d06
+    note: Local touchscreen module loaded. Ambient light, its temperature, accelerometer,
+      gyroscope and device motion give readings. No lid-angle device appears.
+    state: partial
   stub-272:
     aura: 1.0.0b23
     by: errorlol414
