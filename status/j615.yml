@@ -504,11 +504,12 @@ features:
     state: working
   usb:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
+    kernel: d92403de
+    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
+      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
+      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
