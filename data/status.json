@@ -13840,14 +13840,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 23,
+    "working": 30,
     "partial": 7,
     "broken": 0,
-    "untested": 36,
+    "untested": 29,
     "na": 0,
     "applicable": 66,
     "working_on_pin": 0,
-    "stale_working": 23
+    "stale_working": 30
    },
    "features": {
     "boot": {
@@ -13872,6 +13872,17 @@
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.",
      "matches_pin": false
     },
+    "notch": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#notch",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. apple-dcp reports Detected display with notch of 64 pixel (shown); eDP-1 2880x1864@60 scale 2 reserves top 28 logical px under Hyprland.",
+     "matches_pin": false
+    },
     "ext-display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#ext-display",
@@ -13892,6 +13903,17 @@
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute 8.1 s and GLES 3.2 heavy shader 5 s, results verified, no faults. GPU clock and desktop GL not shown.",
+     "matches_pin": false
+    },
+    "gpu-rt-mesh": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#gpu-rt-mesh",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1, mesa-aurora 27.0.0-devel 20261220. Apple M4 (G16G B0) Vulkan 1.4.370 exposes VK_EXT_mesh_shader, VK_KHR_acceleration_structure, VK_KHR_ray_query, and VK_KHR_ray_tracing_pipeline.",
      "matches_pin": false
     },
     "speakers": {
@@ -13971,6 +13993,28 @@
      "note": "Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used for the LUKS passphrase and the whole session.",
      "matches_pin": false
     },
+    "touchid-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#touchid-internal",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. fprintd Device/0 online with enrolled finger surviving reboot; apple_sep unlock preflight gate passed and live enclave match verified.",
+     "matches_pin": false
+    },
+    "sep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#sep",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. apple_sep T8132/J713/J715 ready (12 endpoints, key store open), xART APFS-resolved writes ENABLED, trusted-keys registered, hw_random active on apple-sep.",
+     "matches_pin": false
+    },
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#secure-boot",
@@ -13993,6 +14037,17 @@
      "note": "Fedora 45 -86, stub 27.2, owner boot. 19 fwupd attributes returned, 14 passed. No aggregate ARM64 grade. GNOME panel untested.",
      "matches_pin": false
     },
+    "smc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#smc",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. macsmc_hwmon/macsmc_soc_die/apple_pmp live (25+ thermal/voltage/power sensors), fanless Air, real lid open/close via Apple SMC power/lid events, rtc0+rtc1 valid (wakealarm not exercised).",
+     "matches_pin": false
+    },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#battery",
@@ -14002,6 +14057,28 @@
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. macsmc-battery Full 100% (96.7% of design, 32 cycles), charge limit 100 (read only), macsmc-ac online.",
+     "matches_pin": false
+    },
+    "usb-pd": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#usb-pd",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. 3 Type-C ports live under /sys/class/typec: port1 PD source (5.0V/250mA), port2 PD sink charging (20.0V/1.75A via tps6598x, macsmc-ac online=1).",
+     "matches_pin": false
+    },
+    "power-profiles": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#power-profiles",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md",
+     "kernel": "d3727d6d65b1",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. powerprofilesctl switches power-saver (schedutil, 4104 MHz P max), balanced (schedutil, 4464 MHz), and performance (performance, 4464 MHz) cleanly.",
      "matches_pin": false
     },
     "cpufreq": {
