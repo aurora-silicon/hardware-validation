@@ -172,11 +172,12 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
-    date: '2026-12-22'
-    evidence: evidence/j616s/20261222-released-7.3-sleep-real-gpu.md
+    date: '2026-12-23'
+    evidence: evidence/j616s/20261223-linux-7.4-deep-sleep.md
     kernel: 461837dc6091
-    note: Released package 7.3.0-86, 4 of 4 deep sleeps with the real GPU, one under
-      GPU load
+    note: '7.3.0-86: 4 of 4. 7.4 test build: 13 of 13, real GPU. Needs the apple_sep
+      driver, else the Mac resets (fixed in main by linux#7043, 7.3: linux#7574).
+      Lid closed and long sleeps not tested.'
     state: working
   desktop-smooth:
     aura: 1.0.0b23.1
