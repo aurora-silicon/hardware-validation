@@ -17082,11 +17082,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "dae46dda",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora9 one-time start on the installed Ubuntu, 0 kernel warnings, 0 failed units.",
      "matches_pin": false
     },
     "stub-272": {
@@ -17219,11 +17220,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "ff0a9b65",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora6: M5 Pro (G17S B1), work goes on after 2 of 2 deep sleeps under load. aurora9 has the same GPU driver; there only the device name was read.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
@@ -17332,11 +17334,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#wifi",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "dae46dda",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora9: back after every sleep, 10 of 10 pings after a deep and a light one.",
      "matches_pin": false
     },
     "wifi-6ghz": {
@@ -17568,21 +17571,23 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#s2idle",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "dae46dda",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora9: 1 of 1, Wi-Fi back in 1 s, 10 of 10 pings.",
      "matches_pin": false
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#deep-sleep",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-beta3-kernel.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "dae46dda",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora9: 7 of 7 with the EG02 dock connected, all ended by the alarm. No sleep under GPU load on aurora9; 2 of 2 on aurora6. With xe loaded (aurora6) one reset and one hang in 16 sleeps.",
      "matches_pin": false
     },
     "reboot": {
@@ -17628,11 +17633,12 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#video",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "kernel": "461837dc",
+     "date": "2026-12-23",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md",
+     "kernel": "ff0a9b65",
      "aura": "1.0.0b23.1",
+     "note": "7.4.0-aurora6: H.264 and HEVC 1080p60 in hardware, 600 of 600 frames, same picture as software. Not run on aurora9.",
      "matches_pin": false
     },
     "av1": {
