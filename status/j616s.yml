@@ -173,11 +173,10 @@ features:
   deep-sleep:
     aura: 1.0.0b23.1
     date: '2026-12-23'
-    evidence: evidence/j616s/20261223-linux-7.4-deep-sleep.md
-    kernel: 461837dc6091
-    note: '7.3.0-86: 4 of 4. 7.4 test build: 13 of 13, real GPU. Needs the apple_sep
-      driver, else the Mac resets (fixed in main by linux#7043, 7.3: linux#7574).
-      Lid closed and long sleeps not tested.'
+    evidence: evidence/j616s/20261223-7.4-aurora6-hands-on.md
+    kernel: ff0a9b65291b
+    note: '7.4.0-aurora6: lid, finger unlock after it, 4 of 4 timed deep sleeps. 7.3.0-86:
+      4 of 4. Hours of sleep not tested.'
     state: working
   desktop-smooth:
     aura: 1.0.0b23.1
