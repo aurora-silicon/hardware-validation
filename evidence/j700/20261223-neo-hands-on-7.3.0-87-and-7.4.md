@@ -23,7 +23,8 @@ Kernel 7.3.0-84 and the same with linux#7449, 15 rounds each: the picture came b
 | Check | 7.4.0-aurora6 (ff0a9b65) | 7.4.0-aurora9 (dae46dda) |
 |---|---|---|
 | Light and deep sleeps | 2 and 5, all woke | 2 and 1, all woke |
-| Function checks before and after deep sleep | 20 of 20 | 20 of 20 |
+| Function checks before deep sleep | 20 of 20 | 20 of 20 |
+| Function checks after deep sleep | 19 of 20: 3 of 20 Wi-Fi pings lost, see below | 20 of 20 |
 | Hardware video, six formats, 300 frames each | pass | not run |
 | Wi-Fi country changes, iwd and wpa_supplicant | 10 of 10 each | not run |
 | glmark2 off-screen | not listed here | 17143 to 17210 |
