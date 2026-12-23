@@ -2,12 +2,16 @@
 features:
   ane:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -19,12 +23,16 @@ features:
     state: working
   battery:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
@@ -44,21 +52,29 @@ features:
     state: working
   bluetooth:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   boot:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -101,12 +117,16 @@ features:
     state: working
   camera:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   capture-privacy-overlay:
     aura: dev-8785b07e4bf4
@@ -150,12 +170,16 @@ features:
     state: working
   deep-sleep:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   desktop-smooth:
     aura: 1.0.0b23
@@ -180,12 +204,16 @@ features:
     state: working
   display:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   display-audio:
     aura: dev-8785b07e4bf4
@@ -224,12 +252,16 @@ features:
     state: partial
   gpu:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
@@ -274,12 +306,16 @@ features:
     state: untested
   input:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
@@ -339,12 +375,16 @@ features:
     state: working
   nvme:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -380,21 +420,29 @@ features:
     state: working
   reboot:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -422,21 +470,29 @@ features:
     state: working
   sep:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   smc:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   speakers:
     aura: dev-8785b07e4bf4
@@ -504,12 +560,16 @@ features:
     state: working
   usb:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
@@ -533,12 +593,16 @@ features:
     state: working
   video:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   video-enc:
     aura: dev-8785b07e4bf4
@@ -558,12 +622,16 @@ features:
     state: working
   wifi:
     aura: dev-8785b07e4bf4
+    by: MAC-J615
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora5-short.md
-    kernel: d92403de
-    note: 'Beta 4 7.4.0-aurora5 (d92403de, t8122-j615.dtb 57842faa397e) one-shot PASS:
-      3/3 deep (2 under Vulkan GPU load), 2/2 s2idle, glmark2 12874-12886 + COMPUTE-HEAVY
-      4/4, H.264+HEVC 600/600 hw==sw, 0 splats/failed units; restored 7.3.0-86'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora6-short.md
+    kernel: ff0a9b65
+    note: 'Beta 4 7.4.0-aurora6 (ff0a9b65, t8122-j615.dtb 57842faa397e) one-shot ND=10
+      PASS: glmark2 12779/12763/12755 -> 12662, COMPUTE-HEAVY 4/4, 9/10 deep sleeps
+      (deep8 clean genpd_prepare -16 abort after deep7 GPUBAD, R135; deep9/10 GPUOK)
+      + 2/2 s2idle + 6/6 fresh-boot RTC deep sleeps, gw pings 10/10 on 6/9 deep sleeps
+      (9/10 lost=3 on 3/9), H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
+      clean, SPLATS=0, failed=0.'
     state: working
   wifi-6ghz:
     aura: dev-8785b07e4bf4
