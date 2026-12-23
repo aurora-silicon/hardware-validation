@@ -48,10 +48,12 @@ features:
     state: working
   boot:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: dae46dda
+    note: 7.4.0-aurora9 one-time start on the installed Ubuntu, 0 kernel warnings,
+      0 failed units.
     state: working
   boot-attestation:
     aura: dev-3924ed24 (aura#904 trial)
@@ -152,10 +154,13 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: dae46dda
+    note: '7.4.0-aurora9: 7 of 7 with the EG02 dock connected, all ended by the alarm.
+      No sleep under GPU load on aurora9; 2 of 2 on aurora6. With xe loaded (aurora6)
+      one reset and one hang in 16 sleeps.'
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -273,10 +278,13 @@ features:
     state: working
   gpu:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: ff0a9b65
+    note: '7.4.0-aurora6: M5 Pro (G17S B1), work goes on after 2 of 2 deep sleeps
+      under load. aurora9 has the same GPU driver; there only the device name was
+      read.'
     state: working
   gpu-neural:
     aura: 1.0.0b23.1
@@ -477,10 +485,11 @@ features:
     state: working
   s2idle:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: dae46dda
+    note: '7.4.0-aurora9: 1 of 1, Wi-Fi back in 1 s, 10 of 10 pings.'
     state: working
   scaler:
     aura: 1.0.0b23.1
@@ -651,10 +660,12 @@ features:
     state: working
   video:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: ff0a9b65
+    note: '7.4.0-aurora6: H.264 and HEVC 1080p60 in hardware, 600 of 600 frames, same
+      picture as software. Not run on aurora9.'
     state: working
   video-enc:
     aura: 1.0.0b23.1
@@ -687,10 +698,12 @@ features:
     state: partial
   wifi:
     aura: 1.0.0b23.1
-    by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    by: MAC-K114S
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
+    kernel: dae46dda
+    note: '7.4.0-aurora9: back after every sleep, 10 of 10 pings after a deep and
+      a light one.'
     state: working
   wifi-6ghz:
     aura: 1.0.0b23.1
