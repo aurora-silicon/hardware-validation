@@ -8483,8 +8483,9 @@
     "speakers": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#speakers",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
      "kernel": "461837dc",
      "aura": "dev-8785b07e4bf4",
@@ -8649,8 +8650,9 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#secure-boot",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
      "kernel": "461837dc",
      "aura": "dev-8785b07e4bf4",
@@ -8671,8 +8673,9 @@
     "boot-attestation": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md",
      "kernel": "461837dc",
      "aura": "dev-8785b07e4bf4",
