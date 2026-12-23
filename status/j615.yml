@@ -77,14 +77,14 @@ features:
       clean, SPLATS=0, failed=0.'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.1-1-g839d6986
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 461837dc
-    note: 'F45 7.3.0-86: 5 boot measurements + /dev/sep-attest present; Stage 2 signature
-      disabled'
+    kernel: ad6dc4f4
+    note: 'F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: 6 boot measurements
+      (measurement@0..5) + /dev/sep-attest present; Stage 2 signature disabled pending
+      1TR Full Security policy.'
     state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
@@ -466,14 +466,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   secure-boot:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.1-1-g839d6986
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 461837dc
-    note: 'F45 7.3.0-86: fwupdmgr shows SEP+Stage 1 hash Found, kernel untainted;
-      Stage 2 signature/UEFI SB disabled'
+    kernel: ad6dc4f4
+    note: 'F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: fwupdmgr
+      security shows UEFI vars Locked, SEP + Stage 1 hash Found, kernel Untainted;
+      Stage 2 signature/UEFI secure boot/Full Security disabled pending 1TR Full Security
+      enrollment.'
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
@@ -509,16 +510,15 @@ features:
       clean, SPLATS=0, failed=0.'
     state: working
   speakers:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.1-1-g839d6986
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-sgv2-silent-verify.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/415
-    kernel: 461837dc
-    note: 'Silent SGV2 selfcheck PASS on F45 7.3.0-86 (461837dc), speakerguardd-v2
-      0.91 + pipewire 1.6.12-1.fc45.aurora2 + aurora-audio 4.1-36: kernel/hardware/voicing/graph/mic
-      all pass (512-frame quantum locked, 5 silent pilot starts, 0 xruns on sgv2.sense.j615
-      & sgv2.speaker.j615, muted); audible playback held for authorized window.'
+    kernel: ad6dc4f4
+    note: 'Silent SGV2 selfcheck PASS on F45 7.3.0-88 (ad6dc4f4) + published b23.1
+      + U-Boot 2026.07-34, speakerguardd-v2 0.91 + pipewire 1.6.12 + aurora-audio
+      4.1-36: 512-frame quantum locked, 5 silent pilot starts, 0 xruns on sense/speaker,
+      verify mic pass (3 mics 48 kHz); muted, audible held by policy.'
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4
