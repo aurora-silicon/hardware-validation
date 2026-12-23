@@ -79,3 +79,14 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): U-Boot 2026.07-aurora-src.20261217203151-g2b7cca5bb0c8 booted cleanly with MTP keyboard+touchpad handoff and 0 DART faults; interactive menu keypresses require hands-on. (https://github.com/aurora-silicon/u-boot/pull/119)
 - ⚠️ **j700** Desktop frame pacing and hardware cursor (GNOME and KDE Wayland): Stub 27.2, internal 60 Hz GNOME: animation 59.70-59.84 Hz, pointer 59.84 Hz (1000 moves, 1 >1.5p), overview 59.96-59.99 Hz, app_open 59.99 Hz, glmark2-wayland 10397 FPS (0.096 ms, Apple A18 Pro G17P B1 Borealis); 0 DRM cursor planes (dcp@412e00000 iomfb-surfaces=[0], camera-indicator=[1]). Window drag, native KDE, and HW cursor pending. (https://github.com/aurora-silicon/linux/pull/5668)
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [MacBook Neo](../Boards/j700.md#versions-of-this-mac) `j700` | 6 CPU / 5 GPU cores, without Touch ID reader | ✅ [started (team, kernel `c0afbd055f33`)](https://github.com/aurora-silicon/aura/pull/983#issuecomment-7895574338) |
+| [MacBook Neo](../Boards/j700.md#versions-of-this-mac) `j700` | 6 CPU / 5 GPU cores, with Touch ID reader | ✅ [started (ours, kernel `b06c27f1b913`)](../evidence/j700/20261218-b1-sweep-b06c27f1.md) |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

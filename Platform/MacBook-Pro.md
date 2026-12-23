@@ -261,3 +261,61 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 - ⚠️ **j804** Sleep (s2idle) + wake: Exact author trial. Awake SW_LID and KEY_POWER worked, then 2/2 s2idle wakes passed with one power-button wake and one lid-open wake. The separate RTC-alarm result was 4/4 at Linux #4832 9137c8e5: https://github.com/aurora-silicon/linux/pull/4832 At Linux #4840 c75b9f0bf3bb the writable SMC RTC is rtc0 and the PMU alarm is rtc1. Two explicit rtc1 alarm wakes passed; default rtc0 is for clock writes. https://github.com/aurora-silicon/linux/pull/4840 At replacement 384c2f54, the DT property is present and the author repeated awake lid/button events and 2/2 s2idle wakes via the button and lid. (https://github.com/aurora-silicon/linux/pull/4837#issuecomment-7458673076)
 - ⚠️ **j804** Reboot, power off, watchdog: Author trial at the exact Linux head. SMC reboot handler registered and rebooted cleanly to macOS. Poweroff and watchdog were outside this trial. The Linux #4840 exact c75b9f0bf3bb RTC alias trial also rebooted cleanly via SMC. https://github.com/aurora-silicon/linux/pull/4840 (https://github.com/aurora-silicon/linux/pull/4832)
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [MacBook Pro (16-inch, M1 Pro, 2021)](../Boards/j316s.md#versions-of-this-mac) `j316s` | 10 CPU / 16 GPU cores | ✅ [started (kernel `5d87fa79150a`)](../Boards/j316s.md#validation) |
+| [MacBook Pro (13-inch, M1, 2020)](../Boards/j293.md#versions-of-this-mac) `j293` | 8 CPU / 8 GPU cores | ⚠️ [ran, start only partly shown](../Boards/j293.md#validation) |
+| [MacBook Pro (14-inch, M1 Pro, 2021)](../Boards/j314s.md#versions-of-this-mac) `j314s` | 8 CPU / 14 GPU cores | ⚠️ [ran, start only partly shown (outside tester)](../evidence/j314s/20261214-linux5923-deep-resume.md) |
+| [MacBook Pro (14-inch, M1 Pro, 2021)](../Boards/j314s.md#versions-of-this-mac) `j314s` | 10 CPU / 14 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (14-inch, M1 Pro, 2021)](../Boards/j314s.md#versions-of-this-mac) `j314s` | 10 CPU / 16 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (14-inch, M1 Max, 2021)](../Boards/j314c.md#versions-of-this-mac) `j314c` | 10 CPU / 24 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch, M1 Max, 2021)](../Boards/j314c.md#versions-of-this-mac) `j314c` | 10 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (16-inch, M1 Max, 2021)](../Boards/j316c.md#versions-of-this-mac) `j316c` | 10 CPU / 24 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (16-inch, M1 Max, 2021)](../Boards/j316c.md#versions-of-this-mac) `j316c` | 10 CPU / 32 GPU cores | ✅ [started (outside tester, kernel `1675a623`)](../evidence/j316c/20261206-board-rows.log) |
+| [MacBook Pro (13-inch, M2, 2022)](../Boards/j493.md#versions-of-this-mac) `j493` | 8 CPU / 10 GPU cores | ⚠️ [ran, start only partly shown](../Boards/j493.md#validation) |
+| [MacBook Pro (14-inch, M2 Pro, 2023)](../Boards/j414s.md#versions-of-this-mac) `j414s` | 10 CPU / 16 GPU cores | ⚠️ [ran, start only partly shown (team)](../evidence/j414s/20261207-linux-3384-rtkit-oslog.md) |
+| [MacBook Pro (14-inch, M2 Pro, 2023)](../Boards/j414s.md#versions-of-this-mac) `j414s` | 12 CPU / 19 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (14-inch, M2 Max, 2023)](../Boards/j414c.md#versions-of-this-mac) `j414c` | 12 CPU / 30 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch, M2 Max, 2023)](../Boards/j414c.md#versions-of-this-mac) `j414c` | 12 CPU / 38 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (16-inch, M2 Pro, 2023)](../Boards/j416s.md#versions-of-this-mac) `j416s` | 12 CPU / 19 GPU cores | ⚠️ [ran, start only partly shown](../evidence/j416s) |
+| [MacBook Pro (16-inch, M2 Max, 2023)](../Boards/j416c.md#versions-of-this-mac) `j416c` | 12 CPU / 30 GPU cores | ✅ [started (outside tester, kernel `c0a478db512b`)](https://github.com/aurora-silicon/linux/pull/4177) |
+| [MacBook Pro (16-inch, M2 Max, 2023)](../Boards/j416c.md#versions-of-this-mac) `j416c` | 12 CPU / 38 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (14-inch, M3, 2023)](../Boards/j504.md#versions-of-this-mac) `j504` | 8 CPU / 10 GPU cores | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/linux/pull/524) |
+| [MacBook Pro (14-inch, M3 Pro, Nov 2023)](../Boards/j514s.md#versions-of-this-mac) `j514s` | 11 CPU / 14 GPU cores | ✅ [started (outside tester, kernel `f5f6446c0265`)](../evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log) |
+| [MacBook Pro (14-inch, M3 Pro, Nov 2023)](../Boards/j514s.md#versions-of-this-mac) `j514s` | 12 CPU / 18 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (16-inch, M3 Pro, Nov 2023)](../Boards/j516s.md#versions-of-this-mac) `j516s` | 12 CPU / 18 GPU cores | ✅ [started (kernel `c0afbd055f33`)](../Boards/j516s.md#validation) |
+| [MacBook Pro (14-inch, M3 Max, 16 CPU cores, Nov 2023)](../Boards/j514c.md#versions-of-this-mac) `j514c` | 16 CPU / 40 GPU cores | ⚠️ [ran, start only partly shown (outside tester, kernel `fc5dbfef4b12`)](https://github.com/aurora-silicon/linux/pull/4410) |
+| [MacBook Pro (16-inch, M3 Max, 16 CPU cores, Nov 2023)](../Boards/j516c.md#versions-of-this-mac) `j516c` | 16 CPU / 40 GPU cores | ✅ [started (kernel `cff875630c61`)](../Boards/j516c.md#validation) |
+| [MacBook Pro (14-inch, M3 Max, 14 CPU cores, Nov 2023)](../Boards/j514m.md#versions-of-this-mac) `j514m` | 14 CPU / 30 GPU cores | ⚠️ [ran, start only partly shown](../evidence/j514m) |
+| [MacBook Pro (16-inch, M3 Max, 14 CPU cores, Nov 2023)](../Boards/j516m.md#versions-of-this-mac) `j516m` | 14 CPU / 30 GPU cores | ⚠️ [ran, start only partly shown](../evidence/j516m) |
+| [MacBook Pro (16-inch, M4 Pro)](../Boards/j616s.md#versions-of-this-mac) `j616s` | 14 CPU / 20 GPU cores | ✅ [started (kernel `b06c27f1b913`)](../Boards/j616s.md#validation) |
+| [MacBook Pro (14-inch, M4, 2024)](../Boards/j604.md#versions-of-this-mac) `j604` | 10 CPU / 10 GPU cores | ⚠️ [ran, start only partly shown](../Boards/j604.md#validation) |
+| [MacBook Pro (14-inch, M4 Pro)](../Boards/j614s.md#versions-of-this-mac) `j614s` | 12 CPU / 16 GPU cores | ✅ [started (outside tester, kernel `84734bd09c79`)](../evidence/j614s) |
+| [MacBook Pro (14-inch, M4 Pro)](../Boards/j614s.md#versions-of-this-mac) `j614s` | 14 CPU / 20 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch, M4 Max, 2024)](../Boards/j614c.md#versions-of-this-mac) `j614c` | 14 CPU / 32 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (14-inch, M4 Max, 2024)](../Boards/j614c.md#versions-of-this-mac) `j614c` | 16 CPU / 40 GPU cores | ✅ [started (outside tester, kernel `acc5677327eb`)](../evidence/j614c/20261215-board-rows.md) |
+| [MacBook Pro (16-inch, M4 Max)](../Boards/j616c.md#versions-of-this-mac) `j616c` | 14 CPU / 32 GPU cores | ✅ [started (outside tester, kernel `ccdbe862f560`)](../evidence/j616c/20261210-j616c-next3-validation.log) |
+| [MacBook Pro (16-inch, M4 Max)](../Boards/j616c.md#versions-of-this-mac) `j616c` | 16 CPU / 40 GPU cores | ✅ [started (outside tester)](../evidence/j616c/20261207-linux-4918-gpu-sleep.md) |
+| [MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)](../Boards/k114s.md#versions-of-this-mac) `k114s` | 15 CPU / 16 GPU cores | ✅ [started (outside tester, kernel `a98b1c0a849e`)](https://github.com/aurora-silicon/linux/pull/6848) |
+| [MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)](../Boards/k114s.md#versions-of-this-mac) `k114s` | 18 CPU / 20 GPU cores | ✅ [started (ours, kernel `dae46dda`)](../evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md) |
+| [MacBook Pro (14-inch, M5, 2025)](../Boards/j704.md#versions-of-this-mac) `j704` | 10 CPU / 10 GPU cores | ✅ [started (kernel `1675a62307d2`)](../Boards/j704.md#validation) |
+| [MacBook Pro (14-inch, M5 Pro, 2026)](../Boards/j714s.md#versions-of-this-mac) `j714s` | 15 CPU / 16 GPU cores | ⚠️ [ran, start only partly shown (outside tester)](https://github.com/aurora-silicon/linux/pull/6848) |
+| [MacBook Pro (14-inch, M5 Pro, 2026)](../Boards/j714s.md#versions-of-this-mac) `j714s` | 18 CPU / 20 GPU cores | ✅ [started (team, kernel `9017509234a5`)](../evidence/j714s/rtb1-90175092.txt) |
+| [MacBook Pro (14-inch, M5 Max, 2026)](../Boards/j714c.md#versions-of-this-mac) `j714c` | 18 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch, M5 Max, 2026)](../Boards/j714c.md#versions-of-this-mac) `j714c` | 18 CPU / 40 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (16-inch, M5 Pro, 2026)](../Boards/j716s.md#versions-of-this-mac) `j716s` | 18 CPU / 20 GPU cores | ⚠️ [ran, start only partly shown](../Boards/j716s.md#validation) |
+| [MacBook Pro (16-inch, M5 Max, 2026)](../Boards/j716c.md#versions-of-this-mac) `j716c` | 18 CPU / 32 GPU cores | ⬜ no start recorded |
+| [MacBook Pro (16-inch, M5 Max, 2026)](../Boards/j716c.md#versions-of-this-mac) `j716c` | 18 CPU / 40 GPU cores | ⚠️ [ran, start only partly shown (outside tester)](https://github.com/aurora-silicon/linux/pull/5126) |
+| [MacBook Pro (14-inch PROLED XDR, M5 Max, 2026)](../Boards/k114c.md#versions-of-this-mac) `k114c` | 18 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch PROLED XDR, M5 Max, 2026)](../Boards/k114c.md#versions-of-this-mac) `k114c` | 18 CPU / 40 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (16-inch PROLED XDR, M5 Pro, 2026)](../Boards/k116s.md#versions-of-this-mac) `k116s` | 18 CPU / 20 GPU cores | ⚠️ [ran, start only partly shown](../evidence/k116s) |
+| [MacBook Pro (16-inch PROLED XDR, M5 Max, 2026)](../Boards/k116c.md#versions-of-this-mac) `k116c` | 18 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (16-inch PROLED XDR, M5 Max, 2026)](../Boards/k116c.md#versions-of-this-mac) `k116c` | 18 CPU / 40 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Pro (14-inch, M6)](../Boards/j804.md#versions-of-this-mac) `j804` | 12 CPU / 12 GPU cores | ⚠️ [ran, start only partly shown](../Boards/j804.md#validation) |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

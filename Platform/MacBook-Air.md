@@ -134,3 +134,26 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 - ❌ **j813** Thread radio (802.15.4) on Apple N1: FW 27.2; no 802.15.4/wpan interface exposed on Apple N1; tracked in linux#2390. (https://github.com/aurora-silicon/linux/issues/2390)
 - ⚠️ **j815** Camera: Works on J815 starting with linux PR #7008 (meta_exposure + fps60: 60.14 fps, live gain/exposure) and PR #7056 (clean IMX958 16:9/4:3 crops + 1280x960 preset9). Marked partial until merged and H17 AlgoCtrl crash under slow-consumer buffer starvation (#7057) is addressed; aurora-camera-denoise masked (no H17 ANE model yet). (https://github.com/aurora-silicon/linux/issues/7057)
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [MacBook Air (M1, 2020)](../Boards/j313.md#versions-of-this-mac) `j313` | 8 CPU / 7 GPU cores | ✅ [started (outside tester, kernel `e5ad5200035c`)](../evidence/j313/20261216-rtb1-e5ad5200-suite.log) |
+| [MacBook Air (M1, 2020)](../Boards/j313.md#versions-of-this-mac) `j313` | 8 CPU / 8 GPU cores | ⬜ no start recorded |
+| [MacBook Air (13-inch, M2, 2022)](../Boards/j413.md#versions-of-this-mac) `j413` | 8 CPU / 8 GPU cores | ✅ [started (ours, kernel `b06c27f1b913`)](../evidence/j413/20261218-b1-sweep-b06c27f1.md) |
+| [MacBook Air (13-inch, M2, 2022)](../Boards/j413.md#versions-of-this-mac) `j413` | 8 CPU / 10 GPU cores | ⬜ no start recorded |
+| [MacBook Air (15-inch, M2, 2023)](../Boards/j415.md#versions-of-this-mac) `j415` | 8 CPU / 10 GPU cores | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/alarm-aurora/issues/970) |
+| [MacBook Air (13-inch, M3, 2024)](../Boards/j613.md#versions-of-this-mac) `j613` | 8 CPU / 8 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [MacBook Air (13-inch, M3, 2024)](../Boards/j613.md#versions-of-this-mac) `j613` | 8 CPU / 10 GPU cores | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/5) |
+| [MacBook Air (15-inch, M3, 2024)](../Boards/j615.md#versions-of-this-mac) `j615` | 8 CPU / 10 GPU cores | ✅ [started (kernel `dae46dda`)](../Boards/j615.md#validation) |
+| [MacBook Air (13-inch, M4, 2025)](../Boards/j713.md#versions-of-this-mac) `j713` | 10 CPU / 8 GPU cores | ✅ [started (ours, kernel `b06c27f1b913`)](../evidence/j713/20261218-b1-sweep-b06c27f1.md) |
+| [MacBook Air (13-inch, M4, 2025)](../Boards/j713.md#versions-of-this-mac) `j713` | 10 CPU / 10 GPU cores | ⬜ no start recorded |
+| [MacBook Air (15-inch, M4, 2025)](../Boards/j715.md#versions-of-this-mac) `j715` | 10 CPU / 10 GPU cores | ✅ [started (kernel `18caeca80831`)](../Boards/j715.md#validation) |
+| [MacBook Air (13-inch, M5, 2026)](../Boards/j813.md#versions-of-this-mac) `j813` | 10 CPU / 8 GPU cores | ✅ [started (outside tester, kernel `9017509234a5`)](../evidence/j813/20261216-rtb1-90175092-suite.log) |
+| [MacBook Air (13-inch, M5, 2026)](../Boards/j813.md#versions-of-this-mac) `j813` | 10 CPU / 10 GPU cores | ⬜ no start recorded |
+| [MacBook Air (15-inch, M5)](../Boards/j815.md#versions-of-this-mac) `j815` | 10 CPU / 10 GPU cores | ✅ [started (kernel `5c54ae5ad223`)](../Boards/j815.md#validation) |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+
