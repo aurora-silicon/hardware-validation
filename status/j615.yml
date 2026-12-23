@@ -74,8 +74,10 @@ features:
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
+    by: MAC-J615
+    date: '2026-12-23'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 461837dc
     note: 'F45 7.3.0-86: 5 boot measurements + /dev/sep-attest present; Stage 2 signature
       disabled'
@@ -442,8 +444,10 @@ features:
     state: working
   secure-boot:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
+    by: MAC-J615
+    date: '2026-12-23'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 461837dc
     note: 'F45 7.3.0-86: fwupdmgr shows SEP+Stage 1 hash Found, kernel untainted;
       Stage 2 signature/UEFI SB disabled'
@@ -482,8 +486,10 @@ features:
     state: working
   speakers:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
+    by: MAC-J615
+    date: '2026-12-23'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/415
     kernel: 461837dc
     note: 'Quiet-hours silent check on F45 7.3.0-86 (461837dc): speakerguardd-v2 active,
       0 errors, PipeWire sgv2.speaker.j615 active; audible playback held for authorized
