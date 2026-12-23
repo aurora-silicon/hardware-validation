@@ -14,11 +14,12 @@ features:
     state: working
   av1:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   battery:
     aura: dev-8785b07e4bf4
@@ -34,11 +35,12 @@ features:
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: F45 7.3.0-86 (461837dc) Geekbench 6.7.1 CPU PASS (cpu/19626875, balanced,
-      0 faults)
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: Beta 4 7.4.0-aurora9 (dae46dda) Geekbench 6.7.1 CPU PASS (https://browser.geekbench.com/v6/cpu/19630045,
+      0 faults; Borealis Vulkan also PASS at compute/7024966).
     state: working
   bench-gpu:
     aura: dev-8785b07e4bf4
@@ -84,11 +86,12 @@ features:
     state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   boot-kbd-usb:
     aura: dev-8785b07e4bf4
@@ -127,43 +130,48 @@ features:
     state: working
   capture-privacy-overlay:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   cpu-info:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   cpufreq:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   cpuidle:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   crypto-aes:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   deep-sleep:
     aura: dev-8785b07e4bf4
@@ -193,11 +201,12 @@ features:
     state: partial
   device-security:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   display:
     aura: dev-8785b07e4bf4
@@ -260,11 +269,12 @@ features:
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -313,35 +323,39 @@ features:
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   kbd-backlight:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   magsafe:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   mic-lid-disconnect:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-84-full-sweep.md
-    kernel: 94f58732cb79
-    note: 'Default F45 7.3.0-84 (94f58732cb79) + Mesa ede6b1ff (-17) sweep: PASS (0
-      failed units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   mics:
     aura: dev-8785b07e4bf4
@@ -353,19 +367,21 @@ features:
     state: working
   nfc:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   notch:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   nvme:
     aura: dev-8785b07e4bf4
@@ -381,35 +397,39 @@ features:
     state: working
   nvram:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   perf-pmu:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   power-profiles:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   prores:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   reboot:
     aura: dev-8785b07e4bf4
@@ -437,11 +457,12 @@ features:
     state: working
   scaler:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   secure-boot:
     aura: dev-8785b07e4bf4
@@ -455,11 +476,12 @@ features:
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   sep:
     aura: dev-8785b07e4bf4
@@ -499,11 +521,12 @@ features:
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   tb-display-tunnel:
     aura: dev-8785b07e4bf4
@@ -519,11 +542,12 @@ features:
     state: untested
   tb-p2p:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-82-full-sweep.md
-    kernel: 9a11280f695c
-    note: F45 7.3.0-82 (9a11280f695c) default-install sweep PASS; Mesa 27.0.0-15 (5670561c),
-      GStreamer Patch907 AVE 1080p30 H.264+H.265 PASS, s2idle+deep x2 PASS
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   touchid-external:
     aura: dev-8785b07e4bf4
@@ -538,19 +562,21 @@ features:
     state: untested
   touchid-internal:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   touchid-lid-disable:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-84-full-sweep.md
-    kernel: 94f58732cb79
-    note: 'Default F45 7.3.0-84 (94f58732cb79) + Mesa ede6b1ff (-17) sweep: PASS (0
-      failed units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   usb:
     aura: dev-8785b07e4bf4
@@ -566,11 +592,12 @@ features:
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -598,19 +625,21 @@ features:
     state: working
   video-enc:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   wifi:
     aura: dev-8785b07e4bf4
@@ -626,9 +655,10 @@ features:
     state: working
   wifi-6ghz:
     aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261222-default-86-full-sweep.md
-    kernel: 461837dc
-    note: 'Default F45 7.3.0-86 (461837dc) + Mesa ede6b1ff (-17) sweep: PASS (0 failed
-      units, Enforcing, 0 faults)'
+    by: MAC-J615
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
+    kernel: dae46dda
+    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
+      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
