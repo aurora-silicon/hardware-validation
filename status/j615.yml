@@ -22,16 +22,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   battery:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
@@ -53,28 +52,26 @@ features:
       faults.'
     state: working
   bluetooth:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   boot-attestation:
     aura: 1.0.0b23.1-1-g839d6986
@@ -119,16 +116,15 @@ features:
       the green LED / notch U).'
     state: working
   camera:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   capture-privacy-overlay:
     aura: dev-8785b07e4bf4
@@ -176,16 +172,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   deep-sleep:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -208,16 +203,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   display:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   display-audio:
     aura: dev-8785b07e4bf4
@@ -255,16 +249,15 @@ features:
       were disconnected on 16 Dec, so a current display retest is pending.
     state: partial
   gpu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
@@ -309,16 +302,15 @@ features:
       measurement.
     state: untested
   input:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
@@ -385,16 +377,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   nvme:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -433,28 +424,26 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   reboot:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   s2idle:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -486,28 +475,26 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   sep:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   smc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   speakers:
     aura: 1.0.0b23.1-1-g839d6986
@@ -580,16 +567,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   usb:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
@@ -613,16 +599,15 @@ features:
       Needs the EG02 TB5 dock re-attached (hands, MORNING.md).'
     state: working
   video:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   video-enc:
     aura: dev-8785b07e4bf4
@@ -643,16 +628,15 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   wifi:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23.3
     date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
     kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
+      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
+      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
+      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
+      muted.'
     state: working
   wifi-6ghz:
     aura: dev-8785b07e4bf4
