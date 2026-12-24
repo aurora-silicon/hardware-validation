@@ -12881,14 +12881,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 52,
-    "partial": 10,
+    "working": 53,
+    "partial": 9,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 66,
     "working_on_pin": 0,
-    "stale_working": 52
+    "stale_working": 53
    },
    "features": {
     "boot": {
@@ -13164,15 +13164,14 @@
      "matches_pin": false
     },
     "secure-boot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#secure-boot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: 5 measurements (measurement@0..4) in aurora,boot-security, UEFI Secure Boot off (Setup Mode), SELinux Enforcing; enforcing Stage 1 enrolment and release keys remain open.",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-272-secure-boot-enforce.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-272-secure-boot-enforce.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.3",
+     "note": "Full 8-stage Secure Boot enforce matrix PASS on 7.3.0-89 + Aura v1.0.0b23.3 + installed uboot-aurora 2026.07-34 (SecureBoot=1, lockdown=integrity, 16 DMA + 1 identity MTP IOMMU groups, aurora.vendorfw bound, signed addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed dummy.ko PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl PASS, final-prod restored). Production Stage 1/release keys remain tracked in aurora-platform#57.",
      "matches_pin": false
     },
     "device-security": {
