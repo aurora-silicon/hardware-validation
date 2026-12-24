@@ -70,14 +70,13 @@ features:
       (20/20 clean, 0 kbd_bad, 11 video nodes)'
     state: working
   boot-attestation:
-    aura: 1.0.0b23.1-1-g839d6986
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-boot-attestation.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: ad6dc4f4
-    note: Saved-default live zero-reboot remote SEP attestation PASS on 7.3.0-88 +
-      b23.1 (0x8122/0x2f, 4/4 ECDSA, exact DTB+U-Boot SHA-384 witnesses, 1.114 s/1.089
-      s, all negative controls refused); advisory saved boot only.
+    evidence: evidence/j615/20261225-boot-attestation.md
+    note: '2026-12-25: saved-default (7.3.0-88 + b23.1) 4/4 DAK ECDSA PASS (1.114s/1.089s)
+      AND paired 8-stage enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1,
+      lockdown=integrity, 26 DMA+1 identity IOMMU) 4/4 DAK ECDSA ACCEPT (1.497s/1.078s)
+      + e5c-tamperctl dtb REJECT against golden enforcing CoRIM + advisory REJECT;
+      saved default stays advisory, no /dev/tpm0 or Apple dcrt'
     state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
@@ -439,16 +438,17 @@ features:
       full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
     state: working
   secure-boot:
-    aura: 1.0.0b23.1-1-g839d6986
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    aura: v1.0.0b23-15-gc106f72f
+    date: '2026-12-25'
+    evidence: evidence/j615/20261225-secure-boot.md
     kernel: ad6dc4f4
-    note: 'F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: fwupdmgr
-      security shows UEFI vars Locked, SEP + Stage 1 hash Found, kernel Untainted;
-      Stage 2 signature/UEFI secure boot/Full Security disabled pending 1TR Full Security
-      enrollment.'
-    state: partial
+    note: '2026-12-25: 8-stage enforcing Secure Boot matrix PASS from live aura/stage2.bin
+      (e1-signed SecureBoot=1 lockdown=integrity sig_enforce=Y kexec=1 26 DMA+1 identity
+      IOMMU signed addon verified unsigned/stranger rejected 7/7 runtime refusals
+      + signed dummy.ko PASS; e2-unsigned/e3-stranger/e4-tampered-uki/e5-tampered-stage2
+      all refused & self-reverted 50-51s; e5c-tamperctl PASS; final-prod restored
+      byte-exact)'
+    state: working
   sensors-aop:
     aura: dev-8785b07e4bf4
     by: MAC-J615

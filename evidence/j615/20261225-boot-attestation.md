@@ -1,6 +1,6 @@
-# J615 saved-default boot attestation on 25 December 2026
+# J615 saved-default & paired enforcing boot attestation on 25 December 2026
 
-**Partial.** Zero-reboot live remote SEP attestation passed on the **saved production default** installation (`7.3.0-88.fc45.aurora.aarch64` + Aura `1.0.0b23.1-1-g839d6986`). Status remains `partial` because the saved default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
+**Partial.** Live remote SEP attestation passed on both the **saved production default** (`7.3.0-88.fc45.aurora.aarch64` + Aura `1.0.0b23.1-1-g839d6986`) and on the **paired 8-stage enforcing Secure Boot matrix** (`v1.0.0b23-15-gc106f72f` + `7.3.0-88.fc45.aurora.aarch64`, promoting `j615/secure-boot` to `working`). Status remains `partial` because the saved production default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
 
 ## Saved-default boot environment
 
@@ -37,9 +37,19 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 | Fresh 32 B | 1.114 s | `0x8122` / `0x2f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 | Fresh 16 B | 1.089 s | `0x8122` / `0x2f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 
+## Paired 8-stage enforcing Secure Boot + live remote SEP attestation (`v1.0.0b23-15-gc106f72f`)
+
+Running the full 8-stage enforcing Secure Boot matrix from live `/boot/efi/aura/stage2.bin` (`cecdc60d...`, owner test keys, `release_authorized=false`; `e2-unsigned`, `e3-stranger`, `e4-tampered-uki`, and `e5-tampered-stage2` all physically refused and self-reverted in `50-51 s`):
+
+| Trial | Enforcing state | Live remote SEP attestation (`32 B` / `16 B`) | Cross-boot negative control |
+|---|---|---|---|
+| `e1-signed` (`boot_id=4fe900c5...`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `26` DMA + `1` identity IOMMU groups, signed addon applied, unsigned/stranger rejected, 7/7 runtime refusals + signed `dummy.ko` PASS | **4/4 DAK ECDSA ACCEPT** (`1.497 s` / `1.078 s`), exact `t8122-j615.dtb` (`0ad43d67...`) + seeded enforcing U-Boot (`062c3d0e...`) SHA-384 witness match, `secboot-policy` enforcing (`7e121acd...`), `prev-stage-0` verdict `6`, lab `sep-csr/1` CoRIM PASS | Saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`) |
+| `e5c-tamperctl` (`boot_id=a87baaff...`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, 7/7 runtime refusals PASS | **4/4 DAK ECDSA PASS on own pins** (`dtb` `a2a306c3...`, `1.260 s` / `1.017 s`) | **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for dtb`, both `32 B` and `16 B`) |
+| `final-prod` (`boot_id=bfcc0aba...`) | Saved `aura/stage2.bin` (`cecdc60d...`) and `BOOTAA64.EFI` (`24320d31...`) byte-exact restored, `marker=none`, `trial=none`, `SELinux=Enforcing`, `0` failed units | — | — |
+
 ## Honest limits
 
 - `kernel` in the Stage 2 `AURMBL01` log measures U-Boot, not the Linux kernel/initramfs/cmdline; the saved boot runs in advisory mode with UEFI Secure Boot and lockdown off.
 - Key continuity is anchored to the lab-pinned J615 DAK (no Apple `dcrt` chain against an adversarial owner).
 - No resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
-- Lab receipt: `traces/boot/20261225-eac-saved-attest/j615-saved-attest.json`.
+- Lab receipts: `traces/boot/20261225-eac-saved-attest/j615-saved-attest.json` and `traces/boot/20261225-eac-enforce-j615/` (`SHA256SUMS` verified).
