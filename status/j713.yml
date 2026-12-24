@@ -74,15 +74,14 @@ features:
       12 video nodes)'
     state: working
   boot-attestation:
-    aura: dev-c0f172cdac44
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-attestation.md
+    aura: 1.0.0b23.2-1-g831207e2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: c8ac7b988c5a487da6bf1caf6f09560b988ffa2d
-    note: One-time paired trial accepted both challenges with a 728-byte sealed log.
-      Wrong nonces, earlier logs and wrong DTB and U-Boot witnesses rejected. Kernel-only
-      control rejected. Default boot and remote challenge pending.
+    kernel: 97e6863748ac
+    note: Saved-default live zero-reboot remote SEP attestation PASS on 7.3.0-89 +
+      b23.2 (0x8132/0x800002f, 4/4 ECDSA, exact DTB+U-Boot SHA-384 witnesses, 1.245
+      s/1.086 s, all negative controls refused); advisory saved boot only.
     state: partial
   boot-kbd-internal:
     aura: 1.0.0b21.3-ga50b4a4c
