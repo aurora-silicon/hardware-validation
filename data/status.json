@@ -8390,14 +8390,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 53,
-    "partial": 7,
+    "working": 54,
+    "partial": 6,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 64,
     "working_on_pin": 0,
-    "stale_working": 53
+    "stale_working": 54
    },
    "features": {
     "boot": {
@@ -8670,15 +8670,14 @@
      "matches_pin": false
     },
     "secure-boot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#secure-boot",
-     "date": "2026-12-23",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md",
-     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-secure-boot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-secure-boot.md",
      "kernel": "ad6dc4f4",
-     "aura": "1.0.0b23.1-1-g839d6986",
-     "note": "F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: fwupdmgr security shows UEFI vars Locked, SEP + Stage 1 hash Found, kernel Untainted; Stage 2 signature/UEFI secure boot/Full Security disabled pending 1TR Full Security enrollment.",
+     "aura": "v1.0.0b23-15-gc106f72f",
+     "note": "2026-12-25: 8-stage enforcing Secure Boot matrix PASS from live aura/stage2.bin (e1-signed SecureBoot=1 lockdown=integrity sig_enforce=Y kexec=1 26 DMA+1 identity IOMMU signed addon verified unsigned/stranger rejected 7/7 runtime refusals + signed dummy.ko PASS; e2-unsigned/e3-stranger/e4-tampered-uki/e5-tampered-stage2 all refused & self-reverted 50-51s; e5c-tamperctl PASS; final-prod restored byte-exact)",
      "matches_pin": false
     },
     "device-security": {
@@ -8697,11 +8696,8 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
      "date": "2026-12-25",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-boot-attestation.md",
-     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-boot-attestation.md",
-     "kernel": "ad6dc4f4",
-     "aura": "1.0.0b23.1-1-g839d6986",
-     "note": "Saved-default live zero-reboot remote SEP attestation PASS on 7.3.0-88 + b23.1 (0x8122/0x2f, 4/4 ECDSA, exact DTB+U-Boot SHA-384 witnesses, 1.114 s/1.089 s, all negative controls refused); advisory saved boot only.",
+     "note": "2026-12-25: saved-default (7.3.0-88 + b23.1) 4/4 DAK ECDSA PASS (1.114s/1.089s) AND paired 8-stage enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1, lockdown=integrity, 26 DMA+1 identity IOMMU) 4/4 DAK ECDSA ACCEPT (1.497s/1.078s) + e5c-tamperctl dtb REJECT against golden enforcing CoRIM + advisory REJECT; saved default stays advisory, no /dev/tpm0 or Apple dcrt",
      "matches_pin": false
     },
     "smc": {
