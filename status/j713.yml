@@ -2,14 +2,13 @@
 features:
   ane:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   av1:
     aura: 1.0.0b23.2
@@ -22,14 +21,13 @@ features:
     state: working
   battery:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   bench-cpu:
     aura: 1.0.0b23.2
@@ -53,25 +51,23 @@ features:
     state: working
   bluetooth:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   boot:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   boot-attestation:
     date: '2026-12-25'
@@ -186,14 +182,13 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -219,14 +214,13 @@ features:
     state: working
   display:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -262,14 +256,13 @@ features:
     state: working
   gpu:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b23.2
@@ -313,14 +306,13 @@ features:
     state: untested
   input:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   jpeg:
     aura: 1.0.0b23.2
@@ -380,25 +372,23 @@ features:
     state: working
   notch:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   nvme:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   nvram:
     aura: 1.0.0b23.2
@@ -438,25 +428,23 @@ features:
     state: working
   reboot:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   s2idle:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   scaler:
     aura: 1.0.0b23.2
@@ -490,25 +478,23 @@ features:
     state: working
   sep:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   smc:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   sme:
     aura: 1.0.0b23.2
@@ -531,14 +517,13 @@ features:
     state: partial
   stub-272:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   tb-display-tunnel:
     by: RyanTheTide
@@ -594,14 +579,13 @@ features:
     state: working
   usb-pd:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
@@ -616,14 +600,13 @@ features:
     state: working
   video:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   video-enc:
     aura: 1.0.0b23.2
@@ -645,14 +628,13 @@ features:
     state: working
   wifi:
     aura: 1.0.0b23.3
-    by: RyanTheTide
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261224-linux-7.4-aurora18-b233-final.md
-    kernel: 302ed355
-    note: 'Beta 4 final 7.4.0-aurora18 + b23.3 + uboot ge42101402032: beta4-final
-      (5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, glmark2 12798 + compute 4/4, 2/2
-      video 600/600, NVMe 2.0 GB/s, 0 splats) + beta4-quick (20/20 clean, 0 kbd_bad,
-      12 video nodes)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-linux-7.4-aurora19-b233.md
+    kernel: 06fe9961
+    note: 'Signed 7.4.0-aurora19 (06fe9961) + aura 1.0.0b23.3 + uboot ge42101402032:
+      aurora19-short (SEC9 PASS, 5/5 deep, 1/1 s2idle, 4/4 GPU-across-sleep, 2/2 600f
+      bit-exact AVD decode, NVMe 2.1 GB/s, 0 splats) + aurora19-quick (20/20 deep
+      clean, 0 kbd_bad, 0 resync, 12 video nodes)'
     state: working
   wifi-6ghz:
     aura: 1.0.0b23.2
