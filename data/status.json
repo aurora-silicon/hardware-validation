@@ -2117,8 +2117,8 @@
    ],
    "counts": {
     "working": 45,
-    "partial": 5,
-    "broken": 1,
+    "partial": 6,
+    "broken": 0,
     "untested": 11,
     "na": 5,
     "applicable": 62,
@@ -2423,15 +2423,14 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-status.md",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Stub 27.2. Saved install lacks /dev/sep-attest, TPM devices and a TCG event log. No fresh quote possible. Prior b23 trial had five measurements and /dev/sep-attest. Strict verification remains required.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
      "matches_pin": false
     },
     "smc": {
