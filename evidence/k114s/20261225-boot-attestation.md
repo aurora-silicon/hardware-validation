@@ -1,6 +1,6 @@
-# K114s saved-default boot attestation on 25 December 2026
+# K114s saved-default & paired enforcing boot attestation on 25 December 2026
 
-**Partial.** Zero-reboot live remote SEP attestation passed on the **saved production default** Ubuntu installation (`7.3.0-10-aurora` + Aura `1.0.0b23.2`, `stage1=1.0.0b23`). Status remains `partial` because the saved default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
+**Partial.** Live remote SEP attestation passed on both the **saved production default** Ubuntu installation (`7.3.0-10-aurora` + `stage1=1.0.0b23` + `stage2=1.0.0b23.2`) and on the **paired 8-stage enforcing Secure Boot matrix** (`v1.0.0b23-15-gc106f72f` + `7.3.0-10-aurora`, co-executed with `SECBOOT-SHIP`'s `k114s` 8-stage enforcing pass). Status remains `partial` because the saved default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
 
 ## Saved-default boot environment
 
@@ -37,9 +37,19 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 | Fresh 32 B | 0.768 s | `0x6050` / `0x800002f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 | Fresh 16 B | 0.659 s | `0x6050` / `0x800002f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 
+## Paired 8-stage enforcing Secure Boot + live remote SEP attestation (`v1.0.0b23-15-gc106f72f`)
+
+Co-executed inside the `k114s` 8-stage enforcing Secure Boot matrix (`e2-unsigned`, `e3-stranger`, `e4-tampered-uki`, and `e5-tampered-stage2` all physically refused and self-reverted in `51 s`; `owner` test keys, `release_authorized=false`):
+
+| Trial | Enforcing state | Live remote SEP attestation (`32 B` / `16 B`) | Cross-boot negative control |
+|---|---|---|---|
+| `e1-signed` (`boot_id=90d42006...`, `50 s`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `44` DMA IOMMU groups, `aurora.vendorfw` bound, signed addon applied, unsigned/stranger rejected, 7/7 runtime refusals + signed `dummy.ko` PASS | **4/4 DAK ECDSA ACCEPT** (`0.751 s` / `0.632 s`), exact `t6050-k114s.dtb` (`26ba6768...`) + seeded enforcing Ubuntu U-Boot (`cd588832...`, `870,928 B`) SHA-384 witness match, `secboot-policy` enforcing (`7e121acd...`), `prev-stage-0` verdict `6`, lab `sep-csr/1` CoRIM PASS | Saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`) |
+| `e5c-tamperctl` (`boot_id=2dbe7671...`, `43 s`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, 7/7 runtime refusals PASS | **4/4 DAK ECDSA PASS on own pins** (`dtb` `ee8a3c66...`, `0.702 s` / `0.616 s`) | **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for dtb`, both `32 B` and `16 B`) |
+| `final-prod` (`boot_id=fd308620...`, `30 s`) | Saved `m1n1/boot-ctxr.bin` (`8a3bb7ea...`) and `BOOTAA64.EFI` (`9841f7ba...`) byte-exact restored, `marker=none`, `trial=none`, `0` failed units | — | — |
+
 ## Honest limits
 
 - `kernel` in the Stage 2 `AURMBL01` log measures U-Boot, not the Linux kernel/initramfs/cmdline; the saved boot runs in advisory mode with UEFI Secure Boot and lockdown off.
 - Key continuity is anchored to the lab-pinned K114s DAK (no Apple `dcrt` chain against an adversarial owner).
 - No resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
-- Lab receipt: `traces/boot/20261225-eac-saved-attest/k114s-saved-attest.json` (`SHA256SUMS` verified).
+- Lab receipts: `traces/boot/20261225-eac-saved-attest/k114s-saved-attest.json` and `traces/boot/20261225-eac-enforce-k114s/` (`SHA256SUMS` verified).

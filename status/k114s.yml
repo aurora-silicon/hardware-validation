@@ -53,14 +53,13 @@ features:
     kernel: 302ed355
     state: working
   boot-attestation:
-    aura: 1.0.0b23.2
     date: '2026-12-25'
     evidence: evidence/k114s/20261225-boot-attestation.md
-    note: '2026-12-25: zero-reboot saved-default Ubuntu (7.3.0-10-aurora + stage1
-      1.0.0b23 + stage2 1.0.0b23.2, 44 DMA IOMMU) 4/4 DAK ECDSA live remote SEP attestation
-      PASS (0.768s/0.659s, chip 0x6050 / AONSecurity 0x800002f, exact t6050-k114s.dtb
-      + U-Boot SHA-384 witness match, all negative controls refused); saved default
-      stays advisory, no /dev/tpm0 or Apple dcrt'
+    note: '2026-12-25: saved-default Ubuntu (7.3.0-10-aurora + b23.2) 4/4 DAK ECDSA
+      PASS (0.768s/0.659s) AND paired 8-stage enforcing Secure Boot (v1.0.0b23-15-gc106f72f,
+      SecureBoot=1, lockdown=integrity, 44 DMA IOMMU) 4/4 DAK ECDSA ACCEPT (0.751s/0.632s)
+      + e5c-tamperctl dtb REJECT against golden enforcing CoRIM + advisory REJECT;
+      saved default stays advisory, no /dev/tpm0 or Apple dcrt'
     state: partial
   boot-kbd-internal:
     aura: 1.0.0b21.3-ga50b4a4c
