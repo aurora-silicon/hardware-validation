@@ -45,8 +45,8 @@ features:
   boot:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   boot-attestation:
     aura: 1.0.0b23.3
@@ -95,8 +95,8 @@ features:
   camera:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b23.1
@@ -137,16 +137,14 @@ features:
   crypto-aes:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
-    date: '2026-12-23'
-    evidence: evidence/j616s/20261223-7.4-aurora6-hands-on.md
-    kernel: ff0a9b65291b
-    note: '7.4.0-aurora6: lid, finger unlock after it, 4 of 4 timed deep sleeps. 7.3.0-86:
-      4 of 4. Hours of sleep not tested.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   desktop-smooth:
     aura: 1.0.0b23.1
@@ -212,14 +210,14 @@ features:
   gpu:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -352,8 +350,8 @@ features:
   nvme:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   nvram:
     aura: 1.0.0b23.1
@@ -382,8 +380,8 @@ features:
   reboot:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   refresh:
     aura: 1.0.0b23.1
@@ -392,13 +390,10 @@ features:
     kernel: 2e3a03c89cf5
     state: working
   s2idle:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): rtcwake -d rtc1 -m freeze -s 10 PASS
-      (suspend_stats success 0->1, fail=0).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   scaler:
     aura: 1.0.0b23.1
@@ -514,8 +509,8 @@ features:
   touchid-internal:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23
@@ -576,8 +571,8 @@ features:
   wifi:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
     state: working
   wifi-6ghz:
     aura: 1.0.0b23.1
