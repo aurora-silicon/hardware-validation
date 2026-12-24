@@ -2,55 +2,45 @@
 features:
   ane:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   av1:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-media-bench-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   battery:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   bench-cpu:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: https://browser.geekbench.com/v6/cpu/19634825
-    kernel: 302ed355
-    note: Geekbench 6.7.1 CPU on 7.4.0-aurora18 (302ed355) + 1.0.0b23.3 (0 faults)
+    evidence: https://browser.geekbench.com/v6/cpu/19635626
+    kernel: 2e3a03c8
     state: working
   bench-gpu:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: https://browser.geekbench.com/v6/compute/7026343
-    kernel: 302ed355
-    note: Geekbench 6.7.1 Vulkan (Apple M5 Pro G17S B1) on 7.4.0-aurora18 (302ed355)
-      + 1.0.0b23.3 (0 faults)
+    evidence: https://browser.geekbench.com/v6/compute/7026580
+    kernel: 2e3a03c8
     state: working
   bluetooth:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   boot:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   boot-attestation:
     date: '2026-12-25'
@@ -95,17 +85,15 @@ features:
     state: working
   camera:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -120,38 +108,33 @@ features:
     state: working
   cpu-info:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   cpufreq:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   cpuidle:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   crypto-aes:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   deep-sleep:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -167,17 +150,15 @@ features:
     state: partial
   device-security:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   display:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -269,24 +250,21 @@ features:
     state: working
   gpu:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   gpu-neural:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -359,129 +337,111 @@ features:
     state: untested
   input:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   jpeg:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   kbd-backlight:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   magsafe:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   mics:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-media-bench-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   mte:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   nfc:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   notch:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   nvme:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   nvram:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   perf-pmu:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   power-profiles:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   prores:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   reboot:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   refresh:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   s2idle:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   scaler:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   sdcard:
     aura: 1.0.0b23
@@ -503,24 +463,21 @@ features:
     state: working
   sensors-aop:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   sep:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   smc:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   sme:
     aura: 1.0.0b23.3
@@ -543,10 +500,9 @@ features:
     state: partial
   stub-272:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -597,66 +553,57 @@ features:
     state: untested
   touchid-internal:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   touchscreen:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   usb:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   usb-pd:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   usb4-pcie:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   video:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-media-bench-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   video-enc:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-media-bench-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   vrr:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
@@ -672,17 +619,15 @@ features:
     state: partial
   wifi:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   wifi-6ghz:
     aura: 1.0.0b23.3
-    by: Ryan Murray
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
-    kernel: 302ed355
+    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
+    kernel: 2e3a03c8
     state: working
   wifi7:
     aura: 1.0.0b19
