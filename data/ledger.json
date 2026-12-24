@@ -1786,7 +1786,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j473.md#validation",
-      "kernel": "b06c27f1b913"
+      "kernel": "302ed355f062"
      }
     }
    ],
@@ -4264,7 +4264,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j616s.md#validation",
-      "kernel": "b06c27f1b913"
+      "kernel": "97e6863748ac"
      }
     }
    ],
