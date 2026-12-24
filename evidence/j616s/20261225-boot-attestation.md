@@ -43,3 +43,10 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 - Key continuity is anchored to the lab-pinned J616s DAK (no Apple `dcrt` chain against an adversarial owner).
 - No resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
 - Lab receipt: `traces/boot/20261225-eac-saved-attest/j616s-saved-attest.json`.
+
+## Paired enforcing-boot live remote SEP attestation (25 December 2026, 00:34–00:41 AEDT)
+
+Paired on the same day with full 8-stage enforcing Secure Boot (`v1.0.0b23-15-gc106f72f` + `7.3.0-89`; see [20261225-272-secure-boot-enforce.md](20261225-272-secure-boot-enforce.md)):
+- **`e1-signed` (enforcing):** `SecureBoot=1`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `32` DMA IOMMU, 7/7 runtime refusals PASS, **4/4 DAK ECDSA ACCEPT** (`1.225 s` / `1.018 s`), exact `t6040-j616s.dtb` + seeded enforcing U-Boot (`062c3d0e…`) SHA-384 witness match, `secboot-policy` enforcing (`7e121acd…`), `prev-stage-0` verdict `6`, saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`).
+- **`e5c-tamperctl` (re-signed 1-bit `apple,j616s` DTB flip in Stage 2):** booted enforcing (`SecureBoot=1`, `lockdown=integrity`), live remote SEP quote (`1.217 s` / `1.002 s`) **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for prev-stage-0`, both 32 B and 16 B).
+- Status remains `partial` because saved production defaults stay advisory, resident `/dev/tpm0` is not yet on `main`, and production release signing / Apple `dcrt` key attestation are absent.

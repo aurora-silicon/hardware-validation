@@ -44,14 +44,15 @@ features:
       Enforcing, 0 failed units).
     state: working
   boot-attestation:
-    aura: 1.0.0b23.1-1-g839d6986
+    aura: 1.0.0b23.3
     date: '2026-12-25'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 7.3.0-86
-    note: Saved-default live zero-reboot remote SEP attestation PASS on 7.3.0-86 +
-      b23.1 (0x8112/0x2f, 4/4 ECDSA, exact DTB+U-Boot SHA-384 witnesses, 1.286 s/1.089
-      s, all negative controls refused); advisory saved boot only.
+    note: Saved-default (7.3.0-86 + b23.1) AND paired enforcing-boot (b23.3 e1-signed
+      + e5c-tamperctl) live remote SEP attestation PASS (0x8112/0x2f, 4/4 ECDSA, exact
+      DTB+U-Boot witnesses, e5c-tamperctl & advisory REJECT against enforcing CoRIM);
+      remains partial pending default enforce, /dev/tpm0, release keys, and dcrt.
     state: partial
   boot-kbd-usb:
     aura: dev-8785b07e4bf4

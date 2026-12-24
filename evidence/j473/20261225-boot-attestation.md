@@ -43,3 +43,10 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 - Key continuity is anchored to the lab-pinned J473 DAK (no Apple `dcrt` chain against an adversarial owner).
 - No resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
 - Lab receipt: `traces/boot/20261225-eac-saved-attest/j473-saved-attest.json`.
+
+## Paired enforcing-boot live remote SEP attestation (25 December 2026, 00:39–00:41 AEDT)
+
+Paired with J473's same-day 8-stage enforcing Secure Boot pass ([20261225-272-secure-boot-enforce.md](20261225-272-secure-boot-enforce.md), `v1.0.0b23-15-gc106f72f` + `7.3.0-86`):
+- **`e1-signed` (enforcing):** `SecureBoot=1`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `25` DMA IOMMU, 7/7 runtime refusals + signed `dummy.ko` PASS, **4/4 DAK ECDSA ACCEPT** (`1.270 s` / `1.083 s`), exact `t8112-j473.dtb` + seeded enforcing U-Boot SHA-384 witness match, `secboot-policy` enforcing (`7e121acd…`), `prev-stage-0` verdict `6`, saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`).
+- **`e5c-tamperctl` (re-signed 1-bit `apple,j473` DTB flip in Stage 2):** booted enforcing (`SecureBoot=1`, `lockdown=integrity`), live remote SEP quote (`1.292 s` / `1.103 s`) **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for prev-stage-0`, both 32 B and 16 B).
+- `final-prod` restored and verified (`SELinux=Enforcing`, `failed=0`, `testdir=GONE`, `guard=off`). Status remains `partial` pending enforcing default, resident `/dev/tpm0`, release signing, and Apple `dcrt` key attestation.
