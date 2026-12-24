@@ -17078,14 +17078,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 63,
-    "partial": 11,
+    "working": 64,
+    "partial": 10,
     "broken": 2,
     "untested": 4,
     "na": 0,
     "applicable": 80,
     "working_on_pin": 0,
-    "stale_working": 63
+    "stale_working": 64
    },
    "features": {
     "boot": {
@@ -17656,15 +17656,14 @@
      "matches_pin": false
     },
     "video-enc": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#video-enc",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "issue": "https://github.com/aurora-silicon/ubuntu-aurora/issues/75",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261222-sweep-461837dc.md",
-     "kernel": "461837dc",
-     "aura": "1.0.0b23.1",
-     "note": "Hardware encodes fine; on Ubuntu, GStreamer crashes when the height is not a multiple of 16",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261225-video-enc-nonmod16.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261225-video-enc-nonmod16.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b23.2",
+     "note": "Ubuntu gstreamer1.0-plugins-good 1.28.2-2ubuntu0.7+aurora1 (ubuntu-aurora#75 fix): 640x360 (non-mod-16) and 640x480 H.264/HEVC v4l2 encode (30f each) all pass and decode clean.",
      "matches_pin": false
     },
     "jpeg": {
