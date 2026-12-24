@@ -1,30 +1,28 @@
 # Status for j616s. Edit with tools/hv set; history: git log -p status/j616s.yml
 features:
   ane:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): /dev/accel/accel0 (484000000.ane)
-      open/close OK, reserved firmware regions present, 0 faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   av1:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): AVD v4l2slav1dec HW decode PASS, 0
-      faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   battery:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): macsmc-battery Full 100%.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   bench-cpu:
     aura: 1.0.0b23
@@ -45,22 +43,20 @@ features:
       Vulkan (compute/7020359) + OpenCL rusticl (compute/7020361) PASS, 0 GPU faults.'
     state: working
   bluetooth:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): hci0 Powered yes pre- and post-deep.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   boot:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura 1.0.0b23 + U-Boot
-      2b7cca5b (boot edb68265): Enforcing, 0 failed, apfs.ko load/unload pre/post-deep,
-      0 kernel faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   boot-attestation:
     aura: 1.0.0b23.1-1-g839d6986
@@ -102,23 +98,20 @@ features:
       12-15 BOARD-SYNC: Owner visual check needed on 07adaadd.'
     state: working
   camera:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): apple-isp /dev/video0 10-frame V4L2
-      MMAP capture PASS pre- and post-deep.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): capture_privacy mode 0 initialized,
-      DT apple,camera-indicator-surface (dcp@402e00000) + apple,camera-indicator (isp@580000000)
-      present.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   center-stage:
     date: '2026-12-13'
@@ -133,38 +126,36 @@ features:
       linux#4398 still open.'
     state: partial
   cpu-info:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 14/14 CPUs online (0-13, Apple M4
-      Pro T6040 @ 4.5 GHz), SME masked on default cmdline.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   cpufreq:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 3 schedutil policies (policy0 1260-4512,
-      policy1 1020-2592, policy9 1260-4512 MHz).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   cpuidle:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): cpuidle state0 + state1 active.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   crypto-aes:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): aes-apple-sio + aes-ce active in /proc/crypto.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
@@ -185,22 +176,20 @@ features:
       kernel; 120 Hz pacing was measured on 18 Dec (07adaadd). Open: native KDE session.'
     state: partial
   device-security:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): fwupdmgr security reports 18 HSI attributes
-      (org.fwupd.hsi.Iommu found).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   display:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): card1-eDP-1 connected 3456x2234 (18
-      modes), apple-panel-bl 600/600, 0 faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -242,22 +231,20 @@ features:
       12-15 BOARD-SYNC: Needs as many external monitors as Apple allows (hands).'
     state: untested
   gpu:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): Vulkan 1.4.363 Apple M4 Pro (G16S
-      B1) / Borealis (194 exts), passes pre/post-deep, 0 GPU faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): VK_EXT_mesh_shader + VK_KHR_acceleration_structure/ray_query/ray_tracing_pipeline
-      all exposed on Apple M4 Pro (G16S B1), 0 GPU faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -303,13 +290,12 @@ features:
       replug. 12-15 BOARD-SYNC: Needs the S90F on HDMI (hands).'
     state: working
   hdr:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): eDP-1 exposes HDR_OUTPUT_METADATA
-      and Colorspace properties (prior 8.04x EDR headroom verified on 69f14f25).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   headphones:
     aura: dev-048369eb64c8
@@ -330,23 +316,20 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): Apple MTP keyboard, multi-touch, and
-      Force Click bound.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   jpeg:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): apple-jpeg (/dev/video10) enc 19,927
-      B (PSNR 39.50 dB) + apple-jpeg-dec (/dev/video11) dec 460,800 B (PSNR 72.53
-      dB).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   kbd-backlight:
     aura: 1.0.0b23
@@ -358,12 +341,12 @@ features:
       PASS.'
     state: working
   magsafe:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): macsmc-ac online=1.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b23
@@ -386,67 +369,60 @@ features:
       continuity unresolved.
     state: partial
   nfc:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): apple-stockholm 7-09 NCI 1.0 fw 41010160
-      bound, parked off.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   notch:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 74 px notch shown + full panel_geometry
-      (3456x2234, 254 ppi, cutout 1544 0 368 63).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   nvme:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 64 MiB fsync write/read SHA-256 exact
-      match, 0 nvme errors.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   nvram:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): aurora-nvram 47 vars read + write/readback/delete
-      roundtrip (VariableNotFound after delete) PASS.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   perf-pmu:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): apple_t6040_pmu bound and active.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   power-profiles:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): tuned-adm roundtrip aurora-performance
-      -> powersave -> aurora-performance PASS.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   prores:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): apple-prores-decode (/dev/video15)
-      614,400 B (PSNR 64.63 dB) + FFmpeg prores_v4l2m2m HQ (/dev/video14) 1080p 15f
-      (5,820,778 B, decode rc=0).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   reboot:
     aura: 1.0.0b23.1
@@ -459,13 +435,12 @@ features:
       counter 0 on the two boots that logged it; watchdog fallback 1 of 1.'
     state: working
   refresh:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): eDP-1 exposes 120/60/59.94/50/48/47.95
-      Hz modes across native/scaled resolutions.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   s2idle:
     aura: 1.0.0b23
@@ -477,13 +452,12 @@ features:
       (suspend_stats success 0->1, fail=0).'
     state: working
   scaler:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): v4l2convert 720p->360p NV12 15 frames
-      PASS.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   sdcard:
     aura: dev-8785b07e4bf4
@@ -509,31 +483,28 @@ features:
       installer option, read-only root still open (platform#57).'
     state: partial
   sensors-aop:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): all 6 aop-sensors IIO devices live
-      (las, als, accel, als-temp, devmotion6, gyro).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   sep:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 406600000.sep os_identity=explicit,
-      hwrng 64 B OK, aurora-sep-ready active/success, 0 apple_sep errors.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   smc:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 15 hwmon devices, rtc0=macsmc-rtc,
-      rtc1=apple-pmu-rtc.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -556,13 +527,12 @@ features:
       sweep −13.60/−22.04 dBFS, THD 1.27/0.71%, 0 full-scale samples.
     state: partial
   stub-272:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 + U-Boot 2b7cca5b (edb68265): OS/system fw 27.2,
-      Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 1.0.0b23.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
@@ -609,13 +579,12 @@ features:
       only the internal sensor; enrol/verify on the keyboard impossible (linux#4426)'
     state: broken
   touchid-internal:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): /dev/sep-bio* present, aurora-sep-ready
-      active/success, fprintd exposes /net/reactivated/Fprint/Device/0.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23
@@ -627,21 +596,20 @@ features:
       fprintd devices 1->0->1.'
     state: working
   usb:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 10 USB entries, 3 dwc3-apple controllers,
-      3 USB4 domains.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   usb-pd:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): 8 typec ports, 4 tps6598x power supplies.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
@@ -655,31 +623,28 @@ features:
       Needs the EG02 TB5 dock re-attached (hands, MORNING.md).'
     state: working
   video:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): AVD v4l2slh264dec + v4l2slh265dec
-      HW decode PASS, 0 faults.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   video-enc:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): AVE v4l2h264enc (206,996 B) + v4l2h265enc
-      (208,020 B) HW encode + FFmpeg decode rc=0.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   vrr:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): eDP-1 vrr_capable=1 (drm_info), 48-120
-      Hz range.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
@@ -694,19 +659,18 @@ features:
       at the deep wake with WoWLAN armed. Needs an exact-head J616s one-shot row.'
     state: partial
   wifi:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): wld0 UP (5785 MHz, -53 dBm), stays
-      UP post-deep.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
   wifi-6ghz:
-    aura: 1.0.0b23
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 'b06c27f1 + aura 1.0.0b23 (edb68265): phy0 exposes 52 enabled 6 GHz channels.'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-b3-default-sweep-97e68637.md
+    kernel: 97e6863748ac
+    note: 7.3.0-89 (97e6863748ac) + aura 1.0.0b23.1 default-install zero-reboot sweep
+      PASS (40/40 cells, faults=NONE).
     state: working
