@@ -649,17 +649,11 @@ features:
       PASS (40/40 cells, faults=NONE).
     state: working
   wake-on-lan:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261221-hwv-status.md
-    issue: https://github.com/aurora-silicon/linux/issues/6376
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: WoWLAN magic packet wakes s2idle in 0.45 s
-      (12-15), not deep sleep (the default mem_sleep; DT lacks apple,wowl-deep-hot-resume).
-      Fix linux#6719 is a draft at a1fc8764 with no hardware row; earlier heads cold-reset
-      at the deep wake with WoWLAN armed. Needs an exact-head J616s one-shot row.'
-    state: partial
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-linux6719-wowl-84706c4d.md
+    kernel: 9d083f20f370
+    state: working
   wifi:
     aura: 1.0.0b23.1
     date: '2026-12-25'
