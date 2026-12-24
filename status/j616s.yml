@@ -436,8 +436,11 @@ features:
   smc:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) mt6-a21fan2: 90s GPU+CPU load to 108C, fans
+      off<97C -> 1350..1736 RPM tracking target -> smooth ramp-down to 0 RPM in 14s,
+      0 splats/warnings/failed units'
     state: working
   sme:
     aura: dev-8785b07e4bf4
