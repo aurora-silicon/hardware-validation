@@ -1,6 +1,6 @@
-# J316s saved-default boot attestation on 25 December 2026
+# J316s saved-default & paired enforcing boot attestation on 25 December 2026
 
-**Partial.** Zero-reboot live remote SEP attestation passed on the **saved production default** installation (`7.3.0-89.fc45.aurora.aarch64` + Aura `1.0.0b23.1-1-g839d6986` + `uboot-aurora-2026.07-34.fc45.aarch64`), superseding the [21 December broken saved-boot status](20261221-saved-boot-status.md) where the saved default ran an older `dev-8785b07e4bf4` Stage 2 without `/dev/sep-attest`. Status is now `partial` (not `working`) because: (1) M1-family SEP quotes omit `aaBlob` (`3/3` present ECDSA signatures pass; strict `4/4` `aaBlob` check remains rejected pending M1 equal-assurance verifier policy), (2) the saved default runs in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), and (3) Apple `dcrt` key provenance and release-signed CoRIM admission remain open. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
+**Partial.** Live remote SEP attestation passed (M1 `3/3` present ECDSA signatures; strict `4/4` `aaBlob` REJECT preserved) on both the **saved production default** (`7.3.0-89.fc45.aurora.aarch64` + Aura `1.0.0b23.1-1-g839d6986`) and on the **paired enforcing Secure Boot trials** (`v1.0.0b23-15-gc106f72f` + `7.3.0-89.fc45.aurora.aarch64`, paired with the same-day `j316s` 8-stage enforce pass `8f08b6bc`), superseding the [21 December broken saved-boot status](20261221-saved-boot-status.md). Status remains `partial` because: (1) M1-family SEP quotes omit `aaBlob` (`3/3` present ECDSA signatures pass; strict `4/4` `aaBlob` check remains rejected pending M1 equal-assurance verifier policy), (2) the saved default runs in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), and (3) Apple `dcrt` key provenance and release-signed CoRIM admission remain open. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
 
 ## Saved-default boot environment
 
@@ -37,9 +37,19 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 | Fresh 32 B | 1.173 s | `0x6000` / `0x2f` | 3/3 PASS (`osk`, `self`, `outer`) | REJECT (`aaBlob` absent) | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Strict 4/4, wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 | Fresh 16 B | 0.902 s | `0x6000` / `0x2f` | 3/3 PASS (`osk`, `self`, `outer`) | REJECT (`aaBlob` absent) | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Strict 4/4, wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 
+## Paired enforcing Secure Boot + live remote SEP attestation (`v1.0.0b23-15-gc106f72f`)
+
+Paired with the same-day `j316s` 8-stage enforcing Secure Boot pass (`8f08b6bc`; `e2-unsigned`, `e3-stranger`, `e4-tampered-uki`, and `e5-tampered-stage2` all physically refused and self-reverted), Stage 2 enforcing (`e1-signed`) and re-signed 1-bit `apple,j316s` DTB tamper-control (`e5c-tamperctl`) images were booted via `aura-try` (`owner` test keys, `release_authorized=false`), proving M1 cold-start SEP handoff works inside enforcing Secure Boot:
+
+| Trial | Enforcing state | Live remote SEP attestation (`32 B` / `16 B`) | Cross-boot & strict negative controls |
+|---|---|---|---|
+| `e1-signed` (`boot_id=905b2c63...`, `50 s`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `28` DMA IOMMU groups, signed addon applied, unsigned/stranger rejected, 7/7 runtime refusals + signed `dummy.ko` PASS | **M1 3/3 ECDSA ACCEPT** (`1.101 s` / `0.890 s`), exact `t6000-j316s.dtb` (`aaa57d81...`) + seeded enforcing U-Boot (`062c3d0e...`) SHA-384 witness match, `secboot-policy` enforcing (`7e121acd...`), `prev-stage-0` verdict `6`, lab `sep-csr/1` CoRIM PASS | **Strict 4/4 `aaBlob` REJECT preserved**; saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`) |
+| `e5c-tamperctl` (`boot_id=19bb0a80...`, `46 s`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, 7/7 runtime refusals PASS | **M1 3/3 ECDSA PASS on own pins** (`dtb` `bea9a504...`, `1.134 s` / `0.890 s`) | **Strict 4/4 `aaBlob` REJECT preserved**; **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for dtb`, both `32 B` and `16 B`) |
+| `final-prod` (`boot_id=ddb610db...`, `38 s`) | Saved `m1n1/boot.bin` (`ed5469b1...`) and `BOOTAA64.EFI` (`24320d31...`) byte-exact restored, `marker=none`, `trial=none`, `SELinux=Enforcing`, `0` failed units | — | — |
+
 ## Honest limits
 
 - M1-family (`0x6000`) SEP quotes carry no `aaBlob` and report `AONSecurity = 0x2f` (shared with M2/M3); the default strict `SepCsrVerifierService` rejects them pending M1 equal-assurance verifier policy (`docs/eac-linux/20261218-m1-equal-assurance.md`).
 - `kernel` in the Stage 2 `AURMBL01` log measures U-Boot, not the Linux kernel/initramfs/cmdline; the saved boot runs in advisory mode with UEFI Secure Boot and lockdown off.
 - Key continuity is anchored to the lab-pinned J316s DAK (no Apple `dcrt` chain against an adversarial owner); no resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
-- Lab receipt: `traces/boot/20261225-eac-saved-attest/j316s-saved-attest.json`.
+- Lab receipts: `traces/boot/20261225-eac-saved-attest/j316s-saved-attest.json` and `traces/boot/20261225-eac-enforce-j316s/` (`SHA256SUMS` verified).
