@@ -70,7 +70,7 @@ T8112 · 5 nm, second generation · G14G GPU · 1 video encode and 1 ProRes engi
 |---|---|---|---|---|---|---|---|
 | 8 (4P+4E) | 8 | [MacBook Air (13-inch, M2, 2022)](Boards/j413.md#versions-of-this-mac) `j413` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (ours, kernel `b06c27f1b913`)](evidence/j413/20261218-b1-sweep-b06c27f1.md) |
 | 8 (4P+4E) | 10 | [MacBook Air (13-inch, M2, 2022)](Boards/j413.md#versions-of-this-mac) `j413` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⬜ no start recorded |
-| 8 (4P+4E) | 10 | [Mac mini (M2, 2023)](Boards/j473.md#versions-of-this-mac) `j473` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (kernel `302ed355f062`)](Boards/j473.md#validation) |
+| 8 (4P+4E) | 10 | [Mac mini (M2, 2023)](Boards/j473.md#versions-of-this-mac) `j473` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (kernel `8062547142f4`)](Boards/j473.md#validation) |
 | 8 (4P+4E) | 10 | [MacBook Air (15-inch, M2, 2023)](Boards/j415.md#versions-of-this-mac) `j415` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/alarm-aurora/issues/970) |
 | 8 (4P+4E) | 10 | [MacBook Pro (13-inch, M2, 2022)](Boards/j493.md#versions-of-this-mac) `j493` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⚠️ [ran, start only partly shown](Boards/j493.md#validation) |
 
