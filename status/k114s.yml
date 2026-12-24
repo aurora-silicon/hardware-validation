@@ -9,32 +9,32 @@ features:
   av1:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   battery:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   bench-cpu:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://browser.geekbench.com/v6/cpu/19635626
-    kernel: 2e3a03c8
+    evidence: https://browser.geekbench.com/v6/cpu/19636182
+    kernel: '80625471'
     state: working
   bench-gpu:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://browser.geekbench.com/v6/compute/7026580
-    kernel: 2e3a03c8
+    evidence: https://browser.geekbench.com/v6/compute/7026770
+    kernel: '80625471'
     state: working
   bluetooth:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   boot:
     aura: 1.0.0b23.3
@@ -92,8 +92,8 @@ features:
   capture-privacy-overlay:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -109,26 +109,26 @@ features:
   cpu-info:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   cpufreq:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   cpuidle:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   crypto-aes:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   deep-sleep:
     aura: 1.0.0b23.3
@@ -151,14 +151,14 @@ features:
   device-security:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   display:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -338,56 +338,56 @@ features:
   input:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   jpeg:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   kbd-backlight:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   magsafe:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   mics:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   mte:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   nfc:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   notch:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   nvme:
     aura: 1.0.0b23.3
@@ -398,26 +398,26 @@ features:
   nvram:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   perf-pmu:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   power-profiles:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   prores:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   reboot:
     aura: 1.0.0b23.3
@@ -428,8 +428,8 @@ features:
   refresh:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   s2idle:
     aura: 1.0.0b23.3
@@ -440,8 +440,8 @@ features:
   scaler:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   sdcard:
     aura: 1.0.0b23
@@ -464,8 +464,8 @@ features:
   sensors-aop:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   sep:
     aura: 1.0.0b23.3
@@ -554,32 +554,32 @@ features:
   touchid-internal:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   touchscreen:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   usb:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   usb-pd:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   usb4-pcie:
     aura: 1.0.0b23.3
@@ -590,20 +590,20 @@ features:
   video:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   video-enc:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   vrr:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora20-full-sweep-2e3a03c8.md
-    kernel: 2e3a03c8
+    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
+    kernel: '80625471'
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
