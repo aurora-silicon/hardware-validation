@@ -1,16 +1,10 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -24,11 +18,8 @@ features:
   battery:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
@@ -51,23 +42,15 @@ features:
     state: working
   bluetooth:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   boot:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   boot-attestation:
     date: '2026-12-25'
@@ -113,11 +96,8 @@ features:
   camera:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   capture-privacy-overlay:
     aura: dev-8785b07e4bf4
@@ -167,11 +147,8 @@ features:
   deep-sleep:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -198,11 +175,8 @@ features:
   display:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   display-audio:
     aura: dev-8785b07e4bf4
@@ -242,11 +216,8 @@ features:
   gpu:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
@@ -293,11 +264,8 @@ features:
   input:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
@@ -365,14 +333,9 @@ features:
     state: working
   nvme:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -413,20 +376,14 @@ features:
   reboot:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   s2idle:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -460,23 +417,15 @@ features:
     state: working
   sep:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   smc:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   speakers:
     aura: 1.0.0b23.1-1-g839d6986
@@ -550,14 +499,9 @@ features:
     state: working
   usb:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
@@ -583,11 +527,8 @@ features:
   video:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   video-enc:
     aura: dev-8785b07e4bf4
@@ -610,11 +551,8 @@ features:
   wifi:
     aura: 1.0.0b23.3
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora20-b233-final.md
-    kernel: 2e3a03c8
-    note: 'Beta 4 7.4.0-aurora20 + b23.3 + uboot ge42101402032: aurora20-quick60 (60/60
-      clean, 0 kbd_bad, 0 IOMMU faults, 11 video nodes) + aurora20-final (1/1 light,
-      4/4 GPU-across-sleep, 2/2 video, 0 splats)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   wifi-6ghz:
     aura: dev-8785b07e4bf4
