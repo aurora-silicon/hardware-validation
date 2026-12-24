@@ -1,11 +1,11 @@
 # Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
   ane:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   av1:
     aura: 1.0.0b23.1
@@ -15,11 +15,11 @@ features:
     kernel: 461837dc
     state: working
   battery:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   bench-cpu:
     aura: 1.0.0b23
@@ -40,20 +40,18 @@ features:
       rtb-1 b06c27f1 + aura 1.0.0b23 (boot d9dc8a59, 0 faults)
     state: working
   bluetooth:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   boot:
-    aura: 1.0.0b23.1
-    by: MAC-K114S
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
-    kernel: dae46dda
-    note: 7.4.0-aurora9 one-time start on the installed Ubuntu, 0 kernel warnings,
-      0 failed units.
+    aura: 1.0.0b23.3
+    by: Ryan Murray
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   boot-attestation:
     aura: dev-3924ed24 (aura#904 trial)
@@ -100,18 +98,18 @@ features:
       split, gone on stop; every capture gated on a confirmed present, uncovered 0'
     state: working
   camera:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -125,42 +123,39 @@ features:
       (was false/ENODATA on -14/-15)'
     state: working
   cpu-info:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   cpufreq:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   cpuidle:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   crypto-aes:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   deep-sleep:
-    aura: 1.0.0b23.1
-    by: MAC-K114S
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
-    kernel: dae46dda
-    note: '7.4.0-aurora9: 7 of 7 with the EG02 dock connected, all ended by the alarm.
-      No sleep under GPU load on aurora9; 2 of 2 on aurora6. With xe loaded (aurora6)
-      one reset and one hang in 16 sleeps.'
+    aura: 1.0.0b23.3
+    by: Ryan Murray
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -175,18 +170,18 @@ features:
       absent). glmark2 not installed; window drag, native KDE and HW cursor pending.'
     state: partial
   device-security:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   display:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -277,28 +272,25 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
-    aura: 1.0.0b23.1
-    by: MAC-K114S
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
-    kernel: ff0a9b65
-    note: '7.4.0-aurora6: M5 Pro (G17S B1), work goes on after 2 of 2 deep sleeps
-      under load. aurora9 has the same GPU driver; there only the device name was
-      read.'
+    aura: 1.0.0b23.3
+    by: Ryan Murray
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   gpu-neural:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -370,39 +362,39 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   jpeg:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   kbd-backlight:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   magsafe:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   mic-lid-disconnect:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   mics:
     aura: dev-8785b07e4bf4
@@ -414,89 +406,88 @@ features:
       samples at 48 kHz, ambient RMS -77.81 dBFS, peak -64.29 dBFS, 0 full-scale samples.
     state: working
   mte:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   nfc:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   notch:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   nvme:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   nvram:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   perf-pmu:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   power-profiles:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   prores:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   reboot:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-beta3-kernel.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   refresh:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   s2idle:
-    aura: 1.0.0b23.1
-    by: MAC-K114S
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
-    kernel: dae46dda
-    note: '7.4.0-aurora9: 1 of 1, Wi-Fi back in 1 s, 10 of 10 pings.'
+    aura: 1.0.0b23.3
+    by: Ryan Murray
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   scaler:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   sdcard:
     aura: 1.0.0b23
@@ -515,25 +506,25 @@ features:
     note: measurements present, SB off (setup mode); enforce row owned by SECBOOT-SHIP
     state: partial
   sensors-aop:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   sep:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   smc:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -557,11 +548,11 @@ features:
       microphone device, no processed built-in source. 0 s audible.
     state: partial
   stub-272:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -611,52 +602,46 @@ features:
       Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   touchid-lid-disable:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   touchscreen:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   usb:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   usb-pd:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   usb4-pcie:
-    aura: 1.0.0b19
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4488#issuecomment-7437382158
-    kernel: f2fe3bf7cd75
-    note: 'Guarded TEST-ROWS-B batch7 f2fe3bf7cd75 includes #4488 b44449985c8c, merged
-      as 208f72f4ebb0. Four Type-C ports and three partners enumerated. EG02 PCIe-C
-      tunnel populated and DP tunneling remained active with zero kernel faults. The
-      earlier saved 1675a62307d2 receipt verified 20/20 hardware config reads on each
-      downstream GTX 1080 function. This run covered attached enumeration; it did
-      not force link loss or run a storage workload.'
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   video:
     aura: 1.0.0b23.1
@@ -678,11 +663,11 @@ features:
       a multiple of 16
     state: partial
   vrr:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
@@ -697,20 +682,18 @@ features:
       deep row on main >= 324edae4 owed. Dock Ethernet WoL passes (12-10).'
     state: partial
   wifi:
-    aura: 1.0.0b23.1
-    by: MAC-K114S
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md
-    kernel: dae46dda
-    note: '7.4.0-aurora9: back after every sleep, 10 of 10 pings after a deep and
-      a light one.'
+    aura: 1.0.0b23.3
+    by: Ryan Murray
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   wifi-6ghz:
-    aura: 1.0.0b23.1
+    aura: 1.0.0b23.3
     by: Ryan Murray
-    date: '2026-12-22'
-    evidence: evidence/k114s/20261222-sweep-461837dc.md
-    kernel: 461837dc
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-aurora18-sweep-302ed355.md
+    kernel: 302ed355
     state: working
   wifi7:
     aura: 1.0.0b19
