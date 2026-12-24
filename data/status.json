@@ -13288,12 +13288,12 @@
     "sme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#sme",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-sme-6775-556655a9.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-sme-6775-556655a9.md",
-     "kernel": "556655a98e83",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Stub 27.2, linux#6775 (556655a98e83, 7.3.0-aurora-sme6775, default cmdline, boot 798acc2f): SME + SME2 VL=64 exposed without SVE. Pre-deep and post-deep (deep x1 rtc1 0->1) sme-tests-v2 (za-fork/za-ptrace/zt-ptrace), libyuv r1922 (InitCpuFlags 0x6703, 14/14 matched), OpenBLAS DGEMM, and FFmpeg-scale all passed with 0 faults; restored byte-exact.",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-saved-f45-7.3.0-89-func.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-saved-f45-7.3.0-89-func.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.2",
+     "note": "Saved Fedora 45 7.3.0-89: CONFIG_ARM64_SME=y, default cmdline masks SME for beta (SYS_ID_AA64PFR1_EL1 forced to 0; libyuv r1922 InitCpuFlags 0x703 14/14 and ffmpeg scale 0 SIGILL); retains SME2 VL=64 opt-in proof evidence/j713/20261218-sme-6775-556655a9.md.",
      "matches_pin": false
     },
     "s2idle": {
@@ -13504,12 +13504,12 @@
     "kbd-backlight": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#kbd-backlight",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-sweep-b06c27f1.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-sweep-b06c27f1.md",
-     "kernel": "b06c27f1b913",
-     "aura": "1.0.0b23",
-     "note": "kbd_backlight sysfs online (0/255).",
+     "date": "2026-12-25",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-saved-f45-7.3.0-89-func.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261225-saved-f45-7.3.0-89-func.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.2",
+     "note": "Saved Fedora 45 7.3.0-89: /sys/class/leds/kbd_backlight sysfs online (0/255).",
      "matches_pin": false
     },
     "cam-privacy-led": {
