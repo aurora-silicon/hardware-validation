@@ -63,15 +63,11 @@ features:
       0 kernel faults.'
     state: working
   boot-attestation:
-    aura: dev-c0f172cdac44
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-attestation.md
+    aura: 1.0.0b23.1-1-g839d6986
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: c8ac7b988c5a487da6bf1caf6f09560b988ffa2d
-    note: After two deep resumes both local quotes matched all five events in a lab
-      CoRIM signed before preflight. Separate earlier remote challenge passed in 1.35
-      s. Development policy off. Saved install and release admission pending.
+    kernel: 97e6863748ac
     state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
