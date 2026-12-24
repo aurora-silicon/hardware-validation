@@ -53,16 +53,14 @@ features:
     kernel: 302ed355
     state: working
   boot-attestation:
-    aura: dev-3924ed24 (aura#904 trial)
-    by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-boot-attestation-stage2-trial.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: 'Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel,
-      t6050 DTB with sep-handoff-version 1): 13 endpoints, Touch ID kept, 16 and 32
-      byte challenges 4/4 signatures, log match, tamper rejected. Apple certificate
-      chain unchecked. Saved boot restored. Default attestation pending.'
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: evidence/k114s/20261225-boot-attestation.md
+    note: '2026-12-25: zero-reboot saved-default Ubuntu (7.3.0-10-aurora + stage1
+      1.0.0b23 + stage2 1.0.0b23.2, 44 DMA IOMMU) 4/4 DAK ECDSA live remote SEP attestation
+      PASS (0.768s/0.659s, chip 0x6050 / AONSecurity 0x800002f, exact t6050-k114s.dtb
+      + U-Boot SHA-384 witness match, all negative controls refused); saved default
+      stays advisory, no /dev/tpm0 or Apple dcrt'
     state: partial
   boot-kbd-internal:
     aura: 1.0.0b21.3-ga50b4a4c
