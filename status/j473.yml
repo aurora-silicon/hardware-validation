@@ -44,14 +44,14 @@ features:
       Enforcing, 0 failed units).
     state: working
   boot-attestation:
-    aura: 1.0.0b23.3
+    aura: 1.0.0b23.1-1-g839d6986
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora18-b233-full-sweep.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 302ed355f062
-    note: '7.4.0-aurora18 + 1.0.0b23.3 + U-Boot ge42101402032: /dev/sep-attest, /dev/sep-bio-rearm,
-      /dev/sep-key, /dev/sep-pnon present with 6 Stage 2 boot measurements (measurement@0..5);
-      default enforcement pending 1TR Full Security enrollment.'
+    kernel: 7.3.0-86
+    note: Saved-default live zero-reboot remote SEP attestation PASS on 7.3.0-86 +
+      b23.1 (0x8112/0x2f, 4/4 ECDSA, exact DTB+U-Boot SHA-384 witnesses, 1.286 s/1.089
+      s, all negative controls refused); advisory saved boot only.
     state: partial
   boot-kbd-usb:
     aura: dev-8785b07e4bf4
