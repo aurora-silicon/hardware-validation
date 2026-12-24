@@ -1,6 +1,6 @@
-# J713 saved-default boot attestation on 25 December 2026
+# J713 saved-default & paired enforcing boot attestation on 25 December 2026
 
-**Partial.** Zero-reboot live remote SEP attestation passed on the **saved production default** installation (`7.3.0-89.fc45.aurora.aarch64` + Aura `1.0.0b23.2-1-g831207e2`). Status remains `partial` because the saved default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
+**Partial.** Live remote SEP attestation passed on both the **saved production default** (`7.3.0-89.fc45.aurora.aarch64` + Aura `1.0.0b23.2-1-g831207e2`) and on the **paired enforcing Secure Boot trials** (`v1.0.0b23-15-gc106f72f` + `7.3.0-89.fc45.aurora.aarch64`, paired with the same-day `j713` 8-stage `secure-boot` `working` matrix). Status remains `partial` because the saved production default still boots in advisory mode (`policy=u-boot off, stage2 off, stage1 off`, `lockdown=[none]`, `sig_enforce=N`, `kexec_load_disabled=0`, no `/dev/tpm0`), without Apple `dcrt` key provenance or release-signed CoRIM admission. See [tracking issue #57](https://github.com/aurora-silicon/aurora-platform/issues/57).
 
 ## Saved-default boot environment
 
@@ -37,9 +37,19 @@ The buildbox generated fresh 32-byte and 16-byte random nonces, streamed `aurora
 | Fresh 32 B | 1.245 s | `0x8132` / `0x800002f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 | Fresh 16 B | 1.086 s | `0x8132` / `0x800002f` | 4/4 PASS | Match | Match (`0x6`, locked) | PASS (`release_authorized=false`) | Wrong nonce, wrong DTB, wrong U-Boot, 1-bit outer sig, 1-bit MBL framing, 5/5 component SHA-384 flips |
 
+## Paired enforcing Secure Boot + live remote SEP attestation (`v1.0.0b23-15-gc106f72f`)
+
+Paired with the same-day `j713` 8-stage enforcing Secure Boot pass (`e2-unsigned`, `e3-stranger`, `e4-tampered-uki`, and `e5-tampered-stage2` all physically refused and self-reverted), Stage 2 enforcing (`e1-signed`) and re-signed 1-bit `apple,j713` DTB tamper-control (`e5c-tamperctl`) images were built from `j713`'s live `/boot/efi/aura/stage2.bin` (`e245739f...`, carrying installed `7.3.0-89` `t8132-j713.dtb` and `868,536 B` `uboot-aurora-2026.07-34`) and booted via `aura-try` (`owner` test keys, `release_authorized=false`):
+
+| Trial | Enforcing state | Live remote SEP attestation (`32 B` / `16 B`) | Cross-boot negative control |
+|---|---|---|---|
+| `e1-signed` (`boot_id=5e7f3ffa...`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, `27` DMA IOMMU groups, signed addon applied, unsigned/stranger addons rejected, 7/7 runtime refusals + signed `dummy.ko` PASS | **4/4 DAK ECDSA ACCEPT** (`1.302 s` / `1.123 s`), exact `t8132-j713.dtb` (`4ff2ae04...`) + seeded enforcing U-Boot (`062c3d0e...`) SHA-384 witness match, `secboot-policy` enforcing (`7e121acd...`), `prev-stage-0` verdict `6`, lab `sep-csr/1` CoRIM PASS | Saved advisory boot **REJECTED** (`witness SHA-384 mismatch for kernel`) |
+| `e5c-tamperctl` (`boot_id=6e552932...`) | `SecureBoot=1`, `SetupMode=0`, `lockdown=integrity`, `sig_enforce=Y`, `kexec_load_disabled=1`, 7/7 runtime refusals PASS | **4/4 DAK ECDSA PASS on own pins** (`dtb` `c6fc454c...`, `1.308 s` / `1.080 s`) | **EXPLICITLY REJECTED against `e1-signed` golden enforcing CoRIM** (`REJECTED: witness SHA-384 mismatch for dtb`, both `32 B` and `16 B`) |
+| `final-prod` (`boot_id=6ce5a3f0...`) | Saved `aura/stage2.bin` (`e245739f...`) and `BOOTAA64.EFI` (`24320d31...`) byte-exact restored, `marker=none`, `trial=none`, `SELinux=Enforcing`, `0` failed units | — | — |
+
 ## Honest limits
 
 - `kernel` in the Stage 2 `AURMBL01` log measures U-Boot, not the Linux kernel/initramfs/cmdline; the saved boot runs in advisory mode with UEFI Secure Boot and lockdown off.
 - Key continuity is anchored to the lab-pinned J713 DAK (no Apple `dcrt` chain against an adversarial owner).
 - No resident EL2 `TPM_GUEST` (`/dev/tpm0`), no P3 DMA isolation proof, and no production release-signed CoRIM.
-- Lab receipt: `traces/boot/20261225-eac-saved-attest/j713-saved-attest.json`.
+- Lab receipts: `traces/boot/20261225-eac-saved-attest/j713-saved-attest.json` and `traces/boot/20261225-eac-enforce-j713/` (`SHA256SUMS` verified).
