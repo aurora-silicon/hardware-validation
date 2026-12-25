@@ -171,6 +171,17 @@ features:
       at scale 1.7, full panel); desktop safe area below camera housing not visually
       verified.
     state: partial
+  nvme:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: 'Stub 27.2. APPLE SSD AP2048Z fw 241.60.3, Btrfs over dm-crypt: 256 MiB
+      direct write/read SHA-256 match; 4 GiB sequential dd (3 runs) write 2.6-2.9
+      GB/s, read 4.7-4.9 GB/s; TRIM reaches the SSD through dm-crypt; no errors logged.
+      Flush across sleep not tested.'
+    state: partial
   nvram:
     aura: 1.0.0b17
     by: e-fu
