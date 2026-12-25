@@ -13,7 +13,7 @@ Features that work on at least one Mac with that chip. Macs with the same chip s
 | [M3](Series/M3.md) | `████████░░` 83% | 62 | 5 | 75 |
 | [M4](Series/M4.md) | `█████████░` 88% | 68 | 5 | 77 |
 | [M5](Series/M5.md) | `█████████░` 90% | 74 | 3 | 82 |
-| [M6](Series/M6.md) | `██████░░░░` 59% | 47 | 2 | 79 |
+| [M6](Series/M6.md) | `██████░░░░` 62% | 49 | 5 | 79 |
 | [A18 Pro](Series/A18-Pro.md) | `████████░░` 82% | 47 | 8 | 57 |
 
 **Is your Mac missing results?** That means nobody has reported on that exact model yet, not that it doesn't work. We only mark what somebody has tested on the real machine. If you have one, [add your results](CONTRIBUTING.md), every report helps.
@@ -43,17 +43,17 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [M3](Series/M3.md) | 12 | `██░░░░░░░░` 25% | 0/804 | 201 | 57 | 13 | 533 | 0 |
 | [M4](Series/M4.md) | 12 | `████░░░░░░` 38% | 0/797 | 301 | 48 | 4 | 444 | 1 |
 | [M5](Series/M5.md) | 14 | `███░░░░░░░` 32% | 0/1039 | 332 | 49 | 8 | 650 | 0 |
-| [M6](Series/M6.md) | 3 | `██░░░░░░░░` 23% | 0/201 | 47 | 4 | 2 | 148 | 1 |
+| [M6](Series/M6.md) | 3 | `███░░░░░░░` 34% | 0/201 | 69 | 11 | 9 | 112 | 1 |
 | [A18 Pro](Series/A18-Pro.md) | 1 | `████████░░` 82% | 0/57 | 47 | 8 | 0 | 2 | 0 |
 | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0/0 | 0 | 0 | 0 | 0 | 0 |
-| **All** | 66 | `███░░░░░░░` 28% | 0/4259 | 1208 | 211 | 29 | 2811 | 9 |
+| **All** | 66 | `███░░░░░░░` 29% | 0/4259 | 1230 | 218 | 36 | 2775 | 9 |
 
 ### By product
 
 | Platform | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|---|
 | [MacBook Air](Platform/MacBook-Air.md) | 9 | `██████░░░░` 63% | 0/579 | 363 | 45 | 3 | 168 | 0 |
-| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `██░░░░░░░░` 24% | 0/2323 | 563 | 140 | 22 | 1598 | 5 |
+| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `███░░░░░░░` 25% | 0/2323 | 585 | 147 | 29 | 1562 | 5 |
 | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `████████░░` 82% | 0/57 | 47 | 8 | 0 | 2 | 0 |
 | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0/406 | 0 | 0 | 0 | 406 | 0 |
 | [Mac mini](Platform/Mac-mini.md) | 7 | `████░░░░░░` 44% | 0/384 | 170 | 12 | 4 | 198 | 4 |

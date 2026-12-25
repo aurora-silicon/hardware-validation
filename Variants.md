@@ -6,7 +6,7 @@ Every version of every Apple silicon Mac: 43 chip variants in 65 models, 101 ver
 
 ✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
 
-So far: 34 ✅, 17 ⚠️, 21 ❔, 29 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
+So far: 35 ✅, 16 ⚠️, 21 ❔, 29 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
 
 Search it: `tools/ledger find A3404`, `tools/ledger variants j700`, `tools/ledger filter --soc T6050 --never-run` ([how to](CONTRIBUTING.md#chips-variants-and-parts)). For scripts: [`data/ledger.json`](data/ledger.json).
 
@@ -266,7 +266,7 @@ T8152 · 2 nm · G18G GPU · 1 video encode and 1 ProRes engine · [more](Chips.
 | CPU cores | GPU cores | Mac | Memory | Bandwidth | Storage | Options | Start |
 |---|---|---|---|---|---|---|---|
 | 10 (2 super + 3 performance + 5 efficiency) | 10 | [iMac (24-inch, M6)](Boards/j833ct.md#versions-of-this-mac) `j833ct`, 2 USB-C ports | 16, 24 GB | 153 or 170 GB/s | 256, 512 GB, 1 TB | Ethernet none or 2.5 Gb | ⬜ no start recorded |
-| 12 (2 super + 4 performance + 6 efficiency) | 12 | [MacBook Pro (14-inch, M6)](Boards/j804.md#versions-of-this-mac) `j804` | 16, 24, 32 GB | 153 or 170 GB/s | 1, 2, 4 TB | nano-texture glass | ⚠️ [ran, start only partly shown](Boards/j804.md#validation) |
+| 12 (2 super + 4 performance + 6 efficiency) | 12 | [MacBook Pro (14-inch, M6)](Boards/j804.md#versions-of-this-mac) `j804` | 16, 24, 32 GB | 153 or 170 GB/s | 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `1ce5def3908e`)](Boards/j804.md#validation) |
 | 12 (2 super + 4 performance + 6 efficiency) | 12 | [Mac mini (M6)](Boards/j873g.md#versions-of-this-mac) `j873g` | 16, 24, 32 GB | 153 or 170 GB/s | 256, 512 GB, 1, 2 TB | Ethernet 2.5 Gb or 10 Gb | ✅ [started (kernel `63108936100b`)](Boards/j873g.md#validation) |
 | 12 (2 super + 4 performance + 6 efficiency) | 12 | [iMac (24-inch, M6)](Boards/j833ct.md#versions-of-this-mac) `j833ct`, 4 USB-C ports | 16, 24, 32 GB | 153 or 170 GB/s | 256, 512 GB, 1, 2 TB | nano-texture glass | ⬜ no start recorded |
 

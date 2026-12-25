@@ -7642,8 +7642,9 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/148300",
      "start": {
-      "state": "partial",
-      "src": "Boards/j804.md#validation"
+      "state": "working",
+      "src": "Boards/j804.md#validation",
+      "kernel": "1ce5def3908e"
      }
     }
    ],
