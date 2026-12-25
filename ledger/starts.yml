@@ -35,6 +35,7 @@ starts:
   - {board: k114s, version: m5-pro-15c16g, state: working, who: outside tester, kernel: a98b1c0a849e, src: 'https://github.com/aurora-silicon/linux/pull/6848', note: 15 CPU cores; the report doesn't mention the GPU}
   - {board: j714s, version: m5-pro-18c20g, state: working, who: team, kernel: 9017509234a5, src: evidence/j714s/rtb1-90175092.txt, note: '18 CPU cores; 20 GPU cores, mesa#1427'}
   - {board: j714s, version: m5-pro-15c16g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/6848', note: 15 CPU cores; ran and slept}
+  - {board: j714c, version: m5-max-18c40g, state: working, who: outside tester, kernel: ecd83d78d58a, src: evidence/j714c/20261225-fedora45-94.md, note: 40 of 40 GPU cores}
   - {board: j714c, version: null, state: partial, who: outside tester, src: evidence/j714c/20261211-headphone-and-sd-reader.md}
   - {board: j716c, version: m5-max-18c40g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5126', note: 40 of 40 GPU cores}
   - {board: j873s, version: m5-pro-18c20g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5733', note: 18 CPU cores}
