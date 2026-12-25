@@ -3,20 +3,20 @@ features:
   ane:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   av1:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   battery:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   bench-cpu:
     aura: 1.0.0b23
@@ -39,13 +39,13 @@ features:
   bluetooth:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   boot:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   boot-attestation:
@@ -95,14 +95,14 @@ features:
   camera:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   center-stage:
     date: '2026-12-13'
@@ -119,31 +119,31 @@ features:
   cpu-info:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   cpufreq:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   cpuidle:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   crypto-aes:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   desktop-smooth:
@@ -159,14 +159,14 @@ features:
   device-security:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   display:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -210,13 +210,13 @@ features:
   gpu:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   hdcp:
@@ -291,14 +291,14 @@ features:
   input:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   jpeg:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   kbd-backlight:
     aura: 1.0.0b23
@@ -312,8 +312,8 @@ features:
   magsafe:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b23
@@ -338,68 +338,68 @@ features:
   nfc:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   notch:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   nvme:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   nvram:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   perf-pmu:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   power-profiles:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   prores:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   reboot:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   refresh:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   s2idle:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   scaler:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   sdcard:
     aura: dev-8785b07e4bf4
@@ -424,23 +424,20 @@ features:
   sensors-aop:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   sep:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   smc:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
-    note: '7.4.0-aurora21 (8062547142f4) mt6-a21fan2: 90s GPU+CPU load to 108C, fans
-      off<97C -> 1350..1736 RPM tracking target -> smooth ramp-down to 0 RPM in 14s,
-      0 splats/warnings/failed units'
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -465,8 +462,8 @@ features:
   stub-272:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
@@ -483,8 +480,8 @@ features:
   tb-p2p:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   tb5:
     by: MAC-J616S
@@ -512,7 +509,7 @@ features:
   touchid-internal:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   touchid-lid-disable:
@@ -527,14 +524,14 @@ features:
   usb:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   usb-pd:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
@@ -550,20 +547,20 @@ features:
   video:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   video-enc:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   vrr:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
   wake-on-lan:
     aura: 1.0.0b23.1
@@ -574,12 +571,12 @@ features:
   wifi:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-80625471.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
     kernel: 8062547142f4
     state: working
   wifi-6ghz:
     aura: 1.0.0b23.1
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora20-sweep-2e3a03c8.md
-    kernel: 2e3a03c89cf5
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
+    kernel: 8062547142f4
     state: working
