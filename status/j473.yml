@@ -100,15 +100,14 @@ features:
     kernel: 8062547142f4
     state: working
   display-audio:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md
-    kernel: 735485e60c8c
-    note: 'Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink
-      QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted
-      EDGE 735485e6 12-15 BOARD-SYNC: 07adaadd: Apple HDMI card 8 and the HDMI1 PipeWire
-      sink present (Acer QG270 S3 on HDMI-A-1); ELD + silent-PCM row left to MAC-J473
-      (hands-free).'
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   egpu:
     aura: 1.0.0b19
@@ -129,14 +128,14 @@ features:
     kernel: 8062547142f4
     state: working
   ext-display:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: native HDMI-A-1 (Acer QG270 S3) connected and
-      enabled 1920x1080 under an active Wayland session; both USB-C DP connectors
-      disconnected.'
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   ext-display-max:
     aura: dev-b8c198bdd3c1
@@ -164,12 +163,14 @@ features:
       services); apple_sep ready with hdcp endpoint.'
     state: working
   hdmi-out:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: 07adaadd saved zero-reboot re-verify 2026-12-15
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   headphones:
     aura: dev-048369eb64c8
@@ -365,10 +366,14 @@ features:
     kernel: 8062547142f4
     state: working
   wake-on-lan:
-    aura: 1.0.0b23.3
+    aura: 1.0.0b23.2
     date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
     kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   wifi:
     aura: 1.0.0b23.3
