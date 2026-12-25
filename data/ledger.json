@@ -6075,7 +6075,11 @@
      "bandwidth_gbs": [153],
      "source": "https://support.apple.com/en-us/126320",
      "start": {
-      "state": "untested"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "ea9febb17d1c",
+      "src": "evidence/j813/20261225-ea9febb1-validation-sweep.md",
+      "note": "10 of 10 GPU cores (G17G C0, rev 0x20), 24 GB RAM"
      }
     }
    ],
@@ -6096,6 +6100,14 @@
        {
         "who": "outside tester",
         "src": "https://github.com/aurora-silicon/Glass/pull/12"
+       }
+      ]
+     },
+     "ssd-ap1024z": {
+      "seen": [
+       {
+        "who": "outside tester",
+        "src": "evidence/j813/20261225-ea9febb1-validation-sweep.md"
        }
       ]
      }

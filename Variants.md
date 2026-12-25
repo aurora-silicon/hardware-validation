@@ -6,7 +6,7 @@ Every version of every Apple silicon Mac: 43 chip variants in 65 models, 101 ver
 
 ✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
 
-So far: 35 ✅, 16 ⚠️, 21 ❔, 29 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
+So far: 36 ✅, 16 ⚠️, 21 ❔, 28 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
 
 Search it: `tools/ledger find A3404`, `tools/ledger variants j700`, `tools/ledger filter --soc T6050 --never-run` ([how to](CONTRIBUTING.md#chips-variants-and-parts)). For scripts: [`data/ledger.json`](data/ledger.json).
 
@@ -212,7 +212,7 @@ T8142 · 3 nm, third generation · G17G GPU · 1 video encode and 1 ProRes engin
 | CPU cores | GPU cores | Mac | Memory | Bandwidth | Storage | Options | Start |
 |---|---|---|---|---|---|---|---|
 | 10 (4 super + 6 efficiency) | 8 | [MacBook Air (13-inch, M5, 2026)](Boards/j813.md#versions-of-this-mac) `j813` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (outside tester, kernel `9017509234a5`)](evidence/j813/20261216-rtb1-90175092-suite.log) |
-| 10 (4 super + 6 efficiency) | 10 | [MacBook Air (13-inch, M5, 2026)](Boards/j813.md#versions-of-this-mac) `j813` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ⬜ no start recorded |
+| 10 (4 super + 6 efficiency) | 10 | [MacBook Air (13-inch, M5, 2026)](Boards/j813.md#versions-of-this-mac) `j813` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (outside tester, kernel `ea9febb17d1c`)](evidence/j813/20261225-ea9febb1-validation-sweep.md) |
 | 10 (4 super + 6 efficiency) | 10 | [MacBook Air (15-inch, M5)](Boards/j815.md#versions-of-this-mac) `j815` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (kernel `5c54ae5ad223`)](Boards/j815.md#validation) |
 | 10 (4 super + 6 efficiency) | 10 | [MacBook Pro (14-inch, M5, 2025)](Boards/j704.md#versions-of-this-mac) `j704` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `1675a62307d2`)](Boards/j704.md#validation) |
 
