@@ -83,6 +83,16 @@ features:
     note: Fedora 45 -86, OS fw 27.2. /proc/crypto self-tests passed for ctr-aes-apple-sio,
       cbc-aes-apple-sio, and ecb-aes-apple-sio (apple_aes).
     state: working
+  deep-sleep:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-deep-sleep.md
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. Four deep sleeps of 4 to 49 minutes in normal
+      use all woke on the same boot; boot object resumes 0 to 3 in one boot, GPU back
+      in 3.2 ms. Sleep power and external displays not tested.
+    state: working
   display:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
