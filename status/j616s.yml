@@ -192,14 +192,10 @@ features:
       the EG02 TB5 dock + GPU re-attached (hands, MORNING.md).'
     state: partial
   ext-display:
-    aura: dev-9616d5cd02a5
-    by: MAC-J616S
-    date: '2026-12-11'
-    evidence: evidence/j616s/20261211-272-default-876e1144.log
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: 'MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after
-      s2idle and deep. 12-15 BOARD-SYNC: No external display attached on 07adaadd;
-      needs the MSI on USB-C (hands).'
+    aura: 1.0.0b23.1
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-ext-display-dp2-97e68637.md
+    kernel: 97e6863748ac
     state: working
   ext-display-max:
     by: RyanTheTide
