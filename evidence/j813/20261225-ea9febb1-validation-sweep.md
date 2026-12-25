@@ -4,7 +4,7 @@ Date: 2026-12-25
 
 ## Environment
 
-- Board: MacBook Air 13" M5 (`apple,j813`, `apple,t8142`), 24 GB RAM (`22Gi` usable), 1 TB NVMe (`APPLE SSD AP1024Z`, fw `241.60.3`)
+- Board: MacBook Air 13" M5 (`apple,j813`, `apple,t8142`), 24 GB RAM (`22Gi` usable), 10 CPU / 10 GPU cores (`m5-10c10g`, G17G C0 rev `0x20`), 1 TB NVMe (`APPLE SSD AP1024Z`, fw `241.60.3`)
 - Distro: Arch Linux ARM (`aarch64`)
 - Kernel: `7.4.0-1-81-j813core-ARCH` (`linux-aurora-j813-core 7.4.0.aurora1-81`, built from `ea9febb17d1c` with 0 kernel source patches)
 - Cmdline: `root=UUID=<redacted> rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on`
@@ -20,6 +20,7 @@ Date: 2026-12-25
   - `mesa-aurora 1:27.0.0_devel.202612232225.6e98bc6c876-1` (Borealis)
   - `libva-v4l2-request-avd 1.3.r11-31`
   - `speakerguardd-v2 1.0.0alpha.2-48`
+  - `aurora-camera-denoise 0.1.0-18`, `aurora-camera-denoise-framing 0.1.0-18`
   - Wi-Fi firmware: `Rev 93.1.7 PrxB1 dF=0` (`apple_centauri`)
 - Taint: `12292` (out-of-tree DKMS `btcentauri` loaded; `bluetooth` row intentionally skipped).
 - Local deviations / skipped rows:
@@ -88,13 +89,28 @@ Direct V4L2 M2M (`VIDIOC_*` C harness, 640x480 NV12 -> `AR24`):
 - Notch (`apple-dcp 286e00000.dcp`): `Detected display with notch of 64 pixel (shown)`; sysfs `notch=shown`, `notch_rows=64`, `safe_area 0 64 2560 1600`, `cutout 1125 0 310 58 0 20 9 9`.
 
 ### `gpu`
+- Probe (`dmesg`): `drm_aurora 582600000.gpu: Aurora GPU: Apple G17G (M5, J813) (board J813, ID variant 2, 1 die(s)): 1 clusters x 10 cores, 10 of 10 cores enabled, revision 0x20`
 - `drm_aurora` with Borealis (`Mesa 27.0.0-devel (git-6e98bc6c87)`) on `Apple M5 (G17G C0)` (`vendorID=0x106b`, `deviceID=0x8142`).
 - Vulkan `1.4.370` (`DRIVER_ID_AURORA_BOREALIS`), OpenGL `4.6` (Core/Compat), GLES `3.2`.
-- `agx_stats`: `utilisation_status valid`, `pstate_status valid`; 0 GPU fault/error lines in `dmesg`. (Peak clocks under sustained load were not stressed in this sweep.)
+- `agx_stats`: `pstate_status valid`, reached `pstate 12` (`achieved_frequency_hz 1578000000`, `1578 MHz`); 0 GPU fault/error lines in `dmesg`.
 
 ### `camera`
 - `/dev/video0` (`MacBook Air Camera`, NV12 `1280x720` and `1440x1080` up to 60 fps): `v4l2-ctl --stream-mmap=4 --stream-count=30` captured 30/30 frames cleanly.
-- `/dev/video1` (`Desk View Camera`, NV12 `1920x1440` up to 30 fps): `v4l2-ctl --stream-mmap=4 --stream-count=15` captured 15/15 frames cleanly. (Note: `center-stage` remains `partial` as PipeWire Desk View framing UI was not tested.)
+- `/dev/video1` (`Desk View Camera`, NV12 `1920x1440` up to 30 fps): `v4l2-ctl --stream-mmap=4 --stream-count=15` captured 15/15 frames cleanly.
+
+### `center-stage`
+- Packages: `aurora-camera-denoise 0.1.0-18`, `aurora-camera-denoise-framing 0.1.0-18` (`aurora-camera-denoise.service` active on `sensor:imx958-uw`).
+- PipeWire nodes (both publishing `camera.framing.supported=true`, `camera.zoom` range `1.0`–`3.0`, default `1.5`):
+  - `aurora_camera_denoise.v4l2_input.platform-4a0000000.isp` (`MacBook Air Camera`, `/dev/video0`, 10 discrete NV12 formats: `1280x720`, `1440x1080`, `1080x1080`, `1920x1080`, `1080x1920`, `1760x1328`, `1328x1760`, `1552x1552`, `960x1280`, `1280x960`)
+  - `aurora_camera_denoise.v4l2_input.platform-4a0000000.isp.2` (`Desk View Camera`, `/dev/video1`, `1920x1440` NV12 at 15–30 fps)
+- PipeWire capture via `libpipewire-0.3` (non-zero real frames; ANE H17 low-light backend `h17-640x360` / `h17-960x540` ran on `420000000.ane`):
+  - `MacBook Air Camera` with `camera.framing=true`, `camera.zoom=0.0` (readback verified):
+    - `1280x720@30`: 30/30 frames (`41472000 B`, last frame `1382400 B`), `Y min=19 max=155 mean=60.6 std=30.5 | UV min=115 max=135 mean=125.0 std=2.7`
+    - `1920x1080@30`: 15/15 frames (`46656000 B`, last frame `3110400 B`), `Y min=17 max=115 mean=39.9 std=24.5 | UV min=120 max=136 mean=126.6 std=1.7`
+    - Framing restored cleanly to `off`.
+  - `Desk View Camera` (`1920x1440@30`, temporal CPU denoise; ANE backend unavailable for `1920x1440`):
+    - 30/30 frames (`124416000 B` exact, last frame `4147200 B`), `Y min=16 max=147 mean=51.5 std=26.6 | UV min=119 max=139 mean=127.0 std=2.6`
+- 0 new ISP/ANE/kernel faults in `dmesg`.
 
 ### `wifi` & `wifi-6ghz`
 - Driver: `apple_centauri` (`wlp1s0f0`), firmware `Rev 93.1.7 PrxB1 dF=0`.
@@ -130,4 +146,4 @@ Direct V4L2 M2M (`VIDIOC_*` C harness, 640x480 NV12 -> `AR24`):
 - `kbd-backlight`: write/readback/restore `127 -> 64 -> 127` (max `255`).
 - `sep`: `/dev/sep-attest`, `/dev/sep-bio`, `/dev/sep-bio-rearm`, `/dev/sep-key`, `/dev/sep-pnon` present.
 - `nfc`: `apple-stockholm 0-09: NCI 1.0 controller, manufacturer 0x04, firmware 45010160, 0 RF interfaces; parked off`.
-- `nvme`: `APPLE SSD AP1024Z` fw `241.60.3`, 3 namespaces (`nvme0n1` `931.8G`, `nvme0n2` `3M`, `nvme0n3` `128M`), temp `30 C`. (Note: 1 TB `AP1024Z` variant; `Boards/j813.md` Parts currently lists `AP0512Z`.)
+- `nvme`: `APPLE SSD AP1024Z` fw `241.60.3`, 3 namespaces (`nvme0n1` `931.8G`, `nvme0n2` `3M`, `nvme0n3` `128M`), temp `30 C` (recorded in `ledger/parts-seen.yml`).

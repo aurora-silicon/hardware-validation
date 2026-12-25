@@ -112,19 +112,18 @@ features:
       (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.'
     state: working
   center-stage:
-    aura: 1.0.0b21.3-ga50b4a4c
-    by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md
-    issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2; Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9
-      on sensor:imx958-uw (7.3.0-17): PipeWire camera.framing.supported=true (zoom
-      1.0-3.0x across 6 discrete NV12 modes); hands-on eyes-on live 1280x720@30 Wayland
-      preview with camera.framing=true and auto-zoom confirmed smooth face tracking
-      and framing (0 ISP/ANE faults). Partial: Desk View not yet tested (/dev/video0
-      only).'
-    state: partial
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'aurora-camera-denoise(-framing) 0.1.0-18 on sensor:imx958-uw: PipeWire
+      camera.framing.supported=true (zoom 1.0-3.0x); MacBook Air Camera (/dev/video0,
+      10 NV12 formats) with camera.framing=true,zoom=0.0 captured 30/30 1280x720@30
+      and 15/15 1920x1080@30 real frames (ANE H17 low-light active); Desk View Camera
+      (/dev/video1) captured 30/30 1920x1440@30 real frames (124416000 B); 0 ISP/ANE
+      faults.'
+    state: working
   cpu-info:
     aura: 1.0.0b23.2
     by: EmilyTsum
@@ -206,8 +205,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
     kernel: ea9febb17d1c
     note: 'drm_aurora / Borealis Mesa 27.0.0-devel (git-6e98bc6c87) on Apple M5 (G17G
-      C0, 0x8142): Vulkan 1.4.370, GL 4.6, GLES 3.2, agx_stats valid, 0 GPU faults
-      (peak clocks under load not stressed).'
+      C0, 0x8142, rev 0x20, 10/10 cores enabled): Vulkan 1.4.370, GL 4.6, GLES 3.2,
+      agx_stats valid (pstate 12, 1578 MHz reached), 0 GPU faults.'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
