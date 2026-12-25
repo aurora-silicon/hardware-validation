@@ -69,9 +69,9 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 CPU (single / multi) | [✅⏳](https://browser.geekbench.com/v6/cpu/19606572) | [✅⏳](https://browser.geekbench.com/v6/cpu/19636259) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/cpu/19606580) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅⏳](https://browser.geekbench.com/v6/compute/7018884) | [✅⏳](https://browser.geekbench.com/v6/compute/7026793) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-bench-gpu.md) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-boot-kbd-usb.md) |
-| Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-desktop-smooth.md) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 384 applicable cells working on target pin (170 stale working, 4 not applicable).
+0 of 384 applicable cells working on target pin (171 stale working, 4 not applicable).
 
 ## Not working / partial
 
