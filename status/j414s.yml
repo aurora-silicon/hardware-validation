@@ -198,15 +198,15 @@ features:
       Sampling (perf record) not tested.'
     state: working
   power-profiles:
-    aura: 1.0.0b23.1
-    by: JJRPF
-    date: '2026-12-26'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92.md
-    kernel: ecade607cd56
-    note: Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). power-profiles-daemon exposes
-      balanced (active) and power-saver via platform_profile; runtime profile switching
-      not exercised.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. power-saver caps the performance clusters at 2400
+      MHz (7-Zip 55.4 GIPS), balanced allows 3504 MHz (65.9 GIPS). Power draw not
+      compared with macOS.
+    state: working
   reboot:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
