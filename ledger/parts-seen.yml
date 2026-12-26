@@ -28,7 +28,9 @@ seen:
   - {board: j413, part: imx558-1922_02, who: ours, read: December 2026}
   - {board: j413, part: vd6286, who: ours, read: December 2026}
   - {board: j413, part: ssd-ap0256z, who: ours, read: December 2026}
+  - {board: j413, part: ssd-ap2048z, who: team, read: December 2026, src: evidence/j413/20261226-1ce5def3-hands-on.md}
   - {board: j413, part: memory-hynix, who: ours, read: November 2026}
+  - {board: j413, part: memory-micron, who: team, read: December 2026, src: evidence/j413/20261226-1ce5def3-hands-on.md}
   - {board: j413, part: imx558-1922_02, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/6700'}
   - {board: j473, part: nor-c22b27, who: ours, read: December 2026}
   - {board: j473, part: bcm4388, who: ours, read: December 2026}

@@ -69,17 +69,14 @@ features:
       Apple BAA on Linux).'
     state: partial
   boot-kbd-internal:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
-    issue: https://github.com/aurora-silicon/u-boot/pull/105
-    kernel: 735485e60c8c
-    note: '27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted
-      4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still
-      pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet;
-      open issue above still applies. Hands-free re-row is with MAC-J413.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub (U-Boot 2026.07-ge42101402032). Physical built-in keyboard arrow
+      keys and Enter verified in GRUB menu; Linux adopted 4 retained MTP buffers cleanly.
+    state: working
   boot-kbd-usb:
     by: RyanTheTide
     date: '2026-12-21'
@@ -87,18 +84,14 @@ features:
       hands-on USB keyboard at the boot menu; see u-boot#118.
     state: untested
   cam-privacy-led:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-camled-5295-07adaadd.md
-    issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab (boot d95d7714, fw 27.2, merged #5295): isp@22a000000
-      wires apple,camera-indicator + apple,camera-privacy-led + dcp surface 3; capture_privacy
-      strict/auto + video0/capture_privacy_indicator=kernel; auto 45/45 frames (30.04
-      fps, uncovered=0); camera=on opt-in lights green dot (1444,25 14x14) before
-      capture and clears on stop (uncovered=0, lowering back refused -EPERM); physical
-      green LED still awaits eyes-on.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Eyes-on verified physical green camera privacy LED during live
+      capture on 7.3.0-12-aurora.
+    state: working
   camera:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -204,15 +197,15 @@ features:
       MSI on USB-C (hands).'
     state: partial
   gpu:
-    aura: 1.0.0b23
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261221-compute-light.md
-    issue: https://github.com/aurora-silicon/linux/issues/7187
-    kernel: 5bfad0dfa605894827e469b224fe379cecf05493
-    note: 27.2. Same 5bfad0df kernel and Mesa 64e8a270. Kit compute.light faster at
-      d1/d4, slower at d16/d64 across four orders. GL and Vulkan readbacks clean.
-      Wider synchronization failures remain open.
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub, Mesa 27.0.0~devel (6e98bc6c87, Borealis). Includes linux#7187
+      fix (closed on e5559ffbc415). 10 active G14G B0 cores (0x3ff @ 1398 MHz), OpenGL
+      4.6 + Vulkan 1.4.370 vkcube --c 60 PASS, 0 GPU faults.
+    state: working
   hdcp:
     aura: dev-8785b07e4bf4
     date: '2026-12-16'
@@ -243,15 +236,14 @@ features:
       12-15 BOARD-SYNC: needs a high-impedance headphone on the jack (hands, MORNING.md).'
     state: untested
   input:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: Apple MTP keyboard, multi-touch, Force Click
-      and SMC power/lid inputs bound. Physical key/haptic coverage still open in hardware-validation#3.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Hands-on verified built-in MTP keyboard typing, multi-touch trackpad
+      scrolling, and haptic Force Click (hid-apple-mtp-haptic) in Sway Wayland.
+    state: working
   jpeg:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -405,14 +397,15 @@ features:
     note: apple-pmu-rtc on rtc1 (epoch=1797589284), 12 hwmon devices present.
     state: working
   speakers:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/415
-    kernel: 07adaadd88ab
-    note: 27.2, saved SGV2 0.75. 3 speaker xruns in 5 silent starts. 0 s audible.
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub, speakerguardd-v2 1.0.0~alpha.2-33. 5/5 separate cold silent starts
+      with 0 xruns/errors plus hands-on audible 440Hz L / 660Hz R stereo playback
+      confirmed clean (0 frames over capacity).
+    state: working
   stub-272:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -448,16 +441,15 @@ features:
       (fedora-aurora#828).'
     state: untested
   touchid-internal:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
-    kernel: 735485e60c8c
-    note: '/dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0
-      on 735485e60c8c; physical finger match pending (hands). 12-15 BOARD-SYNC: fprintd
-      Device/0 present on 07adaadd; a finger verify needs hands.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Hands-on fprintd-enroll (enroll-completed), aurora-touchid-rearm
+      on first password since boot, and fprintd-verify (verify-match, SEP TemplatesUpdated
+      persisted); aurora-sep status PASS (0 errors).
+    state: working
   touchid-lid-disable:
     aura: 1.0.0b23
     date: '2026-12-18'
