@@ -50,14 +50,15 @@ features:
       failed units. Headless, two DCP property errors.
     state: working
   boot-attestation:
-    date: '2026-12-25'
-    evidence: evidence/j316s/20261225-boot-attestation.md
-    note: '2026-12-25: saved-default (7.3.0-89 + b23.1) M1 3/3 PASS (1.173s/0.902s)
-      AND paired enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1, lockdown=integrity,
-      28 DMA IOMMU) M1 3/3 cold-start SEP ACCEPT (1.101s/0.890s) + e5c-tamperctl dtb
-      REJECT against golden enforcing CoRIM + advisory REJECT + strict 4/4 aaBlob
-      REJECT preserved; stays partial pending M1 verifier policy, enforcing default,
-      /dev/tpm0, and Apple dcrt'
+    aura: 1.0.0b23.1-1-g839d6986
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 97e6863748ac
+    note: 25 December evidence. Saved advisory Fedora -89 and paired enforcing trial
+      c106f72f passed 3/3 M1 signatures. Tampered DTB and advisory policy rejected
+      against enforcing reference. Strict 4/4 aaBlob rejected. Verifier policy, enforcing
+      default, TPM and dcrt still open.
     state: partial
   boot-kbd-internal:
     aura: 1.0.0b23.1-1-g839d6986
