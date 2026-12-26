@@ -83,6 +83,16 @@ features:
     note: Fedora 45 -86, OS fw 27.2. /proc/crypto self-tests passed for ctr-aes-apple-sio,
       cbc-aes-apple-sio, and ecb-aes-apple-sio (apple_aes).
     state: working
+  deep-sleep:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-deep-sleep.md
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. Four deep sleeps of 4 to 49 minutes in normal
+      use all woke on the same boot; boot object resumes 0 to 3 in one boot, GPU back
+      in 3.2 ms. Sleep power and external displays not tested.
+    state: working
   display:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -185,6 +195,25 @@ features:
     note: Fedora 45 -86, OS fw 27.2. APPLE SSD AP0512Z ran encrypted Btrfs across
       reboots and s2idle; fio throughput, TRIM, and deep-sleep flush not benchmarked.
     state: partial
+  perf-pmu:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. perf stat counts cycles, instructions and branches
+      in user mode on CPU 0 (apple_blizzard_pmu) and CPUs 4 and 7 (apple_avalanche_pmu).
+    state: working
+  power-profiles:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. power-saver caps the performance clusters at 2400
+      MHz (7-Zip 55.4 GIPS), balanced allows 3504 MHz (65.9 GIPS). Power draw not
+      compared with macOS.
+    state: working
   reboot:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -317,6 +346,16 @@ features:
       v4l2slh265dec, and v4l2slvp9dec each decoded 12 distinct 640x480 NV12 frames
       (SHA-256 verified).'
     state: working
+  video-enc:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-7.3.0-1ce5def.md
+    issue: https://github.com/aurora-silicon/linux/issues/8343
+    kernel: 1ce5def3908e
+    note: Aurora NixOS, OS fw 27.2. apple-ave fails probe with unexpected firmware
+      segment sizes; no encoder device.
+    state: broken
   wifi:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
