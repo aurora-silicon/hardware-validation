@@ -60,17 +60,15 @@ features:
       /dev/tpm0, and Apple dcrt'
     state: partial
   boot-kbd-internal:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/164
-    kernel: 07adaadd88ab
-    note: 'Saved Fedora. Linux registered the SPI keyboard twice. Only input5 survived,
-      with one matching journal path and an event node. U-Boot 5c0d5fe1a222 predates
-      the spikbd stdin marker. Repeat on a build containing #140 and pair the marker
-      with Linux registration on that boot.'
-    state: partial
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md
+    kernel: 97e6863748ac
+    note: 'Saved Fedora -89, firmware 27.2. U-Boot d1c688d19b53 selected SPI 622 us
+      before main_loop. One live Linux keyboard matched the journal on the same boot.
+      Initialization only. Menu navigation remains in #164.'
+    state: working
   boot-kbd-usb:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
