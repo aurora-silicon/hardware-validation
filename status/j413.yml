@@ -192,17 +192,15 @@ features:
       07adaadd sweep shows no TB device.'
     state: untested
   ext-display:
-    aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
-    issue: https://github.com/aurora-silicon/linux/issues/4682
-    kernel: f5f6446c0265
-    note: 'On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed
-      HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected
-      Type-C HDR. J413 still needs a visual check on the fixed kernel with the external
-      display attached. 12-15 BOARD-SYNC: No external display on 07adaadd; needs the
-      MSI on USB-C (hands).'
-    state: partial
+    aura: 1.0.0b23.2
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-ext-display.md
+    kernel: 1ce5def3908e
+    note: External HDMI monitor over USB-C (card1-DP-2) lit at 1920x1080@120 Hz (sRGB)
+      alongside eDP-1 on 7.3.0-12-aurora (includes linux#4716); hands-on visual check
+      confirmed clean exposure (no overexposed HDR), DPMS off/on recovered cleanly,
+      and DP audio enumerated.
+    state: working
   gpu:
     aura: 1.0.0b23
     date: '2026-12-21'
@@ -369,18 +367,17 @@ features:
       dB) on rtb-1 b06c27f1.
     state: working
   secure-boot:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: Saved default 07adaadd88ab read-only has SecureBoot disabled, lockdown [none],
-      SELinux Enforcing. 2026-12-16 linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS
-      (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4).
-      Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1/2 + UEFI SB
-      + release keys tracked in aurora-platform#57.
-    state: partial
+    aura: 1.0.0b23.3
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-272-secure-boot-enforce.md
+    kernel: 1ce5def3908e
+    note: Full 8-stage Secure Boot enforce matrix PASS on 7.3.0-12-aurora (1ce5def3908e)
+      + Aura v1.0.0b23.3 (SecureBoot=1, SetupMode=0, lockdown=integrity, uefi_secure_boot=enforcing,
+      aurora.vendorfw bound, signed addon verified, unsigned/stranger addons rejected,
+      7/7 runtime refusals + signed dummy.ko PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl
+      PASS, final-prod restored). Production Stage 1/release keys remain tracked in
+      aurora-platform#57.
+    state: working
   sensors-aop:
     aura: 1.0.0b23
     date: '2026-12-18'
