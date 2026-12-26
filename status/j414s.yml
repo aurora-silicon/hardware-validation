@@ -93,6 +93,18 @@ features:
       use all woke on the same boot; boot object resumes 0 to 3 in one boot, GPU back
       in 3.2 ms. Sleep power and external displays not tested.
     state: working
+  desktop-smooth:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    issue: https://github.com/aurora-silicon/linux/issues/7914
+    kernel: 7d329139b7c4
+    note: 'Aurora NixOS, OS fw 27.2, KWin 6.8.4 on eDP-1 3024x1890@120Hz (VRR never):
+      EGL animation 119.5-120.0 Hz incl. pointer motion, 0 kernel errors, post-deep-sleep.
+      0 DRM cursor planes (software cursor): T6020 fw 27.2 refuses A352 0x4f (enableGPAlphaDiv
+      not found, 0x4). Overview open starts with 25-58 ms gap; GNOME not tested.'
+    state: partial
   display:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -177,6 +189,17 @@ features:
       (48 kHz, blob v2, health 0) as default PipeWire source with raw array internal;
       owner confirmed live capture.
     state: working
+  nfc:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: 'Aurora NixOS, OS fw 27.2. apple-stockholm 6-08 bound on aop_spmi1 (apple,t6020-stockholm-spmi,
+      USID 8): NCI 1.0 controller, manufacturer 0x04 (NXP), firmware 950102d2, 5 RF
+      interfaces, 2 data-ready IRQs / 0 error IRQs, parked suspended cleanly across
+      9 boots and 12 deep sleeps (probe level).'
+    state: working
   notch:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -187,14 +210,16 @@ features:
       notch off (3024x1890) and on (3024x1964) switched live and persisted.
     state: working
   nvme:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. APPLE SSD AP0512Z ran encrypted Btrfs across
-      reboots and s2idle; fio throughput, TRIM, and deep-sleep flush not benchmarked.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: 'Aurora NixOS, OS fw 27.2. APPLE SSD AP0512Z (fw 591.40.3, Btrfs over LUKS,
+      flush_interval=0, fua=0): fio nocow 3,376 MB/s seqread, 2,930 MB/s seqwrite,
+      210k 4K randread IOPS (284k 4-job); online TRIM confirmed (+5.0 GiB drive discards
+      after deleting 4 GiB file); 12/12 deep sleeps with zero storage errors.'
+    state: working
   perf-pmu:
     aura: 1.0.0b23.1
     by: JJRPF
@@ -217,15 +242,28 @@ features:
       MHz (7-Zip 55.4 GIPS), balanced allows 3504 MHz (65.9 GIPS). Power draw not
       compared with macOS.
     state: working
+  prores:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    issue: https://github.com/aurora-silicon/linux/issues/4091
+    kernel: 7d329139b7c4
+    note: 'Aurora NixOS, OS fw 27.2. No ProRes V4L2 device: video-codec@311000000
+      (m2_apr0) is disabled in DT and apple-prores has no apple,t6020-prores match
+      entry (linux#4091). Power domains (ps_prores, ps_scodec, ps_afr) and DART bind
+      cleanly.'
+    state: broken
   reboot:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. Multiple clean reboots verified; power-off and
-      watchdog fault tests not run separately.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: Aurora NixOS, OS fw 27.2. wdctl /dev/watchdog0 verified (Apple SoC Watchdog
+      v0, 30s timeout, KEEPALIVEPING 1, exit 0) plus 5 clean reboots and 2 clean power-offs
+      across boots with zero hangs.
+    state: working
   refresh:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -278,14 +316,15 @@ features:
       ratio 1.0003).
     state: working
   smc:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. macsmc_hwmon exposed 2 fans and 23 temp sensors;
-      AC adapter, lid switch, and power button worked; RTC wake not timed.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: Aurora NixOS, OS fw 27.2. macsmc_hwmon exposes 2 fans, 23 temps, 4 power
+      sensors; rtcwake -d /dev/rtc0 -m mem -s 20 entered deep sleep and woke autonomously
+      in 21 s (NUB.SPMI0Sw3IRQ, SLC back on in 16/16 planes, exit 0).
+    state: working
   speakers:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -335,14 +374,16 @@ features:
       USB hub and USB audio worked through full-day use.
     state: working
   usb-pd:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. Four tps6598x controllers bound and Studio Display
-      USB-C/TB charging worked; per-port fast-charge wattage not separately measured.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: Aurora NixOS, OS fw 27.2. All 3 USB-C ports (port0 0-0038, port1 0-003f,
+      port2 0-003b) negotiated C [PD] 20.00V/3.27A (65.40W), macsmc-ac 65.40W limit,
+      battery charging on every port, 0 kernel errors. Downstream power sourcing not
+      separately metered.
+    state: working
   usb4-pcie:
     aura: 1.0.0b23.1
     by: JJRPF
@@ -378,16 +419,17 @@ features:
       0x13c000 DATA 0x134000), matching aurora-silicon/linux#8397.'
     state: broken
   vrr:
-    aura: 1.0.0b23.1
-    by: JJRPF
+    aura: 1.0.0b23.2
+    by: bttglc
     date: '2026-12-26'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92.md
-    kernel: ecade607cd56
-    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). modetest -M apple -c confirms
-      vrr_capable: 1 on both internal eDP-1 (3024x1964@120Hz) and external DP-3 (3840x2160@144Hz
-      over TB4 dock), and Hyprland enables vrr: true on both. Dynamic refresh sweep
-      not exercised.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-nixos-7.4.0-7d32913.md
+    kernel: 7d329139b7c4
+    note: Aurora NixOS, OS fw 27.2, KWin 6.8.4 on eDP-1 3024x1890@120Hz. vrr_capable=1,
+      VRR_ENABLED 0<->1<->0 without modeset; wp_presentation across 24-120 fps confirmed
+      240 Hz-tick (4.167 ms) cadence (48 fps 71-91% and 80 fps 91-94% within 1 ms
+      vs 0% under never, median commit-to-present 5.5-6.6 ms vs 16.8-21.3 ms), 0 kernel
+      errors, post-deep-sleep.
+    state: working
   wifi:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
