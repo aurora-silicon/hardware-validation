@@ -41,6 +41,17 @@ class Versions(unittest.TestCase):
         m = models({"j713": {"boot": {"state": "working", "kernel": "abc"}}, **{b: {} for b in self.ms if b != "j713"}})["j713"]
         self.assertEqual({v["gpu_cores"]: v["start"]["state"] for v in m["versions"]}, {8: "working", 10: "untested"})
 
+    def test_start_sources_identify_the_recorded_variant(self):
+        sources = {
+            "j504:m3-8c10g": "omacom/linux-aurora/issues/524",
+            "j773s:m4-pro-12c16g": "aurora-silicon/linux/issues/1479#issuecomment-7646963222",
+            "j773s:m4-pro-14c20g": "aurora-silicon/linux/issues/1479#issuecomment-7630012802",
+        }
+        starts = {v["id"]: v["start"] for m in self.ms.values() for v in m["versions"]}
+        for version, source in sources.items():
+            with self.subTest(version=version):
+                self.assertEqual(starts[version]["src"], "https://github.com/" + source)
+
     def test_board_result_counts_when_there_is_one_version(self):
         rows = {"boot": {"state": "working", "kernel": "abc"}}
         s = ledger_data._status(infobase.ROOT, "x1", "v", True, rows, [])
