@@ -10,7 +10,7 @@
 
 | Trial | Image / UKI | Outcome | `boot_id` | Key observations |
 | --- | --- | --- | --- | --- |
-| `prod-control` | Production Stage 2 + GRUB (`e6bd5614`) | Baseline | `0b9bf16e` | `SecureBoot=0`, `SetupMode=1`, `lockdown=[none]`, `policy=u-boot off, stage2 off, stage1 off` |
+| `prod-control` | Production Stage 2 + GRUB (`e6bd5614`) | Baseline | `4f0af2bd` | `SecureBoot=0`, `SetupMode=1`, `lockdown=[none]`, `policy=u-boot off, stage2 off, stage1 off` |
 | `e1-signed` | `j413-enforce.bin` (`e886c3a1`) + `uki-signed.efi` + 3 cmdline addons | **PASS (ON TRIAL)** | `a0ffd274` | `SecureBoot=1`, `SetupMode=0`, `lockdown=[integrity]`, `uefi_secure_boot=enforcing`, `policy=u-boot enforce, stage2 enforce, stage1 off`, `lockdown=UEFI Secure Boot`, `stage2 enforce payloads verified 05828c6b`, `aurora.vendorfw=sha256:8b513c63...` bound, signed addon applied (`aurora.sbtest_addon_signed=1`, `verified`), unsigned & stranger addons excluded (`bad-signature`), **7/7 runtime refusals PASS**, signed `dummy.ko` control loads |
 | `e2-unsigned` | `j413-enforce.bin` + `uki-unsigned.efi` | **PASS (REFUSED)** | `581f213d` | Refused by enforcing U-Boot; self-fell-back to production Stage 2 (`0c0fb909`, `SecureBoot=0`) |
 | `e3-stranger` | `j413-enforce.bin` + `uki-stranger.efi` | **PASS (REFUSED)** | `8906b792` | Refused by enforcing U-Boot; self-fell-back to production Stage 2 (`0c0fb909`, `SecureBoot=0`) |
