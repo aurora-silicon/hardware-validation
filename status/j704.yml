@@ -380,6 +380,15 @@ features:
       MiB write read back with matching sha256, 0 mmc errors; non-default cmdline,
       stub 27.2
     state: working
+  secure-boot:
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-26'
+    evidence: https://github.com/Claudius762/hardware-validation/blob/j704-secure-boot/evidence/j704/20261226-272-secure-boot-enforce.md
+    kernel: 7.3.0-1-100-ARCH
+    note: T8142/ALARM; masked stage2-commit, Limine BOOTAA64; e5c control fell back
+      (tamper inside gzipped U-Boot) — aurora-platform#215
+    state: working
   sensors-aop:
     aura: 1.0.0b23
     by: tony-nexartis
