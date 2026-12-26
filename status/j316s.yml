@@ -137,14 +137,13 @@ features:
       PASS.
     state: working
   deep-sleep:
-    aura: 1.0.0b23
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md
-    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
-    note: 27.2 on Fedora -79. One rtc1 mem wake, boot object and success counters
-      0 to 1, failures 0. Same boot, identical GL and Vulkan readback, Wi-Fi and enrolled
-      matching usable.
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md
+    kernel: de3d42b76e4f
+    note: Edge 4 on 26 December, headless 27.2. Two boots, 6/6 rtc1 deep exits, each
+      17 s, no refusals. Wi-Fi reached the gateway after every wake.
     state: working
   desktop-smooth:
     by: RyanTheTide
