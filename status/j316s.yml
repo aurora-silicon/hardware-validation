@@ -70,15 +70,14 @@ features:
       Initialization only. Menu navigation remains in #164.'
     state: working
   boot-kbd-usb:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/164
-    kernel: 07adaadd88ab
-    note: Saved Fedora. No live wired USB keyboard and no usb_kbd mark. U-Boot 5c0d5fe1a222
-      predates the marker. Attach a wired keyboard before boot and collect same-boot
-      U-Boot and Linux evidence directly and via a dock.
+    kernel: 97e6863748ac
+    note: Saved Fedora -89, U-Boot d1c688d19b53. No wired keyboard or usb_kbd marker.
+      Attach before boot and repeat directly and via dock.
     state: untested
   cam-privacy-led:
     aura: dev-8785b07e4bf4
