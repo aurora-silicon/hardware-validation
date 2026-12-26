@@ -2254,13 +2254,13 @@
     "speakers": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#speakers",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md",
      "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
-     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
-     "aura": "dev-8785b07e4bf4",
-     "note": "27.2. Protected default after silent #461 test. Restored SGv2 0.75 host had 32 MiB anonymous huge pages. Signed .3 preview paired SGv2 0.88 with ten PipeWire upgrades. Startup under load and playback pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "27.2, saved Fedora -89, SGv2 0.95 active. One PipeWire host mapped the installed filter, THP disabled and 0 KiB anonymous huge pages. Silent check only. Loaded startup and protected playback pending.",
      "matches_pin": false
     },
     "headphones": {
@@ -2361,13 +2361,13 @@
     "touchid-internal": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#touchid-internal",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md",
      "issue": "https://github.com/aurora-silicon/hardware-validation/issues/291",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
-     "kernel": "5d87fa79150ac61d161df0f5e2408d04d9a296c8",
-     "aura": "1.0.0b23",
-     "note": "27.2. Fedora -79 trial restored three identities, matching usable before and after deep. Signed .3 preview selected all four fingerprint upgrades and SEP 1-41. Actual upgrade, finger unlock and sudo pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "27.2, saved Fedora -89, SEP 1-41. Enrolment restored and matching usable. libfprint aurora11 and fprintd aurora3 still installed. Full package transition and finger unlock and sudo pending.",
      "matches_pin": false
     },
     "touchid-external": {
