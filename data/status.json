@@ -2116,14 +2116,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 45,
-    "partial": 6,
+    "working": 46,
+    "partial": 5,
     "broken": 0,
     "untested": 11,
     "na": 5,
     "applicable": 62,
     "working_on_pin": 0,
-    "stale_working": 45
+    "stale_working": 46
    },
    "features": {
     "boot": {
@@ -2425,10 +2425,13 @@
     "boot-attestation": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
-     "date": "2026-12-25",
+     "date": "2026-12-27",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md",
-     "note": "2026-12-25: saved-default (7.3.0-89 + b23.1) M1 3/3 PASS (1.173s/0.902s) AND paired enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1, lockdown=integrity, 28 DMA IOMMU) M1 3/3 cold-start SEP ACCEPT (1.101s/0.890s) + e5c-tamperctl dtb REJECT against golden enforcing CoRIM + advisory REJECT + strict 4/4 aaBlob REJECT preserved; stays partial pending M1 verifier policy, enforcing default, /dev/tpm0, and Apple dcrt",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "25 December evidence. Saved advisory Fedora -89 and paired enforcing trial c106f72f passed 3/3 M1 signatures. Tampered DTB and advisory policy rejected against enforcing reference. Strict 4/4 aaBlob rejected. Verifier policy, enforcing default, TPM and dcrt still open.",
      "matches_pin": false
     },
     "smc": {
@@ -2522,23 +2525,23 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#s2idle",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-b1-sweep-b06c27f1.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-b1-sweep-b06c27f1.md",
-     "kernel": "b06c27f1b913",
-     "aura": "1.0.0b23",
-     "note": "2/2 rtc1 (apple-pmu-rtc) freeze wakes PASS (suspend_stats 0->1->2) with post-wake camera capture.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md",
+     "kernel": "de3d42b76e4f",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "Edge 4 on 26 December, headless 27.2. Two boots, 2/2 rtc1 freeze wakes in 21 s each with Wi-Fi and Vulkan render checks passing after resume.",
      "matches_pin": false
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#deep-sleep",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md",
-     "kernel": "5d87fa79150ac61d161df0f5e2408d04d9a296c8",
-     "aura": "1.0.0b23",
-     "note": "27.2 on Fedora -79. One rtc1 mem wake, boot object and success counters 0 to 1, failures 0. Same boot, identical GL and Vulkan readback, Wi-Fi and enrolled matching usable.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md",
+     "kernel": "de3d42b76e4f",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "Edge 4 on 26 December, headless 27.2. Two boots, 6/6 rtc1 deep exits, each 17 s, no refusals. Wi-Fi reached the gateway after every wake.",
      "matches_pin": false
     },
     "reboot": {
@@ -2795,27 +2798,26 @@
      "matches_pin": false
     },
     "boot-kbd-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-kbd-internal",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md",
-     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/164",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Saved Fedora. Linux registered the SPI keyboard twice. Only input5 survived, with one matching journal path and an event node. U-Boot 5c0d5fe1a222 predates the spikbd stdin marker. Repeat on a build containing #140 and pair the marker with Linux registration on that boot.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "Saved Fedora -89, firmware 27.2. U-Boot d1c688d19b53 selected SPI 622 us before main_loop. One live Linux keyboard matched the journal on the same boot. Initialization only. Menu navigation remains in #164.",
      "matches_pin": false
     },
     "boot-kbd-usb": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-kbd-usb",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md",
      "issue": "https://github.com/aurora-silicon/hardware-validation/issues/164",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Saved Fedora. No live wired USB keyboard and no usb_kbd mark. U-Boot 5c0d5fe1a222 predates the marker. Attach a wired keyboard before boot and collect same-boot U-Boot and Linux evidence directly and via a dock.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md",
+     "kernel": "97e6863748ac",
+     "aura": "1.0.0b23.1-1-g839d6986",
+     "note": "Saved Fedora -89, U-Boot d1c688d19b53. No wired keyboard or usb_kbd marker. Attach before boot and repeat directly and via dock.",
      "matches_pin": false
     },
     "desktop-smooth": {
