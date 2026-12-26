@@ -209,6 +209,16 @@ features:
     note: stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output
       frame verified correct (dimensions 1280x720, image content correct).
     state: working
+  sdcard:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-sdcard.md
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: Stub 27.2. GL9755, 239 GiB SDXC exFAT at SDR104; 256 MiB direct write/read
+      SHA-256 match (31.4/46.3 MB/s); one remove/reinsert re-enumerated at SDR104
+      on the first try, no errors logged. I/O after reinsert and after sleep not tested.
+    state: working
   sensors-aop:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
