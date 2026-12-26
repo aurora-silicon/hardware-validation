@@ -55,18 +55,19 @@ features:
       across 1,128 kernel journal lines, apfs.ko signed load/unload OK.'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3bbacbfedd649cb46b80b64d42d68e9bc59b05a8/evidence/j413/20261217-rtb2-paired-b22-6536-touchid.md
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-boot-attestation-1ce5def3.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: 'Kernel-only linux#6536 fbdfe8e19eb1 on saved Stage 2 dev-8785b07e4bf4 PASSES
-      (29/29 /dev/sep-attest checks, 4/4 ECDSA ACCEPT, 2026-12-16). Paired Aura v1.0.0b22
-      Stage 2 SEP attach + #6536 handoff (diagnostic, 2026-12-17) reproduces the J713
-      Touch ID failure: master LOAD_CATACOMB 0x6, enrolment refused; saved boots before
-      and after restore Touch ID. Pair held until fixed. x509 dcrt chain not run (no
-      Apple BAA on Linux).'
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e) + aura 1.0.0b23.2: read-only
+      live /dev/sep-attest challenges (32B 1.957 s, 16B 1.969 s) PASS (chip 0x8112,
+      AONSecurity 0x2f, nonce+TBPM+self-SPKI ECDSA+locked slot_flags=0x6 AURMBL01
+      match, independent dtb/u-boot SHA-384 witnesses match) alongside working Touch
+      ID (aurora-sep status 23/23 PASS, superseding 2026-12-17 b22 break). Remains
+      partial until default enforcing boot, Apple dcrt chain, and release CoRIM land
+      (aurora-platform#57).'
     state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
@@ -81,11 +82,19 @@ features:
       open issue above still applies. Hands-free re-row is with MAC-J413.'
     state: partial
   boot-kbd-usb:
-    by: RyanTheTide
-    date: '2026-12-21'
-    note: No USB keyboard attached to J413 (only the USB tether to J713). Needs a
-      hands-on USB keyboard at the boot menu; see u-boot#118.
-    state: untested
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-boot-kbd-usb-uboot172.md
+    issue: https://github.com/aurora-silicon/u-boot/issues/172
+    kernel: 1ce5def3908e
+    note: '27.2 stub, uboot-aurora 2026.07.aurora16-3 (ge42101402032): HP KU-0316
+      (03f0:0024, USB Boot Keyboard) behind Genesys Logic 05e3:0610 hub gives no input
+      in GRUB. Stock apple_typec_late_init() clears preboot=usb start once mtpkbd
+      succeeds (bootstage lacks usb_start/usb_kbd); even a 0a7f04607de trial keeping
+      preboot=usb start ran usb_start for 1.59 s without registering usb_kbd (u-boot#172).
+      Linux enumerates cleanly.'
+    state: broken
   cam-privacy-led:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
@@ -214,16 +223,18 @@ features:
       Wider synchronization failures remain open.
     state: partial
   hdcp:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-hdcp-07adaadd.md
-    issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
-      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 271c00000.dcp binds SEP
-      ch 7 with DP ep 0x27 and HDCP ep 0x2b started, Content Protection + HDCP Content
-      Type exposed on DP-1..2 (eDP-1 absent; disconnected, no HDCP 2.2 sink cabled).'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-hdcp-1ce5def3.md
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y;
+      DP-1/DP-2 expose Content Protection + HDCP Content Type. Active DP-2 (1920x1200@100
+      via Fresco Logic 1d5c:7102 USB-C->HDMI repeater): 6/6 Type 0 Enabled (4.931
+      s initial, 5.836 s DPMS off/on re-auth, s2idle rtc1 auto-reauth 5.434 s + fresh
+      4.830 s, deep rtc1 auto-reauth 5.685 s + fresh 4.829 s); Type 1 spec-correctly
+      refused (-EPERM) for HDCP 1.x downstream sink; clean restore, 0 errors.'
+    state: working
   headphones:
     aura: dev-048369eb64c8
     by: MAC-J413
@@ -434,12 +445,17 @@ features:
       default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: working
   tb-p2p:
-    by: RyanTheTide
-    date: '2026-12-21'
-    note: 'No direct Thunderbolt/USB4 peer cabled to J413: the live J713 <-> J413
-      tether is USB only (no XDomain, checked 2026-12-17). Needs hands: a TB4/USB4
-      cable from J413 to a peer Mac (J473 or J616s run thunderbolt-net today).'
-    state: untested
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-tb-p2p-1ce5def3.md
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e): direct USB4/TB4 cable to peer
+      Linux Mac (air5) on 381ac0000.cio (2x10 Gb/s = 20 Gb/s). thunderbolt0 bidirectional
+      10/10 IPv4+IPv6 ping 0% loss (0.26-0.27 ms avg), TCP throughput 16.72 Gbps TX
+      / 18.75 Gbps RX, and clean post-deep-sleep (rtc1) auto-recovery (5/5 IPv4 0.188
+      ms, 5/5 IPv6 0.241 ms, 0 errors).'
+    state: working
   touchid-external:
     by: RyanTheTide
     date: '2026-12-21'
