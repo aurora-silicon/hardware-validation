@@ -381,6 +381,52 @@ A 3 s 440 Hz tone (amplitude 0.15, volume 0.5) was played to the `MacBook Pro Sp
 The kernel logged `Speaker protection granted` at the start and `withdrawn: released by the owner` 8 s later, and `speakerguardd` logged `protection granted` with `report=ok`.
 No error was logged.
 
+## USB-C power delivery
+
+Chargers: the MagSafe 3 charger (70 W) and a Lenovo USB-C charger (65 W).
+The power supplies and Type-C ports map to the physical ports like this:
+
+| Physical port | `power_supply` | Type-C port |
+| --- | --- | --- |
+| MagSafe 3 | `tps6598x-source-psy-1-08` | port0 |
+| right side | `tps6598x-source-psy-2-0c` | port1 |
+| left side, top | `tps6598x-source-psy-1-0c` | port2 |
+| left side, lower | `tps6598x-source-psy-1-0a` | port3 |
+
+### Negotiated contracts and the SMC limit
+
+A sampler logged the supplies and ports every second while the charger was moved between ports.
+
+| Source | Contract | `macsmc-ac` input power limit |
+| --- | --- | --- |
+| MagSafe 70 W | 20 V, 3.39 A | 67.8 W |
+| Lenovo 65 W, right port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W, left lower port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W, left top port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W through a USB-C dock (both left ports) | 20 V, 2.75 A | 55.0 W |
+
+With MagSafe and a USB-C charger plugged in together, both supplies show online and the SMC limit follows MagSafe (67.8 W).
+Every unplug gave `Discharging` with the Mac staying up, and every plug-in renegotiated within 1 to 2 s.
+`macsmc-ac` showed `online=1 limit=0` for one second at the start of one negotiation.
+
+### Charging
+
+At 95 % by energy the battery stayed `Not charging` with 0 A on the USB-C charger (the SMC reports `capacity=100` there and does not start recharging).
+After a load drained it to an SMC capacity of 99 % (94.03 % by energy) and the charger was plugged into the left top port, the battery read `Charging`:
+
+| Reading | Value |
+| --- | --- |
+| battery current and voltage | 2.19 to 2.24 A at 13.09 to 13.10 V (about 29 W into the battery) |
+| `macsmc-ac` power in | 39.8 to 42.5 W (the rest is the system load) |
+| contract | 20 V, 3.25 A, limit 65.0 W |
+| energy | 94.03 % to 94.16 % in 12 s, time to full about 19 to 21 minutes |
+
+### Power out
+
+A USB-C Magic Trackpad (USB 2 device) on the left lower and left top ports: the Mac took the source role at the default 5 V level and the device enumerated and worked.
+On the right port the Mac advertised 3.0 A (`power_operation_mode` `3.0A`), the left ports advertised the default level.
+Current delivered to the device was not measured.
+
 ## Input (observation by the person at the machine)
 
 `/proc/bus/input/devices` lists `Apple MTP keyboard`, `Apple MTP multi-touch` and `Apple MTP multi-touch Force Click`.
