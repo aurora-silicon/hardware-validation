@@ -484,6 +484,23 @@ When the source is converted with `videoconvert` from I420, `v4l2jpegenc` negoti
 Encode with `v4l2proresenc` into a QuickTime file: ffprobe reports `prores` profile `Proxy`, 30 frames, 16.2 MB, Y PSNR about 75 dB against the source.
 Decode with `v4l2proresdec` of an ffmpeg `prores_ks` profile 3 clip (30 frames): output size equal to ffmpeg's decode, PSNR 46.1 dB against it after the 10-bit to I420 conversion.
 
+## Battery and charge limit
+
+`macsmc-battery` telemetry is live: health `Good`, 311 cycles, full capacity 61.75 Wh of 71.24 Wh design (86.7 %), voltage 13.09 V while charging.
+The tests ran on the Lenovo 65 W USB-C charger (the dock was still attached) with the battery at 98.6 % by energy, as `root` through sysfs:
+
+| Step | Status | Battery current |
+| --- | --- | --- |
+| start | `Charging` | 0.66 A |
+| `charge_behaviour` = `inhibit-charge` | `Not charging` | 0 A |
+| `charge_behaviour` = `auto` | `Charging` | 0.62 A |
+| `charge_control_end_threshold` = 90 (below the level) | `Not charging` | 0 A |
+| `charge_control_end_threshold` = 100 | `Charging` | 0.70 A |
+
+`charge_control_start_threshold` is a read-only file: writing to it fails with `Permission denied` even as root, and its value follows the end threshold (85 after setting 90, 100 after setting 100).
+The `charge_behaviour` file also lists `force-discharge` and `auto-discharge`; they were not tried.
+Earlier, at 95 % by energy with the SMC reporting 100 %, the battery stayed `Not charging` on the charger until it fell to an SMC capacity of 99 % (see USB-C power delivery).
+
 ## Input (observation by the person at the machine)
 
 `/proc/bus/input/devices` lists `Apple MTP keyboard`, `Apple MTP multi-touch` and `Apple MTP multi-touch Force Click`.
