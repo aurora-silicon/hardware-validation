@@ -1,0 +1,177 @@
+# J514s (MacBook Pro 14-inch M3 Pro, T6030, Mac15,6) Omarchy edge status checks
+# Date: 2026-12-27 (UTC+05:30)
+# Kernel: 7.3.0-22-1-ARCH (linux-aurora 7.3.0.aurora22-1, built 2026-12-24)
+# Kernel source: omacom/linux-aurora tag aurora-7.3.0-22 (06e433eff824; rtb-1 base eaa4888ea110)
+# Aura: 1.0.0b21.3-1, m1n1 stage2 1.0.0b21-gb31fa7f6, U-Boot 2026.07
+# OS firmware stub: 14.7 (aurora,os-fw-version=14.7; asahi,system-fw-version=unknown);
+#   iBoot/mBoot: mBoot-20457.61.4
+# Omarchy: 4.6.0.r9834.ge39bb09-1 (edge), Hyprland 0.57.2 Wayland, btrfs root user4k=on
+# Packages: mesa-aurora 27.0.0_devel.20261220..., vulkan-aurora same,
+#   alsa-ucm-conf-aurora 10.aurora5-1, aurora-audio 4.1.aurora5-1, speakerguardd 0.1.12.aurora1-1
+# Redacted: hostname, user, filesystem UUIDs, Wi-Fi SSID/BSSID, MAC addresses, Bluetooth addresses/names,
+#   monitor serial number, local paths.
+
+========================================================================
+== 1. Boot, kernel, firmware, services
+========================================================================
+uname -a: Linux <host> 7.3.0-22-1-ARCH #1 SMP PREEMPT_DYNAMIC Thu, 24 Dec 2026 04:46:34 +0000 aarch64 GNU/Linux
+/proc/device-tree/model: Apple MacBook Pro (14-inch, M3 Pro, Nov 2023)
+/proc/device-tree/compatible: apple,j514s apple,t6030 apple,arm-platform
+cmdline: root=UUID=<uuid> rw rootflags=subvol=@ ... zswap.enabled=0 rootfstype=btrfs user4k=on rd.luks.name=<uuid>=root ... quiet splash loglevel=0
+uptime at boot: clean boot to Hyprland Wayland desktop, 11/11 CPUs online
+systemctl --failed: 0 loaded units listed
+omarchy rollcall: 10 passed, 0 failed, 0 skipped (wifi, bluetooth, audio-output, audio-input, panel, backlight, touchpad, graphics, battery, services)
+dmesg: no oops/panic/DART faults; known probe messages:
+  platform 308000000.ane: error -EINVAL: H16 requires bootloader-reserved no-map TEXT/DATA preload ranges
+  apple-ave 2cd100000.video-encoder: error -EINVAL: unexpected firmware segment sizes (TEXT 0x104000 DATA 0x12c000)
+  (both consistent with the 14.7 OS firmware stub; not tested on the 27.2 stub)
+
+Firmware versions from /proc/device-tree/chosen:
+  aurora,os-fw-version=14.7
+  asahi,os-fw-version=14.7
+  aurora,system-fw-version=unknown
+  asahi,system-fw-version=unknown
+  aurora,iboot1-version=mBoot-20457.61.4
+  asahi,m1n1-stage2-version=1.0.0b21-gb31fa7f6
+
+Installed kernel DTB (t6030-j514s.dtb) has these nodes disabled:
+  /soc/sleep-controller@3642d4000 status=disabled
+  /soc/sep@29e400000 status=disabled
+  /soc/spi@289110000 status=disabled
+  (and no /dev/sep* nodes exist; the live device tree matches the packaged DTB)
+
+========================================================================
+== 2. Internal display, notch, brightness, refresh (display, notch, refresh)
+========================================================================
+dmesg:
+  apple-dcp 28ec00000.dcp: Detected display with notch of 74 pixel (shown for this boot)
+  apple-dcp 28ec00000.dcp: T6030 display started: 3024x1964@120, 74 notch rows shown, 302x196 mm
+DRM: card1-eDP-1 connected
+backlight apple-panel-bl: max_brightness=500 brightness=140
+Hyprland monitor eDP-1: 3024x1964@120.00000 at 2560x229 scale 2; availableModes 3024x1964@120.00Hz 3024x1964@60.00Hz
+Refresh switching (Hyprland Lua eval hl.monitor):
+  before: 3024x1964@120.0
+  switched to 3024x1964@60.0, verified active
+  restored to 3024x1964@120.0, verified active
+  no new dmesg DCP/DRM errors or faults during the switch
+
+========================================================================
+== 3. GPU acceleration (gpu)
+========================================================================
+omarchy hardware gpu check:
+  Status: OK — Hardware GPU acceleration is active
+  Detail: Desktop is rendering on the GPU (Apple M3 Pro (G15S B1))
+  Board: apple,j514s, Kernel: 7.3.0-22-1-ARCH
+dmesg:
+  aurora-g15 292400000.gpu: G15: probing (T6030 G15S)
+  aurora-g15 292400000.gpu: GPU firmware build: macOS 14.7-14.8.x stub firmware (iBoot-10151.140.19.700.2)
+  aurora-g15 292400000.gpu: M3: firmware identity accepted
+  aurora-g15 292400000.gpu: T6030 G15S: cores enabled per cluster: [7, 7]
+  [drm] Initialized aurora 1.0.0 for 292400000.gpu on minor 0
+  aurora-g15 292400000.gpu: GPU: no deep sleep with this firmware: deep sleep requests suspend to idle
+Full clock sweep / Vulkan benchmarks not run in this pass (cpu-x/vulkaninfo/glmark2/geekbench6 not installed).
+
+========================================================================
+== 4. CPU identification, cpufreq, cpuidle (cpu-info, cpufreq, cpuidle)
+========================================================================
+lscpu: 11 online CPUs, Apple M3 Pro; Socket 0: 6 cores (E cluster, max 2748 MHz, min 744 MHz);
+  Socket 1: 5 cores (P cluster, max 4056 MHz, min 696 MHz)
+cpufreq policies:
+  policy0: cpus 0 7 8 9 10, driver apple-cpufreq, governor schedutil, max 4056000, min 696000
+  policy1: cpus 1 2 3 4 5 6, driver apple-cpufreq, governor schedutil, max 2748000, min 744000
+Under load (taskset yes loops pinned to both clusters, 4 s):
+  policy0 scaling_cur_freq=4056000 (max)
+  policy1 scaling_cur_freq=2748000 (max)
+Idle after load:
+  policy0 scaling_cur_freq=2172000, policy1 scaling_cur_freq=2004000 (both scale down)
+cpuidle (cpu0/cpu1): state0 WFI and state1 CPU PD both present and used with large residency counters.
+
+========================================================================
+== 5. Camera (camera)
+========================================================================
+v4l2-ctl --list-devices: FaceTime HD Camera (platform:2c8000000.isp) -> /dev/video0
+ffmpeg -f v4l2 -i /dev/video0 -frames:v 1: captured 1920x1080 baseline JPEG (26031 bytes)
+dmesg:
+  apple-isp 2c8000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x10, setfile apple/isp_1921_01XX.dat
+  apple-isp 2c8000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+Privacy indicator LED not visually confirmed in this pass.
+
+========================================================================
+== 6. Audio: microphones (mics)
+========================================================================
+PipeWire default source: omarchy_asahi_mic (filter-chain loopback), volume 1.00
+Package versions aligned: alsa-ucm-conf-aurora 10.aurora5-1, aurora-audio 4.1.aurora5-1
+arecord -l: card 0 AppleJ514Mic (hpai device 0, lpai device 1); card 1 AppleJ514 (Primary, Speaker Sense)
+Capture via default PipeWire source (parecord, 3 s): 44100 Hz stereo, 49152 frames,
+  peak=205, rms=46.58, non-zero samples present (previously the meter was flat before userland alignment)
+Raw ALSA hw:0,0 capture also returned non-zero stereo 48 kHz frames.
+Speakers: speakerguardd.service is inactive (dead) and Built-in Audio has no speaker sink in wpctl;
+  speaker playback/protection not tested in this pass.
+
+========================================================================
+== 7. Wi-Fi and Bluetooth (wifi, bluetooth, wifi-6ghz)
+========================================================================
+Wi-Fi: wlan0 (brcmfmac) connected 2.4 GHz channel 11, signal -36 dBm, rx/tx ~144 Mb/s;
+  iw phy phy0 advertises Band 4 (6 GHz) HE managed; no 6 GHz AP association tested.
+Bluetooth: controller powered on, 2 paired devices, 2 connected HID devices;
+  dmesg no Bluetooth errors.
+
+========================================================================
+== 8. External display over USB-C DP alt mode (ext-display)
+========================================================================
+DRM: card1-DP-1 connected; card1-DP-2..6 disconnected; card1-HDMI-A-1 disconnected
+Hyprland monitor DP-1: 2560x1440@74.97100 at 0x0 scale 1 (LG HDR QHD), active workspace 11
+dmesg on boot/hotplug:
+  apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 0
+  apple-dcp 2d6c00000.dcp: display attached: starting the external display processor
+  ... IOMFBStatus UnifiedPipeline::mode_set_gated: 2560x1440@74 Hz DSC=NO VRR=NO link: 1
+  apple-dcp 2d6c00000.dcp: display mode "2560x1440": ... timing 50, color 81: 0
+No link fault 23 / link-config timeout observed during this boot or mode switches.
+Note: issue #6249 remains for the 5120x2160 2x1 tiled sink (LG 34WK95U); this test used a
+2560x1440 LG HDR QHD over direct Type-C DPTX, where the link trains and the desktop extends.
+
+========================================================================
+== 9. Sleep tests (s2idle, deep-sleep)
+========================================================================
+/sys/power/mem_sleep: [s2idle] (deep not offered; apple_sleep.deep=N)
+
+s2idle with an external USB-C display attached (before unplugging):
+  Run 1: PM: suspend entry (s2idle)
+    apple-dcp 2d6c00000.dcp: refusing system sleep: a display link is up
+    PM: device_prepare(): genpd_prepare returns -16; PM: not prepared for power transition: code -16
+    PM: Some devices failed to suspend; PM: suspend exit
+  Run 2 (compositor output disabled, cable still attached):
+    apple-dcp 2d6c00000.dcp: refusing system sleep: a USB-C display is attached
+    suspend_stats fail=2, last_failed_errno=-16, last_failed_step=prepare
+  Both attempts returned without suspending. This is a limitation when a USB-C display is attached.
+
+s2idle after physically unplugging the external display (all card1-DP-* disconnected, only eDP-1):
+  Command: rtcwake -m mem -s 15 (via pkexec, /dev/rtc0)
+  Result: rc=0; "rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec 27 09:52:04 2026"
+  Uptime (CLOCK_BOOTTIME): 722.03 -> 741.19 s (+19.16 s including the 15 s alarm and wake)
+  dmesg: PM: suspend entry (s2idle) at 724.824987 -> PM: suspend exit at 725.591208
+  suspend_stats: success 0 -> 1 (fail stayed at the earlier 2 external-display refusals)
+  Post-resume: eDP-1 restored 3024x1964@120, backlight 140/500; 0 failed systemd units;
+    no oops/panic/DART/error lines after resume; Wi-Fi reconnected, Bluetooth powered,
+    audio/PipeWire devices present; random crng reseeded on system resumption.
+  Note: wake source was the RTC alarm; no external display was attached.
+
+Deep sleep: cannot be entered on this installation. The installed linux-aurora 7.3.0.aurora22-1
+  t6030-j514s.dtb ships /soc/sleep-controller@3642d4000 with status=disabled (upstream main has
+  status=okay and the linux#4167 wiring); apple_sleep deep=N and /sys/power/mem_sleep offers only s2idle.
+  To evaluate the #4167 deep-sleep fix in Omarchy, a kernel package with the enabled J514s sleep node
+  (and ideally the 27.2 stub) is needed.
+Note: OS firmware stub is 14.7 on this install, not 27.2; SEP/ANE/video-encoder paths requiring the
+  27.2 stub were not exercised (SEP node also status=disabled in this package DTB).
+
+========================================================================
+== 10. Other checks
+========================================================================
+crypto-aes: /proc/crypto shows ctr-aes-apple-sio, cbc-aes-apple-sio, ecb-aes-apple-sio priority 150.
+sensors/SMC: hwmon apple_pmp, macsmc_hwmon, macsmc_soc_die, macsmc_battery, macsmc_ac, tas2764 x6,
+  nvme, tps6598x; /dev/rtc0 from macsmc-rtc.
+power-profiles: powerprofilesctl set performance / power-saver / balanced succeeded and reported back correctly.
+Battery/AC: currently discharging on battery; capacity 100%, charge thresholds 100/100, auto behaviour;
+  AC charging not exercised in this pass.
+Input: Hyprland devices list apple-mtp-keyboard, apple-mtp-multi-touch-force-click, apple-smc-power/lid-events.
+DisplayPort audio endpoint exposed in PipeWire (DisplayPort USB-C sink); playback not tested.
