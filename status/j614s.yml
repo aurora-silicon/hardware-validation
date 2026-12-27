@@ -294,6 +294,16 @@ features:
       and performance 4512 MHz, 28-29 W. Restored to balanced. Battery and GPU load
       not tested.'
     state: working
+  prores:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#prores
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. v4l2proresenc wrote a valid 30-frame 1080p QuickTime file
+      (Y PSNR about 75 dB), v4l2proresdec decoded an ffmpeg prores_ks clip (46 dB
+      against ffmpeg decode after the 10-bit to I420 conversion).
+    state: working
   reboot:
     aura: 1.0.0b23.2
     by: halfdane
