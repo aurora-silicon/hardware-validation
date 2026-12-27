@@ -288,6 +288,15 @@ features:
       Debian kernel upgrades (7.3.0-7 -> 7.3.0-8 -> 7.3.0-9); explicit reboot/poweroff/watchdog
       receipt not logged.
     state: partial
+  refresh:
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: Hyprland hl.monitor switched eDP-1 3024x1964@120 -> @60 -> @120; both modes
+      active, no new DCP/DRM errors or faults in dmesg.
+    state: working
   s2idle:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
