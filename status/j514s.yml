@@ -69,14 +69,14 @@ features:
       live camera video test by Daniel Huhardeaux.'
     state: working
   camera:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
-    kernel: 28dcab32468e
-    note: '27.2 stub: apple-isp 2c8000000.isp (sensor 0x558, 6 configs, setfile apple/isp_1921_01XX.dat)
-      probed cleanly; live camera video test confirmed working alongside green privacy
-      LED by Daniel Huhardeaux.'
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: '14.7 stub: apple-isp 2c8000000.isp probed (sensor 0x558, 6 configs, setfile
+      apple/isp_1921_01XX.dat); ffmpeg captured 1920x1080 JPEG from /dev/video0. Green
+      privacy LED not visually confirmed in this pass.'
     state: working
   cpu-info:
     aura: 1.0.0b21.3
