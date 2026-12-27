@@ -1,13 +1,13 @@
 # Status for j614s. Edit with tools/hv set; history: git log -p status/j614s.yml
 features:
   av1:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AV1 1080p HW decode bit-exact vs software (GStreamer v4l2slav1dec,
-      PSNR inf) and VA-API AV1 via avd.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. AV1 1080p 60 frames via v4l2slav1dec byte-identical to
+      ffmpeg software decode.
     state: working
   battery:
     aura: 1.0.0b20-gfaaeed17
