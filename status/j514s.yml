@@ -50,14 +50,14 @@ features:
       dmesg. Tested by Daniel Huhardeaux.'
     state: working
   boot:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: 'Debian forky/sid (linux-image-7.3.0-9-aurora, 27.2 stub, default cmdline
-      with user4k=on): boots cleanly to GNOME Wayland desktop, 11/11 CPUs online,
-      0 failed systemd units, 0 oops/panics/DART faults.'
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: 'Omarchy edge (linux-aurora 7.3.0.aurora22, 14.7 OS stub, default cmdline
+      with user4k=on): boots to Hyprland Wayland desktop, 11/11 CPUs online, 0 failed
+      systemd units, 0 oops/panics/DART faults; omarchy rollcall 10/10 passed.'
     state: working
   cam-privacy-led:
     aura: 1.0.0b20-gfaaeed17
