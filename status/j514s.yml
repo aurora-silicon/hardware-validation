@@ -135,16 +135,17 @@ features:
       mode available); apple-panel-bl active at 140/500; DCP reports 74 px notch shown.
     state: working
   ext-display:
-    by: dolfth
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-6249-dptx-left-direct.txt
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
     issue: https://github.com/aurora-silicon/linux/issues/6249
-    kernel: 1a7ab9adbe32
-    note: 'aurora11: connectors enumerate and EDID reads (2x1 tiled 5120x2160) but
-      DP link training never completes on all three USB-C ports (link fault 23 / link-config
-      timeout on dcp@2d6c00000). Same cable+monitor do 5120x2160@60 on macOS 27.2.1
-      of the same machine'
-    state: broken
+    kernel: eaa4888ea110
+    note: '14.7 stub/aurora22: LG HDR QHD 2560x1440@75 connects over direct Type-C
+      DPTX (card1-DP-1; dmesg allocated Type-C DPTX PHY 0; link: 1) and extends desktop
+      with no link fault 23/timeout. Issue #6249 remains for the 5120x2160 2x1 tiled
+      sink (LG 34WK95U); DCP also refuses s2idle while a USB-C display is attached.'
+    state: partial
   gpu:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
