@@ -89,15 +89,15 @@ features:
       MHz on both policies.'
     state: working
   cpufreq:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: apple-cpufreq (schedutil) active on both clusters (policy0 5 P-cores 696-4056
-      MHz, policy1 6 E-cores 744-2748 MHz); under-load max-clock verification not
-      run yet.
-    state: partial
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: apple-cpufreq (schedutil) active on both clusters; pinned yes load on P+E
+      cores reached policy0=4056000 kHz and policy1=2748000 kHz; post-load frequencies
+      fell to 2172/2004 MHz.
+    state: working
   cpuidle:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
