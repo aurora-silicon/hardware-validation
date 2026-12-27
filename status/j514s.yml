@@ -99,13 +99,13 @@ features:
       fell to 2172/2004 MHz.
     state: working
   cpuidle:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: state0 WFI (usage 37129) and state1 CPU PD (usage 98897, 896 s residency
-      on cpu0) active.
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: state0 WFI and state1 CPU PD present and used on cpu0/cpu1 (usage and residency
+      counters advancing).
     state: working
   crypto-aes:
     aura: 1.0.0b19-gb226aae1
