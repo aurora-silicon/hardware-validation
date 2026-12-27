@@ -461,7 +461,12 @@ Y-plane PSNR against the source, measured per frame on decoded output (every 7th
 
 All streams decode with ffmpeg to 30 frames.
 With `videoconvert` in front, `v4l2h264enc` negotiates P010 and fails with `Tried to capture in P010, but device returned format NV12`; with `video/x-raw,format=NV12` forced it works (the HEVC encoder worked both ways).
-The MCTF pre-filter device was not exercised.
+
+MCTF pre-filter (`Apple AVE MCTF`, `/dev/video19`): it works on Apple lossless `AL8V` frames (1920x1080 only) and has the controls `mctf_level` (-1 to 31) and `mctf_strength` (0 to 24).
+Chain with `v4l2-ctl` streaming: 30 noisy 1080p NV12 frames (ffmpeg `noise` filter on the test clip) -> scaler to `AL8V` -> MCTF with `mctf_level=8,mctf_strength=16` -> scaler back to NV12.
+The scaler round trip NV12 -> `AL8V` -> NV12 is byte-identical to the input.
+With the MCTF in the chain the first frame comes out unchanged and frames 1 to 29 get closer to the clean clip: Y PSNR against the clean source 39.1 to 39.3 dB against 37.3 dB for the noisy input.
+The encoder using the filter inline was not tried.
 
 ### Scaler
 
