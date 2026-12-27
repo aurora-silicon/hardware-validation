@@ -108,13 +108,13 @@ features:
       counters advancing).
     state: working
   crypto-aes:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: 'apple_aes (ctr/cbc/ecb-aes-apple-sio, priority 150) registered in /proc/crypto
-      with selftest: passed.'
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: ctr/cbc/ecb-aes-apple-sio (module apple_aes, priority 150) registered in
+      /proc/crypto with selftest passed.
     state: working
   deep-sleep:
     aura: 1.0.0b19-gb226aae1
