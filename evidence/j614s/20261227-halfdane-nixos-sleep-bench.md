@@ -427,6 +427,58 @@ A USB-C Magic Trackpad (USB 2 device) on the left lower and left top ports: the 
 On the right port the Mac advertised 3.0 A (`power_operation_mode` `3.0A`), the left ports advertised the default level.
 Current delivered to the device was not measured.
 
+## Media engines
+
+Test material: a 1920x1080 30 fps `testsrc2` clip generated locally with ffmpeg (60 frames, 2 s) and encoded with `libx264`, `libx265`, `libvpx-vp9` and `libsvtav1` for the decoders; 30 frames of the same raw clip for the encoders.
+Pipelines are GStreamer `gst-launch-1.0` with the V4L2 elements from the system plugin directory, run from a `nix-shell` with the stock GStreamer plugins, because the system GStreamer here has no core elements (`filesrc` is missing).
+The V4L2 stateless decoders register on the `avd-proc` device.
+No kernel error was logged during any of these runs.
+
+### Video decode and AV1 decode
+
+Hardware decode to I420 compared byte for byte with ffmpeg software decode (`cmp`):
+
+| Codec | Element | Frames | Result |
+| --- | --- | --- | --- |
+| H.264 High | `v4l2slh264dec` | 60 | identical |
+| HEVC | `v4l2slh265dec` | 60 | identical |
+| VP9 | `v4l2slvp9dec` | 60 | identical |
+| AV1 | `v4l2slav1dec` | 60 | identical |
+
+Each 187 MB decode took 0.13 to 0.17 s including writing the file.
+The VA-API wrappers (`vah264dec`, `vavp9dec`, `vaav1dec`, `vah264enc` and others from `libva-v4l2request`) are installed and were not used.
+
+### Video encode
+
+Y-plane PSNR against the source, measured per frame on decoded output (every 7th pixel), 30 frames each:
+
+| Encoder | Settings | Size | Y PSNR min / mean |
+| --- | --- | --- | --- |
+| `v4l2h264enc` (Baseline) | default | 484 KB | 37.9 / 39.5 dB |
+| `v4l2h264enc` | `video_bitrate=20000000` | 1.54 MB | 43.2 / 48.9 dB |
+| `v4l2h265enc` | default | 548 KB | 40.8 / 41.7 dB |
+| `v4l2h265enc` | `video_bitrate=20000000` | 2.15 MB | 53.4 / 57.8 dB |
+
+All streams decode with ffmpeg to 30 frames.
+With `videoconvert` in front, `v4l2h264enc` negotiates P010 and fails with `Tried to capture in P010, but device returned format NV12`; with `video/x-raw,format=NV12` forced it works (the HEVC encoder worked both ways).
+The MCTF pre-filter device was not exercised.
+
+### Scaler
+
+`v4l2convert`, 1080p NV12 to 720p NV12, 30 frames: output size matches 30 frames of 1280x720, and its PSNR against ffmpeg's bicubic scale is 46.5 dB.
+
+### JPEG
+
+The Mac has two JPEG encoders and two JPEG decoders.
+Encode from a native NV12 source, 30 frames of 1080p each, both encoder devices: 77.6 KB per frame, `yuvj420p`, Y PSNR 43.2 / 43.3 dB (min / mean).
+Decode of one ffmpeg JPEG, both decoder devices: output is not byte-identical to ffmpeg's decode, PSNR against it is 77.0 dB.
+When the source is converted with `videoconvert` from I420, `v4l2jpegenc` negotiated a grey-only JPEG, and with NV12 forced `videoconvert` also applied a range conversion (the Y PSNR against the limited-range source dropped to 23 dB), so feed it NV12 directly.
+
+### ProRes
+
+Encode with `v4l2proresenc` into a QuickTime file: ffprobe reports `prores` profile `Proxy`, 30 frames, 16.2 MB, Y PSNR about 75 dB against the source.
+Decode with `v4l2proresdec` of an ffmpeg `prores_ks` profile 3 clip (30 frames): output size equal to ffmpeg's decode, PSNR 46.1 dB against it after the 10-bit to I420 conversion.
+
 ## Input (observation by the person at the machine)
 
 `/proc/bus/input/devices` lists `Apple MTP keyboard`, `Apple MTP multi-touch` and `Apple MTP multi-touch Force Click`.
