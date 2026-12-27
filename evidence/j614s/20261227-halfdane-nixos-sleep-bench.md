@@ -517,6 +517,22 @@ The internal display DCP logged `enable_backlight: 0` and `disabling M3` at the 
 About 40 s after the lid opened the raw stream's noise floor fell to about -90 dBFS with 40 to 60 % zero samples while the lid was open and the person had stopped talking; not looked into.
 A first recording without `dont-reconnect` kept receiving speech while the lid was closed because the stream moved to another source, and is not used.
 
+## Boot NVRAM and boot volume
+
+`aurora-bless` (needs root) read and wrote the boot variables:
+
+| Command | Result |
+| --- | --- |
+| `--list-volumes` | `1) Macintosh HD` and `*2) Aurora NixOS` (the default is marked) |
+| `--get-boot` | `Aurora NixOS` |
+| `--set-boot-macos --next -y` | `Will set volume Macintosh HD as the boot target for next boot only` |
+| `--get-boot --next` | `Macintosh HD` |
+
+After `systemctl reboot` at 13:12:37 the Mac booted macOS once (the person stopped at the macOS login screen and restarted from the Apple menu with no keys held), and the Aurora boot at 13:13:52 came up by default without the boot picker.
+The stage firmware was unchanged by the macOS visit: stage 1 `1.0.0b23`, stage 2 `1.0.0b23.2`, os-fw 27.2.
+The NVRAM write path was also seen at work earlier: `aurora-panel-nits` logged `stored 91 nits in NVRAM backlight-nits` while the display was dimmed.
+Rebooting into recovery was not tried.
+
 ## Input (observation by the person at the machine)
 
 `/proc/bus/input/devices` lists `Apple MTP keyboard`, `Apple MTP multi-touch` and `Apple MTP multi-touch Force Click`.
