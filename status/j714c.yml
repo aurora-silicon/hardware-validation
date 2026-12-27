@@ -90,13 +90,15 @@ features:
       passed.
     state: working
   deep-sleep:
-    aura: 1.0.0b23.2-1-g831207e2
-    by: tduarte
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
-    kernel: ecd83d78d58a
-    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 10 h 28 min sleep resumed.
-      The five sleeps before it ended by themselves after about 2 s, cause not established.
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/linux/issues/8644
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 7 of 7 resumed; 10 h 53 min on
+      battery used 3.5%, no early wake. With a monitor on HDMI it wakes by itself
+      after 20 s. The short wakes of the Fedora -94 report were not seen.
     state: partial
   display:
     aura: 1.0.0b23.2-1-g831207e2
@@ -106,6 +108,16 @@ features:
     kernel: ecd83d78d58a
     note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Brightness control works, 3024x1964.
     state: working
+  display-audio:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/linux/issues/8618
+    kernel: 1ce5def3908e
+    note: 'OS firmware 27.2, Arch kernel 7.3.0-1-100. HDMI picture works, no sound
+      device: display audio is not described in the device tree.'
+    state: broken
   ext-display:
     aura: 1.0.0b23.2-1-g831207e2
     by: tduarte
@@ -271,6 +283,24 @@ features:
     note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Restart and power off are clean.
       Watchdog not tested.
     state: partial
+  refresh:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 120 to 60 Hz and back in Plasma,
+      no kernel warnings. Other rates not tried.
+    state: working
+  s2idle:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 2 of 2 resumed (2 h and 2 min
+      50 s), chosen by the kernel because a USB disk was in use.
+    state: working
   scaler:
     aura: 1.0.0b23.2-1-g831207e2
     by: tduarte
@@ -399,3 +429,14 @@ features:
     note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 5 GHz, 80 MHz, -32 dBm. 6 GHz
       not tested.
     state: working
+  wifi-6ghz:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/alarm-aurora/issues/1070
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100, country set to US by hand. 160
+      MHz, WPA3, up to 1591 Mbit/s up and 648 down. Without a country the network
+      is not found.
+    state: partial
