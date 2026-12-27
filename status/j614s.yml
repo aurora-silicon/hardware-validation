@@ -456,13 +456,15 @@ features:
       HEVC and VP9. VA-API wrappers installed, not used.
     state: working
   video-enc:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AVE v4l2h264enc/v4l2h265enc produced valid 1080p streams (120/120
-      frames, visually correct vs source); MCTF pre-filter not exercised.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-encode
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. v4l2h264enc and v4l2h265enc produced valid 30-frame 1080p
+      streams (Y PSNR 39-58 dB depending on bitrate). With videoconvert in front the
+      H.264 encoder negotiates P010 and fails, NV12 forced works. MCTF pre-filter
+      not exercised.
     state: partial
   wifi:
     aura: 1.0.0b23.2
