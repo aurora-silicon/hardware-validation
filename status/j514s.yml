@@ -429,13 +429,13 @@ features:
       encode not run yet.
     state: partial
   wifi:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: wld0 (brcmfmac, BCM4388/4, fw 23.10.1042.0.41.51.242 FWID 01-7dd10c90, TxCap
-      + Cal blobs loaded) UP and associated on 5 GHz ch 48 (5240 MHz, 40 MHz width).
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: wlan0 (brcmfmac BCM4388/4) connected 2.4 GHz ch 11, -36 dBm, ~144 Mb/s;
+      iw phy advertises Band 4 (6 GHz), no 6 GHz AP association tested.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19-gb226aae1
