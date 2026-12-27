@@ -279,15 +279,17 @@ features:
       TRIM through dm-crypt): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md'
     state: working
   nvram:
-    aura: 1.0.0b17
-    by: e-fu
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545
-    kernel: 844781f1
-    note: 'Receipt 2026-11-30: boot NOR NVRAM writes admitted, panel brightness persisted
-      across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery
-      not exercised.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#boot-nvram-and-boot-volume
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. aurora-bless listed the volumes (Macintosh HD, Aurora
+      NixOS) and read the boot target; set-boot-macos --next made the next boot macOS
+      only, and after one restart from the macOS login screen Aurora booted by default;
+      stage firmware unchanged. NVRAM writes also seen via aurora-panel-nits (backlight-nits).
+      Recovery not tried.
+    state: working
   perf-pmu:
     aura: 1.0.0b23.2
     by: halfdane
