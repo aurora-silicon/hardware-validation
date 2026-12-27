@@ -204,17 +204,16 @@ features:
       aurora-kbd-light driven by VD6286 ALS, follow-up pending).'
     state: partial
   mics:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
-    kernel: 28dcab32468e
-    note: '27.2 stub: AOP ready (AppleJ514Mic hpai/lpai registered as card0 with no
-      kernel errors), but desktop capture showed a flat meter on Built-in Audio Multichannel
-      because 28dcab32468e carries linux#5132 (AppleJ514Mic) while installed Debian
-      packages (alsa-ucm-conf-aurora 10.aurora2-6, aurora-audio 4.1.aurora2-8, speakerguardd-v2
-      1.0.0~alpha.2-7) still match AppleJ514HPAI; re-test pending aligned userland.'
-    state: partial
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: '14.7 stub: AOP ready, AppleJ514Mic hpai/lpai registered; aligned Omarchy
+      userland (alsa-ucm-conf-aurora 10.aurora5-1, aurora-audio 4.1.aurora5-1); default
+      PipeWire source omarchy_asahi_mic captured non-zero 44.1 kHz stereo audio (peak
+      205, rms 46.58); LP hidden. Live voice not separately recorded.'
+    state: working
   nfc:
     aura: 1.0.0b20-gfaaeed17
     by: sithglan
