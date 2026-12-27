@@ -297,15 +297,17 @@ features:
       active, no new DCP/DRM errors or faults in dmesg.
     state: working
   s2idle:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: Two 15 s rtcwake cycles (-m freeze and -m mem, both entering s2idle) passed
-      cleanly (12:27:15Z->12:27:33Z, 12:27:33Z->12:27:52Z), DCP restored 3024x1964@120
-      cleanly, 0 dmesg errors/faults (wld0=down immediately at wake before NetworkManager
-      re-associates).
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: '14.7 stub/aurora22: one 15 s rtcwake -m mem -s 15 cycle passed after physically
+      unplugging external USB-C display (suspend_stats success 0->1; entry 724.824987
+      -> exit 725.591208; eDP 3024x1964@120 restored, backlight 140/500, 0 failed
+      units, no resume errors; Wi-Fi/BT/audio back). With a USB-C display attached,
+      apple-dcp refuses s2idle (-16; ''a USB-C display is attached'' / ''a display
+      link is up'').'
     state: working
   scaler:
     aura: 1.0.0b19-gb226aae1
