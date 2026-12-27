@@ -333,7 +333,8 @@ The older receipt on this board (kernel `84734bd09c79`) had SME and SME2 enabled
 Opt-in: after adding `id_aa64pfr1.sme=2` to the kernel command line and rebooting, the same kernel reports `SYS_ID_AA64PFR1_EL1[27:24]: already set to 2`, `CPU features: detected: SME2` and `SME: minimum / maximum / default available vector length 64 bytes per vector`.
 `/proc/cpuinfo` then lists `sme`, `sme2` and the sub-features `smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 smei16i32 smebi32i32`, and `AT_HWCAP2` is `0x1a03fba6181` with SME and SME2 set.
 A small C program executing `smstart`, `rdsvl`, `zero {za}` and `smstop` exited 0 and reported a streaming vector length of 64 bytes (512 bits).
-No SIGILL or crash was logged in the first minutes of that boot, which only had the desktop session running.
+No SIGILL or crash was logged in that boot.
+A YouTube video played with sound in both Firefox and Chrome with SME exposed, with no crash.
 linux#6775 (merged) removes the implicit mask, but this kernel build still has it.
 
 ### Hardware AES engine
