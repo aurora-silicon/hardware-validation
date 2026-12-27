@@ -413,6 +413,18 @@ features:
       not show whether sudo used it, lock screen not tried, no new enrolment on this
       kernel.
     state: partial
+  usb-pd:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#usb-c-power-delivery
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. 65 W Lenovo charger negotiated 20 V / 3.25 A with a 65
+      W SMC input limit on all three USB-C ports (55 W through a dock); MagSafe 70
+      W gave 67.8 W. Battery read Charging at about 2.2 A / 29 W into the battery
+      from the left top port. Power out: a USB-C trackpad got 5 V as source on two
+      ports and enumerated; current not measured.'
+    state: working
   video:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
