@@ -232,6 +232,18 @@ features:
       replug -> online 1; LED green at 100% (user observed); amber charging LED not
       observed.'
     state: partial
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#microphone-and-the-lid
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Real lid close for 14 s with a monitor attached (no suspend):
+      Internal Mic Jack off/on logged; the raw mic array stream (dont-reconnect) went
+      to exact digital silence while closed and resumed on the same stream at once
+      on opening; the processed sgv2.mic.j614 node leaves the graph on close and a
+      new stream works after.'
+    state: working
   mics:
     aura: 1.0.0b23.2
     by: halfdane
