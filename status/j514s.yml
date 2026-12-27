@@ -79,13 +79,14 @@ features:
       LED by Daniel Huhardeaux.'
     state: working
   cpu-info:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: 'lscpu + cpufreq report 11/11 online CPUs (Apple M3 Pro T6030: 6 E-cores
-      744-2748 MHz + 5 P-cores 696-4056 MHz, L1d 1 MiB, L1i 1.7 MiB, L2 20 MiB).'
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: 'lscpu + cpufreq: 11/11 online CPUs (Apple M3 Pro T6030: 5 P-cores 696-4056
+      MHz + 6 E-cores 744-2748 MHz); under-load max clock check reached 4056/2748
+      MHz on both policies.'
     state: working
   cpufreq:
     aura: 1.0.0b19-gb226aae1
