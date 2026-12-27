@@ -126,14 +126,13 @@ features:
       mem runs s2idle); t6030-j514s.dts sleep wiring is pending in linux#4167.
     state: broken
   display:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: Internal card1-eDP-1 connected and enabled at native 3024x1964 (120 Hz digital
-      out mode); apple-panel-bl backlight active (138/500) with live DCP brightness
-      transitions logged in dmesg.
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: Internal card1-eDP-1 connected and enabled at native 3024x1964@120 (60 Hz
+      mode available); apple-panel-bl active at 140/500; DCP reports 74 px notch shown.
     state: working
   ext-display:
     by: dolfth
