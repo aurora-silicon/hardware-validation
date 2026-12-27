@@ -501,6 +501,22 @@ The tests ran on the Lenovo 65 W USB-C charger (the dock was still attached) wit
 The `charge_behaviour` file also lists `force-discharge` and `auto-discharge`; they were not tried.
 Earlier, at 95 % by energy with the SMC reporting 100 %, the battery stayed `Not charging` on the charger until it fell to an SMC capacity of 99 % (see USB-C power delivery).
 
+## Microphone and the lid
+
+The lid was closed with the monitor attached (KDE did not sleep: `Lid action was suppressed because an external monitor is present`) while two streams recorded with `node.dont-reconnect=true` (so PipeWire could not move them to another source): the processed `MacBook Pro Microphone` (`sgv2.mic.j614`) and the raw array (`sgv2.mic.raw.j614`).
+The person counted aloud until the lid closed, and no Bluetooth headset was in use.
+Lid closed at 13:08:10 and opened at 13:08:24.
+The log has `speakerguardd-session: mic: Internal Mic Jack off: the microphone is off` at the close and `Internal Mic Jack on: the microphone is on` at the open.
+The internal display DCP logged `enable_backlight: 0` and `disabling M3` at the close and `power off -> on` at the open.
+
+| Stream | Lid open | Lid closed (14 s) | After opening |
+| --- | --- | --- | --- |
+| raw array | room noise, about -58 to -82 dBFS | exact digital silence: 100 % zero samples, -90.3 dBFS | the same stream resumed at once, -64 to -74 dBFS |
+| processed `sgv2.mic.j614` | speech about -26 to -46 dBFS | the stream ended at the close (the node leaves the PipeWire graph) | a new stream recorded the room at -66.8 dBFS later |
+
+About 40 s after the lid opened the raw stream's noise floor fell to about -90 dBFS with 40 to 60 % zero samples while the lid was open and the person had stopped talking; not looked into.
+A first recording without `dont-reconnect` kept receiving speech while the lid was closed because the stream moved to another source, and is not used.
+
 ## Input (observation by the person at the machine)
 
 `/proc/bus/input/devices` lists `Apple MTP keyboard`, `Apple MTP multi-touch` and `Apple MTP multi-touch Force Click`.
