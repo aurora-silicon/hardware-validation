@@ -40,14 +40,13 @@ features:
       +39%)'
     state: working
   bluetooth:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
-    kernel: 28dcab32468e
-    note: '27.2 stub: hci_bcm4377 (0000:01:00.1, MGMT 1.23, RFCOMM/BNEP); paired two
-      Android phones and connected Pixel 10 cleanly with AVRCP input registered in
-      dmesg. Tested by Daniel Huhardeaux.'
+    aura: 1.0.0b21.3
+    by: jatindalal
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261227-omarchy-aurora22-status.log
+    kernel: eaa4888ea110
+    note: '14.7 stub: controller powered; 2 paired devices, 2 connected HID devices;
+      no Bluetooth errors in dmesg.'
     state: working
   boot:
     aura: 1.0.0b21.3
