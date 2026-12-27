@@ -199,6 +199,16 @@ features:
       sleep and lid close/open. Force Touch: click sound plus a second click on a
       harder press; multi-finger gestures work (observed by the tester, nothing measured).'
     state: working
+  jpeg:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#jpeg
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Both JPEG encoders (NV12 in, 30 frames of 1080p, Y PSNR
+      43 dB) and both decoders (77 dB against ffmpeg decode) work. Feed NV12 directly:
+      via videoconvert from I420 the encoder produced a grey-only JPEG.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b23.2
     by: halfdane
