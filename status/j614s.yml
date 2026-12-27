@@ -10,13 +10,16 @@ features:
       ffmpeg software decode.
     state: working
   battery:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold
-      80 stopped charging at 97% (Not charging), restore 100 resumed Charging.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#battery-and-charge-limit
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. macsmc-battery telemetry live (health Good, 311 cycles,
+      61.75 of 71.24 Wh). On the USB-C charger at 98.6 %: charge_behaviour inhibit-charge
+      stopped charging (0 A) and auto resumed it; end threshold 90 stopped it and
+      100 resumed it. The start threshold is read-only and follows the end threshold.
+      force-discharge not tried.'
     state: working
   bench-cpu:
     aura: 1.0.0b23.2
