@@ -426,15 +426,14 @@ features:
       ports and enumerated; current not measured.'
     state: working
   video:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AVD 1080p HW decode via GStreamer V4L2 stateless (v4l2slh264dec/h265dec/vp9dec)
-      bit-exact vs ffmpeg software decode (PSNR inf) for H.264, HEVC, VP9; VA-API
-      (libva v4l2-request) HEVC/VP9 via avd. H.264 VA-API refusal was a Baseline-profile
-      test clip, which ffmpeg does not accelerate via VA-API by design.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. AVD stateless decode via GStreamer v4l2slh264dec/h265dec/vp9dec
+      of 1080p 60-frame clips is byte-identical to ffmpeg software decode for H.264,
+      HEVC and VP9. VA-API wrappers installed, not used.
     state: working
   video-enc:
     aura: 1.0.0b20-gfaaeed17
