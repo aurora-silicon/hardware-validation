@@ -5,6 +5,7 @@ for the FileVault-in-LUKS multi-Mac non-destructive validation kit.
 """
 
 import argparse
+import ast
 import datetime
 import glob
 import json
@@ -360,29 +361,78 @@ def cmd_parse_fio(args):
     Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
+# apfs-xart-inspect.py inspects one 6 MiB .gl extent, in 0x9000-byte slots.
+XART_SLOTS = 0x600000 // 0x9000
+RECORDS = "gigalocker_records_slot_kind_length_revision_crc_valid"
+
+
 def _extract_xart_fields(text):
     fields = {}
     for line in text.splitlines():
+        if line.startswith("INCOMPLETE:"):
+            raise ValueError("incomplete inspector output")
         if "=" in line:
             k, v = line.split("=", 1)
-            fields[k.strip()] = v.strip()
+            key = k.strip()
+            if key in fields and key in {"sep_store", "inspect_status", "raw_sha256", RECORDS}:
+                raise ValueError(f"duplicate {key}")
+            fields[key] = v.strip()
+    if not fields.get("sep_store", "").startswith("/dev/"):
+        raise ValueError("missing SEP store")
+    if fields.get("inspect_status", "complete") != "complete":
+        raise ValueError("xART inspection failed")
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", fields.get("raw_sha256", "")):
+        raise ValueError("missing or invalid raw_sha256")
     return fields
 
 
+def _free_slots(fields):
+    try:
+        rows = ast.literal_eval(fields.get(RECORDS, ""))
+    except (ValueError, SyntaxError, RecursionError) as exc:
+        raise ValueError("missing or malformed xART slot table") from exc
+    if not isinstance(rows, list) or not rows or len(rows) > XART_SLOTS:
+        raise ValueError("invalid xART slot count")
+    seen = set()
+    for row in rows:
+        if (not isinstance(row, tuple) or len(row) != 5 or row[4] is not True
+                or any(type(v) is not int for v in row[:4])):
+            raise ValueError("malformed or CRC-invalid xART record")
+        slot, kind, length, revision, _ = row
+        if (not 0 <= slot < XART_SLOTS or slot in seen or not 1 <= kind <= 4
+                or not 1 <= length <= 0x8000 or not 0 <= revision < 2**64):
+            raise ValueError("invalid xART record or duplicate slot")
+        seen.add(slot)
+    return XART_SLOTS - len(seen)
+
+
+def cmd_check_xart(args):
+    try:
+        fields = _extract_xart_fields(Path(args.snapshot).read_text(encoding="utf-8"))
+        free = _free_slots(fields)
+        if free < 16:
+            raise ValueError(f"only {free} free xART slots (need at least 16)")
+    except (OSError, ValueError) as exc:
+        print(f"xART preflight refused: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+
 def diff_xart_texts(before_text, after_text):
-    """Compare two apfs-xart-inspect.py snapshots and flag any mutation."""
-    before = _extract_xart_fields(before_text)
-    after = _extract_xart_fields(after_text)
-    tracked = [
-        "gigalocker_records_slot_kind_length_revision_crc_valid",
-        "raw_root_signature_slots",
-        "raw_locator_best_block",
-        "crc_valid_root_signatures_outside_apfs_gl",
-        "raw_sha256",
-    ]
+    """Only complete, independently valid snapshots can establish equality."""
+    snapshots = []
+    errors = []
+    for name, text in (("before", before_text), ("after", after_text)):
+        try:
+            fields = _extract_xart_fields(text)
+            _free_slots(fields)
+            snapshots.append(fields)
+        except ValueError as exc:
+            errors.append(f"{name}: {exc}")
+            snapshots.append({})
+    before, after = snapshots
     changes = []
-    for key in sorted(set(before.keys()) | set(after.keys())):
-        if key in tracked or "revision" in key or "record" in key or "slot" in key:
+    if not errors:
+        for key in sorted(before.keys() | after.keys()):
             if before.get(key) != after.get(key):
                 changes.append({
                     "field": key,
@@ -390,7 +440,8 @@ def diff_xart_texts(before_text, after_text):
                     "after": after.get(key),
                 })
     return {
-        "zero_mutations": len(changes) == 0,
+        "zero_mutations": not errors and not changes,
+        "errors": errors,
         "changed_fields": changes,
         "before_fields": len(before),
         "after_fields": len(after),
@@ -398,12 +449,17 @@ def diff_xart_texts(before_text, after_text):
 
 
 def cmd_diff_xart(args):
-    btxt = Path(args.before).read_text(encoding="utf-8") if os.path.exists(args.before) else ""
-    atxt = Path(args.after).read_text(encoding="utf-8") if os.path.exists(args.after) else ""
-    res = diff_xart_texts(btxt, atxt)
+    def read_snapshot(path):
+        try:
+            return Path(path).read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            return ""
+
+    res = diff_xart_texts(read_snapshot(args.before), read_snapshot(args.after))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     if not res["zero_mutations"]:
+        print(f"xART snapshots changed or incomplete, see {args.out}", file=sys.stderr)
         sys.exit(2)
 
 
@@ -487,6 +543,7 @@ def build_report(report_dir):
     tamper = _load_json_if_exists(rdir / "tamper.json")
     pkg_update = _load_json_if_exists(rdir / "pkg-update.json")
     idle = _load_json_if_exists(rdir / "bench" / "idle.json")
+    bench_diff = _load_json_if_exists(rdir / "xart-diff-bench.json") or {}
     boot_checks = []
     for bf in sorted(glob.glob(str(rdir / "verify-boot-*.json"))):
         doc = _load_json_if_exists(bf)
@@ -507,7 +564,8 @@ def build_report(report_dir):
         "b_tamper_refusal_and_fallback": phase_status(tamper),
         "c_pkg_update_initrd_reseal": phase_status(pkg_update),
         "d_throughput_and_power_bench": (
-            "PASS" if (bench and bench["by_workload"]) else "NOT_RUN"
+            "NOT_RUN" if not bench else
+            "PASS" if bench["by_workload"] and bench_diff.get("zero_mutations") is True else "FAIL"
         ),
     }
 
@@ -525,6 +583,7 @@ def build_report(report_dir):
         "pkg_update": pkg_update,
         "idle_power": idle,
         "bench": bench,
+        "bench_xart_diff": bench_diff,
     }
 
     # Build Markdown summary
@@ -537,6 +596,7 @@ def build_report(report_dir):
         f"- **Model / Compatible:** `{host.get('model', 'unknown')}` / `{host.get('compatible', 'unknown')}`",
         f"- **Kernel:** `{host.get('kernel_release', 'unknown')}`",
         f"- **Firmware / OS-Env:** `{host.get('firmware_version', 'unknown')}`",
+        f"- **System firmware:** `{host.get('system_firmware_version', 'unknown')}`",
         f"- **NVMe HW-Wrapped Keys:** `{preflight.get('nvme_hw_wrapped_keys', 'unknown')}`",
         f"- **Power Sensor:** `{((idle or {}).get('primary_channel') or {}).get('label', 'n/a')}` "
         f"(idle `{_fmt(((idle or {}).get('primary_channel') or {}).get('mean_w'), ' W')}`)",
@@ -562,7 +622,7 @@ def build_report(report_dir):
 
     if bench and bench["by_workload"]:
         lines.extend([
-            "## Matched Throughput & System Power (Same Mac, Partition & Btrfs)",
+            "## Matched Throughput & System Power (Btrfs on File-Backed Loops and Optional ANS Partition)",
             "",
             "| Workload | Arm | BW (MiB/s) | IOPS | p99 Lat (us) | Sys Power (W) | Delta-W | CPU % | MiB/J |",
             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -632,6 +692,10 @@ def main():
     p_fio.add_argument("--pass-index", type=int, default=1)
     p_fio.add_argument("--out", required=True)
     p_fio.set_defaults(func=cmd_parse_fio)
+
+    p_check = sub.add_parser("check-xart")
+    p_check.add_argument("snapshot")
+    p_check.set_defaults(func=cmd_check_xart)
 
     p_xart = sub.add_parser("diff-xart")
     p_xart.add_argument("--before", required=True)

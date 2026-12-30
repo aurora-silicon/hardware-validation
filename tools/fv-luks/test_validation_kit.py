@@ -5,7 +5,6 @@
 import json
 import os
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -25,15 +24,6 @@ class ValidationKitTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix="fv-kit-test-"))
         self.addCleanup(shutil.rmtree, self.tmp)
 
-    def _make_mock_bin(self, overrides: dict) -> Path:
-        bindir = self.tmp / "bin"
-        bindir.mkdir(exist_ok=True)
-        for name, body in overrides.items():
-            p = bindir / name
-            p.write_text("#!/usr/bin/env bash\n" + body + "\n", encoding="utf-8")
-            p.chmod(0o755)
-        return bindir
-
     def _run_harness(self, args, extra_env=None, want=0):
         env = dict(os.environ)
         if extra_env:
@@ -51,130 +41,11 @@ class ValidationKitTest(unittest.TestCase):
     def test_syntax_and_help(self):
         r1 = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True, timeout=15)
         self.assertEqual(r1.returncode, 0, r1.stderr)
-        r2 = subprocess.run([sys.executable, "-m", "py_compile", str(HELPER)],
-                            capture_output=True, text=True, timeout=15)
-        self.assertEqual(r2.returncode, 0, r2.stderr)
+        compile(HELPER.read_text(), str(HELPER), "exec")
         r3 = self._run_harness(["--help"], want=0)
         self.assertIn("--i-understand-scratch-target", r3.stdout)
+        self.assertIn("--confirm-create-ans-key", r3.stdout)
         self.assertIn("--abba", r3.stdout)
-
-    def test_safety_gate_refusals_and_pass(self):
-        """Exercise every non-destructive safety guard in assert_safe_scratch_device()."""
-        fake_dev = self.tmp / "fake-part"
-        fake_dev.write_bytes(b"\x00" * 8192)
-        swaps = self.tmp / "swaps"
-        swaps.write_text("Filename\tType\tSize\tUsed\tPriority\n", encoding="utf-8")
-        sys_block = self.tmp / "sys-block"
-        holders = sys_block / "nvme0n1p9" / "holders"
-        holders.mkdir(parents=True)
-
-        def run_gate(lsblk_vals, dev_bytes=b"\x00" * 8192, swap_text=None,
-                     add_holder=False, findmnt_src="", extra_args=None, want=1):
-            fake_dev.write_bytes(dev_bytes)
-            swaps.write_text(
-                swap_text if swap_text is not None else "Filename\tType\tSize\tUsed\tPriority\n",
-                encoding="utf-8",
-            )
-            for child in holders.iterdir():
-                child.unlink()
-            if add_holder:
-                (holders / "dm-0").write_text("", encoding="utf-8")
-
-            lsblk_script = f"""
-case "$*" in
-*"-ndo TYPE"*) echo "{lsblk_vals.get('TYPE', 'part')}" ;;
-*"-o MOUNTPOINTS"*) echo "{lsblk_vals.get('MOUNTPOINTS', '')}" ;;
-*"-ndo KNAME"*) echo "{lsblk_vals.get('KNAME', 'nvme0n1p9')}" ;;
-*"-ndo PARTTYPE"*) echo "{lsblk_vals.get('PARTTYPE', '0fc63daf-8483-4772-8e79-3d69d8477de4')}" ;;
-*"-ndo PARTLABEL"*) echo "{lsblk_vals.get('PARTLABEL', 'fv-scratch')}" ;;
-*"-nbdo SIZE"*) echo "{lsblk_vals.get('SIZE', str(16 * 1024**3))}" ;;
-*) echo "" ;;
-esac
-"""
-            findmnt_script = f"""
-if [[ "$*" == *"-S"* ]]; then
-    echo "{findmnt_src}"
-else
-    echo "/dev/nvme0n1p5"
-fi
-"""
-            fio_script = """
-if [[ "$*" == *"--enghelp"* ]]; then
-    printf 'Available IO engines:\\n\\tposixaio\\n\\tlibaio\\n\\tpsync\\n'
-fi
-"""
-            bindir = self._make_mock_bin({
-                "lsblk": lsblk_script,
-                "findmnt": findmnt_script,
-                "fio": fio_script,
-            })
-            args = [
-                "--phase", "bench",
-                "--device", str(fake_dev),
-                "--dry-run",
-                *(extra_args or []),
-            ]
-            return self._run_harness(
-                args,
-                extra_env={
-                    "PATH": f"{bindir}:{os.environ['PATH']}",
-                    "FV_VAL_ALLOW_REGULAR_FILE": "1",
-                    "FV_VAL_PROC_SWAPS": str(swaps),
-                    "FV_VAL_SYS_BLOCK": str(sys_block),
-                },
-                want=want,
-            )
-
-        # 1. Clean Linux scratch partition passes!
-        ok = run_gate({}, want=0)
-        self.assertIn("Safety gate PASSED", ok.stderr)
-        self.assertIn("fio engine=libaio", ok.stderr)
-
-        # 2. Whole disk refused.
-        r = run_gate({"TYPE": "disk"}, want=1)
-        self.assertIn("must be 'part'", r.stderr)
-
-        # 3. Mounted partition refused.
-        r = run_gate({"MOUNTPOINTS": "/mnt/data"}, want=1)
-        self.assertIn("is mounted", r.stderr)
-
-        # 4. Active swap refused.
-        r = run_gate({}, swap_text=f"Filename Type\n{fake_dev} partition 1 0 -2\n", want=1)
-        self.assertIn("active swap", r.stderr)
-
-        # 5. Active dm-crypt / LVM holder refused.
-        r = run_gate({}, add_holder=True, want=1)
-        self.assertIn("active device holders", r.stderr)
-
-        # 6. Apple APFS partition GUID refused.
-        r = run_gate({"PARTTYPE": "7C3457EF-0000-11AA-AA11-00306543ECAC"}, want=1)
-        self.assertIn("Apple partition GUID", r.stderr)
-
-        # 7. EFI System Partition GUID refused.
-        r = run_gate({"PARTTYPE": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"}, want=1)
-        self.assertIn("EFI System Partition", r.stderr)
-
-        # 8. Protected iBootSystemContainer label refused.
-        r = run_gate({"PARTLABEL": "iBootSystemContainer"}, want=1)
-        self.assertIn("protected partition label", r.stderr)
-
-        # 9. APFS NXSB magic at offset 32 refused even on Linux GUID!
-        apfs = bytearray(8192)
-        apfs[32:36] = b"NXSB"
-        r = run_gate({}, dev_bytes=bytes(apfs), want=1)
-        self.assertIn("APFS container magic 'NXSB'", r.stderr)
-
-        # 10. HFS+ magic at offset 1024 refused!
-        hfs = bytearray(8192)
-        hfs[1024:1026] = b"H+"
-        r = run_gate({}, dev_bytes=bytes(hfs), want=1)
-        self.assertIn("HFS+ magic", r.stderr)
-
-        # 11. Too small (< 2 GiB) and too large (> 128 GiB) refused!
-        r = run_gate({"SIZE": str(512 * 1024**2)}, want=1)
-        self.assertIn("< 2 GiB minimum", r.stderr)
-        r = run_gate({"SIZE": str(512 * 1024**3)}, want=1)
-        self.assertIn("exceeds safety cap", r.stderr)
 
     def test_power_discovery_selection_and_sampling(self):
         # Laptop/Mini layout: System Total (PSTR) active.
@@ -275,7 +146,7 @@ fi
                 "kernel_release": "6.19.0-aurora",
                 "firmware_version": "27.2",
             },
-            "nvme_hw_wrapped_keys": "1",
+            "nvme_hw_wrapped_keys": "supported",
         }), encoding="utf-8")
         (rdir / "verify-boot-reboot.json").write_text(json.dumps({
             "boot_kind": "reboot", "passed": True, "note": "reboot OK",
@@ -293,6 +164,7 @@ fi
             "passed": True, "note": "dracut + reseal OK",
         }), encoding="utf-8")
 
+        (rdir / "xart-diff-bench.json").write_text(json.dumps({"zero_mutations": True}))
         idle_p = bdir / "idle.json"
         idle_p.write_text(json.dumps({
             "primary_channel": {"label": "System Total", "mean_w": 6.0, "median_w": 6.0, "p95_w": 6.2}
@@ -359,13 +231,522 @@ fi
         self.assertIn("ANS vs SW LUKS2", md)
         self.assertIn("Apple MacBook Pro (M4 Pro)", md)
 
-    def test_preflight_and_report_dry_run_end_to_end(self):
-        rdir = self.tmp / "e2e-rep"
-        self._run_harness(["--phase", "preflight", "--dry-run", "--report-dir", str(rdir)], want=0)
-        self.assertTrue((rdir / "preflight.json").exists())
-        self._run_harness(["--phase", "report", "--report-dir", str(rdir)], want=0)
-        self.assertTrue(any(rdir.glob("report-*.json")))
-        self.assertTrue(any(rdir.glob("report-*.md")))
+    def test_report_rejects_unverified_bench(self):
+        (self.tmp / "bench").mkdir()
+        (self.tmp / "bench/result-sw.json").write_text('{"arm":"sw","workload":"seq_read_1m"}')
+        for diff in (None, '{"zero_mutations":false}'):
+            if diff:
+                (self.tmp / "xart-diff-bench.json").write_text(diff)
+            report, _ = rep.build_report(self.tmp)
+            self.assertEqual(report["checklist"]["d_throughput_and_power_bench"], "FAIL")
+
+    def test_invalid_snapshots_fail_even_when_identical(self):
+        snapshot = self.tmp / "snapshot"
+        out = self.tmp / "diff.json"
+        complete = ("sep_store=/dev/null\nraw_sha256=" + "a" * 64
+                    + f"\n{rep.RECORDS}=[(0, 1, 32, 1, True)]\n")
+        for invalid in (
+            None, "", complete.replace("/dev/null", "not_found"),
+            complete + "inspect_status=incomplete\n",
+            complete + "inspect_status=tool_not_found\n",
+            complete.replace("raw_sha256", "absent"),
+            complete.replace("a" * 64, "abc"), complete.replace(rep.RECORDS, "missing"),
+            complete.replace("True", "False"), complete.replace("(0, 1, 32, 1, True)", ""),
+            complete.replace("(0,", "(999,"), complete.replace("True)", "True), (0, 1, 32, 1, True)"),
+            complete + "sep_store=not_found\n", complete.replace("True)", "True"),
+        ):
+            with self.subTest(snapshot=invalid):
+                if invalid is not None:
+                    snapshot.write_text(invalid)
+                run = subprocess.run([sys.executable, str(HELPER), "diff-xart",
+                                      "--before", snapshot, "--after", snapshot, "--out", out],
+                                     capture_output=True, text=True, timeout=30)
+                self.assertEqual(run.returncode, 2, run.stderr)
+                self.assertIs(json.loads(out.read_text())["zero_mutations"], False)
+                self.assertFalse(rep.diff_xart_texts(complete, invalid or "")["zero_mutations"])
+                self.assertFalse(rep.diff_xart_texts(invalid or "", complete)["zero_mutations"])
+
+
+# Source the production functions. Only this process can replace hardware
+# operations. There are no environment switches to bypass production gates.
+LINUX_GUID = "0fc63daf-8483-4772-8e79-3d69d8477de4"
+LUKS_GUID = "ca7d7ccb-63ed-4c53-861c-1742536059cc"
+UUID = "01234567-89ab-cdef-0123-456789abcdef"
+CONFIRM = "--confirm-macos-fv-off"
+CREATE = "--confirm-create-ans-key"
+SCRATCH = "--i-understand-scratch-target"
+
+FAKE_HOST = r"""
+source "$1"
+shift
+SYS_ROOT="$ROOT/sys"
+PROC_ROOT="$ROOT/proc"
+SEP_DATA="$ROOT/keys"
+require_root() { :; }
+is_block_device() { [[ $1 == "$ROOT/part" ]]; }
+find_sep_store_dev() { echo /dev/null; }
+lsblk() {
+    [[ $* != *"$FAIL_PROBE"* ]] || return 1
+    case "$*" in
+    *" TYPE "*) echo "$TYPE" ;;
+    *" MOUNTPOINTS "*) echo "$MOUNTS" ;;
+    *" KNAME "*) echo "$KNAME" ;;
+    *" PARTTYPE "*) echo "$GUID" ;;
+    *" PARTLABEL "*) echo "$LABEL" ;;
+    *" SIZE "*) echo "$SIZE" ;;
+    *) return 1 ;;
+    esac
+}
+findmnt() { echo "$SOURCE"; }
+blkid() {
+    if [[ $* == *"-s UUID"* ]]; then echo "$LIVE_UUID"; return; fi
+    [[ $FAIL_PROBE != blkid ]] || return 2
+    printf 'DEVNAME=%s\nPART_ENTRY_SCHEME=gpt\nPART_ENTRY_NAME=%s\nPART_ENTRY_TYPE=%s\n' \
+           "$ROOT/part" "$LABEL" "$GUID"
+    if [[ -e $ROOT/formatted ]]; then
+        printf 'TYPE=crypto_LUKS\nVERSION=2\nUSAGE=crypto\nUUID=%s\n' "$LIVE_UUID"
+    elif [[ -n $SIGNATURE ]]; then
+        printf 'TYPE=%s\n' "$SIGNATURE"
+    fi
+}
+record() { echo "$*" >>"$ROOT/calls"; }
+losetup() {
+    record losetup "$@"
+    case $1 in
+    --find) echo /dev/loop123 ;;
+    -d|-j) : ;;
+    *) return 1 ;;
+    esac
+}
+cryptsetup() {
+    record cryptsetup "$@"
+    if [[ $1 == luksFormat && $* == *fv-val-* ]]; then
+        stat -c '%a %n' "$ACTIVE_WORK"/pass "$ACTIVE_WORK"/pin* >>"$ROOT/calls" 2>/dev/null || :
+    fi
+    [[ $ABORT != cryptsetup ]]
+}
+blkdiscard() { record blkdiscard "$@"; return 1; }
+wipefs() { record wipefs "$@"; return 1; }
+mkfs.btrfs() { record mkfs "$@"; }
+mount() {
+    record mount "$@"
+    [[ $ABORT != mount ]] || return 1
+    if [[ $PHASE == verify-boot || $PHASE == sleep ]]; then mkdir "${!#}/fv-validation"; fi
+    : > "$ROOT/mounted"
+}
+mountpoint() { [[ -e $ROOT/mounted ]]; }
+umount() {
+    record umount "$@"
+    if [[ -d $1/fv-validation ]]; then rmdir "$1/fv-validation"; fi
+    rm -f "$ROOT/mounted"
+}
+mktemp() {
+    local path="$2"
+    if [[ $path == /tmp/fv-* ]]; then path="$ROOT/tmp/${path##*/}"; fi
+    command mktemp -d "$path"
+}
+write_payload_and_manifest() { [[ $ABORT != payload ]] || return 1; : > "$2"; }
+verify_raw_no_plaintext_leak() { :; }
+sha256sum() {
+    if [[ $1 == -c ]]; then return 0; fi
+    command sha256sum "$@"
+}
+btrfs() { record btrfs "$@"; }
+rtcwake() { record rtcwake "$@"; }
+dd() {
+    local arg
+    for arg in "$@"; do
+        if [[ $arg == of="$ROOT/"* ]]; then echo payload > "${arg#of=}"; return; fi
+    done
+    return 1
+}
+sync() { :; }
+sleep() { :; }
+dmesg() { :; }
+fio() { echo libaio; }
+run_one_fio_workload() { record workload "$2" "$3" "$4"; }
+command() {
+    if [[ $1 == -v && ( $2 == dracut || $2 == mkinitcpio ) ]]; then return 1; fi
+    builtin command "$@"
+}
+# Even on a root test runner, never let a cleanup regression delete host paths.
+rm() {
+    local arg
+    for arg in "$@"; do
+        [[ $arg == -* || $arg == "$ROOT/"* ]] || exit 99
+    done
+    command rm "$@"
+}
+rmdir() { [[ ${!#} == "$ROOT/"* ]] || exit 99; command rmdir "$@"; }
+main "$@"
+"""
+
+
+class HarnessSafetyTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="fv-harness-")
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.state = self.root / "state"
+        self.report = self.root / "report"
+        self.part = self.root / "part"
+        self.part.write_bytes(bytes(8192))
+        self.diag = self.root / "sys/bus/platform/devices/test.sep/diag"
+        self.holders = self.root / "sys/class/block/nvme0n1p9/holders"
+        self.keys = self.root / "keys"
+        self.temp = self.root / "tmp"
+        for path in (self.diag, self.holders, self.keys, self.temp, self.root / "proc/sys/vm"):
+            path.mkdir(parents=True)
+        self.guard = {"xart_guard": "1", "xart_guard_list": "loaded", "xart_guard_refusals": "0"}
+        for name, value in self.guard.items():
+            (self.diag / name).write_text(value + "\n")
+        (self.root / "proc/swaps").write_text("Filename Type Size Used Priority\n")
+        self.bag = self.keys / "aurora-sep-keybag.bin"
+        self.ref = self.keys / "aurora-sep-refkey.bin"
+        self.bag.write_text("bag")
+        self.ref.write_text("ref")
+        self.calls = self.root / "calls"
+        self.calls.touch()
+        self.ans = ["--mode", "ans-partition", "--device", str(self.part), SCRATCH]
+        self.inspector = self.root / "inspector.py"
+        self.inspector.write_text(r"""
+import os, sys
+from pathlib import Path
+seen = Path(os.environ["ROOT"]) / "snapshot-seen"
+after = seen.exists()
+seen.touch()
+if after and os.environ["AFTER"] == "incomplete":
+    sys.exit(1)
+revision = 2 if after and os.environ["AFTER"] == "mutation" else 1
+rows = [(i, 1 + i % 4, 64, revision, True) for i in range(int(os.environ["SLOTS_USED"]))]
+print("gigalocker_records_slot_kind_length_revision_crc_valid=" + repr(rows))
+""")
+        luks = self.root / "aurora-sep-luks"
+        luks.write_text(r"""#!/usr/bin/env bash
+echo "sep $*" >> "$ROOT/calls"
+case "$1" in
+format) touch "$ROOT/formatted" ;;
+enroll|recovery-key) echo recovery ;;
+open)
+    if [[ $* == *--test* ]]; then
+        for arg in "$@"; do
+            if [[ $arg == */rk ]]; then stat -c '%a %n' "$arg" >> "$ROOT/calls"; fi
+        done
+        if [[ $* == *--no-fallback* && $* != *pin_ok* ]]; then exit 4; fi
+    fi
+    ;;
+esac
+""")
+        luks.chmod(0o700)
+        self.env = dict(PATH=os.environ["PATH"], ROOT=str(self.root), AURORA_SEP_LUKS_BIN=str(luks),
+                        GUID=LINUX_GUID, TYPE="part", LABEL="fv-luks-scratch", SIZE=str(16 * 1024**3),
+                        KNAME="nvme0n1p9", MOUNTS="", SOURCE="/dev/system", FAIL_PROBE="none",
+                        SIGNATURE="", LIVE_UUID=UUID, SLOTS_USED="154", AFTER="", ABORT="")
+
+    def phase(self, phase, *args, want=0, **env):
+        (self.root / "snapshot-seen").unlink(missing_ok=True)
+        cmd = ["bash", "-c", FAKE_HOST, "test", SCRIPT, "--phase", phase,
+               "--report-dir", self.report, "--state-dir", self.state,
+               "--xart-inspect", self.inspector, *args]
+        run = subprocess.run(cmd, text=True, cwd=self.root, capture_output=True,
+                             env={**self.env, **env}, timeout=90)
+        self.assertEqual(run.returncode, want, (phase, args, run.stdout, run.stderr))
+        return run.stderr
+
+    def run_gate(self, **env):
+        return self.phase("setup", *self.ans, "--dry-run", **env)
+
+    def test_partition_gate_and_probe_errors(self):
+        self.assertIn("Safety gate PASSED", self.run_gate(want=0))
+        for field, values in {
+            "TYPE": ("disk", "", "loop"), "MOUNTS": ("/mnt/data",), "KNAME": ("", "noholders"),
+            "SOURCE": (str(self.part) + "[/root]",),
+            "GUID": ("", "unknown", "7c3457ef-0000-11aa-aa11-00306543ecac",
+                     "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", LUKS_GUID),
+            "LABEL": ("", "fv-scratch", "FV-LUKS-SCRATCH", "iBootSystemContainer", "fv-luks-scratch "),
+            "SIZE": ("", "abc", "1+1", "0", str(1024**3), str(129 * 1024**3), "9" * 40),
+            "FAIL_PROBE": (" TYPE ", "MOUNTPOINTS", "KNAME", "PARTTYPE", "PARTLABEL", "SIZE", "blkid"),
+        }.items():
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    self.run_gate(want=1, **{field: value})
+        (self.holders / "dm-0").touch()
+        self.assertIn("holders", self.run_gate(want=1))
+        (self.root / "proc/swaps").write_text(f"Filename Type\n{self.part} partition\n")
+        self.assertIn("active swap", self.run_gate(want=1))
+
+    def test_unmounted_filesystems_and_closed_luks_refused(self):
+        for signature in ("ext4", "btrfs", "xfs", "crypto_LUKS", "apfs", "vfat", "swap",
+                          "LVM2_member", "linux_raid_member"):
+            with self.subTest(signature=signature):
+                error = self.phase("setup", CONFIRM, CREATE, *self.ans, SIGNATURE=signature, want=1)
+                self.assertIn("existing signature", error)
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_protected_magic_and_short_reads(self):
+        for offset, magic, message in ((32, b"NXSB", "APFS"), (1024, b"H+", "HFS+"),
+                                       (1024, b"HX", "HFS+"), (0, b"", "short device read")):
+            self.part.write_bytes(bytes(offset) + magic + (bytes(4096) if magic else b""))
+            self.assertIn(message, self.run_gate(want=1))
+
+    def test_bad_size_cap(self):
+        for value in ("", "0", "-1", "1+1", "abc", "08", "4097", "9" * 100, "x[$(touch bad)]"):
+            with self.subTest(value=value):
+                err = self.phase("setup", "--max-scratch-gib", value, "--dry-run", want=1)
+                self.assertIn("--max-scratch-gib", err)
+        self.assertFalse((self.root / "bad").exists())
+
+    def test_dry_run_all_phases_leave_no_trace(self):
+        untouched = self.root / "nonexistent"
+        for phase in ("preflight", "setup", "verify-boot", "sleep", "tamper", "pkg-update",
+                      "bench", "report", "cleanup"):
+            with self.subTest(phase=phase):
+                run = subprocess.run(
+                    ["bash", SCRIPT, "--phase", phase, "--dry-run",
+                     "--report-dir", untouched / "report", "--state-dir", untouched / "state",
+                     "--loop-file", untouched / "image", "--take-xart-backup", untouched / "backup"],
+                    cwd=self.root, env={**self.env, "TMPDIR": str(untouched)},
+                    text=True, capture_output=True, timeout=30)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertIn("DRY-RUN", run.stderr)
+                self.assertFalse(untouched.exists())
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_filevault_confirmation_is_mandatory(self):
+        for phase in ("setup", "bench", "verify-boot", "sleep", "tamper", "pkg-update"):
+            with self.subTest(phase=phase):
+                self.assertIn(CONFIRM, self.phase(phase, want=1))
+        self.assertIn(CONFIRM, self.phase("setup", *self.ans, CREATE, want=1))
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_ans_requires_both_explicit_permissions(self):
+        for mode in ("ans-partition", "both"):
+            args = ["--mode", mode, "--device", self.part, CONFIRM]
+            self.assertIn(CREATE, self.phase("setup", *args, SCRATCH, want=1))
+            self.assertIn(SCRATCH, self.phase("setup", *args, CREATE, want=1))
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_sw_loop_requires_existing_key_material(self):
+        for key in (self.bag, self.ref):
+            for missing in (False, True):
+                with self.subTest(key=key.name, missing=missing):
+                    if missing:
+                        key.unlink()
+                    else:
+                        key.write_bytes(b"")
+                    error = self.phase("setup", "--mode", "sw-loop", CONFIRM, want=1)
+                    self.assertIn("missing or empty SEP", error)
+                    key.write_text("key")
+        self.assertEqual(self.calls.read_text(), "")
+        self.assertFalse(self.state.exists())
+
+    def test_setup_and_bench_enforce_guard_and_capacity(self):
+        # 154 records leaves exactly 16 free in the inspector's 170 slots.
+        for phase in ("setup", "bench"):
+            if phase == "bench":
+                self.phase("setup", CONFIRM)
+                self.calls.write_text("")
+            for name, bad in (("xart_guard", "0"), ("xart_guard", "2"),
+                              ("xart_guard_list", "unavailable"), ("xart_guard_refusals", "1")):
+                for value in (bad, "", None):
+                    with self.subTest(phase=phase, field=name, value=value):
+                        path = self.diag / name
+                        if value is None:
+                            path.unlink()
+                        else:
+                            path.write_text(value)
+                        self.assertIn(name, self.phase(phase, CONFIRM, want=1))
+                        path.write_text(self.guard[name])
+            for count in ("155", "170", "0"):
+                with self.subTest(phase=phase, count=count):
+                    self.assertIn("xART preflight refused", self.phase(
+                        phase, CONFIRM, SLOTS_USED=count, want=2))
+            self.assertEqual(self.calls.read_text(), "")
+
+    def test_ans_guard_runs_before_format(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE, SLOTS_USED="155", want=2)
+        (self.diag / "xart_guard_list").write_text("none")
+        self.phase("setup", *self.ans, CONFIRM, CREATE, want=1)
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_sw_loop_lifecycle_and_abba(self):
+        self.ref.rename(self.keys / "aurora-sep-refkey-v2.bin")
+        self.phase("setup", "--mode", "sw-loop", CONFIRM)
+        state = json.loads((self.state / "state.json").read_text())
+        self.assertEqual(state["volume_kind"], "sw")
+        self.assertEqual(state["uuid"], UUID)
+        self.assertTrue(Path(state["target"]).is_file())
+        self.assertTrue((self.state / ".fv-luks-state-marker").is_file())
+        self.assertTrue(json.loads((self.report / "xart-diff-setup.json").read_text())["zero_mutations"])
+        self.phase("bench", "--mode", "sw-loop", "--abba", CONFIRM, "--idle-seconds", "0.01")
+        calls = self.calls.read_text()
+        self.assertNotIn(str(self.part), calls)
+        self.assertNotIn("sep format", calls)
+        self.assertEqual(calls.count("losetup --find"), 5)
+        self.assertEqual(calls.count("losetup -d /dev/loop123"), 5)
+        self.assertEqual(calls.count("workload "), 16)
+        self.phase("cleanup")
+        self.assertFalse(self.state.exists())
+
+    def test_sw_loop_refuses_existing_image_or_device(self):
+        self.part.write_text("preserve")
+        self.phase("setup", "--loop-file", self.part, CONFIRM, want=1)
+        self.phase("setup", "--device", self.part, CONFIRM, want=1)
+        self.assertEqual(self.part.read_text(), "preserve")
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_loop_image_identity_is_verified_before_open(self):
+        self.phase("setup", CONFIRM)
+        self.calls.write_text("")
+        self.phase("verify-boot", CONFIRM, LIVE_UUID="not-a-uuid", want=1)
+        self.assertNotIn("sep open", self.calls.read_text())
+        self.assertIn("losetup -d /dev/loop123", self.calls.read_text())
+
+    def test_sw_setup_rejects_xart_changes(self):
+        self.phase("setup", CONFIRM, AFTER="mutation", want=2)
+        self.assertFalse((self.state / "state.json").exists())
+        self.assertFalse(json.loads((self.report / "xart-diff-setup.json").read_text())["zero_mutations"])
+        self.assertIn("losetup -d /dev/loop123", self.calls.read_text())
+
+    def test_ans_creation_is_included_in_full_setup_audit(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE, AFTER="mutation", want=2)
+        self.assertIs(json.loads((self.report / "setup.json").read_text())["passed"], False)
+        self.assertFalse(json.loads((self.report / "xart-diff-setup.json").read_text())["zero_mutations"])
+        self.assertTrue(json.loads((self.report / "xart-diff-enrollment.json").read_text())["zero_mutations"])
+        self.assertEqual(self.calls.read_text().count("sep format "), 1)
+
+    def test_ans_abba_reopens_single_recorded_volume(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE)
+        initial = self.calls.read_text()
+        self.assertEqual(initial.count("sep format "), 1)
+        self.assertNotIn("--wipe", initial)
+        state = (self.state / "state.json").read_bytes()
+        self.calls.write_text("")
+        self.phase("bench", *self.ans, "--abba", CONFIRM, "--idle-seconds", "0.01", GUID=LUKS_GUID)
+        calls = self.calls.read_text()
+        self.assertNotIn("sep format", calls)
+        self.assertNotIn("sep enroll", calls)
+        self.assertNotIn("blkdiscard", calls)
+        self.assertNotIn("wipefs", calls)
+        for line in calls.splitlines():
+            if str(self.part) in line:
+                self.assertTrue(line.startswith("sep open "), line)
+        self.assertNotIn("mkfs -s 16384 -n 16384 --csum xxhash /dev/mapper/fv_bench_ans", calls)
+        self.assertEqual(calls.count(f"{self.part} fv_bench_ans"), 2)
+        self.assertEqual(calls.count("losetup -d /dev/loop123"), 4)
+        self.assertEqual([line.split()[1] for line in calls.splitlines() if line.endswith("seq_write_1m")],
+                         ["raw", "ans", "sw", "sw", "ans", "raw"])
+        self.assertEqual((self.state / "state.json").read_bytes(), state)
+        self.assertFalse(any(self.state.glob("bench.*")))
+
+    def test_bench_verifies_recorded_target_and_arms(self):
+        self.phase("setup", *self.ans, CREATE, CONFIRM)
+        self.calls.write_text("")
+        for guid in (LINUX_GUID, LUKS_GUID):
+            self.assertIn("UUID", self.phase("bench", *self.ans, CONFIRM, GUID=guid,
+                                             LIVE_UUID="mismatched", want=1))
+        self.assertIn("differs from setup", self.phase("bench", "--device", self.bag, CONFIRM, SCRATCH, want=1))
+        for bad in ("", "*", "sw,,ans", "ans,", "sw\nans"):
+            self.assertIn("invalid --arms", self.phase("bench", *self.ans, CONFIRM, "--arms", bad, want=1))
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_abba_fails_on_changed_or_incomplete_xart(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE)
+        self.calls.write_text("")
+        for after in ("mutation", "incomplete"):
+            with self.subTest(after=after):
+                self.phase("bench", *self.ans, CONFIRM, "--abba", "--idle-seconds", "0.01",
+                           AFTER=after, want=2)
+                doc = json.loads((self.report / "xart-diff-bench.json").read_text())
+                self.assertFalse(doc["zero_mutations"])
+                self.assertNotIn("sep format", self.calls.read_text())
+
+    def test_cleanup_rejects_system_paths_and_unmarked_state(self):
+        for path in ("", "relative", "/", "/var", "/var/lib", "/home", "/tmp", "/usr", "/boot",
+                     "/etc", "/root", "/var/tmp", "/tmp/../var", str(self.root / "..")):
+            with self.subTest(path=path):
+                self.assertIn("--state-dir", self.phase("cleanup", "--state-dir", path, want=1))
+        self.state.mkdir(mode=0o700)
+        keep = self.state / "passphrase.key"
+        keep.write_text("keep")
+        self.assertIn(".fv-luks-state-marker", self.phase("cleanup", want=1))
+        self.phase("setup", CONFIRM, want=1)
+        marker = self.state / ".fv-luks-state-marker"
+        self.assertFalse(marker.exists())
+        marker.symlink_to(keep)
+        self.phase("cleanup", want=1)
+        alias = self.root / "alias"
+        alias.symlink_to(self.state)
+        self.phase("cleanup", "--state-dir", alias, want=1)
+        self.assertEqual(keep.read_text(), "keep")
+
+    def test_sw_mode_cannot_reopen_ans_state(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE)
+        self.calls.write_text("")
+        for phase in ("verify-boot", "bench"):
+            self.assertIn("mode differs", self.phase(phase, CONFIRM, "--mode", "sw-loop", want=1))
+        self.assertEqual(self.calls.read_text(), "")
+
+    def test_mounted_setup_cleaned_on_abort(self):
+        self.phase("setup", CONFIRM, ABORT="payload", want=1)
+        calls = self.calls.read_text()
+        self.assertIn("umount ", calls)
+        self.assertIn("sep close fv_val_test", calls)
+        self.assertIn("losetup -d /dev/loop123", calls)
+        self.assertFalse((self.root / "mounted").exists())
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_loop_and_mount_cleaned_on_abort(self):
+        self.phase("setup", CONFIRM)
+        self.calls.write_text("")
+        self.phase("verify-boot", CONFIRM, ABORT="mount", want=1)
+        calls = self.calls.read_text()
+        self.assertIn("losetup --find", calls)
+        self.assertIn("sep close fv_val_boot", calls)
+        self.assertIn("losetup -d /dev/loop123", calls)
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_read_only_scrub_and_pmu_rtc(self):
+        self.phase("setup", CONFIRM)
+        self.phase("verify-boot", CONFIRM)
+        self.assertIn("mount -o ro,noatime", self.calls.read_text())
+        self.assertIn("btrfs scrub start -B -R -r ", self.calls.read_text())
+        rtc = self.root / "sys/class/rtc"
+        (rtc / "rtc0").mkdir(parents=True)
+        (rtc / "rtc0/name").write_text("macsmc-rtc")
+        self.assertIn("no apple-pmu RTC", self.phase("sleep", CONFIRM, want=1))
+        self.assertNotIn("rtcwake", self.calls.read_text())
+        (rtc / "rtc3").mkdir()
+        (rtc / "rtc3/name").write_text("Apple-PMU-rtc")
+        self.phase("sleep", CONFIRM, "--sleep-cycles", "1")
+        self.assertIn("rtcwake -d /dev/rtc3 -m mem -s 15", self.calls.read_text())
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_tamper_permissions_and_workdir_cleanup(self):
+        self.phase("tamper", CONFIRM)
+        for name in ("pass", "pin_ok", "pin_bad", "rk"):
+            self.assertRegex(self.calls.read_text(), rf"600 [^\n]+/{name}\n")
+        for phase in ("tamper", "pkg-update"):
+            self.phase(phase, CONFIRM, ABORT="cryptsetup", want=1)
+            self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_no_initrd_generator_is_not_pass(self):
+        self.phase("pkg-update", CONFIRM, want=1)
+        doc = json.loads((self.report / "pkg-update.json").read_text())
+        self.assertEqual(doc["initrd_generator"], "none")
+        self.assertEqual(doc["initrd_rebuild_check"], "SKIPPED")
+        self.assertIs(doc["passed"], False)
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_preflight_reads_both_firmware_properties(self):
+        chosen = self.root / "proc/device-tree/chosen"
+        chosen.mkdir(parents=True)
+        (chosen / "asahi,os-fw-version").write_bytes(b"os-version\x00")
+        (chosen / "asahi,system-fw-version").write_bytes(b"system-version\x00")
+        self.phase("preflight")
+        host = json.loads((self.report / "preflight.json").read_text())["host"]
+        self.assertEqual(host["firmware_version"], "os-version")
+        self.assertEqual(host["system_firmware_version"], "system-version")
 
 
 if __name__ == "__main__":
