@@ -1,0 +1,56 @@
+{
+  "package": "filevault-in-luks-multi-mac-validation-kit",
+  "schema_version": 1,
+  "linux_repo": "aurora-silicon/linux",
+  "linux_base_main": "bd5ff058ba8f575f39dac4ae0f5fa506d6bc49a0",
+  "kernel_stack": [
+    {
+      "layer": 1,
+      "pr": "https://github.com/aurora-silicon/linux/pull/7934",
+      "branch": "feat/luks-sep-ans",
+      "state": "draft",
+      "head_sha": "630217723dd742d7b6df36f4eae21bdaa6a5c78c",
+      "summary": "soc: apple: sep: experimental LUKS2 + SEP ANS dm-inlinecrypt volume keys (+ completed-stage re-encryption guard)"
+    },
+    {
+      "layer": 2,
+      "pr": "https://github.com/aurora-silicon/linux/pull/8439",
+      "branch": "feat/sep-verified-boot-unlock",
+      "state": "open",
+      "head_sha": "0eb8d2bfcdb8aac4b7fa19062ef8ed8746b628eb",
+      "summary": "soc: apple: sep & aurora-sep-luks: native SEP verified-boot LUKS2 autounlock"
+    },
+    {
+      "layer": 3,
+      "pr": "https://github.com/aurora-silicon/linux/pull/8555",
+      "branch": "feat/sep-luks-initrd-ans-config",
+      "state": "draft",
+      "head_sha": "22674fce9d681fd776a24139d66a263bc2c31692",
+      "summary": "tools: aurora-sep-luks: initramfs SEP loading, Plymouth unlock (dracut+mkinitcpio), multi-token PIN fix, and APPLE_SEP_ANS_VOLUME=m"
+    }
+  ],
+  "userspace_repo": "aurora-silicon/aurora-sep-userspace",
+  "userspace_main": "19584090c46e9486b71bf6558e972f67a027f985",
+  "userspace_companion_prs": [
+    {
+      "pr": "https://github.com/aurora-silicon/aurora-sep-userspace/pull/51",
+      "branch": "fix/initrd-storage-readiness",
+      "head_sha": "70ca31c36c793858e55a4c72af64037f39eaee67",
+      "interaction": "Ships identical 64-aurora-sep-store.rules symlink (/dev/disk/by-id/aurora-sep-store) and udevadm wait before apple_sep keystore_only=1; coexists cleanly with linux#8555 without disturbing Touch ID on real root."
+    },
+    {
+      "pr": "https://github.com/aurora-silicon/aurora-sep-userspace/pull/52",
+      "branch": "fix/isolate-boot-policy-fixture",
+      "head_sha": "04c0f5aaa8cba03f5b85aa92a8c6615326fc4fd5",
+      "interaction": "Host test fixture isolation for aurora-sep-userspace luks/tests/test-policy.sh."
+    }
+  ],
+  "target_fleet": [
+    "M1 Pro (27.2)",
+    "M2 mini (27.2)",
+    "M3 Air (27.2)",
+    "M4 Air (27.2)",
+    "M4 Pro (27.2)",
+    "M5 Pro (27.2)"
+  ]
+}
