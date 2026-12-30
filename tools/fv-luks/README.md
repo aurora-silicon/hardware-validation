@@ -34,6 +34,9 @@ All three kernel layers are linearly rebased onto `aurora-silicon/linux` `main` 
      --report-dir ./report
    ```
    This takes a `dd` + `cmp`-verified raw backup of `iBootSystemContainer` and captures a baseline `apfs-xart-inspect.py` metadata snapshot. Every subsequent phase (`verify-boot`, `sleep`, `bench`) diffs the before/after snapshots and fails if ANY unexpected xART mutation occurs.
+
+   > **Recovery note:** The `--take-xart-backup` raw `dd` snapshot is for baseline diffing and forensics only — it has **not** been proven as a SEP anti-replay rollback to recover macOS FileVault or Touch ID.
+   > If `iBootSystemContainer` / xART ever desyncs or corrupts, a **USB-C DFU restore from a second Mac** is the real recovery path (which is why `FileVault is Off`, `xart_guard=1`, and `keystore_only=1` in initrd are mandatory).
 3. **Never touch real OS, APFS, EFI, or whole-disk devices:**
    - **Software LUKS2 + SEP Verified-Boot mode (`--mode sw-loop`):** 100% file-backed loopback test. Touches ZERO NVMe partitions.
    - **Hardware FileVault SEP ANS mode (`--mode ans-partition`):** Requires a dedicated, unmounted, non-Apple Linux scratch GPT partition on `/dev/nvme0n1` (recommended `16–32 GiB`, GUID `0fc63daf-8483-4772-8e79-3d69d8477de4`), because Linux `loop.c` has no `blk-crypto` support and `aurora-sep-luks format` refuses Apple partitions (`*-11aa-aa11-00306543ecac`) and APFS (`NXSB`) containers.
