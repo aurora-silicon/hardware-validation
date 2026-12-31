@@ -12,6 +12,7 @@
 |---|---|---:|---|
 | 1. Unattended remote checks (light sleep only) | `run.sh` | ~5–8 min | 28 non-destructive checks, zero playback, zero writes outside output folder |
 | 1b. Optional benchmarks (`--with-benchmarks`) | `run.sh --with-benchmarks` | +6–8 min | Geekbench 6 CPU + GPU Vulkan/OpenCL (off by default; requires `geekbench6` installed; **note: Geekbench uploads results to the public `browser.geekbench.com` website**) |
+| 1c. Deep hardware proofs for media, ANE & SME | `prove-media-ane-sme.sh` | ~1–2 min | Real hardware execution & output verification for the 7 fields reported `PARTIAL` by `run.sh`: `video` (H.264/HEVC SHA-256), `av1` (SHA-256), `jpeg` (enc+dec PSNR), `prores` (enc+dec PSNR), `scaler` (PSNR), `ane` (H16/H17 16,384-lane FP16 add 5/5 bit-exact), `sme` (`AT_HWCAP2` + `PR_SME_GET_VL`) |
 | 2. Hands-on checks (person + cables/devices) | `HANDS-ON.md` | ~33 min | Start/input (~5 min), monitors (~15 min), ports/cards (~10 min), sound (~3 min); skip what you don't have |
 
 ## Usage (`run.sh`)
@@ -34,6 +35,32 @@ bash run.sh --only jpeg,video,av1
 bash run.sh --no-sleep
 bash run.sh --allow-other-kernel
 ```
+
+## Usage (`prove-media-ane-sme.sh`)
+
+`prove-media-ane-sme.sh` follows the exact same safety, privacy, kernel-guard, `--dry-run`, `--resume`, and `--only` rules as `run.sh`, and proves the 7 fields that `run.sh` leaves as `PARTIAL` when media/ANE test fixtures are not run:
+
+- **`video`**: Forced hardware decode (`v4l2slh264dec` + `v4l2slh265dec`, never software fallback) of embedded synthetic 6-frame `640x384` SMPTE clips, verified bit-exact by NV12 SHA-256 + `0` AVD/DART faults.
+- **`av1`**: Forced hardware decode (`v4l2slav1dec`) of an embedded synthetic 6-frame `640x384` AV1-in-MKV clip, verified bit-exact by NV12 SHA-256 + `0` AVD/DART faults (`SKIP` on SoCs whose AVD does not advertise AV1).
+- **`jpeg`**: Hardware Apple JPEG encode (`v4l2jpegenc`, verified by software decode PSNR `>= 30 dB`) **and** hardware decode (`v4l2jpegdec` on an embedded synthetic `640x480` baseline JPEG, verified PSNR `>= 40 dB` vs reference) + `0` JPEG faults.
+- **`prores`**: Hardware Apple ProRes `nv16` encode (`prores_v4l2m2m`, PSNR `>= 32 dB`) **and** hardware decode (`v4l2proresdec`, PSNR `>= 40 dB`) + `0` ProRes faults.
+- **`scaler`**: Hardware Apple scaler (`v4l2convert`, `640x384 -> 384x256` NV12) compared against a pure bilinear reference (PSNR `>= 30 dB`) + `0` scaler faults.
+- **`ane`**: Executes a clean-room 16,384-lane FP16 vector-add network (`add128`, embedded) directly on `/dev/accel/accel0` for H16 (M4 family) and H17 (M5 family, ABI v3), verifying 5/5 bit-exact (0 ULP) output after `0xFF` buffer poisoning + `0` ANE faults (`PARTIAL` on H13–H15 ABI v1/v2).
+- **`sme`**: Reads `AT_HWCAP2` (`HWCAP2_SME` bit 23, `HWCAP2_SME2` bit 37), `prctl(PR_SME_GET_VL)`, and `fork()` vector-length retention (because `/proc/cpuinfo` does not expose `sme` on M5). Reports `PASS` when SME is active, `PARTIAL` on M4/M5 when SME is hidden by default policy (`id_aa64pfr1.sme=2` not set), and `SKIP` on M1–M3.
+
+```sh
+# 1. Inspect every step, timeout, and sudo command without executing anything:
+bash prove-media-ane-sme.sh --dry-run
+
+# 2. Run all 7 hardware proofs on 7.4.0-aurora29 (writes only to ./out-j775d-media-ane-sme by default):
+bash prove-media-ane-sme.sh
+
+# 3. Run selected proofs or resume on the same kernel:
+bash prove-media-ane-sme.sh --only ane,sme,jpeg,prores,scaler
+bash prove-media-ane-sme.sh --resume
+```
+
+**Note on GStreamer plugins:** `video` and `av1` require `gst-plugins-bad` (`v4l2slh264dec`, `v4l2slh265dec`, `v4l2slav1dec`, `h264parse`, `h265parse`, `av1parse`). If those plugins are not installed (for example on a minimal Ubuntu image), `video`/`av1` report `SKIP` cleanly while `jpeg`, `prores`, `scaler`, `ane`, and `sme` still run and prove their hardware.
 
 ## Safety and privacy guarantees
 
@@ -66,6 +93,16 @@ Every `sudo` call is non-destructive, wrapped with `sudo -n timeout --kill-after
 | `ane` | `sudo -n timeout --kill-after=5 15 dmesg` | Read-only ANE firmware/ABI probe check |
 | `video`, `av1`, `video-enc`, `jpeg`, `prores`, `scaler` | `sudo -n timeout --kill-after=5 30 v4l2-ctl` / `ffmpeg` / `gst-launch-1.0` (only if `/dev/video*` is not readable over SSH) | Query V4L2 media nodes and run local synthetic hardware codec jobs in `$RUN_TMP` |
 | `s2idle` | `sudo -n timeout --kill-after=5 15 rtcwake -d <rtc> -m no -s 20`, `sudo -n timeout --kill-after=5 45 rtcwake -d <rtc> -m freeze -s 15`, `sudo -n timeout --kill-after=5 10 rtcwake -d <rtc> -m disable` (on abort/trap), `sudo -n timeout --kill-after=5 15 dmesg` | Verify wake alarm before sleeping, run one 15 s light sleep, clear alarm on abort, check 0 post-wake faults |
+
+## Exact `sudo` commands used by `prove-media-ane-sme.sh`
+
+| Step | Exact `sudo` command | Purpose |
+|---|---|---|
+| preflight | `sudo -v`, child `sudo -n true` | Authenticate once in the controlling terminal and verify child process groups inherit credentials |
+| `video`, `av1` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0` / `v4l2-ctl` (only if `/dev/video*` is not readable over SSH) | Run forced-hardware AVD decode into private temp dir and verify `0` AVD/DART faults |
+| `jpeg`, `prores`, `scaler` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0` / `ffmpeg` (only if `/dev/video*` is not readable over SSH) | Run hardware JPEG/ProRes/scaler jobs in private temp dir and verify `0` hardware faults |
+| `ane` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 python3` (only if `/dev/accel/accel0` is not writable over SSH) | Execute clean-room H16/H17 FP16 `add128` network and verify `0` ANE faults |
+| `sme` | `sudo -n timeout --foreground --kill-after=5 15 dmesg` | Read-only SME kernel boot log inspection alongside `AT_HWCAP2` / `PR_SME_GET_VL` |
 
 ## Output
 
