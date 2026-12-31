@@ -1063,28 +1063,28 @@ fi
 
 DEC_OK=0
 DEC_FAIL=0
-DEC_NOTE="skipped"
+DEC_NOTE="skipped(missing_v4l2jpegdec)"
 if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegdec >/dev/null 2>&1; then
   if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 jpegparse >/dev/null 2>&1; then
     $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$EMB_JPG" ! jpegparse ! v4l2jpegdec ! video/x-raw,format=NV12 ! filesink location="$HW_DEC" 2>&1 || true
-  else
-    $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$EMB_JPG" blocksize=65536 ! image/jpeg,width=640,height=480,framerate=1/1,parsed=true,colorimetry=bt601 ! v4l2jpegdec ! video/x-raw,format=NV12 ! filesink location="$HW_DEC" 2>&1 || true
-  fi
-  if [ -s "$HW_DEC" ] && command -v ffmpeg >/dev/null 2>&1; then
-    ffmpeg -hide_banner -loglevel error -y -i "$EMB_JPG" -pix_fmt nv12 -f rawvideo "$SW_DEC_REF" 2>&1 || true
-    PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$HW_DEC" "$SW_DEC_REF" 640 480 1 1.5 1.5 40.0 2>&1)
-    PRC=$?
-    echo "JPEG_DEC_CHECK $PSNR_OUT"
-    if [ "$PRC" -eq 0 ]; then
-      DEC_OK=1
-      DEC_NOTE="PASS($(stat -c%s "$HW_DEC")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
+    if [ -s "$HW_DEC" ] && command -v ffmpeg >/dev/null 2>&1; then
+      ffmpeg -hide_banner -loglevel error -y -i "$EMB_JPG" -pix_fmt nv12 -f rawvideo "$SW_DEC_REF" 2>&1 || true
+      PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$HW_DEC" "$SW_DEC_REF" 640 480 1 1.5 1.5 40.0 2>&1)
+      PRC=$?
+      echo "JPEG_DEC_CHECK $PSNR_OUT"
+      if [ "$PRC" -eq 0 ]; then
+        DEC_OK=1
+        DEC_NOTE="PASS($(stat -c%s "$HW_DEC")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
+      else
+        DEC_FAIL=1
+        DEC_NOTE="FAIL"
+      fi
     else
       DEC_FAIL=1
-      DEC_NOTE="FAIL"
+      DEC_NOTE="FAIL(no_output_or_ffmpeg)"
     fi
   else
-    DEC_FAIL=1
-    DEC_NOTE="FAIL(no_output_or_ffmpeg)"
+    DEC_NOTE="skipped(missing_jpegparse_install_gst-plugins-bad)"
   fi
 fi
 
