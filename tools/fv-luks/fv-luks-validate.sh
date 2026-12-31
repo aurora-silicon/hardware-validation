@@ -42,7 +42,7 @@ TEST_LATCH=0
 MAX_SCRATCH_GIB=128
 FIO_RUNTIME=30
 FIO_RAMP=5
-FIO_SIZE="2G"
+FIO_SIZE="1G"
 FIO_ARMS=""
 USE_ABBA=0
 COOLDOWN_SEC=10
@@ -96,7 +96,7 @@ Options:
   --test-latch                          Also test one-way lock-unseal latch (locks until reboot!)
   --fio-runtime <sec>                   Seconds per fio job (default: 30)
   --fio-ramp <sec>                      Ramp-time seconds excluded from power/fio average (default: 5)
-  --fio-size <size>                     fio test file size on Btrfs (default: 2G)
+  --fio-size <size>                     fio test file size on Btrfs (default: 1G)
   --arms <csv>                          Benchmark arm order (default: raw,sw or raw,ans,sw)
   --abba                                Run forward and reverse (omit ans in Stage 1)
   --cooldown <sec>                      Cooldown seconds between benchmark arms (default: 10)
@@ -115,6 +115,14 @@ log() {
 die() {
 	printf '[fv-luks-validate] ERROR: %s\n' "$*" >&2
 	exit 1
+}
+
+set_mapper_tool() {
+	if [[ $1 == ans ]]; then
+		MAPPER_TOOL="$LUKS_BIN"
+	else
+		MAPPER_TOOL=cryptsetup
+	fi
 }
 
 detach_loop() {
@@ -717,6 +725,7 @@ phase_setup() {
 
 	local mapper="fv_val_test"
 	[[ ! -e /dev/mapper/$mapper ]] || die "mapper $mapper is already active"
+	set_mapper_tool "$volume_kind"
 	local autounlock_immediate="yes"
 	if ! "$LUKS_BIN" open --no-fallback "$target_dev" "$mapper" 2>"${REPORT_DIR}/setup-open.err"; then
 		if grep -q "latched locked until reboot" "${REPORT_DIR}/setup-open.err"; then
@@ -739,7 +748,7 @@ phase_setup() {
 	rmdir "$mnt"
 	ACTIVE_MNT=""
 
-	"$LUKS_BIN" close "$mapper"
+	"$MAPPER_TOOL" close "$mapper"
 	ACTIVE_MAPPER=""
 
 	verify_raw_no_plaintext_leak "$target_dev"
@@ -798,12 +807,23 @@ attach_state_target() {
 		local attached
 		attached="$(losetup -j "$target")" || die "cannot check loop attachments"
 		[[ -z $attached ]] || die "loop image is already attached"
-		ACTIVE_LOOP="$(losetup --find --show --sector-size 4096 -- "$target")"
+		ACTIVE_LOOP="$(losetup --find --show --sector-size 4096 --direct-io=on -- "$target")"
 		[[ $ACTIVE_LOOP =~ ^/dev/loop[0-9]+$ ]] || die "invalid loop device"
 		ATTACHED_DEV="$ACTIVE_LOOP"
 	else
 		die "missing or wrong type of $kind state target '$target'"
 	fi
+}
+
+# Attach a temporary /tmp scratch image for policy/reseal tests. Omit
+# --direct-io=on because /tmp is often tmpfs, which rejects O_DIRECT.
+attach_scratch_loop() {
+	local image="$1"
+	[[ -z $ACTIVE_LOOP ]] || die "already attached to a loop device"
+	[[ -f $image && ! -L $image ]] || die "missing scratch image '$image'"
+	ACTIVE_LOOP="$(losetup --find --show --sector-size 4096 -- "$image")"
+	[[ $ACTIVE_LOOP =~ ^/dev/loop[0-9]+$ ]] || die "invalid loop device"
+	ATTACHED_DEV="$ACTIVE_LOOP"
 }
 
 # Load only a kit-owned target. Re-check identity after every reattachment.
@@ -849,6 +869,7 @@ phase_verify_boot() {
 	policy_status="$("$LUKS_BIN" policy-status "$dev" 2>&1 || true)"
 
 	local mapper="fv_val_boot"
+	set_mapper_tool "$volume_kind"
 	local passed="true"
 	local note="auto-unlock + btrfs scrub + sha256 + 0 xART writes OK"
 
@@ -873,7 +894,7 @@ phase_verify_boot() {
 		umount "$mnt"
 		rmdir "$mnt"
 		ACTIVE_MNT=""
-		"$LUKS_BIN" close "$mapper"
+		"$MAPPER_TOOL" close "$mapper"
 		ACTIVE_MAPPER=""
 	fi
 
@@ -941,6 +962,7 @@ phase_sleep() {
 	attach_verified_target
 	local dev="$ATTACHED_DEV"
 	local mapper="fv_val_sleep"
+	set_mapper_tool "$volume_kind"
 	if ! "$LUKS_BIN" open --no-fallback "$dev" "$mapper" 2>/dev/null; then
 		"$LUKS_BIN" open --key-file "$pass_file" "$dev" "$mapper"
 	fi
@@ -1005,7 +1027,7 @@ phase_sleep() {
 	umount "$mnt"
 	rmdir "$mnt"
 	ACTIVE_MNT=""
-	"$LUKS_BIN" close "$mapper"
+	"$MAPPER_TOOL" close "$mapper"
 	ACTIVE_MAPPER=""
 	detach_loop
 	check_guard
@@ -1068,6 +1090,7 @@ phase_tamper() {
 			"$LUKS_BIN" open --test --key-file "$pass_file" "$dev"
 			"$LUKS_BIN" open --test --key-file "$rk_file" "$dev"
 			local mapper="fv_val_tamper_rec"
+			set_mapper_tool "$STATE_KIND"
 			"$LUKS_BIN" open --key-file "$rk_file" "$dev" "$mapper"
 			ACTIVE_MAPPER="$mapper"
 			local mnt
@@ -1078,7 +1101,7 @@ phase_tamper() {
 			umount "$mnt"
 			rmdir "$mnt"
 			ACTIVE_MNT=""
-			"$LUKS_BIN" close "$mapper"
+			"$MAPPER_TOOL" close "$mapper"
 			ACTIVE_MAPPER=""
 			note="real tampered boot refused with exit 4; passphrase + recovery key unlocked and verified SHA-256"
 		fi
@@ -1105,7 +1128,7 @@ PYEOF
 		return 0
 	fi
 
-	# Non-destructive scratch negative-policy tests on a temporary 64 MiB LUKS2 file.
+	# Non-destructive scratch negative-policy tests on a temporary 64 MiB LUKS2 loop device.
 	local img="${checks_dir}/scratch.img"
 	local pf="${checks_dir}/pass"
 	local pin_ok="${checks_dir}/pin_ok"
@@ -1115,12 +1138,14 @@ PYEOF
 	printf '000000' >"$pin_bad"
 	chmod 600 "$pf" "$pin_ok" "$pin_bad"
 	truncate -s 64M "$img"
+	attach_scratch_loop "$img"
+	local dev="$ATTACHED_DEV"
 	cryptsetup luksFormat --type luks2 --batch-mode --sector-size 4096 \
 		--cipher aes-xts-plain64 --key-size 512 --pbkdf pbkdf2 \
-		--pbkdf-force-iterations 1000 --key-file "$pf" "$img"
+		--pbkdf-force-iterations 1000 --key-file "$pf" "$dev"
 
 	local rk
-	rk="$("$LUKS_BIN" recovery-key --pbkdf2-iterations 1000 --key-file "$pf" "$img")"
+	rk="$("$LUKS_BIN" recovery-key --pbkdf2-iterations 1000 --key-file "$pf" "$dev")"
 	local rkf="${checks_dir}/rk"
 	printf '%s' "$rk" >"$rkf"
 	chmod 600 "$rkf"
@@ -1133,17 +1158,17 @@ PYEOF
 
 	# Test 1: Unenrolled volume refuses --no-fallback with exit 4, accepts passphrase + recovery key.
 	local rc_unenrolled=0
-	"$LUKS_BIN" open --no-fallback --no-prompt --test "$img" 2>/dev/null || rc_unenrolled=$?
-	"$LUKS_BIN" open --test --key-file "$pf" "$img"
-	"$LUKS_BIN" open --test --key-file "$rkf" "$img"
+	"$LUKS_BIN" open --no-fallback --no-prompt --test "$dev" 2>/dev/null || rc_unenrolled=$?
+	"$LUKS_BIN" open --test --key-file "$pf" "$dev"
+	"$LUKS_BIN" open --test --key-file "$rkf" "$dev"
 
 	# Test 2: PIN-gated token: missing PIN -> exit 4, wrong PIN -> exit 4, right PIN -> exit 0 (if unlatched).
-	"$LUKS_BIN" enroll --pin-file "$pin_ok" --key-file "$pf" "$img" >/dev/null 2>&1
+	"$LUKS_BIN" enroll --pin-file "$pin_ok" --key-file "$pf" "$dev" >/dev/null 2>&1
 	local rc_nopin=0 rc_badpin=0 rc_goodpin=0
-	"$LUKS_BIN" open --no-fallback --no-prompt --test "$img" 2>"${checks_dir}/nopin.err" || rc_nopin=$?
-	"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_bad" --test "$img" 2>"${checks_dir}/badpin.err" || rc_badpin=$?
+	"$LUKS_BIN" open --no-fallback --no-prompt --test "$dev" 2>"${checks_dir}/nopin.err" || rc_nopin=$?
+	"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_bad" --test "$dev" 2>"${checks_dir}/badpin.err" || rc_badpin=$?
 	if [ "$latched" -eq 0 ]; then
-		"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_ok" --test "$img" || rc_goodpin=$?
+		"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_ok" --test "$dev" || rc_goodpin=$?
 	else
 		rc_goodpin=4
 	fi
@@ -1160,32 +1185,41 @@ PYEOF
 			pred_flag="--predict-cmdline"
 		fi
 		if [ -n "$pred_flag" ]; then
+			detach_loop
 			local img2="${checks_dir}/tamper-pred.img"
 			install -m 600 -- "$img" "$img2"
-			"$LUKS_BIN" unenroll --all "$img2" >/dev/null 2>&1
+			attach_scratch_loop "$img2"
+			local dev2="$ATTACHED_DEV"
+			"$LUKS_BIN" unenroll --all "$dev2" >/dev/null 2>&1
 			local bad_val
 			bad_val="sha384:$(python3 -c 'print("de"*48)')"
 			[ "$pred_flag" = "--predict-cmdline" ] && bad_val="tampered-cmdline-must-not-match"
-			if "$LUKS_BIN" enroll "$pred_flag" "$bad_val" --key-file "$pf" "$img2" >/dev/null 2>&1; then
+			if "$LUKS_BIN" enroll "$pred_flag" "$bad_val" --key-file "$pf" "$dev2" >/dev/null 2>&1; then
 				local rc_tp=0
-				"$LUKS_BIN" open --no-fallback --no-prompt --test "$img2" 2>"${checks_dir}/pred.err" || rc_tp=$?
+				"$LUKS_BIN" open --no-fallback --no-prompt --test "$dev2" 2>"${checks_dir}/pred.err" || rc_tp=$?
 				rc_tamper_pred="$rc_tp"
-				"$LUKS_BIN" open --test --key-file "$pf" "$img2"
-				"$LUKS_BIN" open --test --key-file "$rkf" "$img2"
+				"$LUKS_BIN" open --test --key-file "$pf" "$dev2"
+				"$LUKS_BIN" open --test --key-file "$rkf" "$dev2"
 			fi
+			detach_loop
 		fi
 	fi
 
 	# Optional Test 4: one-way lock-unseal latch (ONLY if user explicitly passed --test-latch).
 	local rc_latch="skipped"
 	if [ "$TEST_LATCH" -eq 1 ]; then
+		if [[ -z $ACTIVE_LOOP ]]; then
+			attach_scratch_loop "$img"
+			dev="$ATTACHED_DEV"
+		fi
 		"$LUKS_BIN" lock-unseal
 		local rc_l=0
-		"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_ok" --test "$img" 2>/dev/null || rc_l=$?
+		"$LUKS_BIN" open --no-fallback --no-prompt --pin-file "$pin_ok" --test "$dev" 2>/dev/null || rc_l=$?
 		rc_latch="$rc_l"
-		"$LUKS_BIN" open --test --key-file "$pf" "$img"
-		"$LUKS_BIN" open --test --key-file "$rkf" "$img"
+		"$LUKS_BIN" open --test --key-file "$pf" "$dev"
+		"$LUKS_BIN" open --test --key-file "$rkf" "$dev"
 	fi
+	detach_loop
 
 	if [ "$rc_unenrolled" -ne 4 ] || [ "$rc_nopin" -ne 4 ] || [ "$rc_badpin" -ne 4 ]; then
 		passed="false"
@@ -1233,6 +1267,15 @@ PYEOF
 	[ "$passed" = "true" ] || exit 1
 }
 
+check_initrd_list() {
+	local list="$1" req missing=""
+	for req in aurora-sep-luks 64-aurora-sep-store.rules aurora-sep-luks.conf; do
+		grep -qF "$req" "$list" || missing="${missing} ${req}"
+	done
+	grep -qE 'apple[-_]sep\.ko' "$list" || missing="${missing} apple-sep.ko"
+	printf '%s' "$missing"
+}
+
 phase_pkg_update() {
 	require_root
 	require_existing_keys
@@ -1251,10 +1294,11 @@ phase_pkg_update() {
 		initrd_tool="dracut"
 		if dracut --force --kver "$kver" --add aurora-sep-luks "$tmp_img" >"${work}/initrd.log" 2>&1; then
 			local list="${work}/initrd.list"
-			lsinitrd "$tmp_img" >"$list" 2>&1 || initrd_missing=" unreadable-image"
-			for req in aurora-sep-luks 64-aurora-sep-store.rules aurora-sep-luks.conf apple_sep; do
-				grep -q "$req" "$list" || initrd_missing="${initrd_missing} ${req}"
-			done
+			if lsinitrd "$tmp_img" >"$list" 2>&1; then
+				initrd_missing="$(check_initrd_list "$list")"
+			else
+				initrd_missing=" unreadable-image"
+			fi
 			if [ -z "$initrd_missing" ]; then
 				initrd_check="PASS"
 			else
@@ -1274,10 +1318,11 @@ HOOKS=(base udev autodetect block aurora-sep-luks filesystems)
 EOF
 		if mkinitcpio -c "$cfg" -k "$kver" -g "$tmp_img" >"${work}/initrd.log" 2>&1; then
 			local list="${work}/initrd.list"
-			lsinitcpio "$tmp_img" >"$list" 2>&1 || initrd_missing=" unreadable-image"
-			for req in aurora-sep-luks 64-aurora-sep-store.rules aurora-sep-luks.conf apple_sep; do
-				grep -q "$req" "$list" || initrd_missing="${initrd_missing} ${req}"
-			done
+			if lsinitcpio "$tmp_img" >"$list" 2>&1; then
+				initrd_missing="$(check_initrd_list "$list")"
+			else
+				initrd_missing=" unreadable-image"
+			fi
 			if [ -z "$initrd_missing" ]; then
 				initrd_check="PASS"
 			else
@@ -1288,24 +1333,27 @@ EOF
 		fi
 	fi
 
-	# Test reseal + monotonic generation + --prune-stale on an isolated scratch LUKS2 image.
+	# Test reseal + monotonic generation + --prune-stale on an isolated scratch LUKS2 loop device.
 	local scratch="${work}/reseal.img"
 	local pf="${work}/pass"
 	printf 'reseal-test-passphrase' >"$pf"
 	chmod 600 "$pf"
 	truncate -s 64M "$scratch"
+	attach_scratch_loop "$scratch"
+	local scratch_dev="$ATTACHED_DEV"
 	cryptsetup luksFormat --type luks2 --batch-mode --sector-size 4096 \
 		--cipher aes-xts-plain64 --key-size 512 --pbkdf pbkdf2 \
-		--pbkdf-force-iterations 1000 --key-file "$pf" "$scratch"
+		--pbkdf-force-iterations 1000 --key-file "$pf" "$scratch_dev"
 
 	local reseal_check="PASS"
-	"$LUKS_BIN" enroll --key-file "$pf" "$scratch" >/dev/null 2>&1 || reseal_check="FAIL (enroll)"
+	"$LUKS_BIN" enroll --key-file "$pf" "$scratch_dev" >/dev/null 2>&1 || reseal_check="FAIL (enroll)"
 	if [ "$reseal_check" = "PASS" ]; then
-		"$LUKS_BIN" reseal --key-file "$pf" "$scratch" >/dev/null 2>&1 || reseal_check="FAIL (reseal)"
+		"$LUKS_BIN" reseal --key-file "$pf" "$scratch_dev" >/dev/null 2>&1 || reseal_check="FAIL (reseal)"
 	fi
 	if [ "$reseal_check" = "PASS" ]; then
-		"$LUKS_BIN" reseal --prune-stale --key-file "$pf" "$scratch" >/dev/null 2>&1 || reseal_check="FAIL (prune-stale)"
+		"$LUKS_BIN" reseal --prune-stale --key-file "$pf" "$scratch_dev" >/dev/null 2>&1 || reseal_check="FAIL (prune-stale)"
 	fi
+	detach_loop
 
 	local passed="true"
 	end_xart_check "$REPORT_DIR/xart-before-pkg-update.txt" "$REPORT_DIR/xart-after-pkg-update.txt" \

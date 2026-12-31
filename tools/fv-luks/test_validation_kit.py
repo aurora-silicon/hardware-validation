@@ -46,6 +46,7 @@ class ValidationKitTest(unittest.TestCase):
         self.assertIn("--i-understand-scratch-target", r3.stdout)
         self.assertIn("--confirm-create-ans-key", r3.stdout)
         self.assertIn("--abba", r3.stdout)
+        self.assertIn("(default: 1G)", r3.stdout)
 
     def test_power_discovery_selection_and_sampling(self):
         # Laptop/Mini layout: System Total (PSTR) active.
@@ -582,8 +583,10 @@ esac
         calls = self.calls.read_text()
         self.assertNotIn(str(self.part), calls)
         self.assertNotIn("sep format", calls)
-        self.assertEqual(calls.count("losetup --find"), 5)
+        self.assertEqual(calls.count("losetup --find --show --sector-size 4096 --direct-io=on -- "), 5)
         self.assertEqual(calls.count("losetup -d /dev/loop123"), 5)
+        self.assertIn("cryptsetup close fv_val_test", calls)
+        self.assertNotIn("sep close ", calls)
         self.assertEqual(calls.count("workload "), 16)
         self.phase("cleanup")
         self.assertFalse(self.state.exists())
@@ -691,8 +694,18 @@ esac
         self.phase("setup", CONFIRM, ABORT="payload", want=1)
         calls = self.calls.read_text()
         self.assertIn("umount ", calls)
-        self.assertIn("sep close fv_val_test", calls)
+        self.assertIn("cryptsetup close fv_val_test", calls)
+        self.assertNotIn("sep close ", calls)
         self.assertIn("losetup -d /dev/loop123", calls)
+        self.assertFalse((self.root / "mounted").exists())
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_ans_mounted_setup_cleaned_on_abort(self):
+        self.phase("setup", *self.ans, CONFIRM, CREATE, ABORT="payload", want=1)
+        calls = self.calls.read_text()
+        self.assertIn("umount ", calls)
+        self.assertIn("sep close fv_val_test", calls)
+        self.assertNotIn("cryptsetup close ", calls)
         self.assertFalse((self.root / "mounted").exists())
         self.assertEqual(list(self.temp.iterdir()), [])
 
@@ -701,8 +714,9 @@ esac
         self.calls.write_text("")
         self.phase("verify-boot", CONFIRM, ABORT="mount", want=1)
         calls = self.calls.read_text()
-        self.assertIn("losetup --find", calls)
-        self.assertIn("sep close fv_val_boot", calls)
+        self.assertIn("losetup --find --show --sector-size 4096 --direct-io=on -- ", calls)
+        self.assertIn("cryptsetup close fv_val_boot", calls)
+        self.assertNotIn("sep close ", calls)
         self.assertIn("losetup -d /dev/loop123", calls)
         self.assertEqual(list(self.temp.iterdir()), [])
 
@@ -724,10 +738,25 @@ esac
 
     def test_tamper_permissions_and_workdir_cleanup(self):
         self.phase("tamper", CONFIRM)
+        calls = self.calls.read_text()
         for name in ("pass", "pin_ok", "pin_bad", "rk"):
-            self.assertRegex(self.calls.read_text(), rf"600 [^\n]+/{name}\n")
+            self.assertRegex(calls, rf"600 [^\n]+/{name}\n")
+        # Scratch images must be loop-attached (without --direct-io=on) so
+        # aurora-sep-luks always receives a block device, never a plain .img.
+        self.assertIn("losetup --find --show --sector-size 4096 -- ", calls)
+        self.assertNotIn("--direct-io=on", calls)
+        self.assertEqual(calls.count("losetup --find"), calls.count("losetup -d /dev/loop123"))
+        for line in calls.splitlines():
+            if line.startswith("sep "):
+                self.assertNotIn(".img", line)
+        self.assertIn("sep recovery-key ", calls)
+        self.assertIn("/dev/loop123", calls)
         for phase in ("tamper", "pkg-update"):
+            self.calls.write_text("")
             self.phase(phase, CONFIRM, ABORT="cryptsetup", want=1)
+            abort_calls = self.calls.read_text()
+            self.assertEqual(abort_calls.count("losetup --find"), 1)
+            self.assertEqual(abort_calls.count("losetup -d /dev/loop123"), 1)
             self.assertEqual(list(self.temp.iterdir()), [])
 
     def test_no_initrd_generator_is_not_pass(self):
@@ -735,8 +764,36 @@ esac
         doc = json.loads((self.report / "pkg-update.json").read_text())
         self.assertEqual(doc["initrd_generator"], "none")
         self.assertEqual(doc["initrd_rebuild_check"], "SKIPPED")
+        self.assertEqual(doc["reseal_workflow_check"], "PASS")
         self.assertIs(doc["passed"], False)
+        calls = self.calls.read_text()
+        self.assertEqual(calls.count("losetup --find --show --sector-size 4096 -- "), 1)
+        self.assertEqual(calls.count("losetup -d /dev/loop123"), 1)
+        for line in calls.splitlines():
+            if line.startswith("sep "):
+                self.assertNotIn(".img", line)
+                self.assertIn("/dev/loop123", line)
         self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_check_initrd_list_matches_hyphenated_apple_sep_ko(self):
+        base = (
+            "usr/bin/aurora-sep-luks\n"
+            "usr/lib/udev/rules.d/64-aurora-sep-store.rules\n"
+            "etc/modprobe.d/aurora-sep-luks.conf\n"
+        )
+        for mod, want_missing in (
+            ("usr/lib/modules/7.4/kernel/drivers/soc/apple/apple-sep.ko.zst\n", ""),
+            ("usr/lib/modules/7.4/kernel/drivers/soc/apple/apple_sep.ko\n", ""),
+            ("usr/lib/modules/7.4/kernel/drivers/nvme/host/nvme-apple.ko.zst\n", " apple-sep.ko"),
+        ):
+            with self.subTest(mod=mod.strip()):
+                lst = self.root / "initrd.list"
+                lst.write_text(base + mod, encoding="utf-8")
+                run = subprocess.run(
+                    ["bash", "-c", 'source "$1"; check_initrd_list "$2"', "test", str(SCRIPT), str(lst)],
+                    capture_output=True, text=True, timeout=15, check=True,
+                )
+                self.assertEqual(run.stdout, want_missing)
 
     def test_preflight_reads_both_firmware_properties(self):
         chosen = self.root / "proc/device-tree/chosen"
