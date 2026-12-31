@@ -913,7 +913,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$H264_IN" ! h264parse ! v4l2slh264dec ! videoconvert ! video/x-raw,format=I420 ! videoconvert ! video/x-raw,format=NV12 ! filesink location="$H264_OUT" 2>&1
 H264_RC=$?
 H264_OK=0
@@ -979,7 +979,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$AV1_IN" ! matroskademux ! av1parse ! v4l2slav1dec ! videoconvert ! video/x-raw,format=I420 ! videoconvert ! video/x-raw,format=NV12 ! filesink location="$AV1_OUT" 2>&1
 RC=$?
 OK=0
@@ -1037,7 +1037,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 ENC_OK=0
 ENC_FAIL=0
 ENC_NOTE="skipped"
@@ -1140,7 +1140,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 ENC_OK=0
 ENC_FAIL=0
 ENC_NOTE="skipped(no_prores_v4l2m2m_in_ffmpeg)"
@@ -1243,7 +1243,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$SRC_NV12" ! rawvideoparse format=nv12 width=640 height=384 framerate=10/1 ! v4l2convert ! video/x-raw,format=NV12,width=384,height=256 ! filesink location="$HW_SCALED" 2>&1
 RC=$?
 OK=0
@@ -1279,7 +1279,7 @@ if ! DM_PRE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed before step"
   exit 1
 fi
-DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)+0} END{print (t=="" ? -1 : t)}')
+DM_TS=$(printf '%s\n' "$DM_PRE" | awk 'match($0,/^\[ *[0-9]+\.[0-9]+\]/){t=substr($0,2,RLENGTH-2)} END{print (t=="" ? -1 : t)}')
 if [ "$USE_SUDO" -eq 1 ]; then
   sudo -n timeout --foreground --kill-after=5 30 python3 "${HWV_RUN_TMP}/helper.py" ane
 else
