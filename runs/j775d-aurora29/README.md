@@ -60,7 +60,18 @@ bash prove-media-ane-sme.sh --only ane,sme,jpeg,prores,scaler
 bash prove-media-ane-sme.sh --resume
 ```
 
-**Note on GStreamer plugins:** `video` and `av1` require `gst-plugins-bad` (`v4l2slh264dec`, `v4l2slh265dec`, `v4l2slav1dec`, `h264parse`, `h265parse`, `av1parse`). If those plugins are not installed (for example on a minimal Ubuntu image), `video`/`av1` report `SKIP` cleanly while `jpeg`, `prores`, `scaler`, `ane`, and `sme` still run and prove their hardware.
+**Required packages per distro (install before running `prove-media-ane-sme.sh`):**
+
+| Distro | Packages for all 7 proofs |
+|---|---|
+| **Fedora** | `gstreamer1-plugins-bad-free gstreamer1-plugins-good gstreamer1-plugins-base gstreamer1-plugin-libav ffmpeg-free v4l-utils python3` |
+| **Ubuntu / Debian** | `gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad ffmpeg v4l-utils python3` |
+| **Arch Linux** | `gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad ffmpeg v4l-utils python` |
+| **NixOS** | `gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad ffmpeg v4l-utils python3` |
+
+- Without `gst-plugins-bad` (`v4l2slh264dec`, `v4l2slh265dec`, `v4l2slav1dec`, `h264parse`, `h265parse`, `av1parse`), `video` and `av1` report `SKIP` cleanly (never software fallback).
+- Without Aurora's `prores_v4l2m2m` encoder in `ffmpeg` (for example stock Ubuntu `ffmpeg`), `prores` skips hardware encode and still runs hardware `v4l2proresdec` decode, reporting `PARTIAL` (never `PASS`).
+- If either half of `jpeg` or `prores` runs and **fails**, the step reports **`FAIL`** (never `PARTIAL`). `PARTIAL` is reserved exclusively for a half that passed while the other half could not run due to a missing plugin/encoder (or `sme` default-off / `ane` H13–H15).
 
 ## Safety and privacy guarantees
 

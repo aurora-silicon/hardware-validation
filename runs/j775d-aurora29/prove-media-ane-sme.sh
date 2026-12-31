@@ -909,6 +909,7 @@ H265_OUT="${HWV_RUN_TMP}/hw_h265.nv12"
 python3 "${HWV_RUN_TMP}/helper.py" extract h264 "$H264_IN"
 python3 "${HWV_RUN_TMP}/helper.py" extract h265 "$H265_IN"
 
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$H264_IN" ! h264parse ! v4l2slh264dec ! videoconvert ! video/x-raw,format=I420 ! videoconvert ! video/x-raw,format=NV12 ! filesink location="$H264_OUT" 2>&1
 H264_RC=$?
 H264_OK=0
@@ -932,7 +933,7 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE '(\bapple[-_]avd\b|\bavd\b).*(fault|error|timeout|hang)|dart.*(\bapple[-_]avd\b|\bavd\b)' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE '(\bapple[-_]avd\b|\bavd\b).*(fault|error|timeout|hang)|dart.*(\bapple[-_]avd\b|\bavd\b)' || true)
 echo "AVD_FAULTS=$FAULTS"
 echo "STATUS_NOTE=v4l2slh264dec=$([ "$H264_OK" -eq 1 ] && echo BIT_EXACT_PASS || echo FAIL) v4l2slh265dec=$H265_OK faults=$FAULTS"
 [ "$H264_OK" -eq 1 ] && [ "$H265_OK" != "FAIL" ] && [ "$FAULTS" -eq 0 ]
@@ -969,6 +970,7 @@ fi
 AV1_IN="${HWV_RUN_TMP}/clip.mkv"
 AV1_OUT="${HWV_RUN_TMP}/hw_av1.nv12"
 python3 "${HWV_RUN_TMP}/helper.py" extract av1 "$AV1_IN"
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$AV1_IN" ! matroskademux ! av1parse ! v4l2slav1dec ! videoconvert ! video/x-raw,format=I420 ! videoconvert ! video/x-raw,format=NV12 ! filesink location="$AV1_OUT" 2>&1
 RC=$?
 OK=0
@@ -980,7 +982,7 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE '(\bapple[-_]avd\b|\bavd\b).*(fault|error|timeout|hang)|dart.*(\bapple[-_]avd\b|\bavd\b)' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE '(\bapple[-_]avd\b|\bavd\b).*(fault|error|timeout|hang)|dart.*(\bapple[-_]avd\b|\bavd\b)' || true)
 echo "AVD_AV1_FAULTS=$FAULTS"
 echo "STATUS_NOTE=v4l2slav1dec=$([ "$OK" -eq 1 ] && echo BIT_EXACT_PASS || echo FAIL) faults=$FAULTS"
 [ "$OK" -eq 1 ] && [ "$FAULTS" -eq 0 ]
@@ -1021,7 +1023,9 @@ SW_DEC_REF="${HWV_RUN_TMP}/sw_dec_ref.nv12"
 python3 "${HWV_RUN_TMP}/helper.py" gen-nv12 640 480 1 "$REF_NV12"
 python3 "${HWV_RUN_TMP}/helper.py" extract jpeg "$EMB_JPG"
 
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 ENC_OK=0
+ENC_FAIL=0
 ENC_NOTE="skipped"
 if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegenc >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 rawvideoparse >/dev/null 2>&1; then
   $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$REF_NV12" ! rawvideoparse format=nv12 width=640 height=480 framerate=1/1 ! v4l2jpegenc ! filesink location="$HW_JPG" 2>&1 || true
@@ -1034,14 +1038,17 @@ if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegen
       ENC_OK=1
       ENC_NOTE="PASS($(stat -c%s "$HW_JPG")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
     else
+      ENC_FAIL=1
       ENC_NOTE="FAIL"
     fi
   else
+    ENC_FAIL=1
     ENC_NOTE="FAIL(no_output_or_ffmpeg)"
   fi
 fi
 
 DEC_OK=0
+DEC_FAIL=0
 DEC_NOTE="skipped"
 if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegdec >/dev/null 2>&1; then
   if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 jpegparse >/dev/null 2>&1; then
@@ -1058,9 +1065,11 @@ if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegde
       DEC_OK=1
       DEC_NOTE="PASS($(stat -c%s "$HW_DEC")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
     else
+      DEC_FAIL=1
       DEC_NOTE="FAIL"
     fi
   else
+    DEC_FAIL=1
     DEC_NOTE="FAIL(no_output_or_ffmpeg)"
   fi
 fi
@@ -1070,13 +1079,13 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE 'apple[-_]jpeg.*(fault|error|timeout|hang)|dart.*jpeg' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE 'apple[-_]jpeg.*(fault|error|timeout|hang)|dart.*jpeg' || true)
 echo "JPEG_FAULTS=$FAULTS"
 echo "STATUS_NOTE=enc=$ENC_NOTE dec=$DEC_NOTE faults=$FAULTS"
-if [ "$FAULTS" -gt 0 ]; then exit 1; fi
+if [ "$FAULTS" -gt 0 ] || [ "$ENC_FAIL" -eq 1 ] || [ "$DEC_FAIL" -eq 1 ]; then exit 1; fi
 if [ "$ENC_OK" -eq 1 ] && [ "$DEC_OK" -eq 1 ]; then exit 0; fi
 if [ "$ENC_OK" -eq 1 ] || [ "$DEC_OK" -eq 1 ]; then exit 10; fi
-exit 1
+exit 11
 EOF
     ;;
 
@@ -1112,7 +1121,9 @@ SW_DEC_NV16="${HWV_RUN_TMP}/sw_prores_dec.nv16"
 HW_DEC_Y="${HWV_RUN_TMP}/hw_prores_dec.raw"
 python3 "${HWV_RUN_TMP}/helper.py" gen-nv16 640 384 5 "$REF_NV16"
 
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 ENC_OK=0
+ENC_FAIL=0
 ENC_NOTE="skipped(no_prores_v4l2m2m_in_ffmpeg)"
 if ffmpeg -hide_banner -encoders 2>/dev/null | grep -qw prores_v4l2m2m; then
   ENC_NOTE="FAIL"
@@ -1124,12 +1135,17 @@ if ffmpeg -hide_banner -encoders 2>/dev/null | grep -qw prores_v4l2m2m; then
       ENC_OK=1
       DEC_IN_MOV="$HW_MOV"
       ENC_NOTE="PASS($(stat -c%s "$HW_MOV")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
+    else
+      ENC_FAIL=1
     fi
     echo "PRORES_ENC_CHECK $PSNR_OUT"
+  else
+    ENC_FAIL=1
   fi
 fi
 
 DEC_OK=0
+DEC_FAIL=0
 DEC_NOTE="not_run"
 if command -v gst-launch-1.0 >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2proresdec >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 qtdemux >/dev/null 2>&1; then
   if [ -z "$DEC_IN_MOV" ]; then
@@ -1148,10 +1164,12 @@ if command -v gst-launch-1.0 >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground
         DEC_OK=1
         DEC_NOTE="PASS($(echo "$PSNR_OUT" | awk '{print $1}'))"
       else
+        DEC_FAIL=1
         DEC_NOTE="FAIL"
       fi
       echo "PRORES_DEC_CHECK $PSNR_OUT"
     else
+      DEC_FAIL=1
       DEC_NOTE="FAIL(no_output)"
     fi
   fi
@@ -1162,13 +1180,13 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE 'apple[-_]prores.*(fault|error|timeout|hang)|dart.*prores' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE 'apple[-_]prores.*(fault|error|timeout|hang)|dart.*prores' || true)
 echo "PRORES_FAULTS=$FAULTS"
 echo "STATUS_NOTE=enc=$ENC_NOTE dec=$DEC_NOTE faults=$FAULTS"
-if [ "$FAULTS" -gt 0 ]; then exit 1; fi
+if [ "$FAULTS" -gt 0 ] || [ "$ENC_FAIL" -eq 1 ] || [ "$DEC_FAIL" -eq 1 ]; then exit 1; fi
 if [ "$ENC_OK" -eq 1 ] && [ "$DEC_OK" -eq 1 ]; then exit 0; fi
 if [ "$ENC_OK" -eq 1 ] || [ "$DEC_OK" -eq 1 ]; then exit 10; fi
-exit 1
+exit 11
 EOF
     ;;
 
@@ -1201,6 +1219,7 @@ REF_Y="${HWV_RUN_TMP}/scaler_ref.y"
 
 python3 "${HWV_RUN_TMP}/helper.py" gen-nv12 640 384 5 "$SRC_NV12"
 python3 "${HWV_RUN_TMP}/helper.py" scale-ref "$SRC_NV12" 640 384 384 256 5 "$REF_Y"
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$SRC_NV12" ! rawvideoparse format=nv12 width=640 height=384 framerate=10/1 ! v4l2convert ! video/x-raw,format=NV12,width=384,height=256 ! filesink location="$HW_SCALED" 2>&1
 RC=$?
 OK=0
@@ -1218,7 +1237,7 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE 'apple[-_]scaler.*(fault|error|timeout|hang)|dart.*scaler' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE 'apple[-_]scaler.*(fault|error|timeout|hang)|dart.*scaler' || true)
 echo "SCALER_FAULTS=$FAULTS"
 echo "STATUS_NOTE=v4l2convert_640x384_to_384x256=$PNOTE faults=$FAULTS"
 [ "$OK" -eq 1 ] && [ "$FAULTS" -eq 0 ]
@@ -1231,6 +1250,7 @@ USE_SUDO=0
 for n in /dev/accel/accel*; do
   [ -e "$n" ] && [ ! -w "$n" ] && USE_SUDO=1
 done
+DM_BEFORE=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>/dev/null | wc -l || echo 0)
 if [ "$USE_SUDO" -eq 1 ]; then
   sudo -n timeout --foreground --kill-after=5 30 python3 "${HWV_RUN_TMP}/helper.py" ane
 else
@@ -1241,7 +1261,7 @@ if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed after ANE run"
   exit 1
 fi
-FAULTS=$(printf '%s\n' "$DM" | grep -ciE '(\bapple[-_]ane\b|\bane\b|accel[0-9]).*(quarantine|wedge|dart fault|timeout|error)|dart.*(\bapple[-_]ane\b|\bane\b)' || true)
+FAULTS=$(printf '%s\n' "$DM" | tail -n +"$((DM_BEFORE + 1))" | grep -ciE '(\bapple[-_]ane\b|\bane\b|accel[0-9]).*(quarantine|wedge|dart fault|timeout|error)|dart.*(\bapple[-_]ane\b|\bane\b)' || true)
 echo "ANE_FAULTS=$FAULTS"
 if [ "$FAULTS" -gt 0 ]; then
   echo "STATUS_NOTE=ANE kernel faults detected ($FAULTS)"
