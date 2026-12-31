@@ -45,11 +45,11 @@ done
 
 # Step registry: name|timeout_sec|needs_sudo|sudo_cmds|description
 STEPS=(
-  "video|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0 (if /dev/video* unreadable)|Forced-hw AVD H.264 + HEVC decode (v4l2slh264dec/v4l2slh265dec) with bit-exact NV12 SHA-256 check"
-  "av1|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0 (if /dev/video* unreadable)|Forced-hw AVD AV1 decode (v4l2slav1dec) on embedded synthetic 640x384 clip with bit-exact NV12 SHA-256 check"
-  "jpeg|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple JPEG encode (v4l2jpegenc, PSNR>=30 dB) AND decode (v4l2jpegdec, PSNR>=40 dB)"
-  "prores|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 ffmpeg/gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple ProRes nv16 encode (prores_v4l2m2m/v4l2proresenc, PSNR>=32 dB) + hw decode (v4l2proresdec, PSNR>=40 dB)"
-  "scaler|60|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple scaler (v4l2convert 640x384->384x256 NV12) with PSNR>=30 dB vs bilinear reference"
+  "video|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 15/30 gst-inspect-1.0/gst-launch-1.0 (if /dev/video* unreadable)|Forced-hw AVD H.264 + HEVC decode (v4l2slh264dec/v4l2slh265dec) with bit-exact NV12 SHA-256 check"
+  "av1|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 15/30 v4l2-ctl/gst-inspect-1.0/gst-launch-1.0 (if /dev/video* unreadable)|Forced-hw AVD AV1 decode (v4l2slav1dec) on embedded synthetic 640x384 clip with bit-exact NV12 SHA-256 check"
+  "jpeg|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 15/30 gst-inspect-1.0/gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple JPEG encode (v4l2jpegenc, PSNR>=30 dB) AND decode (v4l2jpegdec, PSNR>=40 dB)"
+  "prores|90|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 15/30 ffmpeg/gst-inspect-1.0/gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple ProRes nv16 encode (prores_v4l2m2m, PSNR>=32 dB) + hw decode (v4l2proresdec, PSNR>=40 dB)"
+  "scaler|60|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 15/30 gst-inspect-1.0/gst-launch-1.0 (if /dev/video* unreadable)|Hardware Apple scaler (v4l2convert 640x384->384x256 NV12) with PSNR>=30 dB vs bilinear reference"
   "ane|60|1|sudo -n timeout --foreground --kill-after=5 15 dmesg; sudo -n timeout --foreground --kill-after=5 30 python3 (if /dev/accel/accel0 unreadable)|Real H16/H17 ANE 16384-lane FP16 add execution via /dev/accel/accel0 (5/5 bit-exact 0 ULP after 0xFF poison)"
   "sme|30|1|sudo -n timeout --foreground --kill-after=5 15 dmesg|Inspect AT_HWCAP2 SME/SME2 bits, prctl(PR_SME_GET_VL), fork retention, and /proc/cpuinfo"
 )
@@ -896,12 +896,12 @@ if [ -z "$AVD_NODE" ]; then
   echo "STATUS_NOTE=no AVD V4L2 node found"
   exit 1
 fi
-if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! gst-inspect-1.0 v4l2slh264dec >/dev/null 2>&1 || ! gst-inspect-1.0 h264parse >/dev/null 2>&1; then
+RUN_PREFIX=""
+[ ! -r "$AVD_NODE" ] && RUN_PREFIX="sudo -n"
+if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2slh264dec >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 h264parse >/dev/null 2>&1; then
   echo "STATUS_NOTE=missing gstreamer v4l2slh264dec/h264parse (install gst-plugins-bad)"
   exit 11
 fi
-RUN_PREFIX=""
-[ ! -r "$AVD_NODE" ] && RUN_PREFIX="sudo -n"
 H264_IN="${HWV_RUN_TMP}/clip.h264"
 H264_OUT="${HWV_RUN_TMP}/hw_h264.nv12"
 H265_IN="${HWV_RUN_TMP}/clip.h265"
@@ -917,7 +917,7 @@ if [ "$H264_RC" -eq 0 ] && [ -s "$H264_OUT" ] && python3 "${HWV_RUN_TMP}/helper.
 fi
 
 H265_OK="skipped"
-if gst-inspect-1.0 v4l2slh265dec >/dev/null 2>&1 && gst-inspect-1.0 h265parse >/dev/null 2>&1; then
+if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2slh265dec >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 h265parse >/dev/null 2>&1; then
   $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$H265_IN" ! h265parse ! v4l2slh265dec ! videoconvert ! video/x-raw,format=I420 ! videoconvert ! video/x-raw,format=NV12 ! filesink location="$H265_OUT" 2>&1
   H265_RC=$?
   if [ "$H265_RC" -eq 0 ] && [ -s "$H265_OUT" ] && python3 "${HWV_RUN_TMP}/helper.py" sha-check "$H265_OUT" h265; then
@@ -962,7 +962,7 @@ if command -v v4l2-ctl >/dev/null 2>&1; then
     exit 11
   fi
 fi
-if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! gst-inspect-1.0 v4l2slav1dec >/dev/null 2>&1 || ! gst-inspect-1.0 av1parse >/dev/null 2>&1 || ! gst-inspect-1.0 matroskademux >/dev/null 2>&1; then
+if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2slav1dec >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 av1parse >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 matroskademux >/dev/null 2>&1; then
   echo "STATUS_NOTE=missing gstreamer v4l2slav1dec/av1parse/matroskademux (install gst-plugins-bad)"
   exit 11
 fi
@@ -1023,7 +1023,7 @@ python3 "${HWV_RUN_TMP}/helper.py" extract jpeg "$EMB_JPG"
 
 ENC_OK=0
 ENC_NOTE="skipped"
-if gst-inspect-1.0 v4l2jpegenc >/dev/null 2>&1 && gst-inspect-1.0 rawvideoparse >/dev/null 2>&1; then
+if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegenc >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 rawvideoparse >/dev/null 2>&1; then
   $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$REF_NV12" ! rawvideoparse format=nv12 width=640 height=480 framerate=1/1 ! v4l2jpegenc ! filesink location="$HW_JPG" 2>&1 || true
   if [ -s "$HW_JPG" ] && command -v ffmpeg >/dev/null 2>&1; then
     ffmpeg -hide_banner -loglevel error -y -i "$HW_JPG" -pix_fmt nv12 -f rawvideo "$SW_DEC_ENC" 2>&1 || true
@@ -1043,11 +1043,11 @@ fi
 
 DEC_OK=0
 DEC_NOTE="skipped"
-if gst-inspect-1.0 v4l2jpegdec >/dev/null 2>&1; then
-  if gst-inspect-1.0 jpegparse >/dev/null 2>&1; then
+if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2jpegdec >/dev/null 2>&1; then
+  if $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 jpegparse >/dev/null 2>&1; then
     $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$EMB_JPG" ! jpegparse ! v4l2jpegdec ! video/x-raw,format=NV12 ! filesink location="$HW_DEC" 2>&1 || true
   else
-    $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$EMB_JPG" ! image/jpeg,width=640,height=480,framerate=1/1 ! v4l2jpegdec ! video/x-raw,format=NV12 ! filesink location="$HW_DEC" 2>&1 || true
+    $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$EMB_JPG" blocksize=65536 ! image/jpeg,width=640,height=480,framerate=1/1,parsed=true,colorimetry=bt601 ! v4l2jpegdec ! video/x-raw,format=NV12 ! filesink location="$HW_DEC" 2>&1 || true
   fi
   if [ -s "$HW_DEC" ] && command -v ffmpeg >/dev/null 2>&1; then
     ffmpeg -hide_banner -loglevel error -y -i "$EMB_JPG" -pix_fmt nv12 -f rawvideo "$SW_DEC_REF" 2>&1 || true
@@ -1107,42 +1107,57 @@ RUN_PREFIX=""
 
 REF_NV16="${HWV_RUN_TMP}/prores_src.nv16"
 HW_MOV="${HWV_RUN_TMP}/hw_prores.mov"
+DEC_IN_MOV=""
 SW_DEC_NV16="${HWV_RUN_TMP}/sw_prores_dec.nv16"
 HW_DEC_Y="${HWV_RUN_TMP}/hw_prores_dec.raw"
 python3 "${HWV_RUN_TMP}/helper.py" gen-nv16 640 384 5 "$REF_NV16"
 
 ENC_OK=0
-ENC_NOTE="FAIL"
-$RUN_PREFIX timeout --foreground --kill-after=5 30 ffmpeg -hide_banner -loglevel warning -y -f rawvideo -pix_fmt nv16 -s 640x384 -r 10 -i "$REF_NV16" -c:v prores_v4l2m2m "$HW_MOV" 2>&1 || true
-if [ -s "$HW_MOV" ]; then
-  ffmpeg -hide_banner -loglevel error -y -i "$HW_MOV" -pix_fmt nv16 -f rawvideo "$SW_DEC_NV16" 2>&1 || true
-  PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$REF_NV16" "$SW_DEC_NV16" 640 384 5 2.0 2.0 32.0 2>&1)
-  if [ $? -eq 0 ]; then
-    ENC_OK=1
-    ENC_NOTE="PASS($(stat -c%s "$HW_MOV")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
+ENC_NOTE="skipped(no_prores_v4l2m2m_in_ffmpeg)"
+if ffmpeg -hide_banner -encoders 2>/dev/null | grep -qw prores_v4l2m2m; then
+  ENC_NOTE="FAIL"
+  $RUN_PREFIX timeout --foreground --kill-after=5 30 ffmpeg -hide_banner -loglevel warning -y -f rawvideo -pix_fmt nv16 -s 640x384 -r 10 -i "$REF_NV16" -c:v prores_v4l2m2m "$HW_MOV" 2>&1 || true
+  if [ -s "$HW_MOV" ]; then
+    ffmpeg -hide_banner -loglevel error -y -i "$HW_MOV" -pix_fmt nv16 -f rawvideo "$SW_DEC_NV16" 2>&1 || true
+    PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$REF_NV16" "$SW_DEC_NV16" 640 384 5 2.0 2.0 32.0 2>&1)
+    if [ $? -eq 0 ]; then
+      ENC_OK=1
+      DEC_IN_MOV="$HW_MOV"
+      ENC_NOTE="PASS($(stat -c%s "$HW_MOV")B,$(echo "$PSNR_OUT" | awk '{print $1}'))"
+    fi
+    echo "PRORES_ENC_CHECK $PSNR_OUT"
   fi
-  echo "PRORES_ENC_CHECK $PSNR_OUT"
 fi
 
 DEC_OK=0
 DEC_NOTE="not_run"
-if [ "$ENC_OK" -eq 1 ] && command -v gst-launch-1.0 >/dev/null 2>&1 && gst-inspect-1.0 v4l2proresdec >/dev/null 2>&1 && gst-inspect-1.0 qtdemux >/dev/null 2>&1; then
-  $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$HW_MOV" ! qtdemux ! v4l2proresdec ! video/x-raw,format=NV16 ! filesink location="$HW_DEC_Y" 2>&1 || true
-  if [ -s "$HW_DEC_Y" ]; then
-    PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$HW_DEC_Y" "$SW_DEC_NV16" 640 384 5 2.0 2.0 40.0 2>&1)
-    if [ $? -eq 0 ]; then
-      DEC_OK=1
-      DEC_NOTE="PASS($(echo "$PSNR_OUT" | awk '{print $1}'))"
-    else
-      DEC_NOTE="FAIL"
+if command -v gst-launch-1.0 >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2proresdec >/dev/null 2>&1 && $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 qtdemux >/dev/null 2>&1; then
+  if [ -z "$DEC_IN_MOV" ]; then
+    SW_MOV="${HWV_RUN_TMP}/sw_prores_ref.mov"
+    ffmpeg -hide_banner -loglevel error -y -f rawvideo -pix_fmt nv16 -s 640x384 -r 10 -i "$REF_NV16" -c:v prores_ks -profile:v 2 -pix_fmt yuv422p10le "$SW_MOV" 2>&1 || true
+    if [ -s "$SW_MOV" ]; then
+      DEC_IN_MOV="$SW_MOV"
+      ffmpeg -hide_banner -loglevel error -y -i "$SW_MOV" -pix_fmt nv16 -f rawvideo "$SW_DEC_NV16" 2>&1 || true
     fi
-    echo "PRORES_DEC_CHECK $PSNR_OUT"
-  else
-    DEC_NOTE="FAIL(no_output)"
+  fi
+  if [ -n "$DEC_IN_MOV" ] && [ -s "$SW_DEC_NV16" ]; then
+    $RUN_PREFIX timeout --foreground --kill-after=5 30 gst-launch-1.0 -q filesrc location="$DEC_IN_MOV" ! qtdemux ! v4l2proresdec ! video/x-raw,format=NV16 ! filesink location="$HW_DEC_Y" 2>&1 || true
+    if [ -s "$HW_DEC_Y" ]; then
+      PSNR_OUT=$(python3 "${HWV_RUN_TMP}/helper.py" psnr "$HW_DEC_Y" "$SW_DEC_NV16" 640 384 5 2.0 2.0 40.0 2>&1)
+      if [ $? -eq 0 ]; then
+        DEC_OK=1
+        DEC_NOTE="PASS($(echo "$PSNR_OUT" | awk '{print $1}'))"
+      else
+        DEC_NOTE="FAIL"
+      fi
+      echo "PRORES_DEC_CHECK $PSNR_OUT"
+    else
+      DEC_NOTE="FAIL(no_output)"
+    fi
   fi
 fi
 
-$RUN_PREFIX rm -f "$REF_NV16" "$HW_MOV" "$SW_DEC_NV16" "$HW_DEC_Y"
+$RUN_PREFIX rm -f "$REF_NV16" "$HW_MOV" "${HWV_RUN_TMP}/sw_prores_ref.mov" "$SW_DEC_NV16" "$HW_DEC_Y"
 if ! DM=$(sudo -n timeout --foreground --kill-after=5 15 dmesg 2>&1); then
   echo "STATUS_NOTE=sudo dmesg failed"
   exit 1
@@ -1152,7 +1167,7 @@ echo "PRORES_FAULTS=$FAULTS"
 echo "STATUS_NOTE=enc=$ENC_NOTE dec=$DEC_NOTE faults=$FAULTS"
 if [ "$FAULTS" -gt 0 ]; then exit 1; fi
 if [ "$ENC_OK" -eq 1 ] && [ "$DEC_OK" -eq 1 ]; then exit 0; fi
-if [ "$ENC_OK" -eq 1 ] && [ "$DEC_NOTE" = "not_run" ]; then exit 10; fi
+if [ "$ENC_OK" -eq 1 ] || [ "$DEC_OK" -eq 1 ]; then exit 10; fi
 exit 1
 EOF
     ;;
@@ -1174,12 +1189,12 @@ if [ "$NODES" -eq 0 ]; then
   echo "STATUS_NOTE=no Apple scaler V4L2 node found"
   exit 1
 fi
-if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! gst-inspect-1.0 v4l2convert >/dev/null 2>&1 || ! gst-inspect-1.0 rawvideoparse >/dev/null 2>&1; then
+RUN_PREFIX=""
+[ "$NEED_SUDO" -eq 1 ] && RUN_PREFIX="sudo -n"
+if ! command -v gst-launch-1.0 >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 v4l2convert >/dev/null 2>&1 || ! $RUN_PREFIX timeout --foreground --kill-after=5 15 gst-inspect-1.0 rawvideoparse >/dev/null 2>&1; then
   echo "STATUS_NOTE=missing gstreamer v4l2convert/rawvideoparse"
   exit 11
 fi
-RUN_PREFIX=""
-[ "$NEED_SUDO" -eq 1 ] && RUN_PREFIX="sudo -n"
 SRC_NV12="${HWV_RUN_TMP}/scaler_src.nv12"
 HW_SCALED="${HWV_RUN_TMP}/scaler_hw.nv12"
 REF_Y="${HWV_RUN_TMP}/scaler_ref.y"

@@ -99,8 +99,8 @@ Every `sudo` call is non-destructive, wrapped with `sudo -n timeout --kill-after
 | Step | Exact `sudo` command | Purpose |
 |---|---|---|
 | preflight | `sudo -v`, child `sudo -n true` | Authenticate once in the controlling terminal and verify child process groups inherit credentials |
-| `video`, `av1` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0` / `v4l2-ctl` (only if `/dev/video*` is not readable over SSH) | Run forced-hardware AVD decode into private temp dir and verify `0` AVD/DART faults |
-| `jpeg`, `prores`, `scaler` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 gst-launch-1.0` / `ffmpeg` (only if `/dev/video*` is not readable over SSH) | Run hardware JPEG/ProRes/scaler jobs in private temp dir and verify `0` hardware faults |
+| `video`, `av1` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 15/30 v4l2-ctl` / `gst-inspect-1.0` / `gst-launch-1.0` (only if `/dev/video*` is not readable over SSH) | Run forced-hardware AVD decode into private temp dir and verify `0` AVD/DART faults |
+| `jpeg`, `prores`, `scaler` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 15/30 gst-inspect-1.0` / `gst-launch-1.0` / `ffmpeg` (only if `/dev/video*` is not readable over SSH) | Run hardware JPEG/ProRes/scaler jobs in private temp dir and verify `0` hardware faults |
 | `ane` | `sudo -n timeout --foreground --kill-after=5 15 dmesg`, `sudo -n timeout --foreground --kill-after=5 30 python3` (only if `/dev/accel/accel0` is not writable over SSH) | Execute clean-room H16/H17 FP16 `add128` network and verify `0` ANE faults |
 | `sme` | `sudo -n timeout --foreground --kill-after=5 15 dmesg` | Read-only SME kernel boot log inspection alongside `AT_HWCAP2` / `PR_SME_GET_VL` |
 
