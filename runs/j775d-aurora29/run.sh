@@ -5,22 +5,28 @@
 #
 # Guarantees:
 # - --dry-run prints plan, timeouts, and exact sudo commands and runs NOTHING.
+# - Refuses to run on a kernel other than 7.4.0-aurora29 unless --allow-other-kernel is passed.
+# - --resume refuses to reuse cached results from a different kernel.
 # - Zero audio playback; output stays muted.
-# - Zero writes outside OUT_DIR; zero NVRAM/efivars/persistent /sys writes.
-# - Trap restores power profile / cpufreq governor, clears unused wake alarm, cleans tmp.
-# - Every step runs in its own session/process group with hard timeout killing children.
+# - Uses private mktemp -d inside OUT_DIR; never touches an existing OUT_DIR/tmp.
+# - Zero NVRAM/efivars/persistent /sys writes.
+# - Validates sudo once up front; every sudo call uses sudo -n timeout and fails closed.
+# - Ctrl-C/TERM stops and waits for the running step's process group FIRST, then restores
+#   power profile / cpufreq governor, clears any unconsumed wake alarm, and removes RUN_TMP.
 # - Every output line is sanitized in memory BEFORE writing to disk.
-# - Resumable (--resume); a failure in one step never stops the rest.
+# - Codec/ANE steps only PASS when a real hardware job runs and verifies output (never node-only).
 # - Light sleep (s2idle) runs last, ONLY after verifying /sys/class/rtc/<rtc>/wakealarm.
 set -uo pipefail
 
 REQUEST_ID="chat-j775d-board-fill-aurora29-20261231"
-TARGET_KERNEL="9a13b0f009c1"
+TARGET_KERNEL_REL="7.4.0-aurora29"
+TARGET_KERNEL_SHA="9a13b0f009c1"
 OUT_DIR="./out-j775d-aurora29"
 DRY_RUN=0
 RESUME=0
 WITH_BENCH=0
 NO_SLEEP=0
+ALLOW_OTHER_KERNEL=0
 ONLY_LIST=""
 
 usage() {
@@ -28,13 +34,15 @@ usage() {
 Usage: bash run.sh [OPTIONS]
 
 Options:
-  --dry-run            Print all steps, timeouts, and sudo commands; run nothing.
-  --out-dir DIR        Output directory (default: ./out-j775d-aurora29).
-  --resume             Skip steps already completed as PASS or SKIP in --out-dir.
-  --only LIST          Comma-separated subset of steps to run.
-  --with-benchmarks    Also run optional bench-cpu / bench-gpu (Geekbench 6).
-  --no-sleep           Skip the final s2idle light-sleep step.
-  -h, --help           Show this help.
+  --dry-run             Print all steps, timeouts, and sudo commands; run nothing.
+  --out-dir DIR         Output directory (default: ./out-j775d-aurora29).
+  --resume              Skip steps already completed as PASS or SKIP on the SAME kernel.
+  --only LIST           Comma-separated subset of steps to run.
+  --with-benchmarks     Also run optional bench-cpu / bench-gpu (Geekbench 6; uploads results
+                        to the public browser.geekbench.com website).
+  --no-sleep            Skip the final s2idle light-sleep step.
+  --allow-other-kernel  Allow running when uname -r is not 7.4.0-aurora29.
+  -h, --help            Show this help.
 EOF
 }
 
@@ -46,54 +54,54 @@ while [ $# -gt 0 ]; do
     --only) shift; ONLY_LIST="${1:?--only requires comma-separated step ids}" ;;
     --with-benchmarks) WITH_BENCH=1 ;;
     --no-sleep) NO_SLEEP=1 ;;
+    --allow-other-kernel) ALLOW_OTHER_KERNEL=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
   shift
 done
 
-# Ordered steps: name|timeout_sec|sudo_commands|description
-# Light sleep (s2idle) is ALWAYS last among functional steps.
+# Ordered steps: name|timeout_sec|needs_sudo(0/1)|sudo_commands|description
 STEPS=(
-  "identity|30|sudo dmesg --level=err,crit,alert,emerg|Kernel, firmware, Aura stage2, failed units, mute check (read-only)"
-  "cpu-info|30|none|CPU count, architecture, clusters, cpufreq max clocks (read-only)"
-  "cpufreq|20|none|cpufreq policies, min/max/current freq, governor (read-only)"
-  "cpuidle|20|none|cpuidle driver, governor, and state residency counters (read-only)"
-  "perf-pmu|25|sudo perf stat -e cycles,instructions -- sleep 0.2|Apple PMU devices and live hardware counter read"
-  "sme|15|none|SME/SME2/SME2p1 capability flags in /proc/cpuinfo (read-only)"
-  "power-profiles|30|none|Cycle powerprofilesctl power-saver/balanced/performance and restore original in trap"
-  "smc|20|none|macsmc_hwmon fans/temps, macsmc_soc_die, macsmc-rtc (read-only)"
-  "sep|30|sudo dmesg; sudo aurora-sep status|Read-only SEP endpoints, device nodes, and status (no writes/enrolment)"
-  "nvme|45|none|NVMe mount/TRIM check + 8 MiB write/fsync/sha256 readback strictly inside OUT_DIR/tmp"
-  "nvram|20|sudo aurora-bless --list|Read-only MTD/NVRAM listing (zero NVRAM/efivars writes)"
-  "crypto-aes|30|sudo dmesg|Read-only apple-aes / apple-sio-aes driver & /proc/crypto check"
-  "wifi|30|none|Wi-Fi link state, bitrate, signal, gateway ping (SSID/MAC redacted)"
-  "wifi-6ghz|20|none|Enabled 6 GHz channel count via iw list (read-only)"
-  "bluetooth|30|none|Bluetooth controller state and 4 s passive scan count (MAC/names redacted)"
-  "ethernet|20|none|Wired Ethernet interface link, carrier, speed (MAC/IP redacted)"
-  "usb-pd|20|none|Read-only /sys/class/typec/port* and tps6598x power_supply readback"
-  "gpu|90|sudo dmesg|Vulkan/GL summary, gpubench-vk verify if installed, 0 GPU/MMU faults"
-  "gpu-rt-mesh|90|none|VK_KHR_ray_query + VK_EXT_mesh_shader check and gpubench-rt-vk if installed"
-  "gpu-neural|60|none|VK_KHR_cooperative_matrix / VK_NV_cooperative_matrix2 check"
-  "ane|30|sudo dmesg|Read-only /dev/accel/accel* and H17 ANE probe/ABI check"
-  "video|60|none|AVD V4L2 decoder node check + local synthetic H.264/HEVC decode if ffmpeg present"
-  "av1|60|none|AVD AV1 capability check + local synthetic AV1 decode if ffmpeg supports it"
-  "video-enc|60|none|Apple AVE V4L2 encoder node check + local synthetic H.264 encode if ffmpeg present"
-  "jpeg|90|none|Apple JPEG encode AND decode node check + local synthetic encode & decode test"
-  "prores|60|none|Apple ProRes encode/decode V4L2 node check + local synthetic check if ffmpeg present"
-  "scaler|45|none|Apple scaler V4L2 M2M node check (read-only / synthetic local test)"
+  "identity|30|1|sudo -n timeout --kill-after=5 15 dmesg --level=err,crit,alert,emerg|Kernel, firmware, Aura stage2, failed units, mute check (read-only)"
+  "cpu-info|30|0|none|CPU count, architecture, clusters, cpufreq max clocks (read-only)"
+  "cpufreq|20|0|none|cpufreq policies, min/max/current freq, governor (read-only)"
+  "cpuidle|20|0|none|cpuidle driver, governor, and state residency counters (read-only)"
+  "perf-pmu|25|1|sudo -n timeout --kill-after=5 15 perf stat -e cycles,instructions -- sleep 0.2|Apple PMU devices and live hardware counter read"
+  "sme|15|0|none|SME/SME2/SME2p1 capability flags in /proc/cpuinfo (read-only)"
+  "power-profiles|30|1|sudo -n timeout --kill-after=5 10 powerprofilesctl set <profile> (if polkit denies)|Cycle powerprofilesctl power-saver/balanced/performance and restore original in trap"
+  "smc|20|0|none|macsmc_hwmon fans/temps, macsmc_soc_die, macsmc-rtc (read-only)"
+  "sep|30|1|sudo -n timeout --kill-after=5 15 dmesg; sudo -n timeout --kill-after=5 15 aurora-sep status|Read-only SEP endpoints, device nodes, and status (no writes/enrolment)"
+  "nvme|45|0|none|NVMe mount/TRIM check + 8 MiB write/fsync + iflag=direct sha256 readback inside private mktemp dir"
+  "nvram|20|1|sudo -n timeout --kill-after=5 10 aurora-bless --list-volumes|Read-only MTD/NVRAM listing (zero NVRAM/efivars writes)"
+  "crypto-aes|30|1|sudo -n timeout --kill-after=5 15 dmesg|Read-only apple-aes / apple-sio-aes driver & /proc/crypto check"
+  "wifi|30|0|none|Wi-Fi link state, bitrate, signal, gateway ping (SSID/MAC redacted)"
+  "wifi-6ghz|20|0|none|Enabled 6 GHz channel count via iw list (read-only)"
+  "bluetooth|30|0|none|Bluetooth controller state and 4 s passive scan count (MAC/names redacted)"
+  "ethernet|20|0|none|Wired Ethernet interface link, carrier, speed (MAC/IP redacted)"
+  "usb-pd|20|0|none|Read-only /sys/class/typec/port* and tps6598x power_supply readback"
+  "gpu|90|1|sudo -n timeout --kill-after=5 15 dmesg; sudo -n timeout --kill-after=5 30 vulkaninfo (if renderD* unreadable); sudo -n timeout --kill-after=5 45 gpubench-vk|Borealis/Apple Vulkan summary (rejects llvmpipe), gpubench-vk if installed, 0 GPU/MMU faults"
+  "gpu-rt-mesh|90|1|sudo -n timeout --kill-after=5 30 vulkaninfo (if renderD* unreadable); sudo -n timeout --kill-after=5 45 gpubench-rt-vk|Apple/Borealis VK_KHR_ray_query + VK_EXT_mesh_shader check and gpubench-rt-vk if installed"
+  "gpu-neural|60|1|sudo -n timeout --kill-after=5 30 vulkaninfo (if renderD* unreadable)|Apple/Borealis VK_KHR_cooperative_matrix / VK_NV_cooperative_matrix2 check"
+  "ane|30|1|sudo -n timeout --kill-after=5 15 dmesg|Read-only /dev/accel/accel* and H17 ANE probe check (PARTIAL node_only unless real inference passes)"
+  "video|60|1|sudo -n timeout --kill-after=5 30 v4l2-ctl/ffmpeg (if /dev/video* unreadable)|AVD V4L2 decoder check + forced-hardware H.264 decode (PARTIAL node_only if no hw decode ran)"
+  "av1|60|1|sudo -n timeout --kill-after=5 30 v4l2-ctl (if /dev/video* unreadable)|AVD AV1 capability check (PARTIAL node_only unless real hw AV1 decode runs)"
+  "video-enc|60|1|sudo -n timeout --kill-after=5 30 v4l2-ctl/ffmpeg (if /dev/video* unreadable)|Apple AVE V4L2 encoder check + real h264_v4l2m2m encode if available (PARTIAL node_only otherwise)"
+  "jpeg|90|1|sudo -n timeout --kill-after=5 30 v4l2-ctl/ffmpeg/gst-launch-1.0 (if /dev/video* unreadable)|Apple JPEG encode AND decode node check + local synthetic hw decode/encode test (PARTIAL if either unverified)"
+  "prores|60|1|sudo -n timeout --kill-after=5 30 v4l2-ctl (if /dev/video* unreadable)|Apple ProRes V4L2 node check (PARTIAL node_only unless real hw codec run passes)"
+  "scaler|45|1|sudo -n timeout --kill-after=5 30 v4l2-ctl (if /dev/video* unreadable)|Apple scaler V4L2 M2M node check (PARTIAL node_only unless real hw scale run passes)"
 )
 
 if [ "$WITH_BENCH" -eq 1 ]; then
   STEPS+=(
-    "bench-cpu|360|none|Optional Geekbench 6 CPU benchmark (only with --with-benchmarks)"
-    "bench-gpu|360|none|Optional Geekbench 6 GPU Vulkan/OpenCL benchmark (only with --with-benchmarks)"
+    "bench-cpu|360|0|none|Optional Geekbench 6 CPU benchmark (uploads results to public browser.geekbench.com)"
+    "bench-gpu|360|0|none|Optional Geekbench 6 GPU Vulkan/OpenCL benchmark (uploads results to public browser.geekbench.com)"
   )
 fi
 
 if [ "$NO_SLEEP" -eq 0 ]; then
   STEPS+=(
-    "s2idle|90|sudo rtcwake -d <rtc> -m no -s 20; sudo rtcwake -d <rtc> -m freeze -s 15; sudo rtcwake -d <rtc> -m disable; sudo dmesg|One 15 s light sleep (freeze) via apple-pmu-rtc after verifying wakealarm"
+    "s2idle|90|1|sudo -n timeout --kill-after=5 15 rtcwake -d <rtc> -m no -s 20; sudo -n timeout --kill-after=5 45 rtcwake -d <rtc> -m freeze -s 15; sudo -n timeout --kill-after=5 10 rtcwake -d <rtc> -m disable; sudo -n timeout --kill-after=5 15 dmesg|One 15 s light sleep (freeze) via apple-pmu-rtc after verifying wakealarm"
   )
 fi
 
@@ -106,26 +114,74 @@ step_selected() {
   esac
 }
 
+RUNNING_KERNEL="$(uname -r)"
+
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "DRY RUN — nothing will be executed, no directories or files will be created."
-  echo "Request ID:    $REQUEST_ID"
-  echo "Target kernel: 7.4.0-aurora29 ($TARGET_KERNEL)"
-  echo "Output dir:    $OUT_DIR"
-  echo "Resume:        $RESUME"
-  echo "Benchmarks:    $WITH_BENCH"
-  echo "Light sleep:   $((1 - NO_SLEEP))"
+  echo "Request ID:     $REQUEST_ID"
+  echo "Target kernel:  $TARGET_KERNEL_REL ($TARGET_KERNEL_SHA)"
+  echo "Running kernel: $RUNNING_KERNEL"
+  echo "Output dir:     $OUT_DIR"
+  echo "Resume:         $RESUME"
+  echo "Benchmarks:     $WITH_BENCH (when 1, Geekbench uploads results to public browser.geekbench.com)"
+  echo "Light sleep:    $((1 - NO_SLEEP))"
+  echo "Preflight sudo: sudo -v (when any selected step uses sudo)"
   echo ""
-  printf "%-16s %-8s %-48s %s\n" "STEP" "TIMEOUT" "SUDO COMMANDS" "DESCRIPTION"
-  printf "%-16s %-8s %-48s %s\n" "----------------" "--------" "------------------------------------------------" "-----------"
+  printf "%-16s %-8s %-54s %s\n" "STEP" "TIMEOUT" "SUDO COMMANDS" "DESCRIPTION"
+  printf "%-16s %-8s %-54s %s\n" "----------------" "--------" "------------------------------------------------------" "-----------"
   for entry in "${STEPS[@]}"; do
-    IFS='|' read -r s_name s_to s_sudo s_desc <<< "$entry"
+    IFS='|' read -r s_name s_to _ s_sudo s_desc <<< "$entry"
     step_selected "$s_name" || continue
-    printf "%-16s %-8s %-48s %s\n" "$s_name" "${s_to}s" "$s_sudo" "$s_desc"
+    printf "%-16s %-8s %-54s %s\n" "$s_name" "${s_to}s" "$s_sudo" "$s_desc"
   done
   exit 0
 fi
 
-# Capture original power profile & cpufreq governors in memory BEFORE mutating anything.
+# Kernel guard (point 4): stop on wrong kernel unless explicitly overridden.
+if [ "$RUNNING_KERNEL" != "$TARGET_KERNEL_REL" ] && [ "$ALLOW_OTHER_KERNEL" -ne 1 ]; then
+  echo "ERROR: running kernel is '$RUNNING_KERNEL', expected '$TARGET_KERNEL_REL' ($TARGET_KERNEL_SHA)." >&2
+  echo "Boot into $TARGET_KERNEL_REL first, or pass --allow-other-kernel for dry/diagnostic runs." >&2
+  exit 2
+fi
+
+# Check whether any selected step needs sudo; validate sudo ONCE in the controlling terminal.
+NEEDS_ANY_SUDO=0
+for entry in "${STEPS[@]}"; do
+  IFS='|' read -r s_name _ s_ns _ _ <<< "$entry"
+  step_selected "$s_name" || continue
+  [ "$s_ns" = "1" ] && NEEDS_ANY_SUDO=1
+done
+if [ "$NEEDS_ANY_SUDO" -eq 1 ]; then
+  if ! ( sudo -n true 2>/dev/null || { [ -t 0 ] && sudo -v; } ); then
+    echo "ERROR: sudo authentication failed, unavailable non-interactively, or refused; refusing to run steps that require sudo." >&2
+    exit 3
+  fi
+fi
+
+# Fail closed if output directory cannot be created (point 1).
+if ! mkdir -p "$OUT_DIR/logs" "$OUT_DIR/state"; then
+  echo "ERROR: cannot create output directory '$OUT_DIR'." >&2
+  exit 1
+fi
+OUT_DIR="$(cd "$OUT_DIR" && pwd)" || { echo "ERROR: cannot resolve '$OUT_DIR'." >&2; exit 1; }
+
+# Resume kernel check (point 4): never reuse cached results from a different kernel.
+KERNEL_STAMP_FILE="$OUT_DIR/state/.kernel"
+if [ "$RESUME" -eq 1 ] && [ -f "$KERNEL_STAMP_FILE" ]; then
+  PREV_KERNEL="$(cat "$KERNEL_STAMP_FILE" 2>/dev/null || true)"
+  if [ -n "$PREV_KERNEL" ] && [ "$PREV_KERNEL" != "$RUNNING_KERNEL" ]; then
+    echo "ERROR: --resume refused: cached state in '$OUT_DIR' is from kernel '$PREV_KERNEL', current kernel is '$RUNNING_KERNEL'." >&2
+    echo "Use a fresh --out-dir for '$RUNNING_KERNEL'." >&2
+    exit 2
+  fi
+fi
+printf '%s\n' "$RUNNING_KERNEL" > "$KERNEL_STAMP_FILE"
+
+# Private temp directory via mktemp -d inside OUT_DIR (never touch an existing OUT_DIR/tmp).
+RUN_TMP="$(mktemp -d "$OUT_DIR/.hwv-tmp.XXXXXX")" || { echo "ERROR: mktemp -d failed in '$OUT_DIR'." >&2; exit 1; }
+export HWV_RUN_TMP="$RUN_TMP"
+
+# Capture original power profile & cpufreq governors BEFORE mutating anything.
 ORIG_POWER_PROFILE=""
 if command -v powerprofilesctl >/dev/null 2>&1; then
   ORIG_POWER_PROFILE="$(powerprofilesctl get 2>/dev/null || true)"
@@ -135,11 +191,34 @@ for p in /sys/devices/system/cpu/cpufreq/policy*; do
   [ -r "$p/scaling_governor" ] && ORIG_GOVS["$p"]="$(cat "$p/scaling_governor" 2>/dev/null || true)"
 done
 ARMED_RTC_WAKEALARM=""
+ACTIVE_RUNNER_PID=""
+CLEANED_UP=0
+
+stop_active_runner() {
+  if [ -n "$ACTIVE_RUNNER_PID" ] && kill -0 "$ACTIVE_RUNNER_PID" 2>/dev/null; then
+    kill -TERM "$ACTIVE_RUNNER_PID" 2>/dev/null || true
+    # Wait up to 8 s for the Python supervisor to terminate/kill the step's process group and exit
+    for _ in $(seq 1 40); do
+      kill -0 "$ACTIVE_RUNNER_PID" 2>/dev/null || break
+      sleep 0.2
+    done
+    kill -KILL "$ACTIVE_RUNNER_PID" 2>/dev/null || true
+    wait "$ACTIVE_RUNNER_PID" 2>/dev/null || true
+  fi
+  ACTIVE_RUNNER_PID=""
+}
 
 cleanup() {
   local rc=$?
+  [ "$CLEANED_UP" -eq 1 ] && exit "$rc"
+  CLEANED_UP=1
+  # Point 2: stop & wait for any running step BEFORE clearing wakealarm or restoring power profile.
+  stop_active_runner
+
   if [ -n "$ORIG_POWER_PROFILE" ] && command -v powerprofilesctl >/dev/null 2>&1; then
-    powerprofilesctl set "$ORIG_POWER_PROFILE" >/dev/null 2>&1 || true
+    powerprofilesctl set "$ORIG_POWER_PROFILE" >/dev/null 2>&1 \
+      || sudo -n timeout --kill-after=5 10 powerprofilesctl set "$ORIG_POWER_PROFILE" >/dev/null 2>&1 \
+      || true
   fi
   for p in "${!ORIG_GOVS[@]}"; do
     local want="${ORIG_GOVS[$p]}"
@@ -150,21 +229,17 @@ cleanup() {
     fi
   done
   if [ -n "$ARMED_RTC_WAKEALARM" ]; then
-    sudo -n rtcwake -d "$ARMED_RTC_WAKEALARM" -m disable >/dev/null 2>&1 || true
+    sudo -n timeout --kill-after=5 10 rtcwake -d "$ARMED_RTC_WAKEALARM" -m disable >/dev/null 2>&1 || true
   fi
-  if [ -n "${OUT_DIR:-}" ] && [ -d "$OUT_DIR/tmp" ]; then
-    rm -rf "${OUT_DIR:?OUT_DIR empty}/tmp"
+  if [ -n "${RUN_TMP:-}" ] && [ -d "$RUN_TMP" ]; then
+    rm -rf "${RUN_TMP:?RUN_TMP empty}"
   fi
   exit "$rc"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'cleanup' INT TERM
 
-mkdir -p "$OUT_DIR/logs" "$OUT_DIR/state" "$OUT_DIR/tmp"
-OUT_DIR="$(cd "$OUT_DIR" && pwd)"
-export HWV_OUT_DIR="$OUT_DIR"
-
-# Pre-collect sensitive runtime literals in memory (host, user, home, SSIDs, MACs, serial)
-# passed via env to the in-memory streaming sanitizer so nothing sensitive ever hits disk.
+# Pre-collect sensitive runtime literals in memory so nothing sensitive ever hits disk.
 build_redact_env() {
   local host_val user_val home_val serial_val ssids_val macs_val
   host_val="$(hostname 2>/dev/null || uname -n 2>/dev/null || true)"
@@ -190,43 +265,49 @@ build_redact_env() {
 }
 build_redact_env
 
-# Execute a step bash snippet in a new process group with hard timeout (SIGTERM -> 5s -> SIGKILL pgid)
-# AND live in-memory sanitization BEFORE any byte is written to OUT_DIR/logs/<step>.log.
+# Execute a step bash snippet in a new session/process group with:
+# - SIGINT/SIGTERM forwarding that kills the ENTIRE step process group and waits before exiting.
+# - Hard timeout (SIGTERM -> 5s -> SIGKILL pgid).
+# - Live in-memory sanitization BEFORE any byte is written to OUT_DIR/logs/<step>.log.
 run_isolated_sanitized() {
   local step_name="$1"
   local timeout_sec="$2"
   local script_body="$3"
   local log_path="$OUT_DIR/logs/${step_name}.log"
 
-  python3 - "$timeout_sec" "$log_path" "$script_body" <<'PY'
+  python3 - "$timeout_sec" "$log_path" "$script_body" <<'PY' &
 import os, re, signal, subprocess, sys, threading, time
 
 timeout_s = int(sys.argv[1])
 log_path = sys.argv[2]
 body = sys.argv[3]
 
-# Build dynamic literal redactions (only in RAM; never written raw to disk)
-literals = []
+exact_literals = []
 for key, repl in [
     ("HWV_REDACT_SERIAL", "[serial-redacted]"),
     ("HWV_REDACT_HOME", "[home-redacted]"),
-    ("HWV_REDACT_HOST", "[host-redacted]"),
 ]:
     v = os.environ.get(key, "").strip()
     if len(v) >= 3:
-        literals.append((v, repl))
+        exact_literals.append((v, repl))
 
 for v in os.environ.get("HWV_REDACT_SSIDS", "").split("|"):
     v = v.strip()
     if len(v) >= 2:
-        literals.append((v, "[ssid-redacted]"))
+        exact_literals.append((v, "[ssid-redacted]"))
 
 for v in os.environ.get("HWV_REDACT_MACS", "").split("|"):
     v = v.strip()
     if len(v) >= 8:
-        literals.append((v, "[mac-redacted]"))
+        exact_literals.append((v, "[mac-redacted]"))
 
+word_literals = []
+host_v = os.environ.get("HWV_REDACT_HOST", "").strip()
+if len(host_v) >= 3:
+    word_literals.append((host_v, "[host-redacted]"))
 user_v = os.environ.get("HWV_REDACT_USER", "").strip()
+if len(user_v) >= 3 and user_v not in ("root", "user"):
+    word_literals.append((user_v, "[user-redacted]"))
 
 PARTS_OK = {
     "RTL8127APA", "MX25U6435F", "AP1024Z", "AP0512Z", "AP0256Z", "AP2048Z",
@@ -241,7 +322,8 @@ PARTS_OK = {
 RX_RULES = [
     (re.compile(r"\b[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}\b"), "[mac-redacted]"),
     (re.compile(r"\b(10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2}|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])(\.\d{1,3}){2})\b"), "[ip-redacted]"),
-    (re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{0,4}\b"), "[ipv6-redacted]"),
+    # Match IPv6 (contains :: or >=4 colon-separated hex groups) while preserving HH:MM:SS timestamps
+    (re.compile(r"(?i)(?:\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b|\b(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}:?){0,6}\b|::(?:[0-9a-f]{1,4}:?){1,7}\b)"), "[ipv6-redacted]"),
     (re.compile(r"\b[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\b"), "[uuid-redacted]"),
     (re.compile(r"[\w.+-]+@[\w-]+\.\w+"), "[email-redacted]"),
     (re.compile(r"(?i)(SSID\s*[:=]\s*).*$"), r"\1[ssid-redacted]"),
@@ -254,17 +336,16 @@ RX_SERIAL = re.compile(r"(?<![\w./-])(?=[A-Z0-9]*[A-Z])(?=(?:[A-Z]*\d){2})[A-Z0-
 RX_LINK = re.compile(r"https://[^\s'\"|<>]+")
 
 def sanitize_line(line):
-    # Preserve https:// URLs intact (e.g. Geekbench result links)
     links = []
     def keep_link(m):
         links.append(m.group(0))
         return f"__LINK_{len(links)-1}__"
     s = RX_LINK.sub(keep_link, line)
 
-    for lit, repl in literals:
+    for lit, repl in exact_literals:
         s = re.sub(re.escape(lit), repl, s, flags=re.IGNORECASE)
-    if len(user_v) >= 3 and user_v not in ("root", "user"):
-        s = re.sub(r"(?<![A-Za-z0-9_])" + re.escape(user_v) + r"(?![A-Za-z0-9_])", "[user-redacted]", s)
+    for lit, repl in word_literals:
+        s = re.sub(r"(?<![A-Za-z0-9_])" + re.escape(lit) + r"(?![A-Za-z0-9_])", repl, s, flags=re.IGNORECASE)
 
     for rx, repl in RX_RULES:
         s = rx.sub(repl, s)
@@ -287,48 +368,91 @@ proc = subprocess.Popen(
     start_new_session=True,
 )
 pgid = proc.pid
-timed_out = threading.Event()
+stop_event = threading.Event()
+timed_out = [False]
+interrupted = [False]
+
+def pgid_alive():
+    if proc.poll() is None:
+        return True
+    try:
+        os.killpg(pgid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+def kill_group(wait_sec=3.0):
+    try:
+        os.killpg(pgid, signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    except PermissionError:
+        pass
+    deadline = time.monotonic() + wait_sec
+    while time.monotonic() < deadline:
+        if not pgid_alive():
+            return
+        time.sleep(0.1)
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+def on_signal(signum, _frame):
+    interrupted[0] = True
+    stop_event.set()
+    kill_group(wait_sec=3.0)
+
+signal.signal(signal.SIGINT, on_signal)
+signal.signal(signal.SIGTERM, on_signal)
 
 def watchdog():
-    if not timed_out.wait(timeout_s):
-        timed_out.set()
-        try:
-            os.killpg(pgid, signal.SIGTERM)
-        except ProcessLookupError:
-            return
-        time.sleep(5)
-        try:
-            os.killpg(pgid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+    if not stop_event.wait(timeout_s):
+        timed_out[0] = True
+        stop_event.set()
+        kill_group(wait_sec=5.0)
 
 wt = threading.Thread(target=watchdog, daemon=True)
 wt.start()
 
 with open(log_path, "w", encoding="utf-8") as fh:
     assert proc.stdout is not None
-    for raw_line in proc.stdout:
-        fh.write(sanitize_line(raw_line))
-        fh.flush()
+    try:
+        for raw_line in proc.stdout:
+            fh.write(sanitize_line(raw_line))
+            fh.flush()
+    except Exception:
+        pass
 
 rc = proc.wait()
-was_timeout = timed_out.is_set() and rc != 0
-timed_out.set()
+stop_event.set()
 wt.join(timeout=1)
 
-if was_timeout:
+if interrupted[0]:
+    with open(log_path, "a", encoding="utf-8") as fh:
+        fh.write("\n[INTERRUPTED; process group terminated]\n")
+    sys.exit(130)
+if timed_out[0] and rc != 0:
     with open(log_path, "a", encoding="utf-8") as fh:
         fh.write(f"\n[TIMEOUT after {timeout_s}s; process group terminated]\n")
     sys.exit(124)
 sys.exit(rc)
 PY
+  ACTIVE_RUNNER_PID=$!
+  wait "$ACTIVE_RUNNER_PID"
+  local rc=$?
+  ACTIVE_RUNNER_PID=""
+  return "$rc"
 }
 
 # Step implementations return:
-#   0  -> PASS
-#   10 -> PARTIAL (details in STATUS_NOTE line inside log)
-#   11 -> SKIP    (tool/hardware missing; details in STATUS_NOTE line)
-#   other / 124 -> FAIL / TIMEOUT
+#   0  -> PASS (verified functional)
+#   10 -> PARTIAL (e.g. device node present, real hardware job not executed)
+#   11 -> SKIP (tool/hardware missing)
+#   124 -> TIMEOUT
+#   other -> FAIL
 step_script() {
   local step="$1"
   case "$step" in
@@ -349,9 +473,14 @@ systemctl --failed --no-legend 2>/dev/null || true
 if command -v wpctl >/dev/null 2>&1; then
   wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || true
 fi
-ERRS=$(sudo dmesg --level=err,crit,alert,emerg 2>/dev/null | wc -l)
+if ! DMESG_ERRS=$(sudo -n timeout --kill-after=5 15 dmesg --level=err,crit,alert,emerg 2>&1); then
+  echo "$DMESG_ERRS"
+  echo "STATUS_NOTE=sudo dmesg failed (cannot verify kernel errors)"
+  exit 1
+fi
+ERRS=$(printf '%s\n' "$DMESG_ERRS" | grep -c . || true)
 echo "DMESG_ERR_COUNT=$ERRS"
-sudo dmesg --level=err,crit,alert,emerg 2>/dev/null | tail -n 15 || true
+printf '%s\n' "$DMESG_ERRS" | tail -n 15
 echo "STATUS_NOTE=uname=$(uname -r) failed=$FAILED dmesg_err=$ERRS"
 [ "$FAILED" -eq 0 ]
 EOF
@@ -363,14 +492,12 @@ N=$(nproc)
 echo "NPROC=$N"
 lscpu 2>/dev/null | grep -iE 'Architecture|CPU\(s\)|Model name|Vendor|Cluster' || true
 POLS=0
-MAXF=""
 for p in /sys/devices/system/cpu/cpufreq/policy*; do
   [ -d "$p" ] || continue
   POLS=$((POLS+1))
   mx=$(cat "$p/cpuinfo_max_freq" 2>/dev/null || echo 0)
   cpus=$(cat "$p/affected_cpus" 2>/dev/null || echo "?")
   echo "$(basename "$p"): cpus=$cpus max_khz=$mx"
-  MAXF="${MAXF}${mx},"
 done
 if command -v cpu-x >/dev/null 2>&1; then
   cpu-x --dump 2>/dev/null | head -n 30 || true
@@ -426,7 +553,11 @@ if ! command -v perf >/dev/null 2>&1; then
   echo "STATUS_NOTE=perf binary not installed"
   exit 11
 fi
-OUT=$(sudo perf stat -e cycles,instructions -- sleep 0.2 2>&1)
+if ! OUT=$(sudo -n timeout --kill-after=5 15 perf stat -e cycles,instructions -- sleep 0.2 2>&1); then
+  echo "$OUT"
+  echo "STATUS_NOTE=sudo perf stat failed"
+  exit 1
+fi
 echo "$OUT"
 if echo "$OUT" | grep -qE '[0-9][0-9,]*\s+cycles' && echo "$OUT" | grep -qE '[0-9][0-9,]*\s+instructions'; then
   echo "STATUS_NOTE=PMU devices ($DEVS) live cycles+instructions PASS"
@@ -463,14 +594,16 @@ echo "ORIG=$ORIG"
 powerprofilesctl list 2>/dev/null || true
 OK=0
 for p in power-saver balanced performance; do
-  if powerprofilesctl set "$p" 2>/dev/null; then
+  if powerprofilesctl set "$p" 2>/dev/null || sudo -n timeout --kill-after=5 10 powerprofilesctl set "$p" 2>/dev/null; then
     CUR=$(powerprofilesctl get 2>/dev/null || true)
     PLAT=$(cat /sys/firmware/acpi/platform_profile 2>/dev/null || true)
     echo "SET $p -> cur=$CUR platform_profile=$PLAT"
     [ "$CUR" = "$p" ] && OK=$((OK+1))
   fi
 done
-[ -n "$ORIG" ] && powerprofilesctl set "$ORIG" 2>/dev/null || true
+if [ -n "$ORIG" ]; then
+  powerprofilesctl set "$ORIG" 2>/dev/null || sudo -n timeout --kill-after=5 10 powerprofilesctl set "$ORIG" 2>/dev/null || true
+fi
 echo "RESTORED=$(powerprofilesctl get 2>/dev/null || true)"
 echo "STATUS_NOTE=${OK}/3 power profiles cycled and restored to ${ORIG}"
 [ "$OK" -ge 2 ]
@@ -503,11 +636,16 @@ EOF
 set -u
 NODES=$(ls /dev/sep-* 2>/dev/null | tr '\n' ' ')
 echo "SEP_NODES=$NODES"
-sudo dmesg 2>/dev/null | grep -i 'apple_sep' | head -n 20 || true
-if command -v aurora-sep >/dev/null 2>&1; then
-  sudo aurora-sep status 2>&1 | head -n 25 || true
+if ! DM=$(sudo -n timeout --kill-after=5 15 dmesg 2>&1); then
+  echo "$DM"
+  echo "STATUS_NOTE=sudo dmesg failed"
+  exit 1
 fi
-READY=$(sudo dmesg 2>/dev/null | grep -ci 'apple_sep.*ready' || true)
+printf '%s\n' "$DM" | grep -i 'apple_sep' | head -n 20 || true
+if command -v aurora-sep >/dev/null 2>&1; then
+  sudo -n timeout --kill-after=5 15 aurora-sep status 2>&1 | head -n 25 || true
+fi
+READY=$(printf '%s\n' "$DM" | grep -ci 'apple_sep.*ready' || true)
 echo "STATUS_NOTE=ready_lines=$READY nodes=$NODES"
 [ "$READY" -gt 0 ] && [ -n "$NODES" ]
 EOF
@@ -516,16 +654,27 @@ EOF
     nvme) cat <<'EOF'
 set -u
 lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT,DISC-MAX 2>/dev/null | head -n 20 || true
-TMPF="${HWV_OUT_DIR}/tmp/nvme-test-$$.bin"
-dd if=/dev/urandom of="$TMPF" bs=1M count=8 conv=fsync status=none
+TMPF="${HWV_RUN_TMP}/nvme-test-$$.bin"
+if ! dd if=/dev/urandom of="$TMPF" bs=1M count=8 conv=fsync status=none; then
+  rm -f "$TMPF"
+  echo "STATUS_NOTE=NVMe 8 MiB write failed"
+  exit 1
+fi
 H1=$(sha256sum "$TMPF" | awk '{print $1}')
 sync
-H2=$(sha256sum "$TMPF" | awk '{print $1}')
+# Point 6: bypass page cache via iflag=direct so readback comes from disk, not RAM.
+if H2=$(dd if="$TMPF" bs=1M iflag=direct status=none 2>/dev/null | sha256sum | awk '{print $1}'); then
+  READ_MODE="iflag=direct"
+else
+  rm -f "$TMPF"
+  echo "STATUS_NOTE=iflag=direct readback failed"
+  exit 1
+fi
 rm -f "$TMPF"
 echo "NVME_8M_SHA1=$H1"
-echo "NVME_8M_SHA2=$H2"
+echo "NVME_8M_SHA2=$H2 ($READ_MODE)"
 if [ "$H1" = "$H2" ] && [ -n "$H1" ]; then
-  echo "STATUS_NOTE=8 MiB write+fsync+sha256 readback PASS"
+  echo "STATUS_NOTE=8 MiB write+fsync + $READ_MODE sha256 readback PASS"
   exit 0
 fi
 echo "STATUS_NOTE=NVMe checksum mismatch"
@@ -539,11 +688,16 @@ cat /proc/mtd 2>/dev/null || true
 HAS_MTD=$(grep -ci 'nvram' /proc/mtd 2>/dev/null || echo 0)
 BLESS_OK=0
 if command -v aurora-bless >/dev/null 2>&1; then
-  if sudo aurora-bless --list 2>&1 | head -n 20; then
+  if BOUT=$(sudo -n timeout --kill-after=5 10 aurora-bless --list-volumes 2>&1); then
+    printf '%s\n' "$BOUT" | head -n 20
     BLESS_OK=1
+  else
+    echo "$BOUT"
+    echo "STATUS_NOTE=sudo aurora-bless --list-volumes failed"
+    exit 1
   fi
 fi
-echo "STATUS_NOTE=mtd_nvram=$HAS_MTD aurora_bless_list=$BLESS_OK (read-only)"
+echo "STATUS_NOTE=mtd_nvram=$HAS_MTD aurora_bless_list_volumes=$BLESS_OK (read-only)"
 [ "$HAS_MTD" -gt 0 ]
 EOF
     ;;
@@ -552,8 +706,12 @@ EOF
 set -u
 HITS=$(grep -iE '^(name|driver)\s*:' /proc/crypto 2>/dev/null | grep -i -B1 'apple' | head -n 20 || true)
 echo "$HITS"
-DMESG_AES=$(sudo dmesg 2>/dev/null | grep -iE 'apple-aes|sio-aes|apple_aes' | head -n 10 || true)
-echo "$DMESG_AES"
+if ! DM=$(sudo -n timeout --kill-after=5 15 dmesg 2>&1); then
+  echo "$DM"
+  echo "STATUS_NOTE=sudo dmesg failed"
+  exit 1
+fi
+printf '%s\n' "$DM" | grep -iE 'apple-aes|sio-aes|apple_aes' | head -n 10 || true
 if echo "$HITS" | grep -qi 'apple'; then
   echo "STATUS_NOTE=apple hardware AES registered in /proc/crypto"
   exit 0
@@ -674,19 +832,54 @@ EOF
 
     gpu) cat <<'EOF'
 set -u
-VK_OK=0
-if command -v vulkaninfo >/dev/null 2>&1; then
-  VSUM=$(vulkaninfo --summary 2>&1 || true)
-  echo "$VSUM" | head -n 40
-  echo "$VSUM" | grep -qiE 'Borealis|Apple' && VK_OK=1
+USE_SUDO=0
+for r in /dev/dri/renderD*; do
+  if [ -e "$r" ] && [ ! -r "$r" ]; then
+    USE_SUDO=1
+    break
+  fi
+done
+if ! command -v vulkaninfo >/dev/null 2>&1; then
+  echo "STATUS_NOTE=vulkaninfo not installed"
+  exit 11
 fi
+if [ "$USE_SUDO" -eq 1 ]; then
+  VSUM=$(sudo -n timeout --kill-after=5 30 vulkaninfo --summary 2>&1) || { echo "$VSUM"; echo "STATUS_NOTE=sudo vulkaninfo failed"; exit 1; }
+else
+  VSUM=$(timeout --kill-after=5 30 vulkaninfo --summary 2>&1) || { echo "$VSUM"; echo "STATUS_NOTE=vulkaninfo failed"; exit 1; }
+fi
+printf '%s\n' "$VSUM" | grep -A 25 '^Devices:' | head -n 30 || printf '%s\n' "$VSUM" | tail -n 25
+PARSED=$(printf '%s\n' "$VSUM" | python3 -c '
+import sys, re
+txt = sys.stdin.read()
+for b in re.split(r"(?=GPU\d+:)", txt):
+    m_dev = re.search(r"deviceName\s*=\s*(.+)", b)
+    if m_dev and "Apple" in m_dev.group(1):
+        m_drv = re.search(r"driverName\s*=\s*(.+)", b)
+        print(f"{m_dev.group(1).strip()}|{m_drv.group(1).strip() if m_drv else \"unknown\"}")
+        break
+')
+DEV_NAME="${PARSED%%|*}"
+DRV_NAME="${PARSED##*|}"
+BENCH_NOTE=""
 if command -v gpubench-vk >/dev/null 2>&1; then
-  gpubench-vk --verify --test render.light 2>&1 | tail -n 10 || true
+  if [ "$USE_SUDO" -eq 1 ]; then
+    BOUT=$(sudo -n timeout --kill-after=5 45 gpubench-vk --verify --test render.light 2>&1 || true)
+  else
+    BOUT=$(timeout --kill-after=5 45 gpubench-vk --verify --test render.light 2>&1 || true)
+  fi
+  printf '%s\n' "$BOUT" | tail -n 10
+  printf '%s\n' "$BOUT" | grep -qi 'status=ok\|"valid":true' && BENCH_NOTE=" gpubench_vk=PASS"
 fi
-FAULTS=$(sudo dmesg 2>/dev/null | grep -ciE 'gpu fault|mmu fault|drm_aurora.*fault|agx.*fault' || true)
+if ! DM=$(sudo -n timeout --kill-after=5 15 dmesg 2>&1); then
+  echo "$DM"
+  echo "STATUS_NOTE=sudo dmesg failed (cannot verify 0 GPU faults)"
+  exit 1
+fi
+FAULTS=$(printf '%s\n' "$DM" | grep -ciE 'gpu fault|mmu fault|drm_aurora.*fault|agx.*fault' || true)
 echo "GPU_FAULTS=$FAULTS"
-echo "STATUS_NOTE=vulkan_apple=$VK_OK gpu_faults=$FAULTS"
-[ "$VK_OK" -eq 1 ] && [ "$FAULTS" -eq 0 ]
+echo "STATUS_NOTE=device=${DEV_NAME:-none} driver=${DRV_NAME:-none}${BENCH_NOTE} gpu_faults=$FAULTS"
+[ -n "$DEV_NAME" ] && [ "$FAULTS" -eq 0 ]
 EOF
     ;;
 
@@ -696,15 +889,41 @@ if ! command -v vulkaninfo >/dev/null 2>&1; then
   echo "STATUS_NOTE=vulkaninfo not installed"
   exit 11
 fi
-EXTS=$(vulkaninfo 2>/dev/null | grep -oE 'VK_KHR_ray_query|VK_EXT_mesh_shader|VK_KHR_acceleration_structure' | sort -u | tr '\n' ' ')
-echo "RT_MESH_EXTS=$EXTS"
+USE_SUDO=0
+for r in /dev/dri/renderD*; do
+  if [ -e "$r" ] && [ ! -r "$r" ]; then
+    USE_SUDO=1
+    break
+  fi
+done
+if [ "$USE_SUDO" -eq 1 ]; then
+  VFULL=$(sudo -n timeout --kill-after=5 30 vulkaninfo 2>/dev/null) || { echo "STATUS_NOTE=sudo vulkaninfo failed"; exit 1; }
+else
+  VFULL=$(timeout --kill-after=5 30 vulkaninfo 2>/dev/null) || { echo "STATUS_NOTE=vulkaninfo failed"; exit 1; }
+fi
+EXTS=$(printf '%s\n' "$VFULL" | python3 -c '
+import sys, re
+txt = sys.stdin.read()
+found = set()
+for b in re.split(r"(?=GPU\d+:)", txt):
+    if re.search(r"deviceName\s*=\s*Apple", b):
+        for ext in ("VK_KHR_ray_query", "VK_EXT_mesh_shader", "VK_KHR_acceleration_structure"):
+            if ext in b:
+                found.add(ext)
+print(" ".join(sorted(found)))
+')
+echo "APPLE_RT_MESH_EXTS=$EXTS"
 RT_BENCH=""
 if command -v gpubench-rt-vk >/dev/null 2>&1; then
-  RT_OUT=$(gpubench-rt-vk --test rt.scene 2>&1 | tail -n 8 || true)
-  echo "$RT_OUT"
-  echo "$RT_OUT" | grep -qi 'status=ok\|PASS' && RT_BENCH="gpubench-rt-vk PASS"
+  if [ "$USE_SUDO" -eq 1 ]; then
+    RT_OUT=$(sudo -n timeout --kill-after=5 45 gpubench-rt-vk --test rt.scene 2>&1 || true)
+  else
+    RT_OUT=$(timeout --kill-after=5 45 gpubench-rt-vk --test rt.scene 2>&1 || true)
+  fi
+  printf '%s\n' "$RT_OUT" | tail -n 8
+  printf '%s\n' "$RT_OUT" | grep -qi 'status=ok\|PASS' && RT_BENCH="gpubench-rt-vk PASS"
 fi
-echo "STATUS_NOTE=exts=($EXTS) $RT_BENCH"
+echo "STATUS_NOTE=apple_exts=($EXTS) $RT_BENCH"
 echo "$EXTS" | grep -q 'VK_KHR_ray_query' && echo "$EXTS" | grep -q 'VK_EXT_mesh_shader'
 EOF
     ;;
@@ -715,9 +934,31 @@ if ! command -v vulkaninfo >/dev/null 2>&1; then
   echo "STATUS_NOTE=vulkaninfo not installed"
   exit 11
 fi
-EXTS=$(vulkaninfo 2>/dev/null | grep -oE 'VK_KHR_cooperative_matrix|VK_NV_cooperative_matrix2' | sort -u | tr '\n' ' ')
-echo "NEURAL_EXTS=$EXTS"
-echo "STATUS_NOTE=exts=($EXTS)"
+USE_SUDO=0
+for r in /dev/dri/renderD*; do
+  if [ -e "$r" ] && [ ! -r "$r" ]; then
+    USE_SUDO=1
+    break
+  fi
+done
+if [ "$USE_SUDO" -eq 1 ]; then
+  VFULL=$(sudo -n timeout --kill-after=5 30 vulkaninfo 2>/dev/null) || { echo "STATUS_NOTE=sudo vulkaninfo failed"; exit 1; }
+else
+  VFULL=$(timeout --kill-after=5 30 vulkaninfo 2>/dev/null) || { echo "STATUS_NOTE=vulkaninfo failed"; exit 1; }
+fi
+EXTS=$(printf '%s\n' "$VFULL" | python3 -c '
+import sys, re
+txt = sys.stdin.read()
+found = set()
+for b in re.split(r"(?=GPU\d+:)", txt):
+    if re.search(r"deviceName\s*=\s*Apple", b):
+        for ext in ("VK_KHR_cooperative_matrix", "VK_NV_cooperative_matrix2"):
+            if ext in b:
+                found.add(ext)
+print(" ".join(sorted(found)))
+')
+echo "APPLE_NEURAL_EXTS=$EXTS"
+echo "STATUS_NOTE=apple_exts=($EXTS)"
 echo "$EXTS" | grep -q 'VK_KHR_cooperative_matrix'
 EOF
     ;;
@@ -726,65 +967,138 @@ EOF
 set -u
 ACC=$(ls /dev/accel/accel* 2>/dev/null | tr '\n' ' ')
 echo "ACCEL_NODES=$ACC"
-sudo dmesg 2>/dev/null | grep -iE 'ane_t|H17 ANE|neural-processor|Initialized ane' | head -n 15 || true
-echo "STATUS_NOTE=nodes=($ACC)"
-[ -n "$ACC" ]
+if ! DM=$(sudo -n timeout --kill-after=5 15 dmesg 2>&1); then
+  echo "$DM"
+  echo "STATUS_NOTE=sudo dmesg failed"
+  exit 1
+fi
+printf '%s\n' "$DM" | grep -iE 'ane_t|H17 ANE|neural-processor|Initialized ane' | head -n 15 || true
+if [ -z "$ACC" ]; then
+  echo "STATUS_NOTE=no /dev/accel/accel* node found"
+  exit 1
+fi
+# Point 5: a device node alone is PARTIAL until a real inference job runs.
+echo "STATUS_NOTE=ane_node_only nodes=($ACC) (no inference binary run)"
+exit 10
 EOF
     ;;
 
     video) cat <<'EOF'
 set -u
-DEVS=$(v4l2-ctl --list-devices 2>/dev/null || true)
-echo "$DEVS" | grep -i -A2 'avd' || true
-HAS_AVD=$(echo "$DEVS" | grep -ci 'avd' || true)
-DEC_NOTE="node_only"
-if [ "$HAS_AVD" -gt 0 ] && command -v ffmpeg >/dev/null 2>&1; then
-  IN_MP4="${HWV_OUT_DIR}/tmp/test-h264-$$.mp4"
+AVD_NODES=()
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  nm=$(cat "$s/name" 2>/dev/null || true)
+  if echo "$nm" | grep -qi 'avd'; then
+    dev="/dev/$(basename "$s")"
+    AVD_NODES+=("$dev")
+    echo "AVD_NODE=$dev name=$nm"
+  fi
+done
+if [ "${#AVD_NODES[@]}" -eq 0 ]; then
+  echo "STATUS_NOTE=no avd V4L2 device node found"
+  exit 1
+fi
+# Point 5: force hardware format (hwaccel_output_format drm_prime) so ffmpeg cannot silently fall back to software.
+if command -v ffmpeg >/dev/null 2>&1; then
+  IN_MP4="${HWV_RUN_TMP}/test-h264-$$.mp4"
   if ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc=duration=1:size=320x240:rate=10 -c:v libx264 -pix_fmt yuv420p "$IN_MP4" 2>/dev/null; then
-    if ffmpeg -hide_banner -loglevel error -hwaccel drm -i "$IN_MP4" -f null - 2>/dev/null; then
-      DEC_NOTE="avd_node+ffmpeg_drm_h264_decode_PASS"
+    NEED_VIDEO_SUDO=0
+    [ ! -r "${AVD_NODES[0]}" ] && NEED_VIDEO_SUDO=1
+    for r in /dev/dri/renderD*; do
+      [ -e "$r" ] && [ ! -r "$r" ] && NEED_VIDEO_SUDO=1
+    done
+    if [ "$NEED_VIDEO_SUDO" -eq 1 ]; then
+      HW_OK=$(sudo -n timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -hwaccel drm -hwaccel_output_format drm_prime -i "$IN_MP4" -f null - 2>&1 && echo OK || true)
     else
-      DEC_NOTE="avd_node_ok(ffmpeg_hwaccel_na)"
+      HW_OK=$(timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -hwaccel drm -hwaccel_output_format drm_prime -i "$IN_MP4" -f null - 2>&1 && echo OK || true)
+    fi
+    rm -f "$IN_MP4"
+    if [ "$HW_OK" = "OK" ]; then
+      echo "STATUS_NOTE=avd_devices=${#AVD_NODES[@]} forced_hw_drm_prime_h264_decode=PASS"
+      exit 0
     fi
   fi
   rm -f "$IN_MP4"
 fi
-echo "STATUS_NOTE=avd_devices=$HAS_AVD $DEC_NOTE"
-[ "$HAS_AVD" -gt 0 ]
+echo "STATUS_NOTE=avd_node_only devices=${#AVD_NODES[@]} (no verified forced-hw decode)"
+exit 10
 EOF
     ;;
 
     av1) cat <<'EOF'
 set -u
-AV1_OK=0
-for v in /dev/video*; do
-  [ -e "$v" ] || continue
-  if v4l2-ctl -d "$v" --list-formats-out 2>/dev/null | grep -qi 'AV1'; then
-    echo "AV1_OUT_NODE=$v"
-    AV1_OK=$((AV1_OK+1))
+AV1_NODES=()
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  grep -qi 'avd' "$s/name" 2>/dev/null || continue
+  v="/dev/$(basename "$s")"
+  if command -v v4l2-ctl >/dev/null 2>&1; then
+    if [ ! -r "$v" ]; then
+      OUT=$(sudo -n timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats-out 2>/dev/null || true)
+    else
+      OUT=$(timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats-out 2>/dev/null || true)
+    fi
+    if echo "$OUT" | grep -qi 'AV1'; then
+      echo "AV1_OUT_NODE=$v"
+      AV1_NODES+=("$v")
+    fi
   fi
 done
-echo "STATUS_NOTE=av1_v4l2_nodes=$AV1_OK"
-[ "$AV1_OK" -gt 0 ]
+if [ "${#AV1_NODES[@]}" -eq 0 ]; then
+  echo "STATUS_NOTE=no AV1 V4L2 capability found"
+  exit 1
+fi
+# Point 5: capability node alone is PARTIAL until a real hw AV1 decode runs.
+echo "STATUS_NOTE=av1_node_only nodes=${#AV1_NODES[@]} (no verified hw AV1 decode)"
+exit 10
 EOF
     ;;
 
     video-enc) cat <<'EOF'
 set -u
-DEVS=$(v4l2-ctl --list-devices 2>/dev/null || true)
-echo "$DEVS" | grep -i -A2 'apple-ave\|ave' || true
-HAS_AVE=$(echo "$DEVS" | grep -ci 'ave' || true)
+AVE_NODES=()
 FMTS=""
-for v in /dev/video*; do
-  [ -e "$v" ] || continue
-  if v4l2-ctl -d "$v" --info 2>/dev/null | grep -qi 'ave'; then
-    f=$(v4l2-ctl -d "$v" --list-formats 2>/dev/null | grep -oE 'H264|HEVC' | sort -u | tr '\n' ',')
-    echo "AVE_NODE=$v formats=$f"
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  nm=$(cat "$s/name" 2>/dev/null || true)
+  if echo "$nm" | grep -qi 'ave'; then
+    v="/dev/$(basename "$s")"
+    AVE_NODES+=("$v")
+    f=""
+    if command -v v4l2-ctl >/dev/null 2>&1; then
+      if [ ! -r "$v" ]; then
+        f=$(sudo -n timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats 2>/dev/null | grep -oE 'H264|HEVC' | sort -u | tr '\n' ',')
+      else
+        f=$(timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats 2>/dev/null | grep -oE 'H264|HEVC' | sort -u | tr '\n' ',')
+      fi
+    fi
+    echo "AVE_NODE=$v name=$nm formats=$f"
     FMTS="${FMTS}${f}"
   fi
 done
-echo "STATUS_NOTE=ave_devices=$HAS_AVE formats=$FMTS"
-[ "$HAS_AVE" -gt 0 ]
+if [ "${#AVE_NODES[@]}" -eq 0 ]; then
+  echo "STATUS_NOTE=no AVE V4L2 encoder node found"
+  exit 1
+fi
+# Attempt real hardware H.264 encode via h264_v4l2m2m
+if command -v ffmpeg >/dev/null 2>&1; then
+  OUT_H264="${HWV_RUN_TMP}/test-ave-$$.h264"
+  if [ ! -r "${AVE_NODES[0]}" ]; then
+    sudo -n timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc=duration=1:size=320x240:rate=10 -pix_fmt nv12 -c:v h264_v4l2m2m "$OUT_H264" 2>/dev/null || true
+  else
+    timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc=duration=1:size=320x240:rate=10 -pix_fmt nv12 -c:v h264_v4l2m2m "$OUT_H264" 2>/dev/null || true
+  fi
+  if [ -s "$OUT_H264" ]; then
+    SZ=$(stat -c%s "$OUT_H264")
+    rm -f "$OUT_H264"
+    echo "STATUS_NOTE=ave_devices=${#AVE_NODES[@]} formats=$FMTS hw_h264_v4l2m2m_encode=PASS(${SZ}B)"
+    exit 0
+  fi
+  rm -f "$OUT_H264"
+fi
+echo "STATUS_NOTE=ave_node_only devices=${#AVE_NODES[@]} formats=$FMTS (no verified hw encode)"
+exit 10
 EOF
     ;;
 
@@ -792,43 +1106,75 @@ EOF
 set -u
 ENC_NODES=()
 DEC_NODES=()
-for v in /dev/video*; do
-  [ -e "$v" ] || continue
-  info=$(v4l2-ctl -d "$v" --info 2>/dev/null || true)
-  if echo "$info" | grep -qi 'jpeg'; then
-    out_f=$(v4l2-ctl -d "$v" --list-formats-out 2>/dev/null || true)
-    cap_f=$(v4l2-ctl -d "$v" --list-formats 2>/dev/null || true)
-    echo "JPEG_NODE=$v"
+NEED_SUDO=0
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  nm=$(cat "$s/name" 2>/dev/null || true)
+  if echo "$nm" | grep -qi 'jpeg'; then
+    v="/dev/$(basename "$s")"
+    [ ! -r "$v" ] && NEED_SUDO=1
+    out_f=""
+    cap_f=""
+    if command -v v4l2-ctl >/dev/null 2>&1; then
+      if [ ! -r "$v" ]; then
+        out_f=$(sudo -n timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats-out 2>/dev/null || true)
+        cap_f=$(sudo -n timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats 2>/dev/null || true)
+      else
+        out_f=$(timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats-out 2>/dev/null || true)
+        cap_f=$(timeout --kill-after=5 15 v4l2-ctl -d "$v" --list-formats 2>/dev/null || true)
+      fi
+    fi
+    echo "JPEG_NODE=$v name=$nm"
     echo "  OUT: $(echo "$out_f" | grep -E "'.{4}'" | tr '\n' ' ')"
     echo "  CAP: $(echo "$cap_f" | grep -E "'.{4}'" | tr '\n' ' ')"
-    if echo "$cap_f" | grep -qi 'JPEG\|MJPG'; then
+    if echo "$cap_f" | grep -qi 'JPEG\|MJPG' || echo "$nm" | grep -qiE 'jpeg$|jpeg-enc'; then
       ENC_NODES+=("$v")
     fi
-    if echo "$out_f" | grep -qi 'JPEG\|MJPG'; then
+    if echo "$out_f" | grep -qi 'JPEG\|MJPG' || echo "$nm" | grep -qi 'jpeg-dec'; then
       DEC_NODES+=("$v")
     fi
   fi
 done
 ENC_RUN="node_only"
 DEC_RUN="node_only"
-SRC_JPG="${HWV_OUT_DIR}/tmp/test-jpeg-$$.jpg"
-OUT_RAW="${HWV_OUT_DIR}/tmp/test-jpeg-dec-$$.yuv"
+SRC_JPG="${HWV_RUN_TMP}/test-jpeg-$$.jpg"
+OUT_ENC="${HWV_RUN_TMP}/test-jpeg-enc-$$.jpg"
+OUT_RAW="${HWV_RUN_TMP}/test-jpeg-dec-$$.yuv"
 if command -v ffmpeg >/dev/null 2>&1; then
   ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc=size=320x240:rate=1 -frames:v 1 -pix_fmt yuvj420p "$SRC_JPG" 2>/dev/null || true
 fi
-if [ "${#DEC_NODES[@]}" -gt 0 ] && [ -s "$SRC_JPG" ]; then
-  if command -v ffmpeg >/dev/null 2>&1 && ffmpeg -hide_banner -loglevel error -y -c:v mjpeg_v4l2m2m -i "$SRC_JPG" -frames:v 1 -f rawvideo "$OUT_RAW" 2>/dev/null && [ -s "$OUT_RAW" ]; then
-    DEC_RUN="v4l2m2m_decode_PASS($(stat -c%s "$OUT_RAW")B)"
-  elif command -v gst-launch-1.0 >/dev/null 2>&1 && gst-launch-1.0 -q filesrc location="$SRC_JPG" ! jpegparse ! v4l2jpegdec ! filesink location="$OUT_RAW" 2>/dev/null && [ -s "$OUT_RAW" ]; then
-    DEC_RUN="gst_v4l2jpegdec_PASS($(stat -c%s "$OUT_RAW")B)"
+# Attempt real hardware JPEG encode via GStreamer v4l2jpegenc if present
+if [ "${#ENC_NODES[@]}" -gt 0 ] && command -v gst-launch-1.0 >/dev/null 2>&1; then
+  if [ "$NEED_SUDO" -eq 1 ]; then
+    sudo -n timeout --kill-after=5 30 gst-launch-1.0 -q videotestsrc num-buffers=1 ! video/x-raw,width=320,height=240 ! v4l2jpegenc ! filesink location="$OUT_ENC" 2>/dev/null || true
   else
-    DEC_RUN="dec_node_present(userspace_v4l2_jpegdec_na)"
+    timeout --kill-after=5 30 gst-launch-1.0 -q videotestsrc num-buffers=1 ! video/x-raw,width=320,height=240 ! v4l2jpegenc ! filesink location="$OUT_ENC" 2>/dev/null || true
+  fi
+  [ -s "$OUT_ENC" ] && ENC_RUN="gst_v4l2jpegenc_PASS($(stat -c%s "$OUT_ENC")B)"
+fi
+# Attempt real hardware JPEG decode via ffmpeg mjpeg_v4l2m2m or GStreamer v4l2jpegdec
+if [ "${#DEC_NODES[@]}" -gt 0 ] && [ -s "$SRC_JPG" ]; then
+  if command -v ffmpeg >/dev/null 2>&1; then
+    if [ "$NEED_SUDO" -eq 1 ]; then
+      sudo -n timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -y -c:v mjpeg_v4l2m2m -i "$SRC_JPG" -frames:v 1 -f rawvideo "$OUT_RAW" 2>/dev/null || true
+    else
+      timeout --kill-after=5 30 ffmpeg -hide_banner -loglevel error -y -c:v mjpeg_v4l2m2m -i "$SRC_JPG" -frames:v 1 -f rawvideo "$OUT_RAW" 2>/dev/null || true
+    fi
+    [ -s "$OUT_RAW" ] && DEC_RUN="ffmpeg_mjpeg_v4l2m2m_PASS($(stat -c%s "$OUT_RAW")B)"
+  fi
+  if [ "$DEC_RUN" = "node_only" ] && command -v gst-launch-1.0 >/dev/null 2>&1; then
+    if [ "$NEED_SUDO" -eq 1 ]; then
+      sudo -n timeout --kill-after=5 30 gst-launch-1.0 -q filesrc location="$SRC_JPG" ! jpegparse ! v4l2jpegdec ! filesink location="$OUT_RAW" 2>/dev/null || true
+    else
+      timeout --kill-after=5 30 gst-launch-1.0 -q filesrc location="$SRC_JPG" ! jpegparse ! v4l2jpegdec ! filesink location="$OUT_RAW" 2>/dev/null || true
+    fi
+    [ -s "$OUT_RAW" ] && DEC_RUN="gst_v4l2jpegdec_PASS($(stat -c%s "$OUT_RAW")B)"
   fi
 fi
-rm -f "$SRC_JPG" "$OUT_RAW"
+rm -f "$SRC_JPG" "$OUT_ENC" "$OUT_RAW"
 echo "STATUS_NOTE=enc_nodes=${#ENC_NODES[@]} dec_nodes=${#DEC_NODES[@]} enc=$ENC_RUN dec=$DEC_RUN"
 if [ "${#ENC_NODES[@]}" -gt 0 ] && [ "${#DEC_NODES[@]}" -gt 0 ]; then
-  if echo "$DEC_RUN" | grep -q 'PASS'; then
+  if echo "$ENC_RUN" | grep -q 'PASS' && echo "$DEC_RUN" | grep -q 'PASS'; then
     exit 0
   fi
   exit 10
@@ -840,30 +1186,42 @@ EOF
     prores) cat <<'EOF'
 set -u
 NODES=0
-for v in /dev/video*; do
-  [ -e "$v" ] || continue
-  if v4l2-ctl -d "$v" --info 2>/dev/null | grep -qi 'prores'; then
-    echo "PRORES_NODE=$v"
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  nm=$(cat "$s/name" 2>/dev/null || true)
+  if echo "$nm" | grep -qi 'prores'; then
+    echo "PRORES_NODE=/dev/$(basename "$s") name=$nm"
     NODES=$((NODES+1))
   fi
 done
-echo "STATUS_NOTE=prores_v4l2_nodes=$NODES"
-[ "$NODES" -gt 0 ]
+if [ "$NODES" -eq 0 ]; then
+  echo "STATUS_NOTE=no ProRes V4L2 node found"
+  exit 1
+fi
+# Point 5: node presence alone is PARTIAL until a real hw ProRes encode/decode job passes.
+echo "STATUS_NOTE=prores_node_only nodes=$NODES (no verified hw codec run)"
+exit 10
 EOF
     ;;
 
     scaler) cat <<'EOF'
 set -u
 NODES=0
-for v in /dev/video*; do
-  [ -e "$v" ] || continue
-  if v4l2-ctl -d "$v" --info 2>/dev/null | grep -qi 'scaler'; then
-    echo "SCALER_NODE=$v"
+for s in /sys/class/video4linux/video*; do
+  [ -r "$s/name" ] || continue
+  nm=$(cat "$s/name" 2>/dev/null || true)
+  if echo "$nm" | grep -qi 'scaler'; then
+    echo "SCALER_NODE=/dev/$(basename "$s") name=$nm"
     NODES=$((NODES+1))
   fi
 done
-echo "STATUS_NOTE=scaler_v4l2_nodes=$NODES"
-[ "$NODES" -gt 0 ]
+if [ "$NODES" -eq 0 ]; then
+  echo "STATUS_NOTE=no scaler V4L2 node found"
+  exit 1
+fi
+# Point 5: node presence alone is PARTIAL until a real hw M2M scale job passes.
+echo "STATUS_NOTE=scaler_node_only nodes=$NODES (no verified hw scale run)"
+exit 10
 EOF
     ;;
 
@@ -920,23 +1278,30 @@ if [ -z "$RTC" ] || [ ! -e "/dev/$RTC" ]; then
   exit 1
 fi
 echo "WAKE_RTC=$RTC name=$(cat "/sys/class/rtc/$RTC/name" 2>/dev/null || true)"
-# Verify wakealarm works BEFORE going to sleep
 NOW=$(date +%s)
-sudo rtcwake -d "$RTC" -m no -s 20 >/dev/null 2>&1 || { echo "STATUS_NOTE=rtcwake -m no failed on $RTC"; exit 1; }
+if ! sudo -n timeout --kill-after=5 15 rtcwake -d "$RTC" -m no -s 20 >/dev/null 2>&1; then
+  echo "STATUS_NOTE=sudo rtcwake -m no failed on $RTC"
+  exit 1
+fi
 ALARM=$(cat "/sys/class/rtc/$RTC/wakealarm" 2>/dev/null || echo 0)
 echo "WAKEALARM_VERIFY now=$NOW alarm=$ALARM"
 if [ -z "$ALARM" ] || [ "$ALARM" -le "$NOW" ]; then
-  sudo rtcwake -d "$RTC" -m disable >/dev/null 2>&1 || true
+  sudo -n timeout --kill-after=5 10 rtcwake -d "$RTC" -m disable >/dev/null 2>&1 || true
   echo "STATUS_NOTE=wakealarm not set in future ($ALARM <= $NOW); aborting before sleep"
   exit 1
 fi
 PRE_OK=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
 PRE_FAIL=$(cat /sys/power/suspend_stats/fail 2>/dev/null || echo 0)
-sudo rtcwake -d "$RTC" -m freeze -s 15
+sudo -n timeout --kill-after=5 45 rtcwake -d "$RTC" -m freeze -s 15
 RC=$?
 POST_OK=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
 POST_FAIL=$(cat /sys/power/suspend_stats/fail 2>/dev/null || echo 0)
-NEW_ERR=$(sudo dmesg --level=err,crit,alert,emerg 2>/dev/null | wc -l)
+if ! DM_ERR=$(sudo -n timeout --kill-after=5 15 dmesg --level=err,crit,alert,emerg 2>&1); then
+  echo "$DM_ERR"
+  echo "STATUS_NOTE=sudo dmesg failed after wake"
+  exit 1
+fi
+NEW_ERR=$(printf '%s\n' "$DM_ERR" | grep -c . || true)
 echo "S2IDLE rtc=$RTC rc=$RC ok=${PRE_OK}->${POST_OK} fail=${PRE_FAIL}->${POST_FAIL} dmesg_err=$NEW_ERR"
 echo "STATUS_NOTE=rtc=$RTC ok=${PRE_OK}->${POST_OK} fail=${PRE_FAIL}->${POST_FAIL}"
 [ "$RC" -eq 0 ] && [ "$POST_OK" -gt "$PRE_OK" ] && [ "$POST_FAIL" -eq "$PRE_FAIL" ]
@@ -945,9 +1310,9 @@ EOF
   esac
 }
 
-echo "Starting unattended validation ($REQUEST_ID) -> $OUT_DIR"
+echo "Starting unattended validation ($REQUEST_ID, kernel=$RUNNING_KERNEL) -> $OUT_DIR"
 for entry in "${STEPS[@]}"; do
-  IFS='|' read -r s_name s_to s_sudo s_desc <<< "$entry"
+  IFS='|' read -r s_name s_to _ _ _ <<< "$entry"
   step_selected "$s_name" || continue
   state_file="$OUT_DIR/state/${s_name}.status"
   if [ "$RESUME" -eq 1 ] && [ -f "$state_file" ]; then
@@ -963,6 +1328,7 @@ for entry in "${STEPS[@]}"; do
     for r in /sys/class/rtc/rtc*; do
       grep -qi 'apple-pmu' "$r/name" 2>/dev/null && { ARMED_RTC_WAKEALARM="$(basename "$r")"; break; }
     done
+    [ -z "$ARMED_RTC_WAKEALARM" ] && [ -e /dev/rtc1 ] && ARMED_RTC_WAKEALARM=rtc1
   fi
 
   body="$(step_script "$s_name")"
@@ -977,6 +1343,7 @@ for entry in "${STEPS[@]}"; do
     10)  status="PARTIAL" ;;
     11)  status="SKIP" ;;
     124) status="TIMEOUT" ;;
+    130) status="INTERRUPTED"; exit 130 ;;
     *)   status="FAIL" ;;
   esac
   note="$(grep -m1 '^STATUS_NOTE=' "$OUT_DIR/logs/${s_name}.log" 2>/dev/null | sed 's/^STATUS_NOTE=//' || true)"
@@ -985,11 +1352,10 @@ for entry in "${STEPS[@]}"; do
   printf "%s (%s)\n" "$status" "$note"
 done
 
-# Build summary.tsv and summary.md from already-sanitized state files
 {
   printf "feature\tstatus\tnote\tlog\n"
   for entry in "${STEPS[@]}"; do
-    IFS='|' read -r s_name _ _ _ <<< "$entry"
+    IFS='|' read -r s_name _ _ _ _ <<< "$entry"
     [ -f "$OUT_DIR/state/${s_name}.status" ] || continue
     IFS=$'\t' read -r st nt < "$OUT_DIR/state/${s_name}.status"
     printf "%s\t%s\t%s\tlogs/%s.log\n" "$s_name" "$st" "$nt" "$s_name"
@@ -1000,7 +1366,8 @@ done
   echo "# Unattended Hardware Validation Summary"
   echo ""
   echo "- Request ID: \`$REQUEST_ID\`"
-  echo "- Target kernel: \`7.4.0-aurora29\` (\`$TARGET_KERNEL\`)"
+  echo "- Target kernel: \`$TARGET_KERNEL_REL\` (\`$TARGET_KERNEL_SHA\`)"
+  echo "- Running kernel: \`$RUNNING_KERNEL\`"
   echo "- Completed (UTC): \`$(date -u +%Y-%m-%dT%H:%M:%SZ)\`"
   echo ""
   echo "| Feature | Status | Summary | Log |"
