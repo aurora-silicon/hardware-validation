@@ -152,8 +152,15 @@ for entry in "${STEPS[@]}"; do
   [ "$s_ns" = "1" ] && NEEDS_ANY_SUDO=1
 done
 if [ "$NEEDS_ANY_SUDO" -eq 1 ]; then
+  # Authenticate once if interactive, then verify sudo -n succeeds inside the exact
+  # same child process-group execution context used by steps (catches tty/ppid ticket limits).
   if ! ( sudo -n true 2>/dev/null || { [ -t 0 ] && sudo -v; } ); then
     echo "ERROR: sudo authentication failed, unavailable non-interactively, or refused; refusing to run steps that require sudo." >&2
+    exit 3
+  fi
+  if ! python3 -c 'import os, subprocess, sys; sys.exit(subprocess.call(["sudo", "-n", "true"], preexec_fn=os.setpgrp, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))'; then
+    echo "ERROR: sudo -n is not usable inside step subshells (e.g. restrictive sudo timestamp_type); refusing to run sudo steps." >&2
+    echo "Either configure tty/global sudo timestamp or run non-sudo steps via --only." >&2
     exit 3
   fi
 fi
@@ -166,14 +173,19 @@ fi
 OUT_DIR="$(cd "$OUT_DIR" && pwd)" || { echo "ERROR: cannot resolve '$OUT_DIR'." >&2; exit 1; }
 
 # Resume kernel check (point 4): never reuse cached results from a different kernel.
+# On a fresh start (without --resume), clear old *.status files so stale results do not leak into summary.md.
 KERNEL_STAMP_FILE="$OUT_DIR/state/.kernel"
-if [ "$RESUME" -eq 1 ] && [ -f "$KERNEL_STAMP_FILE" ]; then
-  PREV_KERNEL="$(cat "$KERNEL_STAMP_FILE" 2>/dev/null || true)"
-  if [ -n "$PREV_KERNEL" ] && [ "$PREV_KERNEL" != "$RUNNING_KERNEL" ]; then
-    echo "ERROR: --resume refused: cached state in '$OUT_DIR' is from kernel '$PREV_KERNEL', current kernel is '$RUNNING_KERNEL'." >&2
-    echo "Use a fresh --out-dir for '$RUNNING_KERNEL'." >&2
-    exit 2
+if [ "$RESUME" -eq 1 ]; then
+  if [ -f "$KERNEL_STAMP_FILE" ]; then
+    PREV_KERNEL="$(cat "$KERNEL_STAMP_FILE" 2>/dev/null || true)"
+    if [ -n "$PREV_KERNEL" ] && [ "$PREV_KERNEL" != "$RUNNING_KERNEL" ]; then
+      echo "ERROR: --resume refused: cached state in '$OUT_DIR' is from kernel '$PREV_KERNEL', current kernel is '$RUNNING_KERNEL'." >&2
+      echo "Use a fresh --out-dir for '$RUNNING_KERNEL'." >&2
+      exit 2
+    fi
   fi
+else
+  rm -f "$OUT_DIR"/state/*.status
 fi
 printf '%s\n' "$RUNNING_KERNEL" > "$KERNEL_STAMP_FILE"
 
@@ -228,9 +240,8 @@ cleanup() {
       [ "$cur" != "$want" ] && printf '%s' "$want" > "$p/scaling_governor" 2>/dev/null || true
     fi
   done
-  if [ -n "$ARMED_RTC_WAKEALARM" ]; then
-    sudo -n timeout --kill-after=5 10 rtcwake -d "$ARMED_RTC_WAKEALARM" -m disable >/dev/null 2>&1 || true
-  fi
+  # Note: deliberately do NOT clear an armed 15 s RTC wakealarm in the interrupt trap —
+  # if root rtcwake is still entering freeze, leaving the short alarm armed is safer than clearing it.
   if [ -n "${RUN_TMP:-}" ] && [ -d "$RUN_TMP" ]; then
     rm -rf "${RUN_TMP:?RUN_TMP empty}"
   fi
@@ -361,11 +372,12 @@ def sanitize_line(line):
 
 proc = subprocess.Popen(
     ["bash", "-c", body],
+    stdin=subprocess.DEVNULL,
     stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
     text=True,
     errors="replace",
-    start_new_session=True,
+    preexec_fn=os.setpgrp,
 )
 pgid = proc.pid
 stop_event = threading.Event()
@@ -856,7 +868,8 @@ for b in re.split(r"(?=GPU\d+:)", txt):
     m_dev = re.search(r"deviceName\s*=\s*(.+)", b)
     if m_dev and "Apple" in m_dev.group(1):
         m_drv = re.search(r"driverName\s*=\s*(.+)", b)
-        print(f"{m_dev.group(1).strip()}|{m_drv.group(1).strip() if m_drv else \"unknown\"}")
+        drv = m_drv.group(1).strip() if m_drv else "unknown"
+        print(m_dev.group(1).strip() + "|" + drv)
         break
 ')
 DEV_NAME="${PARSED%%|*}"
@@ -1323,6 +1336,9 @@ for entry in "${STEPS[@]}"; do
     fi
   fi
 
+  if [ "$NEEDS_ANY_SUDO" -eq 1 ]; then
+    sudo -n -v 2>/dev/null || true
+  fi
   printf "[RUN]    %-16s (timeout %ss) ... " "$s_name" "$s_to"
   if [ "$s_name" = "s2idle" ]; then
     for r in /sys/class/rtc/rtc*; do
