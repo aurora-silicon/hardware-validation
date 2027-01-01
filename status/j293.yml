@@ -29,6 +29,10 @@ features:
       58.2 Wh, 5.2 W average idle draw over 30 s, charge limit 80% and 100% read back
       from the SMC, 80% still set after the next boot.'
     state: working
+  boot:
+    date: '2027-01-02'
+    evidence: https://github.com/scenox/hardware-validation/blob/val-j293-desktop/evidence/j293/20270101-desktop-validation.md
+    state: working
   cpu-info:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
