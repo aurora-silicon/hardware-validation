@@ -3485,14 +3485,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 14,
+    "working": 15,
     "partial": 14,
     "broken": 0,
-    "untested": 30,
+    "untested": 29,
     "na": 0,
     "applicable": 58,
     "working_on_pin": 0,
-    "stale_working": 14
+    "stale_working": 15
    },
    "features": {
     "display": {
@@ -3800,6 +3800,16 @@
      "kernel": "508e6329d3ba",
      "aura": "1.0.0b20-g28a8bc29",
      "note": "Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5, Touch Bar modules blacklisted on the cmdline. CPU-X not installed, so lscpu + cpufreq: 4 Icestorm-M1 (600-2064 MHz) + 4 Firestorm-M1 (600-3204 MHz), CPUs 0-7 online, both clusters reached their max clock (see cpufreq).",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j293.md#bench-cpu",
+     "date": "2027-01-02",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-bench-cpu.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-bench-cpu.md",
+     "kernel": "7.4.0-aurora29",
+     "note": "Distro: Arch Linux ARM (KDE Plasma), Firmware: 27.2, Power profile: balanced",
      "matches_pin": false
     }
    }
