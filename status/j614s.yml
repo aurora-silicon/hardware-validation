@@ -133,14 +133,18 @@ features:
       1788 MHz (E) 5 s after.'
     state: working
   cpuidle:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. apple_idle (menu governor): two WFI states, both CPU clock-gated
-      1 us; only clock-gated idle states.'
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2027-01-01'
+    evidence: evidence/j614s/20270101-omarchy-cpuidle.md
+    kernel: 851f20b4675b
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. apple_idle with menu governor;
+      two WFI states (CPU clock-gated, 1 us latency/residency) as expected on M4+
+      since CYC_OVRD is locked. 5.07 s idle sample: state1 usage/time advancing on
+      all 12 CPUs (86.1-99.5% residency) and cluster parking active on all three clusters
+      (enabled=1 failed=0; parks/restores +567/+525, +24/+24, +569/+521). No cpuidle
+      or parking failures.'
+    state: working
   crypto-aes:
     aura: 1.0.0b21-gb31fa7f6
     by: CodeGosu
