@@ -4357,8 +4357,11 @@
      "bandwidth_gbs": [300],
      "source": "https://support.apple.com/en-us/117737",
      "start": {
-      "state": "partial",
-      "src": "evidence/j516m"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "7.4.0-aurora22",
+      "src": "evidence/j516m/20261226-fedora45-first-results.md",
+      "note": "14 CPU / 30 GPU cores (G15C B1); Fedora 45 KDE Wayland, #331"
      }
     }
    ],

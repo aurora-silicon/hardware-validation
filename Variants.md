@@ -6,7 +6,7 @@ Every version of every Apple silicon Mac: 43 chip variants in 65 models, 101 ver
 
 ✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
 
-So far: 46 ✅, 11 ⚠️, 18 ❔, 26 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
+So far: 47 ✅, 10 ⚠️, 18 ❔, 26 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
 
 Search it: `tools/ledger find A3404`, `tools/ledger variants j700`, `tools/ledger filter --soc T6050 --never-run` ([how to](CONTRIBUTING.md#chips-variants-and-parts)). For scripts: [`data/ledger.json`](data/ledger.json).
 
@@ -142,7 +142,7 @@ T6034 · 3 nm · None GPU · 2 video encode and 2 ProRes engines · [more](Chips
 | CPU cores | GPU cores | Mac | Memory | Bandwidth | Storage | Options | Start |
 |---|---|---|---|---|---|---|---|
 | 14 (10P+4E) | 30 | [MacBook Pro (14-inch, M3 Max, 14 CPU cores, Nov 2023)](Boards/j514m.md#versions-of-this-mac) `j514m` | 36, 96 GB | 300 GB/s | 1, 2, 4, 8 TB |  | ⚠️ [ran, start only partly shown](evidence/j514m) |
-| 14 (10P+4E) | 30 | [MacBook Pro (16-inch, M3 Max, 14 CPU cores, Nov 2023)](Boards/j516m.md#versions-of-this-mac) `j516m` | 36, 96 GB | 300 GB/s | 1, 2, 4, 8 TB |  | ⚠️ [ran, start only partly shown](evidence/j516m) |
+| 14 (10P+4E) | 30 | [MacBook Pro (16-inch, M3 Max, 14 CPU cores, Nov 2023)](Boards/j516m.md#versions-of-this-mac) `j516m` | 36, 96 GB | 300 GB/s | 1, 2, 4, 8 TB |  | ✅ [started (outside tester, kernel `7.4.0-aurora`)](evidence/j516m/20261226-fedora45-first-results.md) |
 
 ### M3 Max (16-core CPU)
 

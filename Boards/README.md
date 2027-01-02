@@ -41,7 +41,7 @@ Target pin (2027-01-01 release (7.4.0-aurora29 / v1.0.0b23.2)): kernel [`9a13b0f
 | [`j514c`](j514c.md) | MacBook Pro 14" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 14.2" 3024x1964 120 Hz | [0/72 working](../Series/M3.md) |
 | [`j516c`](j516c.md) | MacBook Pro 16" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 16.2" 3456x2234 120 Hz | [0/72 on pin (32 stale)](../Series/M3.md) |
 | [`j514m`](j514m.md) | MacBook Pro 14" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 14.2" 3024x1964 120 Hz | [0/72 working](../Series/M3.md) |
-| [`j516m`](j516m.md) | MacBook Pro 16" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 16.2" 3456x2234 120 Hz | [0/72 working](../Series/M3.md) |
+| [`j516m`](j516m.md) | MacBook Pro 16" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 16.2" 3456x2234 120 Hz | [0/72 on pin (7 stale)](../Series/M3.md) |
 | [`j575d`](j575d.md) | Mac Studio M3 Ultra | [M3 Ultra](../Chips.md#m3-ultra) |  |  | [0/58 working](../Series/M3.md) |
 | [`j616s`](j616s.md) | MacBook Pro 16" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/75 on pin (64 stale)](../Series/M4.md) |
 | [`j713`](j713.md) | MacBook Air 13" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/66 on pin (54 stale)](../Series/M4.md) |
