@@ -89,6 +89,12 @@ seen:
   - {board: j614s, part: nor-c88317, who: outside tester, note: first J614s, src: 'https://github.com/aurora-silicon/linux/issues/3315'}
   - {board: j614s, part: nor-ef6517, who: outside tester, note: second and third J614s, src: 'https://github.com/aurora-silicon/linux/issues/3315'}
   - {board: j614s, part: bcm4388, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/795'}
+  - {board: j614s, part: ssd-ap0512z, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
+  - {board: j614s, part: memory-micron, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
+  - {board: j614s, part: sn012776, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
+  - {board: j614s, part: cs42l84, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
+  - {board: j614s, part: sn201202x, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
+  - {board: j614s, part: stockholm, version: m4-pro-12c16g, who: outside tester, read: January 2027, src: evidence/j614s/20270101-omarchy-parts.md}
   - {board: j614c, part: ssd-ap8192z, who: outside tester, src: 'https://github.com/aurora-silicon/aura/pull/267'}
   - {board: j575c, part: ssd-ap1024z, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/1498'}
   - {board: j775d, part: nor-c88317, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3099'}
