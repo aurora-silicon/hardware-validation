@@ -3485,14 +3485,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 13,
+    "working": 14,
     "partial": 14,
     "broken": 0,
-    "untested": 31,
+    "untested": 30,
     "na": 0,
     "applicable": 58,
     "working_on_pin": 0,
-    "stale_working": 13
+    "stale_working": 14
    },
    "features": {
     "display": {
@@ -3548,6 +3548,16 @@
      "kernel": "508e6329d3ba",
      "aura": "1.0.0b20-g28a8bc29",
      "note": "Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5, Touch Bar modules blacklisted on the cmdline. BCM4378 (brcmfmac, fw 18.20.383.15.7.8.150) via NetworkManager + iwd on 5 GHz channel 100 at 80 MHz. After a driver reload it re-associated in 2.70 s and passed traffic at 2.90 s. Bluetooth is masked on this Mac, so no BT coexistence load. Wi-Fi after sleep not tested.",
+     "matches_pin": false
+    },
+    "touchbar": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j293.md#touchbar",
+     "date": "2027-01-02",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-touchbar-validation.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-touchbar-validation.md",
+     "kernel": "7.4.0-aurora29",
+     "note": "Distro: Arch Linux ARM (KDE), Firmware: 27.2, aurora-diag suite input + physical display/touch verified",
      "matches_pin": false
     },
     "sep": {
