@@ -297,6 +297,14 @@ features:
       14.3 and 16.9 Gb/s, all with retransmissions. Each Mac logged a GRO warning
       once. Replug, module reload and sleep not tested.
     state: working
+  touchbar:
+    by: scenox
+    date: '2027-01-02'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-touchbar-validation.md
+    kernel: 7.4.0-aurora29
+    note: 'Distro: Arch Linux ARM (KDE), Firmware: 27.2, aurora-diag suite input +
+      physical display/touch verified'
+    state: working
   usb:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
