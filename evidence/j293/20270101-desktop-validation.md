@@ -1,0 +1,74 @@
+=== 1. HARDWARE & DEVICE ===
+Apple MacBook Pro (13-inch, M1, 2020) Linux alarm 7.4.0-aurora22 #1 SMP PREEMPT_DYNAMIC Sat, 26 Dec 2026 02:13:19 +0000 aarch64 GNU/Linux
+=== 2. APPLE SOC & GPU KERNEL INIT ===
+[ 2753.785210] apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:23679: pcc_mode 1
+[ 2753.785225] apple-dcp 231c00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10903: fIsSecondExternalActiveDCP value at plug is 0
+[ 2753.786270] apple-dcp 231c00000.dcp: RTKit: syslog message: CAHandler.cpp:257: IOMFB load_ca_data: Unrecognized data version 0 (expected 1 or 2)
+[ 2753.786632] apple-dcp 231c00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+[ 2753.802800] apple-dcp 231c00000.dcp: RTKit: syslog message: UPPipe.cpp:3137: IOMFB: Received brightness update when backlight is disabled
+[ 2753.805199] apple-dcp 231c00000.dcp: RTKit: syslog message: Block_Dither_v3.cpp:975: IOMFB: dither, enabled: Yes legacy: No
+[ 2753.805323] apple-dcp 231c00000.dcp: RTKit: syslog message: ck_PCC2DLTM_v1.cpp:1107: IOMFBStatus IOMFB::UPBlock_PCC2DLTM_v1::set_mcpu_power(AppleRegisterStream *, bool, bool) Loading M3 Hal
+[ 2753.805347] apple-dcp 231c00000.dcp: RTKit: syslog message: M3Hal_v1.cpp:235: IOMFB: load LTM M3 IMem : size 0x8d0c
+[ 2753.805860] apple-dcp 231c00000.dcp: RTKit: syslog message: M3Hal_v1.cpp:235: IOMFB: load LTM M3 DMem : size 0xede4
+[ 2753.806805] apple-dcp 231c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7552: IOMFB enable_backlight_gated: enable: 1
+[ 2753.806864] apple-dcp 231c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7589: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+[ 2753.819363] apple-dcp 231c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7552: IOMFB enable_backlight_gated: enable: 1
+[ 2753.819451] apple-dcp 231c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7589: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+[ 2753.819593] apple-dcp 231c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7652: IOMFB enable_backlight_gated: enabling backlight
+[ 2753.840948] apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:23474: handle_stage1_enable blm_en 0 ltm_en 1
+=== 3. ACTIVE DESKTOP SESSION ===
+Session Type: wayland
+Desktop Environment: KDE
+Id=4
+User=1000
+Timestamp=Fri 2027-01-01 22:41:16 CET
+TimestampMonotonic=415601731
+VTNr=2
+Seat=seat0
+TTY=tty2
+Remote=no
+Service=plasmalogin
+Desktop=KDE
+Scope=session-4.scope
+Leader=7358
+LeaderPIDFDId=21203
+Audit=4
+Type=wayland
+Class=user
+Active=yes
+State=active
+IdleHint=no
+IdleSinceHint=0
+IdleSinceHintMonotonic=0
+CanIdle=yes
+CanLock=yes
+LockedHint=no
+
+Id=5
+User=1000
+Timestamp=Fri 2027-01-01 22:41:16 CET
+TimestampMonotonic=415628930
+VTNr=0
+Remote=no
+Service=systemd-user
+Leader=7375
+LeaderPIDFDId=17558
+Audit=5
+Type=unspecified
+Class=manager
+Active=yes
+State=active
+IdleHint=no
+IdleSinceHint=0
+IdleSinceHintMonotonic=0
+CanIdle=no
+CanLock=no
+LockedHint=no
+=== 4. RUNNING DESKTOP PROCESSES ===
+     60 ?        00:00:00 kdevtmpfs
+   7460 ?        00:00:00 kwin_wayland_wr
+   7465 ?        00:02:18 kwin_wayland
+   7471 ?        00:00:01 kded6
+   7560 ?        00:00:00 polkit-kde-auth
+   7561 ?        00:00:04 org_kde_powerde
+   7570 ?        00:00:00 Xwayland
