@@ -29,6 +29,13 @@ features:
       58.2 Wh, 5.2 W average idle draw over 30 s, charge limit 80% and 100% read back
       from the SMC, 80% still set after the next boot.'
     state: working
+  bench-cpu:
+    by: scenox
+    date: '2027-01-02'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270102-bench-cpu.md
+    kernel: 7.4.0-aurora29
+    note: 'Distro: Arch Linux ARM (KDE Plasma), Firmware: 27.2, Power profile: balanced'
+    state: working
   cpu-info:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
