@@ -34,8 +34,7 @@ features:
     date: '2027-01-02'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20270101-desktop-validation.md
     kernel: 7.4.0-aurora22
-    note: 'Distro: Arch Linux ARM (KDE), Start: Default CLI, Firmware: 27.2, Aura:
-      Unknown'
+    note: 'Distro: Arch Linux ARM (KDE), Start: Default CLI, Firmware: 27.2'
     state: working
   cpu-info:
     aura: 1.0.0b20-g28a8bc29
