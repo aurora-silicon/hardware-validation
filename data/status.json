@@ -16122,14 +16122,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 57,
-    "partial": 4,
+    "working": 58,
+    "partial": 3,
     "broken": 0,
     "untested": 14,
     "na": 0,
     "applicable": 75,
     "working_on_pin": 0,
-    "stale_working": 57
+    "stale_working": 58
    },
    "features": {
     "boot": {
@@ -16485,14 +16485,14 @@
      "matches_pin": false
     },
     "cpuidle": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#cpuidle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. apple_idle (menu governor): two WFI states, both CPU clock-gated 1 us; only clock-gated idle states.",
+     "date": "2027-01-01",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20270101-omarchy-cpuidle.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20270101-omarchy-cpuidle.md",
+     "kernel": "851f20b4675b",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. apple_idle with menu governor; two WFI states (CPU clock-gated, 1 us latency/residency) as expected on M4+ since CYC_OVRD is locked. 5.07 s idle sample: state1 usage/time advancing on all 12 CPUs (86.1-99.5% residency) and cluster parking active on all three clusters (enabled=1 failed=0; parks/restores +567/+525, +24/+24, +569/+521). No cpuidle or parking failures.",
      "matches_pin": false
     },
     "perf-pmu": {

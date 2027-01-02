@@ -5579,8 +5579,30 @@
       ]
      }
     },
-    "internal_storage": {},
-    "memory_maker": {},
+    "internal_storage": {
+     "ssd-ap0512z": {
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
+     }
+    },
+    "memory_maker": {
+     "memory-micron": {
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
+     }
+    },
     "panel_controller": {
      "dp855": {
       "count": 1
@@ -5603,17 +5625,41 @@
     },
     "speaker_amplifier": {
      "sn012776": {
-      "count": 6
+      "count": 6,
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
      }
     },
     "audio_codec": {
      "cs42l84": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
      }
     },
     "usb_c_controller": {
      "sn201202x": {
-      "count": 4
+      "count": 4,
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
      }
     },
     "usb_c_retimer": {
@@ -5623,7 +5669,15 @@
     },
     "nfc": {
      "stockholm": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m4-pro-12c16g",
+        "who": "outside tester",
+        "read": "January 2027",
+        "src": "evidence/j614s/20270101-omarchy-parts.md"
+       }
+      ]
      }
     }
    }
